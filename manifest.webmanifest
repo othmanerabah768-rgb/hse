@@ -1,12 +1,12 @@
 {
- "name": "HSE",
- "short_name": "HSE",
+ "name": "OSS",
+ "short_name": "OSS",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
- "background_color": "#f2f5f4",
- "theme_color": "#17715a",
+ "background_color": "#ffffff",
+ "theme_color": "#ffffff",
  "icons": [
   {
    "src": "icon-192.png",

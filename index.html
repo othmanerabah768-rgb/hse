@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>HSE</title>
+<title>OSS</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#17715a">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="icon-192.png">
 <style>
 :root{--bg:#f2f5f4;--card:#fff;--ink:#1c2b33;--mute:#5c6d76;--line:#d3dcd9;--acc:#17715a;--accink:#fff;--warn:#b84a12;--ok:#2d7a31;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
@@ -116,10 +116,70 @@ nav button.on svg{stroke-width:2.3}
 .mk.sm{width:14px;height:14px;margin:-7px 0 0 -7px;border-width:3px;box-shadow:0 0 0 2px #fff}
 @media (prefers-reduced-motion:no-preference){.mk:not(.sm){animation:mp .8s infinite alternate}@keyframes mp{to{transform:scale(1.25)}}}
 .pw{margin-top:8px;text-align:center}
+.badge.g1{color:#fff;background:var(--warn);border-color:var(--warn)}.badge.g2{color:var(--warn);border-color:var(--warn)}.badge.g3{color:var(--acc);border-color:var(--acc)}
+.pick{border:1px solid var(--line);border-radius:10px;background:var(--card);margin-top:4px;max-height:230px;overflow:auto}.pk{padding:10px 12px;border-bottom:1px solid var(--line);font-size:14px}.pk:last-child{border:0}
+.th2{margin-top:14px;font-weight:700;font-size:14px}.tl{display:grid;grid-template-columns:1fr auto;gap:4px 12px;margin-top:6px;font-size:14px;border-top:1px solid var(--line);padding-top:6px}.tl b{text-align:right}
+
+/* ===== thème OSS (style Notion) ===== */
+:root{--bg:#ffffff;--card:#ffffff;--soft:#f7f7f5;--ink:#37352f;--mute:#787774;--line:#e9e9e7;--acc:#2383e2;--accink:#fff;--warn:#d9480f;--ok:#1c8c5e;--c2:#e07a3f;--sh:none;--tint:#e7f3f8;--tinti:#0b6e99;--t1:#e7f3f8;--t2:#fbecdd;--t3:#edf3ec;--t4:#f6f3f9;--t5:#fdebec;--ff:ui-serif,Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#191919;--card:#202020;--soft:#252525;--ink:#ebebea;--mute:#9b9a97;--line:#2f2f2f;--acc:#529cca;--accink:#0f1a22;--warn:#ff8a5b;--ok:#4dab9a;--c2:#e8975f;--tint:#1f2c33;--tinti:#8cc4e6;--t1:#1f2c33;--t2:#3a2c1f;--t3:#1f2e27;--t4:#2c2535;--t5:#3a2426}}
+:root[data-theme="dark"]{--bg:#191919;--card:#202020;--soft:#252525;--ink:#ebebea;--mute:#9b9a97;--line:#2f2f2f;--acc:#529cca;--accink:#0f1a22;--warn:#ff8a5b;--ok:#4dab9a;--c2:#e8975f;--tint:#1f2c33;--tinti:#8cc4e6;--t1:#1f2c33;--t2:#3a2c1f;--t3:#1f2e27;--t4:#2c2535;--t5:#3a2426}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body::before{background:var(--bg)}
+header{position:static;background:var(--bg);color:var(--ink);display:block;padding:10px 18px 6px}
+.hb{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:8px;font-size:13px;letter-spacing:.12em;color:var(--mute)}
+.brand b{font-weight:800}.lg0{width:26px;height:26px;display:block}
+header .btn{background:var(--soft);color:var(--mute);border:1px solid var(--line);padding:6px 11px;font-size:13px;border-radius:8px}
+.ht{display:flex;align-items:center;gap:10px;margin-top:18px}
+#ti{font-size:34px;line-height:1}
+h1{font-family:var(--ff);font-size:30px;font-weight:700;letter-spacing:-.01em;line-height:1.15;color:var(--ink)}
+#hs{color:var(--mute);font-size:13px;margin-top:4px}
+input,select,textarea{background:var(--soft);border:1px solid var(--line);border-radius:8px;color:var(--ink)}
+input:focus,select:focus,textarea:focus{background:var(--card);border-color:var(--acc);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.btn{border-radius:8px;background:var(--card);border:1px solid var(--line);font-weight:500}
+.btn:active{background:var(--soft)}
+.pri{background:var(--acc);color:var(--accink);border-color:var(--acc);font-weight:600}
+.chip{border-radius:8px;background:var(--soft);border:1px solid transparent;color:var(--mute);font-weight:500}
+.chip.on{background:var(--tint);color:var(--tinti);border-color:transparent;font-weight:700}
+.item{background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:none}
+.item:active{background:var(--soft)}
+.badge{border-radius:6px;background:var(--soft);border:0;color:var(--mute);padding:2px 8px;font-weight:600}
+.done .badge{background:var(--t3);color:var(--ok)}
+.badge.g1{background:var(--t5);color:var(--warn)}.badge.g2{background:var(--t2);color:var(--warn)}.badge.g3{background:var(--t3);color:var(--ok)}
+.st{border:0;background:var(--soft);border-radius:6px}.st.c{background:var(--t3);color:var(--ok)}.st.n{background:var(--t5);color:var(--warn)}
+.kpis{gap:10px;padding:10px 16px 2px}
+.kpi{background:var(--t1);border:0;border-radius:12px;box-shadow:none;padding:14px}
+.kpi::before{display:none}
+.kpi:nth-child(2){background:var(--t2)}.kpi:nth-child(3){background:var(--t3)}.kpi:nth-child(4){background:var(--t4)}
+.kpi.bad{background:var(--t5)}
+.kpi .n{font-family:var(--ff);font-size:32px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:none}
+.card h3{font-size:14px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.al{border-top:1px solid var(--line)}
+.pill{background:var(--soft);color:var(--ink);border-radius:6px}.pill.u{background:var(--t5);color:var(--warn)}
+.seg button{border-radius:6px;background:var(--soft);border:0;color:var(--mute)}.seg button.on{background:var(--tint);color:var(--tinti);font-weight:700}
+.prog{background:var(--soft);height:8px}.prog i{background:var(--acc);border-radius:4px}
+nav{background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:4px 6px calc(4px + env(safe-area-inset-bottom,0px));gap:2px}
+nav button{border-radius:10px;padding:8px 2px;color:var(--mute);font-weight:500}
+nav button.on{background:var(--soft);color:var(--ink);box-shadow:none;font-weight:700}
+nav button.on svg{stroke:var(--acc)}
+#add{border-radius:16px;background:var(--acc);color:var(--accink);box-shadow:0 6px 18px rgba(35,131,226,.35)}
+dialog{border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.28);background:var(--card);border:1px solid var(--line)}
+h2{font-family:var(--ff);font-size:22px}
+label{color:var(--mute);font-weight:500;font-size:13px}
+.fh{color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.th2{color:var(--mute);font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.tg{border-radius:8px;background:var(--soft)}
+.pick,.pw{border-radius:8px}.pick{background:var(--card);box-shadow:0 6px 20px rgba(0,0,0,.12)}
+.empty{color:var(--mute)}
+#mem{background:var(--t2);color:var(--warn);border-radius:0}
+.sub{color:var(--mute)}
+.tabs{flex-wrap:wrap}.chip{padding:6px 12px}
 </style>
 </head>
 <body>
-<header><div><h1 id="t">HSE</h1><div id="hs"></div></div><button class="btn" id="bk">Sauvegarde</button></header>
+<header><div class="hb"><span class="brand"><svg class="lg0" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa24a"/><stop offset="1" stop-color="#f0452c"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="#1d1d21"/><path d="M16 5l9.5 3.3V16c0 5.3-4 9.4-9.5 11.2C10.5 25.4 6.5 21.300 6.500 16V8.300z" fill="url(#lg)"/><path d="M11.500 15.500l3.300 3.300 5.700-6.300" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><b>OSS</b></span><button class="btn" id="bk">💾 Sauvegarde</button></div><div class="ht"><span id="ti"></span><h1 id="t">OSS</h1></div><div id="hs"></div></header>
 <div id="mem" hidden>Attention : le stockage du téléphone est indisponible dans ce mode. Les données ne seront pas conservées.</div>
 <main id="main"><div class="empty">Chargement…</div></main>
 <button id="add" aria-label="Ajouter">+</button>
@@ -132,16 +192,17 @@ nav button.on svg{stroke-width:2.3}
 </nav>
 <dialog id="dlg"></dialog>
 <dialog id="vw"></dialog>
-<datalist id="zl"></datalist><datalist id="tl"></datalist>
+<datalist id="eql"></datalist><datalist id="zl"></datalist><datalist id="tl"></datalist>
 <script>
 const SEED=[];
 const $=s=>document.querySelector(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const ZONES=['Métallurgie','Domestique','Énergie','Administration','Zone extérieure','Magasin B','Magasin C','ADV','Non classé'];
-const NAMES={dh:'Tableau de bord',td:'Aujourd’hui',mo:'Plus',pr:'Pression RIA',ck:'Checklists',mat:'Matériel',cv:'Cycle de vie',ec:'Écarts',am:'Améliorations',pl:'Plan d’action',cz:'Checklist'};
+const NAMES={dh:'Tableau de bord',td:'Aujourd’hui',mo:'Plus',pr:'Pression RIA',ck:'Checklists',mat:'Matériel',cv:'Cycle de vie',ec:'Écarts',am:'Améliorations',pl:'Plan d’action',cz:'Checklist',hz:'Historique'};
+const ICON={dh:'📊',td:'☀️',mo:'🧭',pr:'💧',ck:'✅',mat:'🧯',cv:'⏳',ec:'⚠️',am:'💡',pl:'🗂️',cz:'📋',hz:'🕘'};
 let db=null,view='dh',warned=false;
-const S={dh:{n:6},td:{},mo:{},pr:{},ck:{m:''},mat:{q:'',z:'',t:''},ec:{tab:'open',q:''},am:{tab:'open',q:''},cv:{tab:'rempl'},pl:{f:'open',r:'',t:''},cz:{}};
+const S={dh:{n:6},td:{},mo:{},pr:{},ck:{m:''},mat:{q:'',z:'',t:''},ec:{tab:'open',q:''},am:{tab:'open',q:''},cv:{tab:'rempl'},pl:{f:'open',r:'',t:''},cz:{},hz:{}};
 
 /* stockage (IndexedDB) */
 const to=(p,ms)=>Promise.race([p,new Promise((_,ko)=>setTimeout(()=>ko(new Error('timeout')),ms))]);
@@ -164,18 +225,27 @@ function openForm(o){
   if(f.t==='photo'){
    const box=el('div','ph'),draw=()=>{box.innerHTML='';if(v[f.k]){const i=el('img');i.src=v[f.k];box.appendChild(i);const x=el('button','btn','Retirer la photo');x.onclick=()=>{v[f.k]='';draw()};box.appendChild(x)}else{const fi=el('input');fi.type='file';fi.accept='image/*';fi.onchange=async()=>{if(fi.files[0]){try{v[f.k]=await shrink(fi.files[0]);draw()}catch(e){alert('Image illisible.')}}};box.appendChild(fi)}};
    draw();d.appendChild(box);return}
-  let i;
-  if(f.t==='area'){i=el('textarea');i.rows=3}
+  let i,rs=null;
+  if(f.t==='eq'){i=el('input');i.placeholder='Tapez le numéro ou le type…';i.autocomplete='off';rs=el('div','pick');
+   i.oninput=()=>{rs.innerHTML='';const q=i.value.toLowerCase().trim();if(!q||db.mat.some(a=>eqLbl(a)===i.value))return;const ws=q.split(/\s+/);
+    const L=db.mat.filter(a=>{const s=eqLbl(a).toLowerCase();return ws.every(w=>s.includes(w))}).slice(0,8);
+    if(!L.length){rs.appendChild(el('div','pk','Aucun résultat'));return}
+    L.forEach(a=>{const r=el('div','pk',eqLbl(a));r.onclick=()=>{i.value=eqLbl(a);rs.innerHTML='';if(f.pick)f.pick(a,inp)};rs.appendChild(r)})}}
+  else if(f.t==='area'){i=el('textarea');i.rows=3}
   else if(f.t==='select'){i=el('select');if(f.p){const q0=el('option',null,f.p);q0.value='';i.appendChild(q0)}f.o.forEach(x=>{const p=el('option',null,x);p.value=x;i.appendChild(p)})}
-  else if(f.t==='zone'||f.t==='resp'){const z=f.t==='zone',L=z?zl():[...(db.resp||[])];if(v[f.k]&&!L.includes(v[f.k]))L.push(v[f.k]);i=el('select');const o0=el('option',null,z?'— Choisir une zone —':'— Choisir un responsable —');o0.value='';i.appendChild(o0);L.forEach(x=>{const p=el('option',null,x);p.value=x;i.appendChild(p)});const nw=el('option',null,z?'+ Autre zone…':'+ Nouveau responsable…');nw.value='__new';i.appendChild(nw);i.onchange=()=>{if(i.value==='__new'){const n=(prompt(z?'Nom de la nouvelle zone':'Nom du responsable')||'').trim();if(n){const K=z?'zx':'resp';(db[K]=db[K]||[]).push(n);const p=el('option',null,n);p.value=n;i.insertBefore(p,nw);i.value=n}else i.value=v[f.k]||''}}}
+  else if(f.t==='resp'){i=el('input');i.placeholder='Écrire ou choisir un nom…';i.autocomplete='off';rs=el('div','pick');
+   const names=()=>[...new Set([...(db.resp||[]),...db.ec.map(a=>a.resp),...db.am.map(a=>a.resp)].filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+   const upd=()=>{rs.innerHTML='';const q=i.value.toLowerCase().trim(),L=names().filter(n=>n.toLowerCase().includes(q)&&n!==i.value).slice(0,6);L.forEach(n=>{const r=el('div','pk',n);r.onclick=()=>{i.value=n;rs.innerHTML=''};rs.appendChild(r)})};
+   i.oninput=upd;i.onfocus=upd}
+  else if(f.t==='zone'){const z=f.t==='zone',L=z?zl():[...(db.resp||[])];if(v[f.k]&&!L.includes(v[f.k]))L.push(v[f.k]);i=el('select');const o0=el('option',null,z?'— Choisir une zone —':'— Choisir un responsable —');o0.value='';i.appendChild(o0);L.forEach(x=>{const p=el('option',null,x);p.value=x;i.appendChild(p)});const nw=el('option',null,z?'+ Autre zone…':'+ Nouveau responsable…');nw.value='__new';i.appendChild(nw);i.onchange=()=>{if(i.value==='__new'){const n=(prompt(z?'Nom de la nouvelle zone':'Nom du responsable')||'').trim();if(n){const K=z?'zx':'resp';(db[K]=db[K]||[]).push(n);const p=el('option',null,n);p.value=n;i.insertBefore(p,nw);i.value=n}else i.value=v[f.k]||''}}}
   else{i=el('input');i.type=f.t==='num'?'text':(f.t||'text');if(f.t==='num')i.inputMode='decimal';if(f.list)i.setAttribute('list',f.list)}
-  i.value=v[f.k]||'';inp[f.k]=i;d.appendChild(i)});
- const get=()=>{o.fields.forEach(f=>{if(inp[f.k])v[f.k]=inp[f.k].value.trim()});return v};
+  i.value=v[f.k]||'';inp[f.k]=i;d.appendChild(i);if(rs)d.appendChild(rs)});
+ const get=()=>{o.fields.forEach(f=>{if(inp[f.k])v[f.k]=inp[f.k].value.trim();if(f.t==='resp'&&v[f.k]){db.resp=db.resp||[];if(!db.resp.includes(v[f.k]))db.resp.push(v[f.k])}});return v};
  const row=el('div','row');
  const ok=el('button','btn pri','Enregistrer');
- ok.onclick=()=>{const x=get();if(!x[o.req]){inp[o.req].focus();return}o.save(x);d.close();save();render()};
+ ok.onclick=()=>{const x=get();if(!x[o.req]){inp[o.req].focus();return}if(o.check){const e=o.check(x);if(e){alert(e);return}}o.save(x);d.close();save();render()};
  row.appendChild(ok);
- if(o.extra){const b=el('button','btn',o.extra.l);b.onclick=()=>{const x=get();if(!x[o.req]){inp[o.req].focus();return}o.extra.f(x);o.save(x);d.close();save();render()};row.appendChild(b)}
+ if(o.extra){const b=el('button','btn',o.extra.l);b.onclick=()=>{const x=get();if(!x[o.req]){inp[o.req].focus();return}if(o.check){const e=o.check(x);if(e){alert(e);return}}o.extra.f(x);o.save(x);d.close();save();render()};row.appendChild(b)}
  const no=el('button','btn','Annuler');no.onclick=()=>d.close();row.appendChild(no);
  if(o.del){const b=el('button','btn del','Supprimer');b.onclick=()=>{if(confirm('Supprimer définitivement ?')){o.del();d.close();save();render()}};row.appendChild(b)}
  d.appendChild(row);if(!d.open)d.showModal()}
@@ -204,16 +274,29 @@ function viewMat(m){
    if(x.d)c.appendChild(el('div','meta','Date : '+x.d));
    if(x.o)c.appendChild(el('div','note warn',x.o));
    const sx=st(x);if(sx.t)c.appendChild(el('div','note warn',sx.t));
+   const ne=eqEcs(x).length,hq=el('button','btn sm','Historique'+(ne?' ('+ne+' écart'+(ne>1?'s':'')+')':''));hq.style.marginTop='6px';hq.onclick=e=>{e.stopPropagation();eqHist(x)};c.appendChild(hq);
    c.onclick=()=>matForm(x);box.appendChild(c)})};
  q.oninput=()=>{f.q=q.value;draw()};draw()}
 
 /* Écarts et Améliorations */
-function trForm(k,x){
- const ec=k==='ec',st=S[k];
- const base=x||{date:today(),st:'open'};
- openForm({title:(x?'Modifier ':'Nouvel ')+(ec?'écart':'amélioration')+(x?' '+x.id:''),req:'desc',v:base,
-  fields:[{k:'date',l:'Date',t:'date'},{k:'z',l:'Zone',t:'zone'},{k:'m',l:'Matériel concerné (facultatif)'},{k:'desc',l:ec?'Description de l’écart':'Amélioration proposée',t:'area'},{k:'act',l:'Action',t:'area'},...(ec?[{k:'src',l:'Source de l’écart',t:'select',p:'— Choisir —',o:[...CKN,'Pression RIA','Inspection / audit','Autre']}]:[]),{k:'resp',l:'Responsable de l’action',t:'resp'},{k:'typ',l:'Type d’action',t:'select',p:'— Choisir —',o:['Corrective','Préventive']},{k:'ech',l:'Échéance',t:'date'},{k:'p1',l:'Photo avant',t:'photo'},{k:'p2',l:'Photo après',t:'photo'}],
-  save:v=>{if(x)Object.assign(x,v);else{db.s[k]++;v.id=(ec?'ECA-':'AME-')+String(db.s[k]).padStart(3,'0');v.st=v.st||'open';db[k].unshift(v)}},
+const eqLbl=x=>x.t+' n° '+x.n+(x.z?' — '+x.z:'')+(x.e?' — '+x.e:'');
+const gr=x=>parseInt(x.g)||0;
+function trForm(k,x,pre){
+ const ec=k==='ec',base=x||Object.assign({date:today(),st:'open'},pre||{});
+ const mt=base.mu&&db.mat.find(a=>a.u===base.mu),old=base.m||'';
+ const find=q=>q?db.mat.find(a=>eqLbl(a)===q):null;
+ openForm({title:(x?'Modifier ':'Nouvel ')+(ec?'écart':'amélioration')+(x?' '+x.id:''),req:'desc',v:Object.assign({},base,{mq:mt?eqLbl(mt):old}),
+  fields:[{k:'date',l:'Date',t:'date'},{k:'z',l:'Zone',t:'zone'},
+   {k:'mq',l:'Matériel concerné : tapez le numéro ou le type, puis touchez le résultat',t:'eq',pick:(a,n)=>{const s=n.z;if(s&&a.z){if(![...s.options].some(o=>o.value===a.z)){const o=el('option',null,a.z);o.value=a.z;s.appendChild(o)}s.value=a.z}}},
+   {k:'mo',l:'Autre : si ça ne concerne pas du matériel (ex. stockage, sol glissant…)'},
+   {k:'desc',l:ec?'Description de l’écart':'Amélioration proposée',t:'area'},
+   {k:'g',l:'Priorité (1 = la plus urgente · 3 = la moins urgente)',t:'select',p:'— Choisir —',o:['1 · Urgente','2 · Importante','3 · Faible']},
+   {k:'act',l:'Action',t:'area'},...(ec?[{k:'src',l:'Source de l’écart',t:'select',p:'— Choisir —',o:['Tournée SST',...CKN,'Pression RIA','Inspection / audit','Autre']}]:[]),{k:'resp',l:'Responsable de l’action',t:'resp'},{k:'typ',l:'Type d’action',t:'select',p:'— Choisir —',o:['Corrective','Préventive']},{k:'ech',l:'Échéance',t:'date'},{k:'p1',l:'Photo avant',t:'photo'},{k:'p2',l:'Photo après',t:'photo'}],
+  check:v=>v.mq&&!find(v.mq)&&v.mq!==old?'Choisissez le matériel dans la liste proposée (tapez le numéro). Si ce n’est pas du matériel, videz cette case et utilisez « Autre ».':'',
+  save:v=>{const f=find(v.mq);
+   if(f){v.mu=f.u;v.m=f.t+' n° '+f.n;if(!v.z)v.z=f.z}else if(!(v.mq&&v.mq===old&&!base.mu)){v.mu='';v.m=''}
+   delete v.mq;
+   if(x)Object.assign(x,v);else{db.s[k]++;v.id=(ec?'ECA-':'AME-')+String(db.s[k]).padStart(3,'0');v.st=v.st||'open';db[k].unshift(v)}},
   extra:base.st==='done'?{l:'Rouvrir',f:v=>{v.st='open';v.dd=''}}:{l:'✔ Marquer réalisé',f:v=>{v.st='done';v.dd=today()}},
   del:x?()=>{db[k]=db[k].filter(i=>i!==x)}:null})}
 function viewTr(m){
@@ -223,12 +306,12 @@ function viewTr(m){
  const bar=el('div','bar'),q=el('input');q.type='search';q.placeholder='Rechercher…';q.value=s.q;bar.appendChild(q);
  const box=el('div','list');m.append(tabs,bar,box);
  const draw=()=>{
-  const w=s.q.toLowerCase(),rows=(s.tab==='open'?op:dn).filter(x=>!w||[x.id,x.z,x.m,x.desc,x.act].join(' ').toLowerCase().includes(w));
-  box.innerHTML='';
+  const w=s.q.toLowerCase(),rows=(s.tab==='open'?op:dn).filter(x=>!w||[x.id,x.z,x.m,x.mo,x.desc,x.act].join(' ').toLowerCase().includes(w));
+  rows.sort((a,b)=>(gr(a)||4)-(gr(b)||4));box.innerHTML='';
   if(!rows.length){box.appendChild(el('div','empty',s.tab==='open'?'Rien en cours. Appuyez sur + pour ajouter.':'Aucun élément réalisé pour le moment.'));return}
   rows.forEach(x=>{const c=el('div','item'+(x.st==='done'?' done':''));
-   const h=el('div');h.append(el('b',null,x.id+' '),el('span','badge',x.st==='done'?'Réalisé le '+(x.dd||''):'En cours'));c.appendChild(h);
-   c.appendChild(el('div','meta',[x.date,x.z,x.m,x.src&&'Source : '+x.src].filter(Boolean).join(' · ')));
+   const h=el('div');h.append(el('b',null,x.id+' '),el('span','badge',x.st==='done'?'Réalisé le '+(x.dd||''):'En cours'));if(gr(x)){const gb=el('span','badge g'+gr(x),'P'+gr(x));gb.style.marginLeft='6px';h.appendChild(gb)}c.appendChild(h);
+   c.appendChild(el('div','meta',[x.date,x.z,x.m,x.mo&&'Autre : '+x.mo,x.src&&'Source : '+x.src].filter(Boolean).join(' · ')));
    c.appendChild(el('div','note',x.desc));
    if(x.act)c.appendChild(el('div','note','Action : '+x.act));
    const mt=[x.resp&&'Resp. : '+x.resp,x.typ,x.ech&&'Échéance : '+x.ech].filter(Boolean);if(mt.length)c.appendChild(el('div','meta'+(late(x)?' warn':''),mt.join(' · ')));
@@ -286,15 +369,15 @@ function viewPl(m){
  const tabs=el('div','tabs');
  [['open','En cours'],['late','En retard'],['done','Réalisées']].forEach(([k,t])=>{const b=el('button','chip'+(s.f===k?' on':''),t+' ('+all.filter(([a,x])=>ok(k,x)).length+')');b.onclick=()=>{s.f=k;render()};tabs.appendChild(b)});
  const bar=el('div','bar'),rs=[...new Set(all.map(([a,x])=>x.resp).filter(Boolean))].sort();
- bar.append(sel('Tous les responsables',rs,s.r,v=>{s.r=v;draw()}),sel('Tous les types',['Corrective','Préventive'],s.t,v=>{s.t=v;draw()}));
+ bar.append(sel('Tous les responsables',rs,s.r,v=>{s.r=v;draw()}),sel('Tous les types',['Corrective','Préventive'],s.t,v=>{s.t=v;draw()}),sel('Toutes les priorités',['P1','P2','P3'],s.g||'',v=>{s.g=v;draw()}));
  const box=el('div','list');m.append(tabs,bar,box);
  const draw=()=>{
-  const rows=all.filter(([k,x])=>ok(s.f,x)&&(!s.r||x.resp===s.r)&&(!s.t||x.typ===s.t)).sort((a,b)=>(a[1].ech||'9999').localeCompare(b[1].ech||'9999'));
+  const rows=all.filter(([k,x])=>ok(s.f,x)&&(!s.r||x.resp===s.r)&&(!s.t||x.typ===s.t)&&(!s.g||'P'+gr(x)===s.g)).sort((a,b)=>((gr(a[1])||4)-(gr(b[1])||4))||(a[1].ech||'9999').localeCompare(b[1].ech||'9999'));
   box.innerHTML='';
   if(!rows.length){box.appendChild(el('div','empty','Aucune action dans cette liste.'));return}
   rows.forEach(([k,x])=>{
    const c=el('div','item'+(x.st==='done'?' done':'')),h=el('div');
-   h.append(el('b',null,x.id+' '),el('span','badge',x.typ||'Type à définir'));c.appendChild(h);
+   h.append(el('b',null,x.id+' '),el('span','badge',x.typ||'Type à définir'));if(gr(x)){const gb=el('span','badge g'+gr(x),'P'+gr(x));gb.style.marginLeft='6px';h.appendChild(gb)}c.appendChild(h);
    c.appendChild(el('div','note',x.act||'Action à définir'));
    c.appendChild(el('div','meta'+(late(x)?' warn':''),[x.resp?'Resp. : '+x.resp:'Responsable à définir',x.ech?'Échéance : '+x.ech+(late(x)?' (en retard)':''):'Sans échéance'].join(' · ')));
    c.appendChild(el('div','meta',(k==='ec'?'Écart : ':'Amélioration : ')+x.desc));
@@ -361,7 +444,7 @@ function viewCk(m){
   const row=el('div','mini'),b=el('button','btn sm'+(r?'':' pri'),r?'Modifier':'✔ Fait');
   b.onclick=()=>openForm({title:nm,req:'d',v:r||{d:today()},fields:[{k:'d',l:'Date de la checklist',t:'date'},{k:'o',l:'Remarque (facultatif)',t:'area'}],save:v=>{ck[key]={d:v.d,o:v.o||''}},del:r?()=>{delete ck[key]}:null});
   if(i<7){const T=eqOf(i),V=T.filter(x=>recOf(key,x)).length;c.appendChild(el('div','meta','Équipements vérifiés : '+V+' / '+T.length));const o=el('button','btn sm pri','Ouvrir la checklist');o.onclick=()=>{S.cz={i,key};view='cz';render();scrollTo(0,0)};row.appendChild(o);b.classList.remove('pri');b.textContent=r?'Modifier':'Fait (manuel)'}
-  row.appendChild(b);c.appendChild(row);box.appendChild(c)});
+  const hb=el('button','btn sm','Historique');hb.onclick=()=>{S.hz={i};view='hz';render();scrollTo(0,0)};row.append(b,hb);c.appendChild(row);box.appendChild(c)});
  m.append(nav,el('div','sub','Faites : '+done+' / '+CKN.length+' · Écarts : '+ne),box)}
 function taskForm(x){
  openForm({title:x?'Modifier la tâche':'Nouvelle tâche',req:'t',v:x||{d:today()},fields:[{k:'t',l:'Tâche',t:'area'},{k:'d',l:'Date',t:'date'},{k:'h',l:'Heure (facultatif)',t:'time'}],
@@ -370,7 +453,7 @@ function viewTd(m){
  const t=today(),wd=okDay(t,MA),tr=db.tr=db.tr||{},box=el('div','list');
  m.append(el('div','sub',fr(t)+(wd?'':' · jour non travaillé')),box);
  if(wd){const c=el('div','item'+(tr[t]?' done':''));c.appendChild(el('b',null,'Tournée SST'));
-  const r=el('div','mini'),b=el('button','btn sm'+(tr[t]?'':' pri'),tr[t]?'✔ Fait · annuler':'✔ Fait');b.onclick=()=>{if(tr[t])delete tr[t];else tr[t]=true;save();render()};r.appendChild(b);c.appendChild(r);box.appendChild(c)}
+  const r=el('div','mini'),b=el('button','btn sm'+(tr[t]?'':' pri'),tr[t]?'✔ Fait · annuler':'✔ Fait');b.onclick=()=>{if(tr[t])delete tr[t];else tr[t]=true;save();render()};const sg=el('button','btn sm','⚠ Signaler un écart');sg.onclick=()=>trForm('ec',null,{src:'Tournée SST'});r.append(b,sg);c.appendChild(r);box.appendChild(c)}
  const auto=[];
  REF.forEach((r,i)=>{const n=nextPr(i);if(n.d<=t)auto.push(['Pression RIA · '+r.n+' ('+n.p+')'+(n.d<t?' · en retard':''),'pr',1])});
  const nd=CKN.filter((_,i)=>!(db.ck||{})[t.slice(0,7)+'|'+i]).length;if(nd)auto.push([nd+' checklist(s) du mois pas encore faite(s)','ck',+t.slice(8)>=25]);
@@ -433,7 +516,7 @@ function viewDh(m){
  const avg=dl.length?Math.round(dl.reduce((a,b)=>a+b,0)/dl.length):null;
  const K=(n,l,sb,bad,v)=>{const c=el('div','kpi'+(bad?' bad':''));c.append(el('div','n',n),el('div','l',l),el('div','ks',sb));c.onclick=()=>goto_(v);return c};
  const kp=el('div','kpis');
- kp.append(K(ope.length,'Écarts ouverts',db.ec.length+' au total',false,'ec'),
+ kp.append(K(ope.length,'Écarts ouverts',(ope.filter(x=>gr(x)===1).length?ope.filter(x=>gr(x)===1).length+' en priorité 1 · ':'')+db.ec.length+' au total',ope.some(x=>gr(x)===1),'ec'),
   K(nLate,'Actions en retard',nLate?'à traiter en priorité':'aucune',nLate>0,'pl'),
   K(all.length?pct(nDone,all.length)+' %':'—','Taux de réalisation',nDone+' / '+all.length+(avg!=null?' · '+avg+' j en moyenne':''),false,'pl'),
   K(ckd+' / '+CKN.length,'Checklists du mois',ckLate?'à terminer avant la fin du mois':'faites ce mois-ci',ckLate,'ck'));
@@ -474,6 +557,16 @@ function viewDh(m){
  if(sr.length)cs.appendChild(chartH(sr,'Écarts par source'));else cs.appendChild(el('div','meta','Aucun écart enregistré.'));
  m.appendChild(cs);
 
+ /* écarts par type de matériel */
+ const ct=card('Écarts par type de matériel'),tc={};db.ec.forEach(x=>{const q=x.mu?db.mat.find(a=>a.u===x.mu):null;const l=q?q.t:(x.m?x.m.replace(/\s*n°.*$/,''):'Hors matériel');tc[l]=(tc[l]||0)+1});
+ const tr2=Object.entries(tc).sort((a,b)=>b[1]-a[1]).slice(0,8).map(([l,v])=>({l,v,c:'var(--c2)'}));
+ if(tr2.length)ct.appendChild(chartH(tr2,'Écarts par type de matériel'));else ct.appendChild(el('div','meta','Aucun écart enregistré.'));
+ m.appendChild(ct);
+ /* écarts ouverts par priorité */
+ const cg=card('Écarts ouverts par priorité'),pgr=[['P1 · Urgente',1,'var(--warn)'],['P2 · Importante',2,'var(--c2)'],['P3 · Faible',3,'var(--acc)'],['Non définie',0,'var(--mute)']].map(([l,g,c])=>({l,v:ope.filter(x=>gr(x)===g).length,c}));
+ if(ope.length)cg.appendChild(chartH(pgr,'Écarts ouverts par priorité'));else cg.appendChild(el('div','meta','Aucun écart ouvert.'));
+ m.appendChild(cg);
+
  /* plan d'action */
  const cp=card('Plan d’action'),op=all.filter(x=>x.st!=='done');
  const nc=op.filter(x=>x.typ==='Corrective').length,np=op.filter(x=>x.typ==='Préventive').length,nu=op.length-nc-np;
@@ -497,11 +590,15 @@ function viewDh(m){
  const cn=el('div','cnt');[['Extincteurs',ext.length],['RIA',db.mat.filter(x=>x.c==='RIA').length],['PIA',db.mat.filter(x=>x.c==='PIA').length]].forEach(([l,n])=>{const d=el('div');d.append(el('b',null,n),el('span',null,l));cn.appendChild(d)});
  const pg=el('div','prog'),pi=el('i');pi.style.width=pct(conf,ext.length)+'%';pg.appendChild(pi);
  cmat.append(cn,el('div','meta','Extincteurs en règle : '+conf+' / '+ext.length+' ('+pct(conf,ext.length)+' %)'),pg);
+ [['Extincteurs par type','Extincteur'],['RIA par type','RIA'],['PIA par type','PIA']].forEach(([h,c])=>{
+  const cc={};db.mat.filter(x=>x.c===c).forEach(x=>{const k=x.t||'Type non précisé';cc[k]=(cc[k]||0)+1});
+  const es=Object.entries(cc).sort((a,b)=>a[0].localeCompare(b[0],'fr',{numeric:true}));if(!es.length)return;
+  cmat.appendChild(el('div','th2',h));const g=el('div','tl');es.forEach(([k,n])=>{g.append(el('span',null,k),el('b',null,n))});cmat.appendChild(g)});
  cmat.onclick=()=>goto_('cv');cmat.style.cursor='pointer';m.appendChild(cmat)}
 
 /* checklists détaillées + schémas */
 const uid=()=>Math.random().toString(36).slice(2,8)+Date.now().toString(36).slice(-3);
-function ensureIds(){db.cd=db.cd||{};db.who=db.who||{};db.mat.forEach(x=>{if(!x.u)x.u=uid()})}
+function ensureIds(){db.cd=db.cd||{};db.who=db.who||{};db.mat.forEach(x=>{if(!x.u)x.u=uid();if(x.c==='RIA'&&/^RIA\s*33\/(29|31|32)$/.test(x.t||''))x.t='RIA 33/30'})}
 const CKZ=[['Métallurgie'],['Domestique'],['Énergie'],['Zone extérieure','Administration'],['Magasin B'],['ADV'],['Magasin C']];
 const eqOf=i=>db.mat.filter(x=>CKZ[i].includes(x.z));
 const famOf=x=>x.c==='RIA'?'ria':x.c==='PIA'?'pia':/^CO2/i.test(x.t)?'co2':/^Type D/i.test(x.t)?'d':/^Eau/i.test(x.t)?'eau':'abc';
@@ -545,7 +642,7 @@ const recOf=(key,x)=>(db.cd[key]||{})[x.u];
 function syncEc(key,i,x,rec){
  const k=key+'|'+x.u,f=famOf(x);let e=db.ec.find(a=>a.ckk===k);
  if(rec&&rec.s==='NC'){const ds=x.t+' n° '+x.n+' — NC : '+rec.nc.map(q=>clbl(f,q)).join(', ')+(rec.o?' ('+rec.o+')':'');
-  if(e)e.desc=ds;else{db.s.ec++;db.ec.unshift({id:'ECA-'+String(db.s.ec).padStart(3,'0'),date:today(),z:x.z,m:x.t+' n° '+x.n,desc:ds,act:'',src:CKN[i],st:'open',ckk:k})}}
+  if(e)e.desc=ds;else{db.s.ec++;db.ec.unshift({id:'ECA-'+String(db.s.ec).padStart(3,'0'),date:today(),z:x.z,m:x.t+' n° '+x.n,desc:ds,act:'',src:CKN[i],st:'open',ckk:k,mu:x.u,g:'2 · Importante'})}}
  else if(e&&e.st!=='done')db.ec=db.ec.filter(a=>a!==e)}
 function autoDone(key,i){
  const T=eqOf(i),V=T.filter(x=>recOf(key,x)).length,ck=db.ck=db.ck||{};
@@ -563,7 +660,7 @@ function eqSheet(key,i,x){
  if(ph&&ph.img){const b=el('div','pho'),im=el('img');im.src=ph.img;mk=el('div','mk');mk.hidden=true;b.append(im,mk);w.appendChild(b)}else{w.innerHTML=drawing(f);svg=w.firstChild}
  const hlk=(k,p)=>{if(svg)hlPart(svg,p);else if(mk){const q=ph.pts&&ph.pts[k];mk.hidden=!q;if(q){mk.style.left=q.x+'%';mk.style.top=q.y+'%'}}};
  const cap=el('div','cap','Touchez un critère : la partie à contrôler s’allume sur le dessin.');w.appendChild(cap);d.appendChild(w);
- const pb=el('button','btn sm',ph&&ph.img?'📷 Modifier la photo / les repères':'📷 Ajouter une vraie photo de ce type');pb.onclick=()=>refPhoto(x,()=>eqSheet(key,i,x));d.appendChild(pb);
+ const pb=el('button','btn sm',ph&&ph.img?'📷 Modifier la photo / les repères':'📷 Ajouter une vraie photo de ce type');pb.onclick=()=>refPhoto(x,()=>eqSheet(key,i,x));const hbt=el('button','btn sm','🕘 Historique');hbt.style.marginLeft='8px';hbt.onclick=()=>eqHist(x);d.append(pb,hbt);
  const box=el('div');
  const show=c=>{hlk(c.k,c.p);cap.textContent=(mk&&!(ph.pts&&ph.pts[c.k])?'(repère non placé sur la photo) ':'')+(c.h||c.l)};
  cr.forEach(c=>{
@@ -613,7 +710,7 @@ function viewCz(m){
  const z=S.cz||{};if(z.i==null){view='ck';return viewCk(m)}
  const i=z.i,key=z.key,T=eqOf(i),V=T.filter(x=>recOf(key,x)),NC=V.filter(x=>recOf(key,x).s==='NC').length;
  const top=el('div','tabs'),bk=el('button','chip','← Checklists');bk.onclick=()=>{view='ck';render();scrollTo(0,0)};
- const ed=el('button','chip','Critères');ed.onclick=critEdit;const td=el('button','chip'+(z.todo?' on':''),'À vérifier');td.onclick=()=>{z.todo=!z.todo;render()};top.append(bk,td,ed);
+ const ed=el('button','chip','Critères');ed.onclick=critEdit;const td=el('button','chip'+(z.todo?' on':''),'À vérifier');td.onclick=()=>{z.todo=!z.todo;render()};const hh=el('button','chip','Historique');hh.onclick=()=>{S.hz={i};view='hz';render();scrollTo(0,0)};top.append(bk,td,ed,hh);
  const h=el('div','sub');h.append(el('b',null,CKN[i]+' · '+key.slice(0,7)),el('div',null,'Vérifiés : '+V.length+' / '+T.length+' · Non conformes : '+NC));
  const pg=el('div','prog'),pi=el('i');pi.style.width=pct(V.length,T.length)+'%';pg.appendChild(pi);
  const by=el('div','sub');const bi=el('input');bi.placeholder='Contrôle fait par (nom)';bi.value=db.who[key]||'';bi.onchange=()=>{db.who[key]=bi.value.trim();save()};by.appendChild(bi);
@@ -634,6 +731,46 @@ function viewCz(m){
   m.appendChild(box)});
  if(!m.querySelector('.fh'))m.appendChild(el('div','empty',T.length?'Tout est vérifié.':'Aucun équipement dans cette zone.'))}
 
+/* historiques */
+const ecSt=e=>e.st==='done'?'✔ Réalisé'+(e.dd?' le '+frs(e.dd):''):'En cours'+(e.ech?' · échéance '+frs(e.ech):'');
+const mlab=k=>PD(k+'-01').toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+function eqEcs(x){const m=x.t+' n° '+x.n;return db.ec.filter(e=>e.mu===x.u||(e.ckk||'').endsWith('|'+x.u)||(e.m===m&&(!e.z||e.z===x.z)))}
+function eqHist(x){
+ const d=$('#dlg');d.innerHTML='';d.appendChild(el('h2',null,x.t+' · n° '+x.n));
+ d.appendChild(el('div','meta',[x.z,x.e].filter(Boolean).join(' · ')));
+ const f=famOf(x);d.appendChild(el('div','fh','Contrôles mensuels'));
+ const R=[];Object.keys(db.cd||{}).forEach(k=>{const r=db.cd[k][x.u];if(r)R.push([k,r])});R.sort((a,b)=>b[0].localeCompare(a[0]));
+ if(!R.length)d.appendChild(el('div','meta','Aucun contrôle enregistré dans l’application.'));
+ R.forEach(([k,r])=>{const c=el('div','item');c.appendChild(el('b',null,mlab(k.slice(0,7))+' · '+(r.s==='NC'?'NC':'✔ Conforme')));
+  c.appendChild(el('div','meta',CKN[+k.split('|')[1]]+' · '+frs(r.d)+(r.w?' · poids '+r.w+' kg':'')));
+  if(r.s==='NC')c.appendChild(el('div','note warn',r.nc.map(q=>clbl(f,q)).join(', ')+(r.o?' — '+r.o:'')));d.appendChild(c)});
+ d.appendChild(el('div','fh','Écarts de cet équipement'));
+ const E=eqEcs(x).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+ if(!E.length)d.appendChild(el('div','meta','Aucun écart.'));
+ E.forEach(e=>{const c=el('div','item');c.appendChild(el('b',null,e.id+' · '+frs(e.date)));c.appendChild(el('div','note',e.desc||''));
+  if(e.act)c.appendChild(el('div','meta','Action : '+e.act));
+  c.appendChild(el('div','note'+(e.st==='done'?'':' warn'),ecSt(e)+(e.resp?' · '+e.resp:'')));
+  c.onclick=()=>{d.close();trForm('ec',e)};d.appendChild(c)});
+ const row=el('div','row'),no=el('button','btn pri','Fermer');no.onclick=()=>d.close();row.appendChild(no);d.appendChild(row);if(!d.open)d.showModal()}
+function viewHz(m){
+ const i=(S.hz||{}).i;if(i==null){view='ck';return viewCk(m)}
+ const top=el('div','tabs'),bk=el('button','chip','← Checklists');bk.onclick=()=>{view='ck';render();scrollTo(0,0)};top.appendChild(bk);
+ const T=eqOf(i<7?i:0).length,ms=new Set();
+ Object.keys(db.cd||{}).forEach(k=>{if(+k.split('|')[1]===i&&Object.keys(db.cd[k]).length)ms.add(k.slice(0,7))});
+ Object.keys(db.ck||{}).forEach(k=>{if(+k.split('|')[1]===i)ms.add(k.slice(0,7))});
+ db.ec.forEach(e=>{if(e.src===CKN[i]&&e.date)ms.add(e.date.slice(0,7))});
+ const L=[...ms].sort().reverse(),box=el('div','list');
+ m.append(top,el('div','sub',CKN[i]+' · '+L.length+' mois'),box);
+ if(!L.length)box.appendChild(el('div','empty','Aucun historique pour cette checklist.'));
+ L.forEach(mo=>{const key=mo+'|'+i,ck=(db.ck||{})[key],cd=db.cd[key]||{},V=Object.keys(cd).length,nc=Object.values(cd).filter(r=>r.s==='NC').length;
+  const E=db.ec.filter(e=>e.src===CKN[i]&&(e.date||'').slice(0,7)===mo),c=el('div','item');
+  c.appendChild(el('b',null,mlab(mo)));
+  c.appendChild(el('div','note'+(ck?'':' warn'),ck?'✔ Faite le '+frs(ck.d)+(db.who[key]?' · par '+db.who[key]:''):'Non terminée'));
+  if(i<7)c.appendChild(el('div','meta','Équipements vérifiés : '+V+' / '+T+' · non conformes : '+nc));
+  c.appendChild(el('div','meta','Écarts : '+E.length+' (réalisés : '+E.filter(e=>e.st==='done').length+')'));
+  E.forEach(e=>{const l=el('div','note'+(e.st==='done'?'':' warn'),e.id+' · '+(e.desc||'')+' — '+ecSt(e));l.onclick=ev=>{ev.stopPropagation();trForm('ec',e)};c.appendChild(l)});
+  if(i<7){c.onclick=()=>{S.cz={i,key};view='cz';render();scrollTo(0,0)}}box.appendChild(c)})}
+
 /* sauvegarde / restauration */
 function backupDlg(){
  const d=$('#dlg');d.innerHTML='';d.appendChild(el('h2',null,'Sauvegarde'));
@@ -647,10 +784,10 @@ function backupDlg(){
  row.append(b,rs,no);d.append(row,fi);d.showModal()}
 
 function render(){
- $('#t').textContent=NAMES[view];{const h=fr(today());$('#hs').textContent=h[0].toUpperCase()+h.slice(1)}refR();
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(['am','cv','pr','ck','pl','cz'].includes(view)?'mo':view)));
+ $('#t').textContent=NAMES[view];$('#ti').textContent=ICON[view]||'📄';{const h=fr(today());$('#hs').textContent=h[0].toUpperCase()+h.slice(1)}refR();
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(['am','cv','pr','ck','pl','cz','hz'].includes(view)?'mo':view)));
  $('#mem').hidden=!mem;const m=$('#main');m.innerHTML='';lists();
- $('#add').hidden=!['mat','ec','am','td'].includes(view);({dh:viewDh,td:viewTd,mo:viewMo,pr:viewPr,ck:viewCk,mat:viewMat,cv:viewCv,pl:viewPl,cz:viewCz,ec:viewTr,am:viewTr})[view](m)}
+ $('#add').hidden=!['mat','ec','am','td'].includes(view);({dh:viewDh,td:viewTd,mo:viewMo,pr:viewPr,ck:viewCk,mat:viewMat,cv:viewCv,pl:viewPl,cz:viewCz,hz:viewHz,ec:viewTr,am:viewTr})[view](m)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
 $('#add').onclick=()=>view==='mat'?matForm():view==='td'?taskForm():trForm(view);
 $('#bk').onclick=backupDlg;

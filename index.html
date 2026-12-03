@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>OSS</title>
 <link rel="manifest" href="manifest.webmanifest">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff" id="tc"><script>try{var _m=localStorage.getItem("oss-th");if(_m==="dark"||_m==="light")document.documentElement.dataset.theme=_m}catch(e){}</script>
 <link rel="icon" href="icon-192.png">
 <style>
 :root{--bg:#f2f5f4;--card:#fff;--ink:#1c2b33;--mute:#5c6d76;--line:#d3dcd9;--acc:#17715a;--accink:#fff;--warn:#b84a12;--ok:#2d7a31;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px)}
@@ -189,19 +189,27 @@ nav button{font-size:11px}
 .fpg{width:100%;display:block;border:1px solid var(--line);border-radius:6px;margin:8px 0;background:#fff}.fprev{padding:0 16px}.fform{padding:8px 16px}.pr2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
 #main>.row{padding:10px 16px 0;margin:0}
 #cs{font-size:12px;color:var(--mute);margin-left:auto;margin-right:10px}#cs.ok{color:var(--ok)}#cs.wr{color:var(--warn)}.cbox{margin-top:14px;padding-top:6px;border-top:1px solid var(--line)}.cbox .row{margin-top:10px}
+
+.nwall{display:flex;gap:12px;overflow-x:auto;padding:12px 18px 14px;scroll-snap-type:x proximity}
+.nwall.grid{flex-wrap:wrap;overflow:visible}
+.sn{flex:0 0 150px;min-height:120px;max-height:170px;overflow:hidden;padding:12px 12px 10px;border-radius:4px 4px 14px 4px;color:#2b2a26;font-size:13.5px;line-height:1.35;box-shadow:0 3px 8px rgba(0,0,0,.22);position:relative;scroll-snap-align:start;cursor:pointer;white-space:pre-wrap;word-break:break-word;font-family:ui-rounded,"Segoe Print","Comic Sans MS",system-ui,sans-serif}
+.nwall.grid .sn{flex:0 0 calc(50% - 6px);max-height:none}
+.sn:nth-child(odd){transform:rotate(-1.6deg)}.sn:nth-child(even){transform:rotate(1.4deg)}.sn:nth-child(3n){transform:rotate(-.6deg)}
+.sn .pin{position:absolute;top:-2px;right:6px;font-size:16px}.sn small{display:block;margin-top:8px;opacity:.55;font-size:11px}
+.sn.add{background:transparent;border:2px dashed var(--line);box-shadow:none;color:var(--mute);display:flex;align-items:center;justify-content:center;text-align:center;transform:none!important}
+.nq{display:flex;gap:8px;padding:6px 18px 0}.nq input{flex:1}
+.wb{margin:10px 16px 0;padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--warn) 14%,var(--card));border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);display:flex;gap:10px;align-items:center;justify-content:space-between;font-size:13.5px}
 </style>
 </head>
 <body>
-<header><div class="hb"><span class="brand"><svg class="lg0" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa24a"/><stop offset="1" stop-color="#f0452c"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="#1d1d21"/><path d="M16 5l9.5 3.3V16c0 5.3-4 9.4-9.5 11.2C10.5 25.4 6.5 21.300 6.500 16V8.300z" fill="url(#lg)"/><path d="M11.500 15.500l3.300 3.300 5.700-6.300" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><b>OSS</b></span><span id="cs"></span><button class="btn" id="bk">💾 Sauvegarde</button></div><div class="ht"><span id="ti"></span><h1 id="t">OSS</h1></div><div id="hs"></div></header>
+<header><div class="hb"><span class="brand"><svg class="lg0" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa24a"/><stop offset="1" stop-color="#f0452c"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="#1d1d21"/><path d="M16 5l9.5 3.3V16c0 5.3-4 9.4-9.5 11.2C10.5 25.4 6.5 21.300 6.500 16V8.300z" fill="url(#lg)"/><path d="M11.500 15.500l3.300 3.300 5.700-6.300" fill="none" stroke="#fff" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></svg><b>OSS</b></span><span id="cs"></span><button class="btn" id="th" title="Mode">🌓</button><button class="btn" id="bk">💾 Sauvegarde</button></div><div class="ht"><span id="ti"></span><h1 id="t">OSS</h1></div><div id="hs"></div></header>
 <div id="mem" hidden>Attention : le stockage du téléphone est indisponible dans ce mode. Les données ne seront pas conservées.</div>
 <main id="main"><div class="empty">Chargement…</div></main>
 <button id="add" aria-label="Ajouter">+</button>
 <nav>
 <button data-v="dh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil</button>
-<button data-v="mh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>Matériel</button>
-<button data-v="ec"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l10 18H2zM12 10v5M12 18v.5"/></svg>Écarts</button>
-<button data-v="pl"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg>Plan d’action</button>
-<button data-v="am"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5V15h8v-1.5A6 6 0 0 0 12 3z"/></svg>Améliorations</button>
+<button data-v="mh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>MLCI</button>
+<button data-v="sst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.300 7.800-8 9-4.700-1.200-8-4.500-8-9V6z"/><path d="M12 8.500v7M8.500 12h7"/></svg>SST</button>
 </nav>
 <dialog id="dlg"></dialog>
 <dialog id="vw"></dialog>
@@ -213,10 +221,10 @@ const $=s=>document.querySelector(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const ZONES=['Métallurgie','Domestique','Énergie','Administration','Zone extérieure','Magasin B','Magasin C','ADV','Non classé'];
-const NAMES={dh:'Accueil',mh:'Matériel',td:'Accueil',mo:'Matériel',pr:'Pression RIA',ck:'Checklists',mat:'Liste du matériel',cv:'Cycle de vie',ec:'Écarts',am:'Améliorations',pl:'Plan d’action',cz:'Checklist',hz:'Historique',fi:'Fiche SST'};
-const ICON={dh:'🏠',mh:'🧯',td:'🏠',mo:'🧯',pr:'💧',ck:'✅',mat:'📦',cv:'⏳',ec:'⚠️',am:'💡',pl:'🗂️',cz:'📋',hz:'🕘',fi:'📄'};
+const NAMES={dh:'Accueil',mh:'MLCI',sst:'SST',nt:'Notes',fl:'Fiches d’enquête',td:'Accueil',mo:'MLCI',pr:'Pression RIA',ck:'Checklists',mat:'Liste du matériel',cv:'Cycle de vie',ec:'Écarts',am:'Améliorations',pl:'Plan d’action',cz:'Checklist',hz:'Historique',fi:'Fiche SST'};
+const ICON={dh:'🏠',mh:'🧯',sst:'🦺',nt:'📝',fl:'📄',td:'🏠',mo:'🧯',pr:'💧',ck:'✅',mat:'📦',cv:'⏳',ec:'⚠️',am:'💡',pl:'🗂️',cz:'📋',hz:'🕘',fi:'📄'};
 let db=null,view='dh',warned=false;
-const S={dh:{n:6},td:{},mo:{},pr:{},ck:{m:''},mat:{q:'',z:'',t:''},ec:{tab:'open',q:''},am:{tab:'open',q:''},cv:{tab:'rempl'},pl:{f:'open',r:'',t:''},cz:{},hz:{},fi:{}};
+const S={sst:{},nt:{},fl:{},dh:{n:6},td:{},mo:{},pr:{},ck:{m:''},mat:{q:'',z:'',t:''},ec:{tab:'open',q:''},am:{tab:'open',q:''},cv:{tab:'rempl'},pl:{f:'open',r:'',t:''},cz:{},hz:{},fi:{}};
 
 /* stockage (IndexedDB) */
 const to=(p,ms)=>Promise.race([p,new Promise((_,ko)=>setTimeout(()=>ko(new Error('timeout')),ms))]);
@@ -501,16 +509,64 @@ function viewMo(m){
 /* ===== accueil + hub matériel ===== */
 const secH=(tx,btn)=>{const d=el('div','sec');d.appendChild(el('span',null,tx));if(btn)d.appendChild(btn);return d};
 function viewHome(m){
+ warnBox(m);
  const nb=el('button','btn sm pri','+ Tâche');nb.onclick=()=>taskForm();
  m.appendChild(secH('☀️ Aujourd’hui',nb));viewTd(m);
+ {const nt=db.nt||[],mb=el('button','btn sm','Tout voir ›');mb.onclick=()=>goto_('nt');m.appendChild(secH('📝 Mur d’idées'+(nt.length?' · '+nt.length:''),mb));quickNote(m);wallNotes(m,false)}
  m.appendChild(secH('📊 Indicateurs'));viewDh(m)}
+function viewSst(m){
+ const oe=db.ec.filter(x=>x.st!=='done').length,oa=db.am.filter(x=>x.st!=='done').length,g=el('div','hub');
+ [['⚠️','Écarts',oe+' ouvert(s)','ec',oe>0],['🗂️','Plan d’action',(oe+oa)+' action(s) à suivre','pl',0],['💡','Améliorations',oa+' ouverte(s)','am',0],['📄','Fiches d’enquête',db.ec.filter(x=>x.fi).length+' fiche(s)','fl',0]].forEach(([e,n,s,v,bad])=>{
+  const c=el('div','tile'+(bad?' bad':''));c.append(el('div','e',e),el('b',null,n),el('span',null,s));c.onclick=()=>goto_(v);g.appendChild(c)});
+ m.append(el('div','sub','SST : écarts, plan d’action, améliorations et fiches d’enquête.'),g)}
 function viewMh(m){
  const t=today(),cm=t.slice(0,7),cv=db.mat.filter(x=>{const k=st(x).k;return k==='rempl'||k==='reep'}).length,pd_=REF.filter((_,i)=>nextPr(i).d<=t).length,cd=CKN.filter((_,i)=>(db.ck||{})[cm+'|'+i]).length;
  const g=el('div','hub');
  [['📦','Liste du matériel',db.mat.length+' équipements','mat',0],['⏳','Cycle de vie',cv+' à traiter','cv',cv>0],['💧','Pression RIA',pd_+' mesure(s) à faire','pr',pd_>0],['✅','Checklists',cd+' / '+CKN.length+' faites ce mois','ck',0]].forEach(([e,n,s,v,bad])=>{
   const c=el('div','tile'+(bad?' bad':''));c.append(el('div','e',e),el('b',null,n),el('span',null,s));c.onclick=()=>goto_(v);g.appendChild(c)});
- m.append(el('div','sub','Tout ce qui concerne le matériel de lutte contre l’incendie.'),g)}
+ m.append(el('div','sub','MLCI : matériel de lutte contre l’incendie.'),g)}
 
+
+/* notes */
+const NC={Jaune:'#fff1a8',Rose:'#ffc9d6',Vert:'#c8efc5',Bleu:'#c4e1ff',Orange:'#ffd9b0'},NCK=Object.keys(NC);
+function noteForm(x){
+ openForm({title:x?'Modifier la note':'Nouvelle note',req:'t',v:x?{t:x.t,c:x.c||'Jaune',p:x.p?'Oui':'Non'}:{c:NCK[(db.nt||[]).length%NCK.length],p:'Non'},
+  fields:[{k:'t',l:'Idée / note',t:'area'},{k:'c',l:'Couleur',t:'select',o:NCK},{k:'p',l:'Épinglée en premier ?',t:'select',o:['Non','Oui']}],
+  save:v=>{const o={t:v.t,c:v.c,p:v.p==='Oui'};if(x)Object.assign(x,o);else{o.id=uid();o.d=today();(db.nt=db.nt||[]).unshift(o)}},
+  del:x?()=>{db.nt=db.nt.filter(i=>i!==x)}:null})}
+function noteCard(n){const c=el('div','sn');c.style.background=NC[n.c]||NC.Jaune;c.append(el('span',null,n.t));if(n.p)c.appendChild(el('span','pin','📌'));c.appendChild(el('small',null,fr(n.d||today())));c.onclick=()=>noteForm(n);return c}
+const notesSorted=()=>(db.nt||[]).slice().sort((a,b)=>(b.p?1:0)-(a.p?1:0));
+function wallNotes(m,all){
+ const w=el('div','nwall'+(all?' grid':'')),L=notesSorted();
+ const ad=el('div','sn add','＋ Nouvelle idée');ad.onclick=()=>noteForm();
+ if(all){w.appendChild(ad);L.forEach(n=>w.appendChild(noteCard(n)))}else{L.slice(0,12).forEach(n=>w.appendChild(noteCard(n)));w.appendChild(ad)}
+ m.appendChild(w)}
+function quickNote(m){
+ const q=el('div','nq'),i=el('input'),b=el('button','btn sm pri','Ajouter');i.placeholder='💡 Une idée ? Écrivez et touchez Ajouter…';
+ const go=()=>{const v=i.value.trim();if(!v)return;(db.nt=db.nt||[]).unshift({id:uid(),t:v,c:NCK[db.nt.length%NCK.length],p:false,d:today()});save();render()};
+ b.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};q.append(i,b);m.appendChild(q)}
+function viewNt(m){
+ const tb=el('div','tabs'),bb=el('button','chip','← Accueil');bb.onclick=()=>goto_('dh');tb.appendChild(bb);m.appendChild(tb);
+ m.appendChild(el('div','sub','Vos idées et notes. Touchez une note pour la modifier ou la supprimer.'));quickNote(m);wallNotes(m,true)}
+/* fiches d'enquête */
+function viewFl(m){
+ const L=db.ec.filter(x=>x.fi),R=db.ec.filter(x=>!x.fi&&x.st!=='done');
+ const tb=el('div','tabs'),bb=el('button','chip','← SST');bb.onclick=()=>goto_('sst');tb.appendChild(bb);m.appendChild(tb);
+ m.appendChild(el('div','sub',L.length+' fiche(s) d’enquête enregistrée(s)'));
+ const box=el('div','list');
+ const open=x=>{S.fi={id:x.id};view='fi';render();scrollTo(0,0)};
+ L.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||'')).forEach(x=>{const c=el('div','item');c.appendChild(el('b',null,(x.evt||'NC SST')+' · '+x.id));c.appendChild(el('div','note',[fr(x.date||''),x.z,x.m||x.mo].filter(Boolean).join(' · ')));if(x.desc)c.appendChild(el('div','note',x.desc.slice(0,110)));c.onclick=()=>open(x);box.appendChild(c)});
+ if(!L.length)box.appendChild(el('div','note','Aucune fiche pour le moment. Créez-en une depuis un écart ci-dessous.'));
+ m.appendChild(box);
+ if(R.length){m.appendChild(el('div','sub','Écarts ouverts sans fiche'));const b2=el('div','list');R.slice(0,15).forEach(x=>{const c=el('div','item');c.appendChild(el('b',null,x.id+' · '+[x.z,x.m||x.mo].filter(Boolean).join(' · ')));if(x.desc)c.appendChild(el('div','note',x.desc.slice(0,90)));const bt=el('button','btn sm','📄 Créer la fiche');bt.style.marginTop='6px';bt.onclick=ev=>{ev.stopPropagation();open(x)};c.appendChild(bt);b2.appendChild(c)});m.appendChild(b2)}}
+/* rappel de sauvegarde */
+function warnBox(m){
+ const lb=+LS.g('oss-lb')||0,ls=lsGet(),cloud=!!sess()&&SY.st!=='err',last=Math.max(lb,cloud?ls:0),days=last?Math.floor((Date.now()-last)/864e5):null;
+ let msg=null;
+ if(sess()&&SY.st==='err')msg='☁ La synchronisation a échoué. Vos données ne sont peut‑être pas sauvegardées.';
+ else if(!cloud&&(days===null||days>=7))msg=days===null?'Aucune sauvegarde faite. Si le téléphone ou l’application a un problème, tout peut être perdu.':'Dernière sauvegarde il y a '+days+' jours.';
+ else if(cloud&&lmGet()>ls&&Date.now()-lmGet()>6e5)msg='Des modifications ne sont pas encore envoyées au cloud.';
+ if(!msg)return;const w=el('div','wb');w.appendChild(el('span',null,'⚠️ '+msg));const b=el('button','btn sm pri','Sauvegarder');b.onclick=backupDlg;w.appendChild(b);m.appendChild(w)}
 /* ===== tableau de bord ===== */
 const MS=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
 const NSV='http://www.w3.org/2000/svg';
@@ -970,15 +1026,26 @@ function cloudBox(){
   r.appendChild(go);b.appendChild(r)}
  return b}
 window.addEventListener('online',()=>syncNow());
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow();else if(sess()&&lmGet()>lsGet()){clearTimeout(SY.t);syncNow()}});
 setInterval(()=>{if(document.visibilityState==='visible'&&sess())syncNow()},90000);
 
+
+/* mode sombre */
+function thGet(){try{return localStorage.getItem('oss-th')||'auto'}catch(e){return 'auto'}}
+function thApply(){const m=thGet(),r=document.documentElement;if(m==='auto')delete r.dataset.theme;else r.dataset.theme=m;
+ const dk=m==='dark'||(m==='auto'&&matchMedia('(prefers-color-scheme:dark)').matches);
+ const c=document.getElementById('tc');if(c)c.content=dk?'#191919':'#ffffff';
+ const b=document.getElementById('th');if(b){b.textContent=m==='dark'?'🌙':m==='light'?'☀️':'🌓';b.title='Mode : '+(m==='auto'?'automatique':m==='dark'?'sombre':'clair')}}
+function thSet(m){try{localStorage.setItem('oss-th',m)}catch(e){}thApply()}
+document.getElementById('th').onclick=()=>{const n={auto:'dark',dark:'light',light:'auto'}[thGet()];thSet(n)};
+
+thApply();
 /* sauvegarde / restauration */
 function backupDlg(){
  const d=$('#dlg');d.innerHTML='';d.appendChild(el('h2',null,'Sauvegarde'));
  d.appendChild(el('p','meta','Les données restent dans le navigateur de ce téléphone. Faites une sauvegarde de temps en temps : si vous effacez les données du navigateur, tout est perdu.'));
  const row=el('div','row'),b=el('button','btn pri','Sauvegarder dans un fichier');
- b.onclick=async()=>{const nm='hse-sauvegarde-'+today()+'.json',js=JSON.stringify(db);try{const c=window.claude&&await window.claude.use('downloads');if(c){await c.save({filename:nm,data:js})}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([js],{type:'application/json'}));a.download=nm;document.body.appendChild(a);a.click();a.remove()}}catch(e){if(!e||e.code!=='declined')info('Sauvegarde impossible : '+((e&&(e.message||e.code))||''))}};
+ b.onclick=async()=>{const nm='hse-sauvegarde-'+today()+'.json',js=JSON.stringify(db);LS.s('oss-lb',String(Date.now()));try{const c=window.claude&&await window.claude.use('downloads');if(c){await c.save({filename:nm,data:js})}else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([js],{type:'application/json'}));a.download=nm;document.body.appendChild(a);a.click();a.remove()}}catch(e){if(!e||e.code!=='declined')info('Sauvegarde impossible : '+((e&&(e.message||e.code))||''))}};
  const fi=el('input');fi.type='file';fi.accept='.json';fi.hidden=true;
  fi.onchange=()=>{const f=fi.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const n=JSON.parse(r.result);if(!Array.isArray(n.mat)||!Array.isArray(n.ec)||!Array.isArray(n.am))throw 0;ask('Remplacer toutes les données actuelles par cette sauvegarde ?',()=>{db=n;ensureIds();db.s=db.s||{ec:db.ec.length,am:db.am.length};save();$('#dlg').close();render()},'Remplacer')}catch(e){info('Fichier invalide.')}};r.readAsText(f)};
  const rs=el('button','btn','Restaurer une sauvegarde');rs.onclick=()=>fi.click();
@@ -988,11 +1055,12 @@ function backupDlg(){
 function render(){
  if(view==='td')view='dh';if(view==='mo')view='mh';
  $('#t').textContent=NAMES[view];$('#ti').textContent=ICON[view]||'📄';{const h=fr(today());$('#hs').textContent=h[0].toUpperCase()+h.slice(1)}refR();
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(['mat','cv','pr','ck','cz','hz'].includes(view)?'mh':view==='fi'?'ec':view)));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(['mat','cv','pr','ck','cz','hz'].includes(view)?'mh':['ec','am','pl','fi','fl'].includes(view)?'sst':view==='nt'?'dh':view)));
  $('#mem').hidden=!mem;const m=$('#main');m.innerHTML='';lists();
  $('#add').hidden=!['mat','ec','am'].includes(view);
- if(['mat','cv','pr','ck'].includes(view)){const tb=el('div','tabs'),bb=el('button','chip','← Matériel');bb.onclick=()=>goto_('mh');tb.appendChild(bb);m.appendChild(tb)}
- ({dh:viewHome,mh:viewMh,pr:viewPr,ck:viewCk,mat:viewMat,cv:viewCv,pl:viewPl,cz:viewCz,hz:viewHz,fi:viewFi,ec:viewTr,am:viewTr})[view](m)}
+ if(['mat','cv','pr','ck'].includes(view)){const tb=el('div','tabs'),bb=el('button','chip','← MLCI');bb.onclick=()=>goto_('mh');tb.appendChild(bb);m.appendChild(tb)}
+ if(['ec','am','pl'].includes(view)){const tb=el('div','tabs'),bb=el('button','chip','← SST');bb.onclick=()=>goto_('sst');tb.appendChild(bb);m.appendChild(tb)}
+ ({dh:viewHome,mh:viewMh,sst:viewSst,nt:viewNt,fl:viewFl,pr:viewPr,ck:viewCk,mat:viewMat,cv:viewCv,pl:viewPl,cz:viewCz,hz:viewHz,fi:viewFi,ec:viewTr,am:viewTr})[view](m)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
 $('#add').onclick=()=>view==='mat'?matForm():view==='td'?taskForm():trForm(view);
 $('#bk').onclick=backupDlg;

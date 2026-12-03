@@ -43,7 +43,7 @@ button{cursor:pointer}
 .empty{text-align:center;color:var(--mute);padding:36px 16px}
 #add{position:fixed;right:16px;bottom:calc(76px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border-radius:50%;border:0;background:var(--acc);color:var(--accink);font-size:30px;box-shadow:0 3px 12px rgba(0,0,0,.3)}
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav button{flex:1;border:0;background:none;padding:14px 4px;color:var(--mute);font-weight:600}
+nav button{flex:1;border:0;background:none;padding:12px 2px;color:var(--mute);font-weight:600;font-size:12px;line-height:1.15}
 nav button.on{color:var(--acc);box-shadow:inset 0 3px 0 var(--acc)}
 dialog{border:0;border-radius:16px;background:var(--card);color:var(--ink);width:min(94vw,460px);max-height:90vh;padding:16px}
 dialog::backdrop{background:rgba(0,0,0,.55)}
@@ -64,8 +64,10 @@ button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-vis
 <button id="add" aria-label="Ajouter">+</button>
 <nav>
 <button data-v="mat">Matériel</button>
+<button data-v="cv">Cycle de vie</button>
 <button data-v="ec">Écarts</button>
-<button data-v="am">Améliorations</button>
+<button data-v="am">Amélio.</button>
+<button data-v="pl">Plan</button>
 </nav>
 <dialog id="dlg"></dialog>
 <dialog id="vw"></dialog>
@@ -76,9 +78,9 @@ const $=s=>document.querySelector(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const ZONES=['Métallurgie','Domestique','Énergie','Administration','Zone extérieure','Magasin B','Magasin C','ADV','Non classé'];
-const NAMES={mat:'Matériel',ec:'Écarts',am:'Améliorations'};
+const NAMES={mat:'Matériel',cv:'Cycle de vie',ec:'Écarts',am:'Améliorations',pl:'Plan d’action'};
 let db=null,view='mat',warned=false;
-const S={mat:{q:'',z:'',t:''},ec:{tab:'open',q:''},am:{tab:'open',q:''}};
+const S={mat:{q:'',z:'',t:''},ec:{tab:'open',q:''},am:{tab:'open',q:''},cv:{tab:'rempl'},pl:{f:'open',r:'',t:''}};
 
 /* stockage (IndexedDB) */
 const to=(p,ms)=>Promise.race([p,new Promise((_,ko)=>setTimeout(()=>ko(new Error('timeout')),ms))]);
@@ -103,8 +105,8 @@ function openForm(o){
    draw();d.appendChild(box);return}
   let i;
   if(f.t==='area'){i=el('textarea');i.rows=3}
-  else if(f.t==='select'){i=el('select');f.o.forEach(x=>{const p=el('option',null,x);p.value=x;i.appendChild(p)})}
-  else if(f.t==='zone'){i=el('select');const L=zl();if(v[f.k]&&!L.includes(v[f.k]))L.push(v[f.k]);const o0=el('option',null,'— Choisir une zone —');o0.value='';i.appendChild(o0);L.forEach(x=>{const p=el('option',null,x);p.value=x;i.appendChild(p)});const nw=el('option',null,'+ Autre zone…');nw.value='__new';i.appendChild(nw);i.onchange=()=>{if(i.value==='__new'){const n=(prompt('Nom de la nouvelle zone')||'').trim();if(n){(db.zx=db.zx||[]).push(n);const p=el('option',null,n);p.value=n;i.insertBefore(p,nw);i.value=n}else i.value=v[f.k]||''}}}
+  else if(f.t==='select'){i=el('select');if(f.p){const q0=el('option',null,f.p);q0.value='';i.appendChild(q0)}f.o.forEach(x=>{const p=el('option',null,x);p.value=x;i.appendChild(p)})}
+  else if(f.t==='zone'||f.t==='resp'){const z=f.t==='zone',L=z?zl():[...(db.resp||[])];if(v[f.k]&&!L.includes(v[f.k]))L.push(v[f.k]);i=el('select');const o0=el('option',null,z?'— Choisir une zone —':'— Choisir un responsable —');o0.value='';i.appendChild(o0);L.forEach(x=>{const p=el('option',null,x);p.value=x;i.appendChild(p)});const nw=el('option',null,z?'+ Autre zone…':'+ Nouveau responsable…');nw.value='__new';i.appendChild(nw);i.onchange=()=>{if(i.value==='__new'){const n=(prompt(z?'Nom de la nouvelle zone':'Nom du responsable')||'').trim();if(n){const K=z?'zx':'resp';(db[K]=db[K]||[]).push(n);const p=el('option',null,n);p.value=n;i.insertBefore(p,nw);i.value=n}else i.value=v[f.k]||''}}}
   else{i=el('input');i.type=f.t||'text';if(f.list)i.setAttribute('list',f.list)}
   i.value=v[f.k]||'';inp[f.k]=i;d.appendChild(i)});
  const get=()=>{o.fields.forEach(f=>{if(inp[f.k])v[f.k]=inp[f.k].value.trim()});return v};
@@ -125,7 +127,7 @@ function lists(){const z=zl();$('#zl').innerHTML=z.map(x=>'<option value="'+x.re
 /* Matériel */
 function matForm(x){
  openForm({title:x?'Modifier le matériel':'Nouveau matériel',req:'n',v:x||{c:'Extincteur'},
-  fields:[{k:'c',l:'Catégorie',t:'select',o:['Extincteur','RIA','PIA']},{k:'t',l:'Type (ex. CO2 5kg, RIA 33/30)',list:'tl'},{k:'n',l:'Numéro'},{k:'d',l:'Date (ex. août-16)'},{k:'z',l:'Zone',t:'zone'},{k:'e',l:'Emplacement'},{k:'o',l:'Notes',t:'area'}],
+  fields:[{k:'c',l:'Catégorie',t:'select',o:['Extincteur','RIA','PIA']},{k:'t',l:'Type (ex. CO2 5kg, RIA 33/30)',list:'tl'},{k:'n',l:'Numéro'},{k:'d',l:'Date de fabrication (ex. août-2016 ou 08/2016)'},{k:'z',l:'Zone',t:'zone'},{k:'e',l:'Emplacement'},{k:'o',l:'Notes',t:'area'}],
   save:v=>{if(x)Object.assign(x,v);else db.mat.unshift(v)},del:x?()=>{db.mat=db.mat.filter(i=>i!==x)}:null})}
 function viewMat(m){
  const f=S.mat,bar=el('div','bar'),q=el('input');q.type='search';q.placeholder='Rechercher (numéro, lieu, type…)';q.value=f.q;
@@ -140,6 +142,7 @@ function viewMat(m){
    c.appendChild(el('div','meta',[x.z,x.e].filter(Boolean).join(' · ')));
    if(x.d)c.appendChild(el('div','meta','Date : '+x.d));
    if(x.o)c.appendChild(el('div','note warn',x.o));
+   const sx=st(x);if(sx.t)c.appendChild(el('div','note warn',sx.t));
    c.onclick=()=>matForm(x);box.appendChild(c)})};
  q.oninput=()=>{f.q=q.value;draw()};draw()}
 
@@ -148,7 +151,7 @@ function trForm(k,x){
  const ec=k==='ec',st=S[k];
  const base=x||{date:today(),st:'open'};
  openForm({title:(x?'Modifier ':'Nouvel ')+(ec?'écart':'amélioration')+(x?' '+x.id:''),req:'desc',v:base,
-  fields:[{k:'date',l:'Date',t:'date'},{k:'z',l:'Zone',t:'zone'},{k:'m',l:'Matériel concerné (facultatif)'},{k:'desc',l:ec?'Description de l’écart':'Amélioration proposée',t:'area'},{k:'act',l:'Action',t:'area'},{k:'p1',l:'Photo avant',t:'photo'},{k:'p2',l:'Photo après',t:'photo'}],
+  fields:[{k:'date',l:'Date',t:'date'},{k:'z',l:'Zone',t:'zone'},{k:'m',l:'Matériel concerné (facultatif)'},{k:'desc',l:ec?'Description de l’écart':'Amélioration proposée',t:'area'},{k:'act',l:'Action',t:'area'},{k:'resp',l:'Responsable de l’action',t:'resp'},{k:'typ',l:'Type d’action',t:'select',p:'— Choisir —',o:['Corrective','Préventive']},{k:'ech',l:'Échéance',t:'date'},{k:'p1',l:'Photo avant',t:'photo'},{k:'p2',l:'Photo après',t:'photo'}],
   save:v=>{if(x)Object.assign(x,v);else{db.s[k]++;v.id=(ec?'ECA-':'AME-')+String(db.s[k]).padStart(3,'0');v.st=v.st||'open';db[k].unshift(v)}},
   extra:base.st==='done'?{l:'Rouvrir',f:v=>{v.st='open';v.dd=''}}:{l:'✔ Marquer réalisé',f:v=>{v.st='done';v.dd=today()}},
   del:x?()=>{db[k]=db[k].filter(i=>i!==x)}:null})}
@@ -167,9 +170,75 @@ function viewTr(m){
    c.appendChild(el('div','meta',[x.date,x.z,x.m].filter(Boolean).join(' · ')));
    c.appendChild(el('div','note',x.desc));
    if(x.act)c.appendChild(el('div','note','Action : '+x.act));
+   const mt=[x.resp&&'Resp. : '+x.resp,x.typ,x.ech&&'Échéance : '+x.ech].filter(Boolean);if(mt.length)c.appendChild(el('div','meta'+(late(x)?' warn':''),mt.join(' · ')));
    if(x.p1||x.p2){const t=el('div','th');[['Avant',x.p1],['Après',x.p2]].forEach(([n,p])=>{if(!p)return;const fg=el('figure'),i=el('img');i.src=p;i.alt=n;i.onclick=e=>{e.stopPropagation();zoom(p)};fg.append(i,el('div',null,n));t.appendChild(fg)});c.appendChild(t)}
    c.onclick=()=>trForm(k,x);box.appendChild(c)})};
  q.oninput=()=>{s.q=q.value;draw()};draw()}
+
+/* dates, cycle de vie, plan d’action */
+const LEAD=6;
+const MO={janv:1,janvier:1,'févr':2,'fév':2,'février':2,fevr:2,fevrier:2,mars:3,avr:4,avril:4,mai:5,juin:6,juil:7,juillet:7,'août':8,aout:8,sept:9,septembre:9,oct:10,octobre:10,nov:11,novembre:11,'déc':12,dec:12,'décembre':12,decembre:12};
+function pd(s){s=String(s||'').toLowerCase().trim();let m=s.match(/^([a-zéèûô]+)\.?[\s\-\/]+(\d{2,4})$/);if(m&&MO[m[1]]){let y=+m[2];if(y<100)y+=y>50?1900:2000;return y*12+MO[m[1]]}
+ m=s.match(/^(\d{1,2})[\/\-](\d{4})$/);if(m)return +m[2]*12+ +m[1];
+ m=s.match(/^(\d{4})[\/\-](\d{1,2})/);if(m)return +m[1]*12+ +m[2];
+ m=s.match(/^(\d{4})$/);if(m)return +m[1]*12+1;return null}
+const nowM=()=>{const d=new Date();return d.getFullYear()*12+d.getMonth()+1};
+const late=x=>x.st!=='done'&&x.ech&&x.ech<today();
+function st(x){
+ if(x.c!=='Extincteur')return {k:'ok'};
+ const f=pd(x.d);if(f==null)return {k:'unk',t:'Date de fabrication à corriger'};
+ const a=nowM()-f,co=/^co2/i.test(x.t||'');
+ if(x.ro==='nok')return {k:'rempl',a,t:'Réépreuve échouée : à remplacer'};
+ if(a>=240)return {k:'rempl',a,t:'20 ans atteints : à remplacer'};
+ if(co&&a>=120&&x.ro!=='ok')return {k:'reep',a,t:'10 ans atteints : réépreuve à faire'};
+ if(a>=240-LEAD)return {k:'soon',a,t:'20 ans dans '+(240-a)+' mois'};
+ if(co&&x.ro!=='ok'&&a>=120-LEAD)return {k:'soon',a,t:'Réépreuve dans '+(120-a)+' mois'};
+ return {k:'ok',a}}
+function viewCv(m){
+ const s=S.cv,L={rempl:[],reep:[],soon:[],unk:[]};
+ db.mat.forEach(x=>{const r=st(x);if(L[r.k])L[r.k].push([x,r])});
+ const tabs=el('div','tabs');tabs.style.flexWrap='wrap';
+ [['rempl','À remplacer'],['reep','Réépreuve'],['soon','Bientôt'],['unk','Date inconnue']].forEach(([k,t])=>{const b=el('button','chip'+(s.tab===k?' on':''),t+' ('+L[k].length+')');b.onclick=()=>{s.tab=k;render()};tabs.appendChild(b)});
+ const box=el('div','list');m.append(tabs,box);
+ const rows=L[s.tab];
+ if(!rows.length){box.appendChild(el('div','empty','Rien dans cette liste.'));return}
+ rows.sort((a,b)=>(b[1].a||0)-(a[1].a||0));
+ rows.forEach(([x,r])=>{
+  const c=el('div','item');c.appendChild(el('b',null,x.t+' · n° '+x.n));
+  c.appendChild(el('div','meta',[x.z,x.e].filter(Boolean).join(' · ')));
+  c.appendChild(el('div','meta','Fabrication : '+(x.d||'—')+(r.a!=null?' · '+Math.floor(r.a/12)+' ans':'')));
+  if(r.t)c.appendChild(el('div','note warn',r.t));
+  if(x.ro==='ok')c.appendChild(el('div','note','Réépreuve réussie le '+x.rd));
+  const row=el('div','row');
+  if(s.tab==='reep'){
+   const a=el('button','btn','✔ Réépreuve réussie');a.onclick=e=>{e.stopPropagation();x.ro='ok';x.rd=today();save();render()};
+   const b=el('button','btn del','✘ Échouée');b.onclick=e=>{e.stopPropagation();x.ro='nok';x.rd=today();save();render()};
+   row.append(a,b)}
+  if(s.tab==='rempl'){
+   const a=el('button','btn','↻ Remplacé');a.onclick=e=>{e.stopPropagation();const n=(prompt('Date de fabrication du nouvel extincteur (ex. 08/2026)')||'').trim();if(!n)return;if(pd(n)==null){alert('Date non reconnue. Exemple : 08/2026');return}x.o=[x.o,'Remplacé le '+today()+' (ancien : '+x.d+')'].filter(Boolean).join(' | ');x.d=n;x.ro='';x.rd='';save();render()};
+   row.appendChild(a)}
+  if(row.children.length){row.style.marginTop='8px';c.appendChild(row)}
+  c.onclick=()=>matForm(x);box.appendChild(c)})}
+function viewPl(m){
+ const s=S.pl,all=[...db.ec.map(x=>['ec',x]),...db.am.map(x=>['am',x])];
+ const ok=(f,x)=>f==='done'?x.st==='done':x.st!=='done'&&(f==='open'||late(x));
+ const tabs=el('div','tabs');
+ [['open','En cours'],['late','En retard'],['done','Réalisées']].forEach(([k,t])=>{const b=el('button','chip'+(s.f===k?' on':''),t+' ('+all.filter(([a,x])=>ok(k,x)).length+')');b.onclick=()=>{s.f=k;render()};tabs.appendChild(b)});
+ const bar=el('div','bar'),rs=[...new Set(all.map(([a,x])=>x.resp).filter(Boolean))].sort();
+ bar.append(sel('Tous les responsables',rs,s.r,v=>{s.r=v;draw()}),sel('Tous les types',['Corrective','Préventive'],s.t,v=>{s.t=v;draw()}));
+ const box=el('div','list');m.append(tabs,bar,box);
+ const draw=()=>{
+  const rows=all.filter(([k,x])=>ok(s.f,x)&&(!s.r||x.resp===s.r)&&(!s.t||x.typ===s.t)).sort((a,b)=>(a[1].ech||'9999').localeCompare(b[1].ech||'9999'));
+  box.innerHTML='';
+  if(!rows.length){box.appendChild(el('div','empty','Aucune action dans cette liste.'));return}
+  rows.forEach(([k,x])=>{
+   const c=el('div','item'+(x.st==='done'?' done':'')),h=el('div');
+   h.append(el('b',null,x.id+' '),el('span','badge',x.typ||'Type à définir'));c.appendChild(h);
+   c.appendChild(el('div','note',x.act||'Action à définir'));
+   c.appendChild(el('div','meta'+(late(x)?' warn':''),[x.resp?'Resp. : '+x.resp:'Responsable à définir',x.ech?'Échéance : '+x.ech+(late(x)?' (en retard)':''):'Sans échéance'].join(' · ')));
+   c.appendChild(el('div','meta',(k==='ec'?'Écart : ':'Amélioration : ')+x.desc));
+   c.onclick=()=>trForm(k,x);box.appendChild(c)})};
+ draw()}
 
 /* sauvegarde / restauration */
 function backupDlg(){
@@ -187,7 +256,7 @@ function render(){
  $('#t').textContent=NAMES[view];
  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
  $('#mem').hidden=!mem;const m=$('#main');m.innerHTML='';lists();
- (view==='mat'?viewMat:viewTr)(m)}
+ $('#add').hidden=view==='cv'||view==='pl';({mat:viewMat,cv:viewCv,pl:viewPl,ec:viewTr,am:viewTr})[view](m)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
 $('#add').onclick=()=>view==='mat'?matForm():trForm(view);
 $('#bk').onclick=backupDlg;

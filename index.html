@@ -105,7 +105,7 @@ nav button.on svg{stroke-width:2.3}
 @media (prefers-reduced-motion:no-preference){.hl{animation:gl .9s infinite alternate}@keyframes gl{to{filter:drop-shadow(0 0 12px #f5a000)}}}
 .dsk{position:sticky;top:-16px;z-index:3;background:var(--card);padding:8px 0 2px}.dsk .dw{height:165px;width:100%;margin-top:0}
 .cap{font-size:14px;margin:6px 0;min-height:21px}
-.cr{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.ct{flex:1;cursor:pointer}.ct b{display:block;font-size:15px}.ct .meta{font-size:13px}
+.cr{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}.crt{flex:1;cursor:pointer;display:flex;align-items:center;gap:10px;min-width:0}.crt i{flex:none;width:24px;height:24px;border-radius:50%;background:var(--soft);font:700 11px/24px system-ui;text-align:center;font-style:normal;opacity:.8}.crt b{display:block;font-size:15px;font-weight:600}.crt .meta{font-size:13px}.cr{padding:6px 0}.tg{min-width:52px;padding:9px 0}
 .tg{min-width:46px;padding:10px 0;border-radius:10px;border:1px solid var(--line);background:var(--card);font-weight:700}
 .tg.ok.on{background:var(--ok);color:#fff;border-color:var(--ok)}.tg.no.on{background:var(--warn);color:#fff;border-color:var(--warn)}
 .eqr{display:flex;gap:8px;align-items:center}.eqr .tx{flex:1}
@@ -361,6 +361,7 @@ nav button.on .nb{right:8px}
 .qa2 button span{width:56px;height:56px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:26px;transition:transform .15s}
 .qa2 button:active span{transform:scale(.9)}
 
+.sg{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px;padding:11px 14px;border-radius:14px;background:var(--soft);font-weight:700;cursor:pointer}.sg small{color:var(--mute);font-weight:600;font-size:13px}.sg.dn{background:color-mix(in srgb,#2a9d8f 16%,transparent)}.sg.dn small{color:#2a9d8f}
 /* cartes v2 */
 .item{border-radius:18px!important;padding:14px 14px!important;box-shadow:0 2px 12px rgba(0,0,0,.06)!important;border:1px solid var(--line)!important;position:relative;animation:tin .4s both}
 .list>.item:nth-child(2){animation-delay:.04s}.list>.item:nth-child(3){animation-delay:.08s}.list>.item:nth-child(4){animation-delay:.12s}.list>.item:nth-child(5){animation-delay:.16s}.list>.item:nth-child(n+6){animation-delay:.2s}
@@ -386,6 +387,41 @@ nav button.on .nb{right:8px}
 #undo i{position:absolute;left:0;bottom:0;height:3px;background:var(--acc);animation:ub 6s linear forwards}@keyframes ub{from{width:100%}to{width:0}}
 .hint{margin-top:6px}.hint>div{display:flex;gap:8px;align-items:center;justify-content:space-between;background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:12px;padding:8px 10px;margin-top:6px;font-size:13px;line-height:1.35}
 .hint>div.w{background:color-mix(in srgb,var(--warn) 14%,transparent)}.hint button{flex:none;border:0;border-radius:999px;padding:6px 12px;background:var(--card);color:var(--ink);font-weight:700;font-size:12.5px;border:1px solid var(--line)}
+
+/* ===== version ordinateur ===== */
+@media (min-width:900px){
+ body{padding-bottom:40px}
+ nav{top:0;bottom:0;left:0;right:auto;width:224px;flex-direction:column;justify-content:flex-start;gap:6px;border-radius:0;border:0;border-right:1px solid var(--line);padding:84px 14px 16px;box-shadow:none;background:var(--card);backdrop-filter:none}
+ nav:before{content:"OSS · SST / MLCI";position:absolute;top:26px;left:22px;font:800 15px/1 var(--ff,system-ui);letter-spacing:1px;color:var(--mute)}
+ nav button{flex:none!important;justify-content:flex-start;font-size:15px!important;font-weight:600;padding:14px 16px;gap:12px;border-radius:14px}
+ nav button.on{font-weight:800}
+ nav button:hover{background:var(--soft)}nav button.on:hover{background:color-mix(in srgb,var(--sc,var(--acc)) 20%,transparent)}
+ nav .nb,nav button.on .nb{right:12px;top:50%;margin-top:-9px}
+ header,#main,.hh{max-width:none}
+ header{margin-left:224px;padding-left:36px;padding-right:36px}
+ #main{margin-left:224px;padding:0 24px 60px;max-width:1240px}
+ #main>*{max-width:1180px}
+ .hub{grid-template-columns:repeat(3,1fr);gap:16px;padding:14px 16px 40px}
+ .hero,.tile.wide{grid-column:1/-1}
+ .tile{min-height:150px}
+ .kpis{grid-template-columns:repeat(4,1fr);gap:14px}
+ .list{grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:14px;align-items:start}
+ .bar{grid-template-columns:2fr 1fr 1fr}
+ .ss .g3s{max-width:620px}
+ .hh{margin:14px 16px 4px}.hh .bu{max-width:760px}.hh .hs{max-width:620px}
+ .qa2{max-width:560px;padding-left:16px}
+ .item,.tile,.kpi{cursor:pointer;transition:transform .15s,box-shadow .15s}
+ .item:hover,.tile:hover,.kpi:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(0,0,0,.14)!important}
+ dialog.sheet[open]{margin:auto;width:min(680px,92vw);max-height:90vh;border-radius:22px;border:1px solid var(--line);box-shadow:0 30px 80px rgba(0,0,0,.4)}
+ dialog.sheet>h2:before{display:none}
+ dialog{max-height:90vh}
+ #add{right:36px;bottom:36px!important}
+ #undo{left:260px;right:auto;bottom:30px;width:min(440px,60vw)}
+ #toast{bottom:30px}
+ .tabs{padding-left:16px}
+}
+@media (min-width:1200px){.hub{grid-template-columns:repeat(4,1fr)}}@media (min-width:1500px){.list{grid-template-columns:repeat(auto-fill,minmax(480px,1fr))}}
+@media (min-width:600px) and (max-width:899px){.list{grid-template-columns:1fr 1fr}.hub{grid-template-columns:repeat(3,1fr)}nav{left:50%;right:auto;width:min(520px,92vw);transform:translateX(-50%)}}
 </style>
 </head>
 <body>
@@ -460,9 +496,11 @@ function openForm(o){
    const upd=()=>{rs.innerHTML='';const q=i.value.toLowerCase().trim(),L=names().filter(n=>n.toLowerCase().includes(q)&&n!==i.value).slice(0,6);L.forEach(n=>{const r=el('div','pk',n);r.onclick=()=>{i.value=n;rs.innerHTML=''};rs.appendChild(r)})};
    i.oninput=upd;i.onfocus=upd}
   else if(f.t==='zone'){const z=f.t==='zone',L=z?zl():[...(db.resp||[])];if(v[f.k]&&!L.includes(v[f.k]))L.push(v[f.k]);i=el('select');const o0=el('option',null,z?'— Choisir une zone —':'— Choisir un responsable —');o0.value='';i.appendChild(o0);L.forEach(x=>{const p=el('option',null,x);p.value=x;i.appendChild(p)});const nw=el('option',null,z?'+ Autre zone…':'+ Nouveau responsable…');nw.value='__new';i.appendChild(nw);i.onchange=()=>{if(i.value==='__new'){askText(z?'Nom de la nouvelle zone':'Nom du responsable','',n=>{if(n){const K=z?'zx':'resp';(db[K]=db[K]||[]).push(n);const p=el('option',null,n);p.value=n;i.insertBefore(p,nw);i.value=n;i.dispatchEvent(new Event('sync'))}else i.value=v[f.k]||''},()=>{i.value=v[f.k]||''})}}}
-  else{i=el('input');i.type=f.t==='num'?'text':(f.t||'text');if(f.t==='num')i.inputMode='decimal';if(f.list)i.setAttribute('list',f.list)}
-  i.value=v[f.k]||'';inp[f.k]=i;bd.appendChild(i);
-  if(f.hint){const hb=el('div','hint');const run=()=>{hb.innerHTML='';const n=f.hint(i.value,inp,v);if(n)hb.appendChild(n)};i.addEventListener('input',run);if(inp.z){inp.z.addEventListener('change',run);inp.z.addEventListener('sync',run)}rs=rs?(()=>{const w=el('div');w.append(rs,hb);return w})():hb}
+  else{i=el('input');i.type=f.t==='num'?'text':(f.t||'text');if(f.t==='num')i.inputMode='decimal';if(f.list&&!f.pick)i.setAttribute('list',f.list);if(f.pick)i.placeholder='Ou écrire un autre type…'}
+  i.value=v[f.k]||'';inp[f.k]=i;
+  if(f.pick){const w=el('div','chips');const build=()=>{w.innerHTML='';const L=f.pick(inp);L.forEach(o=>{const c=el('button',null,o);c.type='button';c.classList.toggle('on',o===i.value);c.onclick=()=>{i.value=i.value===o?'':o;if(inp.n)inp.n.dispatchEvent(new Event('sync'));build()};w.appendChild(c)});const ot=el('button',null,'✏️ Autre');ot.type='button';ot.onclick=()=>{i.value='';build();i.focus()};w.appendChild(ot);if(!L.length)w.insertBefore(el('span','meta','Aucun type enregistré pour cette catégorie : écrivez-le ci-dessous.'),w.firstChild)};build();i.addEventListener('input',build);if(inp.c){const cc=()=>{if(i.value&&!f.pick(inp).includes(i.value))i.value='';build()};inp.c.addEventListener('sync',cc);inp.c.addEventListener('change',cc)}bd.appendChild(w)}
+  bd.appendChild(i);
+  if(f.hint){const hb=el('div','hint');const run=()=>{hb.innerHTML='';const n=f.hint(i.value,inp,v);if(n)hb.appendChild(n)};i.addEventListener('input',run);i.addEventListener('sync',run);if(inp.z){inp.z.addEventListener('change',run);inp.z.addEventListener('sync',run)}rs=rs?(()=>{const w=el('div');w.append(rs,hb);return w})():hb}
 
   if(i.tagName==='SELECT'&&i.options.length<=16&&f.t!=='resp'){const w=el('div','chips');const build=()=>{w.innerHTML='';[...i.options].filter(o=>o.value!=='').forEach(o=>{const c=el('button',null,o.value==='__new'?'＋ Autre':o.textContent);c.type='button';c.classList.toggle('on',o.value===i.value);c.onclick=()=>{i.value=(i.value===o.value&&o.value!=='__new')?'':o.value;i.dispatchEvent(new Event('change'));build()};w.appendChild(c)})};i.addEventListener('sync',build);build();i.style.display='none';bd.appendChild(w)}
   if(f.k==='ech'&&i.type==='date'){const q=el('div','chips q');[['Demain',1],['3 jours',3],['1 semaine',7],['2 semaines',14],['1 mois',30]].forEach(([l,n])=>{const c=el('button',null,l);c.type='button';c.onclick=()=>{i.value=addD(today(),n)};q.appendChild(c)});bd.appendChild(q)}
@@ -485,7 +523,7 @@ function lists(){const z=zl();$('#zl').innerHTML=z.map(x=>'<option value="'+x.re
 /* Matériel */
 function matForm(x){
  openForm({title:x?'Modifier le matériel':'Nouveau matériel',req:'n',v:x||{c:'Extincteur'},
-  fields:[{k:'c',l:'Catégorie',t:'select',o:['Extincteur','RIA','PIA']},{k:'t',l:'Type (ex. CO2 5kg, RIA 33/30)',list:'tl'},{k:'n',l:'Numéro'},{k:'d',l:'Date de fabrication (ex. août-2016 ou 08/2016)'},{k:'z',l:'Zone',t:'zone'},{k:'e',l:'Emplacement'},{k:'o',l:'Notes',t:'area'}],
+  fields:[{k:'c',l:'Catégorie',t:'select',o:['Extincteur','RIA','PIA']},{k:'t',l:'Type (touchez pour choisir)',list:'tl',pick:inp=>{const c=inp.c.value||'Extincteur';return [...new Set(db.mat.filter(x=>(x.c||'Extincteur')===c&&x.t).map(x=>x.t))].sort((a,b)=>a.localeCompare(b,'fr',{numeric:true}))}},{k:'n',l:'Numéro',hint:(val,inp)=>{if(val.trim()||!inp.t||!inp.t.value)return null;const tp=inp.t.value,N=db.mat.filter(x=>x.t===tp).map(x=>parseInt(x.n)).filter(n=>!isNaN(n));if(!N.length)return null;const mx=Math.max(...N),b=el('div'),d=el('div');d.appendChild(el('span',null,'📌 Dernier numéro pour '+tp+' : '+mx+'. Suivant : '+(mx+1)));const bt=el('button',null,'Utiliser '+(mx+1));bt.type='button';bt.onclick=()=>{inp.n.value=String(mx+1);inp.n.dispatchEvent(new Event('input'))};d.appendChild(bt);b.appendChild(d);return b}},{k:'d',l:'Date de fabrication (ex. août-2016 ou 08/2016)'},{k:'z',l:'Zone',t:'zone'},{k:'e',l:'Emplacement'},{k:'o',l:'Notes',t:'area'}],
   save:v=>{if(x)Object.assign(x,v);else{v.u=uid();db.mat.unshift(v)}},del:x?()=>{db.mat=db.mat.filter(i=>i!==x)}:null})}
 function viewMat(m){
  const f=S.mat,bar=el('div','bar'),q=el('input');q.type='search';q.placeholder='Rechercher (numéro, lieu, type…)';q.value=f.q;
@@ -1088,12 +1126,21 @@ const FAMN={ria:'RIA',pia:'PIA',abc:'Extincteurs ABC (poudre)',co2:'Extincteurs 
 const FORD=['ria','pia','abc','co2','eau','d'];
 const X0=[['sig','Accessibilité et signalisation','sig','Libre d’accès, panneau visible, pas d’objet devant.'],['supp','Support / fixation','supp','Fixé au mur ou sur support, ne bouge pas.'],['gou','Goupille et plomb','gou','Goupille en place, plomb de scellement intact.'],['man','Manomètre','man','Aiguille dans la zone verte.'],['cor','Corps de l’extincteur','cor','Pas de rouille, choc, fuite ; peinture correcte.'],['tuy','Tuyau et buse','tuy','Pas de fissure ni d’obstruction.'],['eti','Étiquette et plaque','eti','Lisibles, date de contrôle visible.']];
 const mk=a=>a.map(([k,l,p,h])=>({k,l,p,h}));
-const CR={abc:mk(X0),eau:mk(X0),d:mk(X0),
- co2:mk(X0.filter(c=>c[0]!=='man').map(c=>c[0]==='tuy'?['tuy','Diffuseur (cône) et tuyau','tuy','Cône non fissuré, tuyau souple en bon état.']:c)),
- ria:mk([['sig','Accessibilité et signalisation','sig','Libre d’accès, panneau visible.'],['van','Vanne d’arrêt','van','Ouvre et ferme sans fuite.'],['dev','Dévidoir','dev','Tourne librement, pas de blocage.'],['tuy','Tuyau','tuy','Pas de fissure, de fuite ni de pliure.'],['lan','Lance','lan','Présente, en bon état, se manœuvre.'],['man','Manomètre','man','Présent et lisible (si équipé).']]),
- pia:mk([['sig','Accessibilité et signalisation','sig','Libre d’accès, panneau visible.'],['cof','Coffret / porte','cof','Porte ferme et ouvre, pas de rouille.'],['van','Vanne','van','Ouvre et ferme sans fuite.'],['tuy','Tuyau plat','tuy','Bien rangé, sans fissure ni humidité.'],['lan','Lance','lan','Présente, en bon état.']])};
-const critOf=f=>(db.crit&&db.crit[f])||CR[f];
-const clbl=(f,k)=>{const c=critOf(f).find(c=>c.k===k)||(CR[f]||[]).find(c=>c.k===k);return c?c.l.replace(/\s*\(.*$/,''):k};
+const E3=[['n_etat','Etat apparent','cor'],['n_acc','Accessible','sig'],['n_vis','Visible','sig']],EE=[['n_ec','Etiquette constructeur','eti'],['n_ev','Etiquette vérification','eti']];
+const CR={
+ ria:mk([...E3,['n_man','Manomètre de pression','man'],['n_van','Vanne','van'],['n_ris','Robinet d’isolement','van'],['n_rdi','Robinet diffuseur','lan'],['n_vol','Volant de manœuvre','dev'],['n_piv','Pivotement','dev'],['n_tuy','Tuyau','tuy'],['n_fui','Fuite','tuy'],...EE]),
+ pia:mk([...E3,['n_man','Manomètre de pression','man'],['n_van','Vanne','van'],['n_ris','Robinet d’isolement','van'],['n_rdo','Robinet doseur','van'],['n_lan','Lance','lan'],['n_can','Canne d’aspiration','tuy'],['n_vol','Volant de manœuvre','dev'],['n_pre','Pré-mélangeur','van'],['n_piv','Pivotement','dev'],['n_bid','Bidon d’émulseur','cor'],['n_tuy','Tuyau','tuy'],['n_fui','Fuite','tuy'],...EE]),
+ abc9:mk([...E3,['n_sup','Support de fixation','supp'],['n_poi','Poignée de percussion','gou'],['n_gou','Goupille de sécurité','gou'],['n_fle','Flexible','tuy'],['n_sou','Soufflette','tuy'],['n_bus','Buse','tuy'],...EE]),
+ abc50:mk([...E3,['n_bou','Bouteille de chasse','cor'],['n_poi','Poignée de percussion','gou'],['n_gou','Goupille de sécurité','gou'],['n_fle','Flexible','tuy'],['n_lan','Lance','tuy'],['n_rou','Roues','supp'],['n_cha','Chariot','supp'],...EE]),
+ co2:mk([...E3,['n_sup','Support de fixation','supp'],['n_cro','Corps de robinet','gou'],['n_gou','Goupille de sécurité','gou'],['n_fle','Flexible','tuy'],['n_tro','Tromblon','tuy'],['n_eti','Etiquette','eti'],['n_ev','Etiquette vérification','eti'],['poi','Poids','poi']]),
+ co2b:mk([...E3,['n_cro','Corps de robinet','gou'],['n_gou','Goupille de sécurité','gou'],['n_fle','Flexible','tuy'],['n_tro','Tromblon','tuy'],['n_rou','Roues','supp'],['n_cha','Chariot','supp'],...EE,['poi','Poids','poi']]),
+ eau:mk(X0),d:mk(X0)};
+const CFN={ria:'RIA (FC-36)',pia:'PIA (FC-37)',abc9:'ABC 9 kg et moins (FC-40)',abc50:'ABC 50 kg (FC-41)',co2:'CO2 5 kg (FC-34)',co2b:'CO2 10 kg',eau:'Extincteurs à eau (à confirmer)',d:'Type D (à confirmer)'};
+const CFORD=['ria','pia','abc9','abc50','co2','co2b','eau','d'];
+const cfam=x=>{const f=famOf(x),t=x.t||'';return f==='abc'?(/50/.test(t)?'abc50':'abc9'):f==='co2'?(/10/.test(t)?'co2b':'co2'):f};
+const LEG={sig:'Accessibilité et signalisation',supp:'Support / fixation',gou:'Goupille et plomb',man:'Manomètre',cor:'Corps de l’extincteur',tuy:'Tuyau et buse',eti:'Étiquette et plaque',van:'Vanne',dev:'Dévidoir',lan:'Lance',cof:'Coffret / porte',poi:'Poids'};
+const critOf=f=>(db.crit&&db.crit[f])||CR[f]||CR.abc9;
+const clbl=(f,k)=>{let c=critOf(f).find(c=>c.k===k);if(!c)for(const g in CR){c=CR[g].find(c=>c.k===k);if(c)break}if(!c&&db.crit)for(const g in db.crit){c=db.crit[g].find(c=>c.k===k);if(c)break}return c?c.l.replace(/\s*\(.*$/,''):(LEG[k]||k)};
 const P=(p,s)=>'<g class="pt" data-p="'+p+'">'+s+'</g>';
 const SIG=P('sig','<rect x="12" y="10" width="46" height="46" rx="4" fill="#c62828" stroke="#7f1717"/><rect x="29" y="22" width="12" height="26" rx="3" fill="#fff"/><rect x="33" y="17" width="14" height="6" fill="#fff"/>');
 function drawing(f){
@@ -1135,7 +1182,7 @@ function ckWrite(key,i,x,rec){
  if(rec){rec.d=today();m[x.u]=rec}else delete m[x.u];
  syncEc(key,i,x,rec);autoDone(key,i);save()}
 function eqSheet(key,i,x){
- const f=famOf(x),cr=critOf(f),old=recOf(key,x)||{},nc=new Set(old.nc||[]),d=$('#dlg');d.innerHTML='';
+ const f=famOf(x),cr=critOf(cfam(x)),old=recOf(key,x)||{},nc=new Set(old.nc||[]),d=$('#dlg');d.innerHTML='';
  d.appendChild(el('h2',null,x.t+' · n° '+x.n));
  d.appendChild(el('div','meta',[x.z,x.e].filter(Boolean).join(' · ')));
  const ph=(db.ph||{})[x.t],w=el('div','dsk');let svg=null,mk=null;
@@ -1146,14 +1193,14 @@ function eqSheet(key,i,x){
  const box=el('div');
  const show=c=>{hlk(c.k,c.p);cap.textContent=(mk&&!(ph.pts&&ph.pts[c.k])?'(repère non placé sur la photo) ':'')+(c.h||c.l)};
  cr.forEach(c=>{
-  const r=el('div','cr'),tx=el('div','ct'),bc=el('button','tg ok','C'),bn=el('button','tg no','NC');
-  tx.appendChild(el('b',null,c.l));if(c.h)tx.appendChild(el('span','meta',c.h));
+  const r=el('div','cr'),tx=el('div','crt'),bc=el('button','tg ok','C'),bn=el('button','tg no','NC');
+  tx.appendChild(el('i',null,String(cr.indexOf(c)+1)));{const tb=el('div');tb.appendChild(el('b',null,c.l));if(c.h)tb.appendChild(el('span','meta',c.h));tx.appendChild(tb)}
   const paint=()=>{bc.classList.toggle('on',!nc.has(c.k));bn.classList.toggle('on',nc.has(c.k))};paint();
   tx.onclick=()=>show(c);bc.onclick=()=>{nc.delete(c.k);paint();show(c)};bn.onclick=()=>{nc.add(c.k);paint();show(c)};
   r.append(tx,bc,bn);box.appendChild(r)});
  d.appendChild(box);
  let wi=null;
- if(f!=='ria'&&f!=='pia'){d.appendChild(el('label',null,'Poids relevé (kg)'));wi=el('input');wi.inputMode='decimal';wi.value=old.w||'';wi.onfocus=()=>hlk('poi','poi');wi.onblur=()=>hlk('','');d.appendChild(wi)}
+ if(cr.some(c=>c.k==='poi')){d.appendChild(el('label',null,'Poids relevé (kg)'));wi=el('input');wi.inputMode='decimal';wi.value=old.w||'';wi.onfocus=()=>hlk('poi','poi');wi.onblur=()=>hlk('','');d.appendChild(wi)}
  d.appendChild(el('label',null,'Remarque (facultatif)'));const oi=el('textarea');oi.rows=2;oi.value=old.o||'';d.appendChild(oi);
  const row=el('div','row'),ok=el('button','btn pri','Enregistrer');
  ok.onclick=()=>{ckWrite(key,i,x,{s:nc.size?'NC':'C',nc:[...nc],w:wi?wi.value.trim():'',o:oi.value.trim()});d.close();render()};
@@ -1161,7 +1208,7 @@ function eqSheet(key,i,x){
  if(old.s){const rm=el('button','btn del','Retirer');rm.onclick=()=>{ckWrite(key,i,x,null);d.close();render()};row.appendChild(rm)}
  d.appendChild(row);if(!d.open)d.showModal()}
 function refPhoto(x,back){
- const f=famOf(x),keys=critOf(f).map(c=>[c.k,c.l]);if(f!=='ria'&&f!=='pia')keys.push(['poi','Poids (pesée)']);
+ const f=famOf(x),keys=critOf(cfam(x)).map(c=>[c.k,c.l]);
  db.ph=db.ph||{};const cur=db.ph[x.t],ph={img:cur?cur.img:'',pts:Object.assign({},cur&&cur.pts)};
  const d=$('#dlg');d.innerHTML='';d.appendChild(el('h2',null,'Photo de référence · '+x.t));
  d.appendChild(el('p','meta','1) Prenez ou choisissez une photo claire de ce type. 2) Choisissez un critère, puis touchez la photo à l’endroit à contrôler.'));
@@ -1182,7 +1229,7 @@ function refPhoto(x,back){
 function critEdit(){
  const d=$('#dlg');d.innerHTML='';d.appendChild(el('h2',null,'Critères de contrôle'));
  d.appendChild(el('p','meta','Un critère par ligne. Pour un critère nouveau, aucune partie n’est allumée sur le dessin.'));
- let f='abc';const s=sel('',FORD.map(k=>FAMN[k]),FAMN[f],v=>{f=FORD.find(k=>FAMN[k]===v);ta.value=critOf(f).map(c=>c.l).join('\n')});s.firstChild.remove();
+ let f='ria';const s=sel('',CFORD.map(k=>CFN[k]),CFN[f],v=>{f=CFORD.find(k=>CFN[k]===v);ta.value=critOf(f).map(c=>c.l).join('\n')});s.firstChild.remove();
  const ta=el('textarea');ta.rows=9;ta.value=critOf(f).map(c=>c.l).join('\n');d.append(s,ta);
  const row=el('div','row'),ok=el('button','btn pri','Enregistrer');
  ok.onclick=()=>{const L=ta.value.split('\n').map(x=>x.trim()).filter(Boolean);if(!L.length)return;db.crit=db.crit||{};db.crit[f]=L.map(l=>critOf(f).find(c=>c.l===l)||{k:'x'+uid(),l,p:'',h:''});save();d.close();render()};
@@ -1197,21 +1244,34 @@ function viewCz(m){
  const pg=el('div','prog'),pi=el('i');pi.style.width=pct(V.length,T.length)+'%';pg.appendChild(pi);
  const by=el('div','sub');const bi=el('input');bi.placeholder='Contrôle fait par (nom)';bi.value=db.who[key]||'';bi.onchange=()=>{db.who[key]=bi.value.trim();save()};by.appendChild(bi);
  const pw=el('div','sub');pw.appendChild(pg);m.append(top,h,pw,by);
- const nk=s=>String(s).padStart(6,'0');
- FORD.forEach(f=>{
-  const L=T.filter(x=>famOf(x)===f&&(!z.todo||!recOf(key,x))).sort((a,b)=>a.t.localeCompare(b.t,'fr',{numeric:true})||String(a.n).localeCompare(String(b.n),'fr',{numeric:true}));
-  if(!L.length)return;
-  m.appendChild(el('div','fh',FAMN[f]+' ('+L.length+')'));const box=el('div','list');
-  L.forEach(x=>{const r=recOf(key,x),c=el('div','item eqr'),tx=el('div','tx');
-   tx.appendChild(el('b',null,x.t+' · n° '+x.n));tx.appendChild(el('div','meta',x.e||''));
-   if(r&&r.s==='NC')tx.appendChild(el('div','note warn',r.nc.map(q=>clbl(f,q)).join(', ')));
-   if(r&&r.w)tx.appendChild(el('div','meta','Poids : '+r.w+' kg'));
-   const b=el('span','st'+(r?(r.s==='NC'?' n':' c'):''),r?(r.s==='NC'?'NC':'✔ C'):'À vérifier');
-   c.append(tx,b);
-   if(!r){const q=el('button','btn sm pri','✔');q.title='Tout conforme';q.onclick=e=>{e.stopPropagation();ckWrite(key,i,x,{s:'C',nc:[],w:'',o:''});render()};c.appendChild(q)}
-   c.onclick=()=>eqSheet(key,i,x);box.appendChild(c)});
-  m.appendChild(box)});
- if(!m.querySelector('.fh'))m.appendChild(emptyBox(T.length?'Tout est vérifié.':'Aucun équipement dans cette zone.'))}
+ z.col=z.col||{};
+ const qb=el('div','sub'),qi=el('input');qi.type='search';qi.placeholder='🔎 Numéro ou lieu (ex. 23 ou chariot 49)';qi.value=z.q||'';qb.appendChild(qi);m.appendChild(qb);
+ const wrap=el('div');m.appendChild(wrap);
+ const byN=(p,q)=>p.t.localeCompare(q.t,'fr',{numeric:true})||String(p.n).localeCompare(String(q.n),'fr',{numeric:true});
+ const rowOf=(x,showFam)=>{const f=famOf(x),r=recOf(key,x),c=el('div','item eqr'),tx=el('div','tx');
+  tx.appendChild(el('b',null,x.t+' · n° '+x.n));tx.appendChild(el('div','meta',(showFam?'🧯 '+FAMN[f]+(x.e?' · ':''):'')+(x.e||'')));
+  if(r&&r.s==='NC')tx.appendChild(el('div','note warn',r.nc.map(q=>clbl(f,q)).join(', ')));
+  if(r&&r.w)tx.appendChild(el('div','meta','Poids : '+r.w+' kg'));
+  const b=el('span','st'+(r?(r.s==='NC'?' n':' c'):''),r?(r.s==='NC'?'NC':'✔ C'):'À vérifier');
+  c.append(tx,b);
+  if(!r){const q=el('button','btn sm pri','✔');q.title='Tout conforme';q.onclick=e=>{e.stopPropagation();ckWrite(key,i,x,{s:'C',nc:[],w:'',o:''});render()};c.appendChild(q)}
+  c.onclick=()=>eqSheet(key,i,x);return c};
+ const draw=()=>{wrap.innerHTML='';const q=nrm((z.q||'').trim());
+  if(q){const dig=/^\d+$/.test(q),qn=dig?String(+q):q;
+   const rk=x=>{const n=nrm(x.n),e=nrm(x.e||''),tt=nrm(x.t);
+    if(dig){if(String(+x.n)===qn&&/^\d+$/.test(String(x.n)))return 0;if(new RegExp('(^|[^0-9])0*'+qn+'([^0-9]|$)').test(e))return 1;if(n.startsWith(q))return 2;return 9}
+    return (tt+' '+n+' '+e).includes(q)?1:9};
+   const R=T.filter(x=>!z.todo||!recOf(key,x)).map(x=>[rk(x),x]).filter(p=>p[0]<9).sort((p,q2)=>p[0]-q2[0]||FORD.indexOf(famOf(p[1]))-FORD.indexOf(famOf(q2[1]))||byN(p[1],q2[1]));
+   if(!R.length){wrap.appendChild(emptyBox('Aucun équipement ne correspond à « '+z.q+' ».'));return}
+   wrap.appendChild(el('div','fh','Résultats ('+R.length+')'));const box=el('div','list');R.forEach(([,x])=>box.appendChild(rowOf(x,true)));wrap.appendChild(box);return}
+  FORD.forEach(f=>{const FL=T.filter(x=>famOf(x)===f&&(!z.todo||!recOf(key,x)));if(!FL.length)return;
+   wrap.appendChild(el('div','fh',FAMN[f]+' ('+FL.length+')'));
+   [...new Set(FL.map(x=>x.t))].sort((a2,b2)=>a2.localeCompare(b2,'fr',{numeric:true})).forEach(tp=>{
+    const L=FL.filter(x=>x.t===tp).sort(byN),all=T.filter(x=>x.t===tp&&famOf(x)===f),dn=all.filter(x=>recOf(key,x)).length,k=f+'|'+tp,col=z.col[k]!==undefined?z.col[k]:dn===all.length;
+    const hd=el('div','sg'+(dn===all.length?' dn':''));hd.append(el('span',null,(col?'▸ ':'▾ ')+tp),el('small',null,(dn===all.length?'✔ ':'')+dn+' / '+all.length));hd.onclick=()=>{z.col[k]=!col;draw()};wrap.appendChild(hd);
+    if(!col){const box=el('div','list');L.forEach(x=>box.appendChild(rowOf(x,false)));wrap.appendChild(box)}})});
+  if(!wrap.children.length)wrap.appendChild(emptyBox(T.length?'Tout est vérifié.':'Aucun équipement dans cette zone.'))};
+ qi.oninput=()=>{z.q=qi.value;draw()};draw()}
 
 /* historiques */
 const ecSt=e=>e.st==='done'?'✔ Réalisé'+(e.dd?' le '+frs(e.dd):''):'En cours'+(e.ech?' · échéance '+frs(e.ech):'');
@@ -1477,7 +1537,7 @@ function remBox(){
 setInterval(remCheck,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')remCheck()});
 
 /* ===== icônes, toast, recherche, ajout rapide, Ossy ===== */
-const BUILD=43,BUILD_DATE='04/12/2026';
+const BUILD=48,BUILD_DATE='04/12/2026';
 const IC={dh:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',mh:'<path d="M9 3h6v3H9zM10 6v2.500M14 6v2.500M8 8.500h8V20a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1zM8 13h8"/>',sst:'<path d="M12 3l8 3v6c0 4.500-3.300 7.800-8 9-4.700-1.200-8-4.500-8-9V6z"/><path d="M12 8.500v7M8.500 12h7"/>',
  ec:'<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>',am:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500V15h8v-1.500A6 6 0 0 0 12 3z"/>',pl:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
  fl:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/>',rp:'<path d="M5 21V10M12 21V4M19 21v-8M3 21h18"/>',mat:'<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',

@@ -445,6 +445,8 @@ dialog#rn{width:100vw;max-width:none;height:100vh;max-height:none;margin:0;borde
 
 
 /* v73 */
+.cm>div,.glb .note,.glb .meta,.otip>span+span,.item .desc,.dhero .bt,.hero .tx span{unicode-bidi:plaintext}
+#add{z-index:6}
 #ofl{position:fixed;right:80px;bottom:calc(91px + env(safe-area-inset-bottom,0px));z-index:30;width:50px;height:50px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);padding:0}
 #ofl[hidden]{display:none}#ofl .of{display:flex;align-items:center;justify-content:center;width:100%;height:100%}#ofl svg{width:40px;height:38px}#ofl i{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:9px;background:#e03b3b;color:#fff;font:700 11px/18px system-ui;font-style:normal;text-align:center;padding:0 4px}
 #ofl.solo{right:20px}
@@ -452,6 +454,30 @@ dialog#rn{width:100vw;max-width:none;height:100vh;max-height:none;margin:0;borde
 .chips.q button.on{background:var(--acc);border-color:var(--acc);color:var(--accink,#fff)}.item>div>b+.badge.twbad{margin-left:8px}
 .chips.tpl{margin-top:6px}.chips.tpl button{font-size:12px}.chips.qf{padding:4px 16px 0;margin:0}
 
+
+/* ===== v79 : interface plus vivante ===== */
+@media(max-width:899px){
+ dialog#dlg:not(.sheet):not(#rn):not(#cf)[open]{margin:auto 0 0;width:100%;max-width:100%;border-radius:24px 24px 0 0;animation:shup .28s cubic-bezier(.2,.8,.2,1);padding-top:22px;position:fixed;bottom:0}
+ dialog#dlg:not(.sheet):not(#rn):not(#cf)[open]::before{content:'';position:absolute;top:8px;left:50%;width:40px;height:4px;margin-left:-20px;border-radius:4px;background:var(--bd,#bbb);opacity:.7}
+}
+@media(min-width:900px){dialog#dlg[open]{animation:pop79 .22s cubic-bezier(.2,.8,.2,1)}}
+@keyframes pop79{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+dialog::backdrop{background:rgba(10,20,30,.45);backdrop-filter:blur(3px)}
+.qa .qt{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:16px;border:1px solid transparent;background:color-mix(in srgb,var(--pri,#0a7) 9%,var(--card,#fff));font-weight:600}
+.qa .qt:nth-child(3n+2){background:color-mix(in srgb,#f59e0b 13%,var(--card,#fff))}
+.qa .qt:nth-child(3n){background:color-mix(in srgb,#6366f1 12%,var(--card,#fff))}
+.qa .qi{font-size:28px;line-height:1}.qa .ql{font-size:13px;text-align:center}
+.btn,.tile,.chip,.kpi,.tn{transition:transform .15s,box-shadow .15s}
+.btn:active,.tile:active,.chip:active,.kpi:active,.tn:active{transform:scale(.96)}
+@media(hover:hover){.tile:hover,.kpi:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.12)}}
+.cm.typ{display:flex;gap:5px;padding:12px 16px;width:fit-content}
+.cm.typ span{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.4;animation:tyd 1s infinite}
+.cm.typ span:nth-child(2){animation-delay:.15s}.cm.typ span:nth-child(3){animation-delay:.3s}
+@keyframes tyd{0%,60%,100%{transform:translateY(0);opacity:.35}30%{transform:translateY(-5px);opacity:1}}
+.cm{border-radius:18px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.cm.o{border-bottom-left-radius:5px}.cm.u{border-bottom-right-radius:5px}
+dialog input,dialog textarea,dialog select{border-radius:12px}
+dialog input:focus,dialog textarea:focus,dialog select:focus{outline:2px solid var(--pri,#0a7);outline-offset:1px}
 /* ===== interface v66 ===== */
 :root[data-theme="usine"]{--bg:#fffbea;--card:#fff;--soft:#fff1c2;--ink:#1c1a12;--mute:#4a4630;--line:#d6b13a;--acc:#d84a00;--accink:#fff;--warn:#b3261e;--ok:#1b7a3a;--tint:#fff0c9;--tinti:#7a3b00;--t1:#fff0c9;--t2:#ffe0b8;--t3:#e2f3d6;--t4:#f1e6fb;--t5:#ffe0dc;--p1:#c62828;--p2:#d86a00;--p3:#1565c0}
 :root[data-theme="usine"] .item,:root[data-theme="usine"] .kpi{border-color:#e2c25a}
@@ -600,6 +626,7 @@ body.cmo{overflow:hidden}
 <button data-v="mh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>MLCI<i class="nb" hidden></i></button>
 <button data-v="sst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.300 7.800-8 9-4.700-1.200-8-4.500-8-9V6z"/><path d="M12 8.500v7M8.500 12h7"/></svg>SST<i class="nb" hidden></i></button>
 <button data-v="dsh"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/></svg>Dashboard<i class="nb" hidden></i></button>
+<button data-v="iso"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.500 3 3 6 3s6-1.500 6-3v-5"/></svg>Académie<i class="nb" hidden></i></button>
 </nav>
 <dialog id="dlg"></dialog>
 <dialog id="vw"></dialog>
@@ -611,8 +638,8 @@ const $=s=>document.querySelector(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const ZONES=['Métallurgie','Domestique','Énergie','Administration','Zone extérieure','Magasin B','Magasin C','ADV','Non classé'];
-const NAMES={dsh:'Dashboard',tw:'Registre de travaux',twd:'Travaux',rq:'Remarques',dh:'Accueil',mh:'MLCI',sst:'SST',rp:'Rapport mensuel',ph:'Historique pression',nt:'Notes',fl:'Fiches d’enquête',td:'Accueil',mo:'MLCI',pr:'Pression RIA',ck:'Checklists',mat:'Liste du matériel',cv:'Cycle de vie',ec:'Écarts',am:'Améliorations',pl:'Plan d’action',cz:'Checklist',hz:'Historique',fi:'Fiche SST'};
-const ICON={dsh:'📊',tw:'🛠',twd:'🛠',rq:'📝',dh:'🏠',mh:'🧯',sst:'🦺',rp:'📑',ph:'💧',nt:'📝',fl:'📄',td:'🏠',mo:'🧯',pr:'💧',ck:'✅',mat:'📦',cv:'⏳',ec:'⚠️',am:'💡',pl:'🗂️',cz:'📋',hz:'🕘',fi:'📄'};
+const NAMES={iso:'Académie',inc:'Incidents',dsh:'Dashboard',tw:'Registre de travaux',twd:'Travaux',rq:'Remarques',dh:'Accueil',mh:'MLCI',sst:'SST',rp:'Rapport mensuel',ph:'Historique pression',nt:'Notes',fl:'Fiches d’enquête',td:'Accueil',mo:'MLCI',pr:'Pression RIA',ck:'Checklists',mat:'Liste du matériel',cv:'Cycle de vie',ec:'Écarts',am:'Améliorations',pl:'Plan d’action',cz:'Checklist',hz:'Historique',fi:'Fiche SST'};
+const ICON={iso:'📘',inc:'🚨',dsh:'📊',tw:'🛠',twd:'🛠',rq:'📝',dh:'🏠',mh:'🧯',sst:'🦺',rp:'📑',ph:'💧',nt:'📝',fl:'📄',td:'🏠',mo:'🧯',pr:'💧',ck:'✅',mat:'📦',cv:'⏳',ec:'⚠️',am:'💡',pl:'🗂️',cz:'📋',hz:'🕘',fi:'📄'};
 let db=null,view='dh',warned=false;
 const S={ph:null,sst:{},nt:{},fl:{},dh:{n:6},td:{},mo:{},pr:{},ck:{m:''},mat:{q:'',z:'',t:''},ec:{tab:'open',q:''},am:{tab:'open',q:''},cv:{tab:'rempl'},pl:{f:'open',r:'',t:''},cz:{},hz:{},fi:{}};
 
@@ -768,7 +795,7 @@ function trForm(k,x,pre){
    {k:'mo',l:'Autre : si ça ne concerne pas du matériel (ex. stockage, sol glissant…)'},{k:'loc',l:'Emplacement précis (ex. à côté de la porte 3) — facultatif'},
    {k:'desc',l:ec?'Description de l’écart':'Amélioration proposée',t:'area',mic:1,h:ec?'⚠️ Quoi ?':'💡 Quoi ?',hint:ec?(val,inp)=>sugg(val,inp,x):null,tpl:ec?['Extincteur manquant','Extincteur à remplacer','Sortie de secours obstruée','Câble électrique dénudé','Sol glissant','Éclairage de secours défaillant','Tuyau RIA détérioré','Armoire incendie ouverte','Panneau manquant','Stockage instable']:['Formation du personnel','Ajout d’un panneau','Meilleur rangement','Éclairage supplémentaire','Marquage au sol'],tip:ec?'وصف قصير وواضح: شنو، فين، وشنو الخطر. تقدر تضغط على اقتراح تحت.':'فكرة تحسين: شنو بغيتي تبدل وعلاش؟'},
    {k:'g',l:'Priorité',t:'prio',tip:'P1 = خطر فوري (نفس اليوم) · P2 = مهم (هاد السيمانة) · P3 = تحسين ممكن يتأجل.'},
-   {k:'act',l:'Action',t:'area',mic:1,h:'🛠 Que faire ?'},{k:'resp',l:'Responsable de l’action',t:'resp'},{k:'typ',l:'Type d’action',t:'select',p:'— Choisir —',o:['Corrective','Préventive']},{k:'ech',l:'Échéance',t:'date'},...(ec?[{k:'evt',l:'Type d’événement',t:'select',p:'NC SST (par défaut)',o:['NC SST','Incident','Presque accident','Réclamation'],h:'🗂 Classement'},{k:'src',l:'Source de l’écart',t:'select',p:'— Choisir —',o:['Tournée SST',...CKN,'Pression RIA','Inspection / audit','Autre']}]:[]),{k:'p1',l:'Avant',t:'photo',h:'📷 Photos'},{k:'p2',l:'Après (une fois corrigé)',t:'photo'}],
+   {k:'act',l:'Action',t:'area',mic:1,h:'🛠 Que faire ?'},{k:'resp',l:'Responsable de l’action',t:'resp'},{k:'typ',l:'Type d’action',t:'select',p:'— Choisir —',o:['Corrective','Préventive']},{k:'hc',l:'Hiérarchie de la mesure (ISO 45001)',t:'select',p:'— Choisir —',o:HC,tip:'الأفضل: 1 حيد الخطر نهائيا، 2 بدلو، 3 حماية جماعية. EPI هو آخر حل.'},{k:'ech',l:'Échéance',t:'date'},...(ec?[{k:'evt',l:'Type d’événement',t:'select',p:'NC SST (par défaut)',o:['NC SST','Incident','Presque accident','Réclamation'],h:'🗂 Classement'},{k:'src',l:'Source de l’écart',t:'select',p:'— Choisir —',o:['Tournée SST',...CKN,'Pression RIA','Inspection / audit','Autre']}]:[]),{k:'p1',l:'Avant',t:'photo',h:'📷 Photos'},{k:'p2',l:'Après (une fois corrigé)',t:'photo'}],
   check:v=>ec&&!v.z?'Choisissez la zone de l’écart.':ec&&!v.g?'Choisissez la priorité (P1, P2 ou P3).':v.mq&&!find(v.mq)&&v.mq!==old?'Choisissez le matériel dans la liste proposée (tapez le numéro). Si ce n’est pas du matériel, videz cette case et utilisez « Autre ».':'',
   save:v=>{const f=find(v.mq);
    if(f){v.mu=f.u;v.m=f.t+' n° '+f.n;if(!v.z)v.z=f.z}else if(!(v.mq&&v.mq===old&&!base.mu)){v.mu='';v.m=''}
@@ -796,7 +823,7 @@ function viewTr(m){
    c.appendChild(el('div','desc',x.desc));
    if(k==='ec'){const pb=ptsBox(x);if(pb)c.appendChild(pb)}
    if(x.act)c.appendChild(el('div','note','Action : '+x.act));
-   const mt=[x.resp&&'👤 '+x.resp,x.typ&&'🛠 '+x.typ,x.ech&&[(late(x)?'⏰ En retard · ':'⏰ ')+frs(x.ech),late(x)]];if(mt.filter(Boolean).length)c.appendChild(cps(mt));
+   const mt=[x.resp&&'👤 '+x.resp,x.typ&&'🛠 '+x.typ,x.hc&&'🛡 '+x.hc.slice(4),x.ech&&[(late(x)?'⏰ En retard · ':'⏰ ')+frs(x.ech),late(x)]];if(mt.filter(Boolean).length)c.appendChild(cps(mt));
    if(x.p1||x.p2){const t=el('div','th');[['Avant',x.p1],['Après',x.p2]].forEach(([n,p])=>{if(!p)return;const fg=el('figure'),i=el('img');thumbOf(p,i,420);i.alt=n;i.onclick=e=>{e.stopPropagation();zoom(p)};fg.append(i,el('div',null,n));t.appendChild(fg)});c.appendChild(t)}
    {const rw=el('div','mini');rw.style.marginTop='8px';if(k==='ec'){const fb=el('button','btn sm',x.fi?'📄 Fiche SST ✔':'📄 Fiche SST');fb.onclick=ev=>{ev.stopPropagation();S.fi={id:x.id};view='fi';render();scrollTo(0,0)};rw.appendChild(fb)}if(x.p1&&x.p2){const cb=el('button','btn sm','↔ Comparer');cb.onclick=ev=>{ev.stopPropagation();cmpDlg(x)};rw.appendChild(cb)}{const db2=el('button','btn sm','⧉ Dupliquer');db2.onclick=ev=>{ev.stopPropagation();dupEc(k,x)};rw.appendChild(db2)}rw.appendChild(shBtn(()=>shareEc(k,x)));c.appendChild(rw)}
    c.onclick=()=>{if(c._sw)return;trForm(k,x)};
@@ -1052,6 +1079,7 @@ function viewSst(m){
  g.appendChild(tile2('am','Améliorations',oa+' ouverte(s)','am',0));
  g.appendChild(tile2('fl','Fiches d’enquête',db.ec.filter(x=>x.fi).length+' fiche(s)','fl',0));
  {const op=twAll().filter(x=>x.st!=='done').length,tl=twLateN();g.appendChild(tile2('tw','Registre de travaux',op+' en cours'+(tl?' · '+tl+' permis en retard':''),'tw',tl>0,{badge:tl||0}));if(!tl)g.lastChild.querySelector('.bdg')?.remove()}
+ {const A=incStats();g.appendChild(tile2('inc','Incidents',A.op+' ouvert(s)'+(A.sans!=null?' · '+A.sans+' j sans accident':''),'inc',A.op>0,{badge:A.op||0}));if(!A.op)g.lastChild.querySelector('.bdg')?.remove()}
  g.appendChild(tile2('rp','Rapport mensuel','PDF du mois · couverture, graphiques','rp',0,{wide:1}));
  const bb=el('button','btn','📤 Partager le bilan SST');bb.style.cssText='margin:6px 16px 0';bb.onclick=()=>shareIt(txtBilan());m.append(el('div','sub','SST : écarts, plan d’action, améliorations et fiches d’enquête.'),g,bb)}
 function viewMh(m){
@@ -1096,7 +1124,7 @@ function homeHero(m){
  const qa=el('div','qa2');[['⚠️','Écart','#fde4e1',()=>trForm('ec')],['💧','Pression','#dff0fb',()=>goto_('pr')],['📝','Note','#fff3c4',()=>noteForm()],['📌','Tâche','#e5f3e1',()=>taskForm()],['🛠','Travaux','#ece4f7',()=>twForm()]].forEach(([e,l,c,f])=>{const b=el('button');const s=el('span',null,e);s.style.background=c;b.append(s,document.createTextNode(l));b.onclick=f;qa.appendChild(b)});m.appendChild(qa)}
 function navBadges(){if(!db)return;const t=today(),O=db.ec.filter(x=>x.st!=='done'),late_=[...O,...db.am.filter(x=>x.st!=='done')].filter(late).length,p1=O.filter(x=>gr(x)===1).length;
  const cv=db.mat.filter(x=>{const k=st(x).k;return k==='rempl'||k==='reep'}).length,pd_=REF.filter((_,i)=>nextPr(i).d<=t).length;
- const V={mh:pd_+cv,sst:p1+late_+twLateN()};document.querySelectorAll('nav button').forEach(b=>{const n=V[b.dataset.v]||0,i=b.querySelector('.nb');if(i){i.hidden=!n;i.textContent=n>99?'99+':n}b.setAttribute('aria-label',b.textContent)})}
+ const V={mh:pd_+cv,sst:p1+late_+twLateN()+incStats().op};document.querySelectorAll('nav button').forEach(b=>{const n=V[b.dataset.v]||0,i=b.querySelector('.nb');if(i){i.hidden=!n;i.textContent=n>99?'99+':n}b.setAttribute('aria-label',b.textContent)})}
 
 /* ===== bandeaux de résumé + puces ===== */
 const cps=a=>{const d=el('div','cps');a.filter(Boolean).forEach(x=>{const s=el('span',Array.isArray(x)&&x[1]?'w':null,Array.isArray(x)?x[0]:x);d.appendChild(s)});return d};
@@ -2133,12 +2161,12 @@ function remBox(){
 setInterval(remCheck,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')remCheck()});
 
 /* ===== icônes, toast, recherche, ajout rapide, Ossy ===== */
-const BUILD=75,BUILD_DATE='05/12/2026';
+const BUILD=79,BUILD_DATE='05/12/2026';
 const IC={dh:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',mh:'<path d="M9 3h6v3H9zM10 6v2.500M14 6v2.500M8 8.500h8V20a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1zM8 13h8"/>',sst:'<path d="M12 3l8 3v6c0 4.500-3.300 7.800-8 9-4.700-1.200-8-4.500-8-9V6z"/><path d="M12 8.500v7M8.500 12h7"/>',
  ec:'<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>',am:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500V15h8v-1.500A6 6 0 0 0 12 3z"/>',pl:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
  fl:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/>',rp:'<path d="M5 21V10M12 21V4M19 21v-8M3 21h18"/>',mat:'<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',
  cv:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',pr:'<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>',ck:'<circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/>',nt:'<path d="M5 4h14v11l-5 5H5zM14 20v-5h5M8 9h8M8 13h4"/>',
- ph:'<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>',ai:'',cz:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 12l2 2 4-4"/>',hz:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',tw:'<path d="M3 19h18M5 19v-2a7 7 0 0 1 14 0v2M12 6v6M9 9V7.500M15 9V7.500M3 19v2h18v-2"/>',dsh:'<rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="5" rx="1.500"/><rect x="13" y="11" width="8" height="10" rx="1.500"/><rect x="3" y="14" width="8" height="7" rx="1.500"/>'};IC.twd=IC.tw;
+ ph:'<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>',ai:'',cz:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 12l2 2 4-4"/>',hz:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',iso:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/>',inc:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M12 10.500v5M9.500 13h5"/>',tw:'<path d="M3 19h18M5 19v-2a7 7 0 0 1 14 0v2M12 6v6M9 9V7.500M15 9V7.500M3 19v2h18v-2"/>',dsh:'<rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="5" rx="1.500"/><rect x="13" y="11" width="8" height="10" rx="1.500"/><rect x="3" y="14" width="8" height="7" rx="1.500"/>'};IC.twd=IC.tw;
 const icoSvg=k=>IC[k]?'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>':'';
 const icoDiv=k=>{const d=el('div','e');if(IC[k])d.innerHTML=icoSvg(k);else d.textContent=k;return d};
 let _tt;function toast(m,mood){let e=$('#toast');if(!e){e=el('div');e.id='toast';document.body.appendChild(e)}e.innerHTML='';if(mood){const b=el('span');b.innerHTML=ossySvg(mood,'t'+Date.now()%1000,false);b.style.display='flex';e.appendChild(b)}e.appendChild(el('span',null,m));e.classList.add('on');clearTimeout(_tt);_tt=setTimeout(()=>e.classList.remove('on'),1800)}
@@ -2161,8 +2189,8 @@ function searchDlg(){
 /* ajout rapide */
 function quickAdd(){
  const d=$('#dlg');d.innerHTML='';d.appendChild(el('h2',null,'Ajouter'));const g=el('div','qa');
- const it=(l,f)=>{const b=el('button','btn',l);b.onclick=()=>{d.close();f()};g.appendChild(b)};
- it('⚠️ Écart',()=>trForm('ec'));it('💡 Amélioration',()=>trForm('am'));it('📝 Note',()=>noteForm());it('📌 Tâche',()=>taskForm());
+ const it=(l,f)=>{const m=l.match(/^(\S+)\s+(.*)$/),b=el('button','btn qt');if(m){b.appendChild(el('span','qi',m[1]));b.appendChild(el('span','ql',m[2]))}else b.textContent=l;b.onclick=()=>{d.close();f()};g.appendChild(b)};
+ it('⚠️ Écart',()=>trForm('ec'));it('💡 Amélioration',()=>trForm('am'));it('📝 Note',()=>noteForm());it('📌 Tâche',()=>taskForm());it('🚨 Incident',()=>incForm());
  it('💧 Mesure de pression',()=>{const z=el('div'),dd=$('#dlg');dd.innerHTML='';dd.appendChild(el('h2',null,'Quelle zone ?'));REF.forEach((r,i)=>{const b=el('button','btn',r.n);b.style.cssText='display:block;width:100%;margin-top:6px';b.onclick=()=>{dd.close();prForm(i,null,nextPr(i).p)};dd.appendChild(b)});const x=el('button','btn','Annuler');x.style.marginTop='8px';x.onclick=()=>dd.close();dd.appendChild(x);dd.showModal()});
  it('📦 Équipement',()=>matForm());it('🛠 Travaux',()=>twForm());
  d.appendChild(g);const r=el('div','row'),no=el('button','btn','Fermer');no.onclick=()=>d.close();r.appendChild(no);d.appendChild(r);if(!d.open)d.showModal()}
@@ -2253,6 +2281,8 @@ function ossyFor(v){
  else if(v==='pl'){lt?A('فات الأجل ديال '+lt+' action. خاصهم الأولوية!',()=>{S.pl.f='late';render()},'شوف المتأخرة','worried'):A('ما كاين حتى action متأخرة 👍',null,null,'cheer')}
  else if(v==='fl')A('لكل écart تقدر تصاوب Fiche SST بالـ PDF، وتصيفطها.',null,null,'think');
  else if(v==='tw'){const tl=twLateN(),nc=twNoCopy(),op=twAll().filter(x=>x.st!=='done').length;tl?A(tl+' permis مفتوح من 3 أيام أو أكثر. دير prolongation ولا سد الخدمة.',null,null,'worried'):0;nc?A(nc+' permis بلا نسخة موقعة. صورها باش يكمل الملف.',null,null,'think'):0;op&&!tl&&!nc?A('عندك '+op+' خدمة جارية، كلشي مضبوط 👍',null,null,'happy'):0;!op?A('ما كاينة حتى خدمة جارية. ملي كتجي وحدة، سجلها بزر ＋.',()=>twForm(),'＋ Travaux','think'):0}
+ else if(v==='iso'){A('سولني أي سؤال على ISO 45001، وكنشرحها ليك بالدارجة وبأمثلة من خدمتك.',()=>ossyChat(),'💬 Ossy','happy');A('جرب الـ quiz: 10 أسئلة وتشوف شحال فهمتي.',()=>isoQuiz(),'🧠 Quiz','think')}
+ else if(v==='inc'){const s=incStats();s.op?A(s.op+' incident مفتوح. كمّل 5 pourquoi وحدد action corrective.',null,null,'think'):A('ما كاين حتى incident مفتوح 👏',null,null,'cheer');A('التصريح بالـ quasi-accidents هو أحسن وقاية. ماشي عيب، هو علامة ديال ثقافة سلامة قوية.',()=>incForm(),'＋ Déclarer','happy');s.sans!=null?A('عندك '+s.sans+' نهار بلا accident.',null,null,'cheer'):0}
  else if(v==='rq'){const n=rqItems().filter(x=>!x.s).length;n?A('عندك '+n+' remarque خاصها تتفرز: écart، tâche ولا amélioration.',null,null,'think'):A('كل الـ remarques متفرزين 👏',null,null,'cheer')}
  else if(v==='rp'){const pm=mAdd(cm,-1),inM=(s,k)=>(s||'').slice(0,7)===k,c1=db.ec.filter(x=>inM(x.date,cm)).length,d1=db.ec.filter(x=>x.st==='done'&&inM(x.dd,cm)).length,c0=db.ec.filter(x=>inM(x.date,pm)).length;A('هادا التقرير ديال الشهر. دير 📤 باش تصيفطو للمسؤول.',null,null,'happy');A('هاد الشهر: '+c1+' écart تفتحو و '+d1+' تسدو'+(c0?' (الشهر الفايت '+c0+' تفتحو).':'.'),null,null,d1>=c1?'cheer':'think')}
  else if(v==='nt')A('كتب أفكارك هنا، و📌 كتخليها الأولى.',null,null,'think');
@@ -2319,6 +2349,8 @@ const BADGES=[
  ['pr','💧','Pression OK','الضغط ≥ 2,5 bar فكل المناطق وما نسيتي حتى قياس',()=>{const t=today();return REF.every((_,i)=>{const n=nextPr(i);return n.L&&n.L.v>=2.5&&n.d>t})}],
  ['p1','🛡️','30 jours sans P1','30 يوم بلا écart P1',()=>{const t=today(),lim=addD(t,-30);return db.ec.some(x=>x.date&&x.date<=lim)&&!db.ec.some(x=>gr(x)===1&&(x.st!=='done'||(x.date||'')>=lim))}],
  ['defi','🏆','Défi du mois','حققتي défis ديال الشهر كاملين',()=>{const R=dshScore(),cm=today().slice(0,7),dn=db.ec.filter(x=>x.st==='done'&&(x.dd||'').slice(0,7)===cm).length,a=[...db.ec,...db.am].filter(x=>x.st!=='done');return dn>=1&&dn>=Math.max(1,Math.min(5,dn+R.ope))&&R.ckd>=CKN.length&&!a.some(late)}],
+ ['qa','👀','Vigilant','صرحتي بأول quasi-accident',()=>incAll().some(x=>x.typ==='Quasi-accident')],
+ ['iso','🎓','Étudiant ISO','نتيجة 8/10 على الأقل فـ quiz ISO 45001',()=>(+UI.get('isoq')||0)>=8],
  ['tk10','📝','10 tâches','سالّيتي 10 مهام',()=>(db.tk||[]).filter(x=>x.f).length>=10]];
 function badgeCheck(){
  if(!db||!db.ec)return;const first=!db.bd,bd=db.bd=db.bd||{},nw=[];
@@ -2332,6 +2364,13 @@ function badgeDlg(){
  const r=el('div','row'),c=el('button','btn','💬 Ossy'),x=el('button','btn pri','Fermer');c.onclick=()=>ossyChat();x.onclick=()=>d.close();r.append(c,x);d.appendChild(r);if(!d.open)d.showModal()}
 /* glossaire */
 const GLOS=[
+ ['Non-conformité (NC)','عدم احترام شرط ديال النظام ولا القانون SST. فالتطبيق كتتسجل كـ écart.'],
+ ['Événement indésirable / Incident','حدث وقع فالخدمة وكان ممكن ولا وقع فيه إصابة ولا مرض: accident، quasi-accident، soin bénin…'],
+ ['Quasi-accident','وقع شي حاجة وما وقعت إصابة (قريب بزاف). التصريح بيه كيمنع الحادث الجاي.'],
+ ['Action corrective','إجراء كيحيد السبب ديال المشكل باش ما يتعاودش. وPréventive كتمنع مشكل ما وقعش بعد.'],
+ ['5 pourquoi','طريقة بسيطة لإيجاد السبب الحقيقي: كتسول «علاش؟» 5 مرات، كل جواب كيقربك للسبب العميق.'],
+ ['Hiérarchie des mesures','ترتيب الحلول من الأقوى للأضعف: 1 Élimination، 2 Substitution، 3 Protection collective، 4 Mesure administrative، 5 EPI.'],
+ ['PDCA','Planifier، Réaliser، Vérifier، Améliorer: دورة التحسين المستمر ديال ISO 45001.'],
  ['Écart','Anomalie ولا نقص لقيتيه فالتفتيش (مثلا extincteur مخبّل، ممر مسدود). كيتسجل باش يتصلح.'],
  ['P1 P2 P3 gravité','P1 = خطير بزاف ومستعجل · P2 = مهم · P3 = بسيط. كيحدد الأولوية ديال الإصلاح.'],
  ['NC C conforme','C = Conforme (مزيان). NC = Non conforme (فيه مشكل)، كيتصاوب منو écart.'],
@@ -2369,6 +2408,7 @@ const go=v=>{$('#dlg').close();goto_(v)};
 function ossyAnswer(q0){
  const q=nrm(q0),T=[],A=[],t=today(),cm=t.slice(0,7),ope=db.ec.filter(x=>x.st!=='done'),R=/./;
  const has=re=>re.test(q),ret=(l,a)=>({t:l,a:a||[]});
+ {const ia=isoAnswer(q0);if(ia)return ia}
  if(has(/(c.?est quoi|ashno|achno|chno|define|definition|signifie|what is)|شنو|ما هو|معنى|يعني/)){const g=glosFind(q0);if(g.length)return ret(g.slice(0,2).map(x=>x[0].split(' ')[0]+' : '+x[1]),[['📖 Glossaire',glosDlg]])}
  if(has(/^(salut|salam|bonjour|hello|hi|cc|slt)|سلام|مرحب|اهلا/))return ret(['وعليكم السلام Othmane! 👋 كيفاش نعاونك؟ سولني على الـ écarts، الضغط، المعدات ولا شنو خاصك اليوم.']);
  if(has(/merci|shukran|chokran|thanks|شكرا/))return ret(['العفو! أنا هنا ملي تحتاجني 🦉']);
@@ -2395,12 +2435,12 @@ function ossyAnswer(q0){
  return ret(['ما فهمتش مزيان 🤔 جرب سؤال بحال: «شنو خاصني ندير اليوم؟»، «écarts ouverts»، «pression»، ولا «c’est quoi réépreuve ؟».'],[['📖 Glossaire',glosDlg]])}
 function ossyChat(q0){
  const d=$('#dlg');d.innerHTML='';d.className='';
- const hd=el('div','obh'),b=el('span','ob2');b.innerHTML=ossySvg('happy','ch'+Date.now()%1000,false);const tt=el('div');tt.append(el('h2',null,'Ossy'),el('div','meta','سولني على بياناتك: écarts، ضغط، معدات...'));hd.append(b,tt);d.appendChild(hd);
+ const hd=el('div','obh'),b=el('span','ob2');b.innerHTML=ossySvg('happy','ch'+Date.now()%1000,false);const tt=el('div');tt.append(el('h2',null,'Ossy'),el('div','meta','سولني على بياناتك أو على ISO 45001'));hd.append(b,tt);d.appendChild(hd);
  const log=el('div','ocl');d.appendChild(log);S.chat=S.chat||[];
  const bub=(who,lines,acts)=>{const m=el('div','cm '+who);lines.forEach(l=>m.appendChild(el('div',null,l)));if(acts&&acts.length){const r=el('div','cma');acts.forEach(([l,f])=>{const x=el('button','btn sm pri',l);x.onclick=()=>f();r.appendChild(x)});m.appendChild(r)}log.appendChild(m);log.scrollTop=log.scrollHeight};
- const ask=q=>{q=(q||'').trim();if(!q)return;bub('u',[q]);S.chat.push(['u',[q]]);let a;try{a=ossyAnswer(q)}catch(e){a={t:['وقع مشكل صغير فالجواب. عاود سول.'],a:[]}}setTimeout(()=>{bub('o',a.t,a.a);S.chat.push(['o',a.t])},180)};
- if(!S.chat.length){const w={t:['مرحبا Othmane! أنا Ossy 🦉 تقدر تسولني بالدارجة ولا بالفرونصي، أو كليكي على واحد من الاقتراحات.'],a:[]};bub('o',w.t)}else S.chat.slice(-12).forEach(([w,l])=>bub(w,l));
- const ch=el('div','qcs');[['📌 شنو خاصني ندير اليوم؟','شنو خاصني ندير اليوم'],['⚠️ Écarts ouverts','écarts ouverts'],['⏰ Retards','retard'],['💧 Pression','pression'],['✅ Checklists','checklists'],['🧯 Armoires','armoires'],['🔎 Matériel : co2 5','co2 5'],['🛠 Réépreuve','réépreuve remplacement'],['🏅 Badges','badges'],['📖 C’est quoi P1 ?','c’est quoi P1']].forEach(([l,q])=>{const x=el('button','chip',l);x.onclick=()=>ask(q);ch.appendChild(x)});d.appendChild(ch);
+ const ask=q=>{q=(q||'').trim();if(!q)return;bub('u',[q]);S.chat.push(['u',[q]]);let a;try{a=ossyAnswer(q)}catch(e){a={t:['وقع مشكل صغير فالجواب. عاود سول.'],a:[]}}const ty=document.createElement('div');ty.className='cm o typ';ty.innerHTML='<span></span><span></span><span></span>';const bx=log;bx.appendChild(ty);bx.scrollTop=bx.scrollHeight;setTimeout(()=>{ty.remove();bub('o',a.t,a.a);S.chat.push(['o',a.t])},document.documentElement.classList.contains('noanim')?120:520)};
+ if(!S.chat.length){const w={t:['مرحبا Othmane! أنا Ossy 🦉 تقدر تسولني بالدارجة ولا بالفرونصي، أو كليكي على واحد من الاقتراحات. وكنعرف ISO 45001 مزيان، سولني عليها 📘'],a:[]};bub('o',w.t)}else S.chat.slice(-12).forEach(([w,l])=>bub(w,l));
+ const ch=el('div','qcs');[['📌 شنو خاصني ندير اليوم؟','شنو خاصني ندير اليوم'],['📘 ISO 45001','iso 45001 شنو هي'],['🛡 Hiérarchie','hiérarchie des mesures'],['🔎 Audit interne','audit interne'],['⚠️ Écarts ouverts','écarts ouverts'],['⏰ Retards','retard'],['💧 Pression','pression'],['✅ Checklists','checklists'],['🧯 Armoires','armoires'],['🔎 Matériel : co2 5','co2 5'],['🛠 Réépreuve','réépreuve remplacement'],['🏅 Badges','badges'],['📖 C’est quoi P1 ?','c’est quoi P1']].forEach(([l,q])=>{const x=el('button','chip',l);x.onclick=()=>ask(q);ch.appendChild(x)});d.appendChild(ch);
  const f=el('form','qf'),i=el('input');i.type='text';i.placeholder='اكتب سؤالك…';i.autocomplete='off';const s=el('button','btn pri','➤');s.type='submit';f.append(i,s);f.onsubmit=e=>{e.preventDefault();const v=i.value;i.value='';ask(v)};d.appendChild(f);
  const r=el('div','row'),g=el('button','btn','📖 Glossaire'),x=el('button','btn','Fermer');g.onclick=glosDlg;x.onclick=()=>d.close();r.append(g,x);d.appendChild(r);if(!d.open)d.showModal();if(q0)ask(q0)}
 
@@ -2558,7 +2598,7 @@ function twForm(x){
   if(!dm.value.trim()){info('Indiquez le nom du demandeur.');return}
   const o=nw?{id:uid(),st:'open',pm:[],ph:[]}:x;
   Object.assign(o,{bon:b,date:dt.value||today(),heure:hr.value,svc:sv.value.trim(),dem:dm.value.trim(),fn:fn.value.trim(),z:z.value.trim(),desc:ds.value.trim()});
-  if(nw){Object.keys(TWT).filter(k=>ty.includes(k)).forEach(k=>o.pm.push(twNewPm(k,o)));twAll().unshift(o);logAdd('Travaux · bon '+b)}
+  if(nw){Object.keys(TWT).filter(k=>ty.includes(k)).forEach(k=>o.pm.push(twNewPm(k,o)));twAll().unshift(o);logAdd('Travaux · '+twBn(o))}
   save();d.close();S.twId=o.id;goto_('twd')})}
 function twNewPm(k,x){return {u:uid(),k,num:'',d:today(),h1:'',h2:'',svc2:x.svc,eq:[],chg:'',rep:'',g:{},go:{},x:{},ok:[],ph:'',st:'open',fn:[],pro:[]}}
 function twPmForm(x,p){
@@ -2751,6 +2791,8 @@ function dshTip(title){
  if(title==='Plan d’action'){const a=[...ope,...db.am.filter(x=>x.st!=='done')],lt=a.filter(late).length,se=a.filter(x=>!x.ech).length;return lt?['worried',lt+' action فات أجلها. عاود دير ليها échéance جديدة ولا سدها.']:se?['think',se+' action بلا échéance. حط ليها تاريخ باش ما تتنساش.']:['cheer','Plan d’action نقي، ما كاين حتى تأخير 👏']}
  if(title.startsWith('Pression')){const L=REF.map((r,i)=>[r.n,nextPr(i).L]).filter(x=>x[1]).sort((a,b)=>a[1].v-b[1].v)[0];return L?(L[1].v<2.5?['worried','الضغط فـ '+L[0]+' هو '+String(L[1].v).replace('.',',')+' bar، أقل من 2,5. خاص تدخل.']:['happy','أضعف ضغط هو '+String(L[1].v).replace('.',',')+' bar فـ '+L[0]+'. مزيان.']):['think','ما كاين حتى قياس مسجل. بدا بقياس واحد.']}
  if(title==='Parc de matériel'){const n=db.mat.filter(x=>{const k=st(x).k;return k==='rempl'||k==='reep'}).length;return n?['worried',n+' معدة خاصها remplacement ولا réépreuve.']:['cheer','كل المعدات فالقاعدة 👏']}
+ if(title==='Hiérarchie des mesures'){const h=hcStats();if(!h.n)return ['think','ما عندك حتى إجراء مصنف. فـ écart وincident، اختار الهرمية.'];return h.c[4]/h.n>=0.5?['worried','أكتر من النصف ديال الإجراءات غير EPI (الحل الأضعف). جرب Élimination ولا Protection collective.']:['happy','التوزيع مزيان: ما كتعتمدش غير على EPI.']}
+ if(title==='Incidents : analyse'){const s=incStats();return s.acc?['think',s.sans+' نهار من آخر accident. حلل السبب وسد الـ action.']:s.qam?['happy','صرحتي بـ '+s.qam+' quasi-accident هاد الشهر. هادشي مزيان للوقاية.']:['cheer','ما كاين حتى accident مسجل 👏 ولا تنساش تصرح بالـ quasi-accidents.']}
  if(title==='Travaux : analyse'){const tl=twLateN(),nc=twNoCopy();return tl||nc?['worried',(tl?tl+' permis متأخر. ':'')+(nc?nc+' بلا نسخة موقعة.':'')]:['happy','الـ permis كلشي مضبوط.']}
  return null}
 function dshCollapse(m,from){
@@ -2768,7 +2810,7 @@ function dshReunion(){
 function viewDsh(m){
  {const r=el('div','dtb'),bb=el('button','btn sm','📤 Bilan'),rn=el('button','btn sm pri','📺 Réunion');bb.onclick=()=>shareIt(txtBilan());rn.onclick=dshReunion;r.append(rn,bb);m.appendChild(r)}
  const R=dshHero(m);dshChallenges(m,R);dshTrends(m);
- const from=m.children.length;viewDh(m);twDash(m);dshCollapse(m,from);
+ const from=m.children.length;viewDh(m);hcDash(m);incDash(m);twDash(m);dshCollapse(m,from);
  {const b=el('button','btn','💬 Demander à Ossy');b.style.cssText='margin:14px 16px 0';b.onclick=()=>ossyChat();m.appendChild(b)}}
 
 
@@ -2792,19 +2834,264 @@ function ossyWin(msg){
  ossyPop(left?'cheer':'cheer',msg);if(!left){try{confetti()}catch(_){}}}
 function ossyFloat(){
  let f=$('#ofl');if(!f){f=el('button');f.id='ofl';f.setAttribute('aria-label','Ossy');f.onclick=()=>ossyChat();document.body.appendChild(f)}
- const on=mcOn()&&view!=='dh'&&view!=='dsh';f.hidden=!on;f.classList.toggle('solo',!!($('#add')&&$('#add').hidden));if(!on)return;const n=ossyPrio().length;f.innerHTML='<span class="of">'+ossySvg(n?'think':'cheer','fl'+Date.now()%1e5,false)+'</span>'+(n?'<i>'+Math.min(n,9)+(n>9?'+':'')+'</i>':'')}
+ const on=mcOn()&&view!=='dh'&&view!=='dsh'&&view!=='iso';f.hidden=!on;f.classList.toggle('solo',!!($('#add')&&$('#add').hidden));if(!on)return;const n=ossyPrio().length;f.innerHTML='<span class="of">'+ossySvg(n?'think':'cheer','fl'+Date.now()%1e5,false)+'</span>'+(n?'<i>'+Math.min(n,9)+(n>9?'+':'')+'</i>':'')}
+
+
+/* ===== v76 : ISO 45001 — incidents + hiérarchie des mesures ===== */
+const HC=['1 · Élimination','2 · Substitution','3 · Protection collective','4 · Mesure administrative','5 · EPI'],HCC=['#17a673','#4aa86b','#2383e2','#e08a1e','#e03b3b'];
+const INCT=[['Accident avec arrêt','🚑','#e03b3b'],['Accident sans arrêt','🩹','#e08a1e'],['Soin bénin','💊','#c99a00'],['Quasi-accident','👀','#2383e2'],['Maladie professionnelle','🫁','#8a5cc2'],['Dégât matériel','🔧','#7a7a7a']];
+const incAll=()=>db.inc||(db.inc=[]),incT=n=>INCT.find(t=>t[0]===n)||INCT[3],incAcc=x=>x.typ==='Accident avec arrêt'||x.typ==='Accident sans arrêt';
+function incStats(){const A=incAll(),cm=today().slice(0,7),acc=A.filter(incAcc).sort((a,b)=>(b.date||'').localeCompare(a.date||'')),ty={};A.forEach(x=>{ty[x.typ]=(ty[x.typ]||0)+1});
+ return {n:A.length,op:A.filter(x=>x.st!=='done').length,cm:A.filter(x=>(x.date||'').slice(0,7)===cm).length,qam:A.filter(x=>x.typ==='Quasi-accident'&&(x.date||'').slice(0,7)===cm).length,acc:acc.length,sans:acc.length?Math.max(0,dAgo(acc[0].date)):null,jr:A.reduce((s,x)=>s+(+x.jr||0),0),ty}}
+function hcStats(){const c=[0,0,0,0,0];[...db.ec,...db.am,...incAll()].forEach(x=>{const i=HC.indexOf(x.hc);if(i>=0)c[i]++});return {c,n:c.reduce((a,b)=>a+b,0)}}
+function incForm(x,pre){
+ const base=x||Object.assign({date:today(),heure:nowT(),st:'open'},pre||{}),cs=base.cs||[],v=Object.assign({},base);for(let i=0;i<5;i++)v['w'+(i+1)]=cs[i]||'';
+ const W=n=>({k:'w'+n,l:'Pourquoi ? ('+n+')'});
+ openForm({title:x?'Modifier l’incident '+x.id:'🚨 Nouvel incident',req:'desc',v,
+  fields:[{k:'date',l:'Date',t:'date',h:'📍 Quand et où ?'},{k:'heure',l:'Heure',t:'time'},{k:'z',l:'Zone',t:'zone'},{k:'loc',l:'Emplacement précis — facultatif'},
+   {k:'typ',l:'Type d’événement',t:'select',p:'— Choisir —',o:INCT.map(t=>t[0]),h:'🚨 Quoi ?',tip:'Quasi-accident = ما وقعت حتى إصابة ولكن كانت قريبة. التصريح بيه هو أحسن وقاية.'},
+   {k:'desc',l:'Que s’est-il passé ?',t:'area',mic:1},
+   {k:'vic',l:'Personne concernée (nom) — facultatif',h:'👤 Qui ?'},{k:'fn',l:'Fonction / service'},{k:'jr',l:'Jours d’arrêt (si accident avec arrêt)',t:'num'},
+   Object.assign(W(1),{h:'🔎 Analyse des causes : 5 pourquoi',tip:'سول «علاش؟» على الحادث، وعاود السؤال على كل جواب، حتى توصل للسبب الحقيقي (5 مرات تقريبا).'}),W(2),W(3),W(4),W(5),
+   {k:'rc',l:'Cause racine',t:'area'},
+   {k:'act',l:'Action corrective / préventive',t:'area',mic:1,h:'🛠 Que faire ?'},{k:'hc',l:'Hiérarchie de la mesure',t:'select',p:'— Choisir —',o:HC,tip:'الأفضل: 1 حيد الخطر نهائيا. EPI هو آخر حل.'},{k:'resp',l:'Responsable',t:'resp'},{k:'ech',l:'Échéance',t:'date'}],
+  check:v=>!v.typ?'Choisissez le type d’événement.':'',
+  save:v=>{v.cs=[1,2,3,4,5].map(i=>(v['w'+i]||'').trim()).filter(Boolean);for(let i=1;i<=5;i++)delete v['w'+i];
+   if(x)Object.assign(x,v);else{db.s.inc=(db.s.inc||0)+1;v.id='INC-'+String(db.s.inc).padStart(3,'0');v.st=v.st||'open';incAll().unshift(v);logAdd('Incident · '+v.typ)}},
+  extra:base.st==='done'?{l:'Rouvrir',f:v=>{v.st='open';v.dd=''}}:{l:'✔ Clôturer',f:v=>{v.st='done';v.dd=today();setTimeout(ossyWin,400)}},
+  del:x?()=>{db.inc=incAll().filter(i=>i!==x)}:null})}
+function incTxt(x){return '🚨 Incident '+x.id+' · '+x.typ+'\n📅 '+frs(x.date)+(x.heure?' '+x.heure:'')+(x.z?'\n🏭 '+x.z:'')+(x.vic?'\n👤 '+x.vic:'')+'\n'+(x.desc||'')+((x.cs||[]).length?'\n🔎 5 pourquoi : '+x.cs.join(' → '):'')+(x.rc?'\nCause racine : '+x.rc:'')+(x.act?'\n🛠 Action : '+x.act:'')+(x.hc?'\n🛡 '+x.hc:'')+(x.resp?'\n👤 '+x.resp:'')}
+function viewInc(m){
+ const s=S.inc||(S.inc={tab:'open',q:'',f:''}),A=incAll(),I=incStats(),op=A.filter(x=>x.st!=='done'),dn=A.filter(x=>x.st==='done');
+ m.appendChild(el('div','sub','Incidents : accidents, soins, quasi-accidents. Analyse des causes (5 pourquoi) et action corrective.'));
+ {const k=el('div','kpis'),K=(n,l,sb,bad)=>{const c=el('div','kpi'+(bad?' bad':''));c.append(el('div','n',String(n)),el('div','l',l),el('div','ks',sb));return c};
+  k.append(K(I.sans==null?'🏆':I.sans+' j','Sans accident',I.sans==null?'aucun accident enregistré':'depuis le dernier accident',false),K(I.op,'Incidents ouverts',I.n+' au total',I.op>0),K(I.cm,'Ce mois',I.qam+' quasi-accident(s)',false),K(I.jr,'Jours d’arrêt','cumul enregistré',I.jr>0));m.appendChild(k)}
+ const tabs=el('div','tabs');[['open','En cours ('+op.length+')'],['done','Clôturés ('+dn.length+')']].forEach(([v,t])=>{const b=el('button','chip'+(s.tab===v?' on':''),t);b.onclick=()=>{s.tab=v;render()};tabs.appendChild(b)});
+ const bar=el('div','bar'),q=el('input');q.type='search';q.placeholder='Rechercher…';q.value=s.q;bar.appendChild(q);
+ const fc=el('div','chips q qf');[['','Tous'],...INCT.map(t=>[t[0],t[1]+' '+t[0]])].forEach(([v,l])=>{const b=el('button',(s.f||'')===v?'on':'',l);b.type='button';b.onclick=()=>{s.f=v;render()};fc.appendChild(b)});
+ const box=el('div','list');m.append(tabs,bar,fc,box);
+ const draw=()=>{const w=s.q.toLowerCase(),rows=(s.tab==='open'?op:dn).filter(x=>(!w||[x.id,x.z,x.vic,x.desc,x.typ,x.act].join(' ').toLowerCase().includes(w))&&(!s.f||x.typ===s.f));box.innerHTML='';
+  if(!rows.length){box.appendChild(s.tab==='open'?emptyBox('Aucun incident en cours. Si tu vois un quasi-accident, déclare-le ici.','＋ Déclarer',()=>incForm()):emptyBox('Aucun incident clôturé pour le moment.'));return}
+  rows.forEach(x=>{const T=incT(x.typ),c=el('div','item'+(x.st==='done'?' done':''));c.style.borderLeft='5px solid '+T[2];
+   const h=el('div');h.append(el('b',null,x.id+' '));const tb=el('span','badge',T[1]+' '+x.typ);tb.style.cssText='background:'+T[2]+';color:#fff';h.appendChild(tb);if(x.st==='done')h.appendChild(el('span','badge sok','Clôturé le '+frs(x.dd)));c.appendChild(h);
+   c.appendChild(cps([x.date&&'📅 '+frs(x.date)+(x.heure?' · '+x.heure:''),x.z&&'🏭 '+x.z,x.vic&&'👤 '+x.vic+(x.fn?' ('+x.fn+')':''),+x.jr&&'🛌 '+x.jr+' j d’arrêt']));
+   c.appendChild(el('div','desc',x.desc));
+   if((x.cs||[]).length)c.appendChild(el('div','note','🔎 5 pourquoi : '+x.cs.join(' → ')));
+   if(x.rc)c.appendChild(el('div','note','Cause racine : '+x.rc));
+   if(x.act)c.appendChild(el('div','note','Action : '+x.act));
+   {const mt=[x.resp&&'👤 '+x.resp,x.hc&&'🛡 '+x.hc.slice(4),x.ech&&'⏰ '+frs(x.ech)];if(mt.filter(Boolean).length)c.appendChild(cps(mt))}
+   {const rw=el('div','mini');rw.style.marginTop='8px';
+    if(x.ec)rw.appendChild(el('span','badge sok','✔ Écart '+x.ec));else{const pb=el('button','btn sm','➡ Plan d’action');pb.onclick=ev=>{ev.stopPropagation();trForm('ec',null,{desc:'Suite à '+x.id+' : '+(x.desc||'').slice(0,160),z:x.z,act:x.act,resp:x.resp,ech:x.ech,hc:x.hc,src:'Incident '+x.id,_after:v=>{x.ec=v.id}})};rw.appendChild(pb)}
+    const sb=el('button','btn sm','📤 Partager');sb.onclick=ev=>{ev.stopPropagation();shareIt(incTxt(x))};rw.appendChild(sb);c.appendChild(rw)}
+   c.onclick=()=>{if(c._sw)return;incForm(x)};
+   box.appendChild(swipeItem(c,{ra:x.st==='done'?'↺ Rouvrir':'✔ Clôturer',la:'🗑 Supprimer',
+    right:()=>{const was=x.st,wd=x.dd;if(was==='done'){x.st='open';x.dd=''}else{x.st='done';x.dd=today();setTimeout(ossyWin,300)}save();render();undoBar(was==='done'?'Rouvert':'Clôturé',()=>{x.st=was;x.dd=wd||''})},
+    left:()=>{const b=trashSnap(),i=incAll().indexOf(x);db.inc=incAll().filter(q=>q!==x);trashDiff(b);save();render();undoBar('Supprimé',()=>{incAll().splice(Math.min(i,incAll().length),0,x);db.trash=(db.trash||[]).filter(q=>q.x!==x)})}}))})};
+ q.oninput=()=>{s.q=q.value;draw()};draw()}
+function hcDash(m){const h=hcStats(),c=card('Hiérarchie des mesures',null);
+ if(!h.n)c.appendChild(el('div','meta','Aucune mesure classée. Choisissez la hiérarchie dans les écarts et les incidents (ISO 45001).'));
+ else{c.appendChild(el('div','meta','Mesures classées : '+h.n+' · plus c’est haut, plus c’est efficace'));c.appendChild(chartH(HC.map((l,i)=>({l:l.slice(4),v:h.c[i],c:HCC[i]})),'Hiérarchie des mesures'))}
+ m.appendChild(c)}
+function incDash(m){const I=incStats();m.appendChild(el('div','dgh','🚨 Incidents'));
+ const k=el('div','kpis'),K=(n,l,sb,bad)=>{const c=el('div','kpi'+(bad?' bad':''));c.append(el('div','n',String(n)),el('div','l',l),el('div','ks',sb));c.onclick=()=>goto_('inc');return c};
+ k.append(K(I.sans==null?'🏆':I.sans+' j','Sans accident',I.sans==null?'aucun accident':'depuis le dernier',false),K(I.op,'Incidents ouverts',I.n+' au total',I.op>0),K(I.cm,'Ce mois',I.qam+' quasi-accident(s)',false),K(I.jr,'Jours d’arrêt','cumul',I.jr>0));m.appendChild(k);
+ const c=card('Incidents : analyse',null);if(!I.n)c.appendChild(el('div','meta','Aucun incident enregistré.'));else c.appendChild(chartH(INCT.filter(t=>I.ty[t[0]]).map(t=>({l:t[1]+' '+t[0],v:I.ty[t[0]],c:t[2]})),'Incidents par type'));
+ c.onclick=()=>goto_('inc');c.style.cursor='pointer';m.appendChild(c)}
+
+/* ===== v77 : ISO 45001 — base de connaissances, cours, quiz, calculateur ===== */
+const ISO=[
+{id:"base",g:"b",c:["1"],t:"ISO 45001 : شنو هي؟",k:["45001","iso 45001","c est quoi iso","شنو هي iso","شنو هو المعيار","ما هي الايزو","ايزو 45001","معيار الايزو","la norme"],
+ s:["ISO 45001 (نسخة 2018) هي المعيار الدولي ديال Système de management de la SST (الصحة والسلامة المهنية).","الهدف: تمنع الإصابات والأمراض المهنية وتخلق بيئة خدمة آمنة.","هي ما كتقولش «شنو تدير تقنيا» بل «كيفاش تنظم» الخدمة: تحدد الأخطار، تقيم المخاطر، تدير actions، تراقب وتحسن.","عوضات OHSAS 18001، وهي اختيارية، وكتعطى ليها شهادة (certification) من هيئة معتمدة."],
+ ex:"بحال القانون ديال الدار: ما كيقولش شنو تطيب، كيقول كيفاش تنظم المطبخ باش ما يوقع حريق.",app:["📘 ISO 45001","iso"]},
+{id:"hls",g:"b",c:["structure","1-10"],t:"هيكل المعيار: 10 chapitres",k:["structure","10 chapitres","les chapitres","chapitres","شحال من فصل","هيكل","annexe sl","high level","hls","les clauses"],
+ s:["المعيار فيه 10 chapitres: 1 Domaine · 2 Références · 3 Termes (هادو مقدمة).","الجوهر هو 4→10: 4 Contexte · 5 Leadership · 6 Planification · 7 Support · 8 Réalisation (opérationnel) · 9 Évaluation · 10 Amélioration.","نفس الهيكل كاين فـ ISO 9001 و ISO 14001 (سميتو Annex SL)، يعني إيلا فهمتي واحد، فهمتي الباقي."],
+ ex:"حفظ: 4 فين أنا؟ · 5 شكون كيقود؟ · 6 شنو كنخطط؟ · 7 شنو خاصني؟ · 8 كنخدم · 9 كنراقب · 10 كنحسن.",app:["📘 ISO 45001","iso"]},
+{id:"pdca",g:"b",c:["0.3"],t:"PDCA : دورة التحسين",k:["pdca","roue de deming","deming","planifier realiser","cycle d amelioration","دورة التحسين"],
+ s:["PDCA = Plan (خطط) · Do (نفذ) · Check (تحقق) · Act (حسن).","كتبدا بتحديد الأخطار والأهداف، تنفذ actions، تراقب النتائج، وتحسن. وكتعاود الدورة بلا ما توقف.","فالمعيار: Plan = ch. 4-7، Do = ch. 8، Check = ch. 9، Act = ch. 10."],
+ ex:"ديرتي مراقبة (Check) لقيتي extincteur خايب، بدلتيه (Act)، وزدتي فالـ checklist تحقق شهري (Plan).",app:["📊 Dashboard","dsh"]},
+{id:"c4",g:"c",c:["4","4.1","4.2","4.3","4.4"],t:"Chapitre 4 : Contexte de l'organisme",k:["chapitre 4","clause 4","contexte","partie interessee","parties interessees","perimetre","domaine d application","السياق","الاطراف المعنية"],
+ s:["كتفهم فين كتخدم المؤسسة: شنو العوامل الداخلية والخارجية اللي كتأثر على السلامة (4.1).","شكون الأطراف المعنية (parties intéressées): العمال، sous-traitants، الزبناء، السلطات، الجيران (4.2).","كتحدد périmètre ديال النظام: شنو داخل فيه (مواقع، أنشطة) (4.3).","وكتبني النظام وتحافظ عليه (4.4)."],
+ ex:"فـ Imacab: عوامل خارجية بحال القانون والموردين، وداخلية بحال الآلات القديمة وعدد العمال.",app:null},
+{id:"c5",g:"c",c:["5","5.1","5.3"],t:"Chapitre 5 : Leadership et participation",k:["chapitre 5","clause 5","leadership","engagement de la direction","direction generale","القيادة","الادارة العليا","top management"],
+ s:["الإدارة العليا هي اللي كتقود: خاصها تبين التزامها وتتحمل مسؤولية الوقاية (5.1).","كتحط Politique SST (5.2)، وتوزع الأدوار والمسؤوليات (5.3)، وتضمن مشاركة العمال (5.4).","نقطة مهمة: المسؤولية ما كتتفوضش للمسؤول SST بالكامل. هو كيعاون، والإدارة هي المسؤولة."],
+ ex:"إيلا الإدارة ما وفراتش الميزانية ديال extincteurs جداد، هادي مسؤوليتها ماشي مسؤولية الـ HSE.",app:null},
+{id:"politique",g:"c",c:["5.2"],t:"Politique SST (5.2)",k:["politique sst","politique hse","politique de securite","politique","سياسة السلامة","السياسة"],
+ s:["هي وثيقة قصيرة كتوقعها الإدارة العليا، فيها التزامات:","• حماية العمال وتوفير ظروف خدمة آمنة · • حيد الأخطار وقلل المخاطر · • احترام القانون · • التحسين المستمر · • استشارة العمال ومشاركتهم.","خاصها تكون documentée، مبلغة للعمال، ومتاحة للأطراف المعنية."],
+ ex:"لافتة فالمدخل فيها الجمل هادي موقعة من المدير، والعمال عارفينها.",app:null},
+{id:"roles",g:"c",c:["5.3"],t:"الأدوار والمسؤوليات (5.3)",k:["roles","responsabilites","responsabilite","autorites","qui est responsable","شكون المسؤول","المسؤولية"],
+ s:["كل واحد عندو دور: الإدارة، المسؤولون، الـ HSE، والعمال.","الإدارة العليا كتحدد وكتبلغ هاد الأدوار (5.3)، وهي المسؤولة النهائية على النظام.","العامل عندو الحق يبلغ على خطر، وما خاصوش يتعاقب على التبليغ."],
+ ex:"سائق الشاريو كيبلغ على كابل مقطوع. دورو التبليغ، ودور المسؤول إصلاحو.",app:null},
+{id:"consult",g:"c",c:["5.4"],t:"Consultation et participation (5.4)",k:["consultation","participation","participer","consulter les travailleurs","مشاركة العمال","استشارة"],
+ s:["Consultation = تسول العمال على رأيهم قبل ما تقرر.","Participation = العمال كيشاركو فالقرار نفسو (مثلا فتحديد الأخطار وتحليل الحوادث).","المعيار كيطلب هادشي خاصة مع العمال غير المسؤولين (non-cadres) وكيحيد العراقيل (بحال الخوف من العقاب)."],
+ ex:"Causerie sécurité ومربع الاقتراحات = consultation. مشاركة العمال فتحليل الحادث = participation.",app:["📝 Remarques","rq"]},
+{id:"c6",g:"c",c:["6","6.1"],t:"Chapitre 6 : Planification",k:["chapitre 6","clause 6","planification","planifier","risques et opportunites","التخطيط"],
+ s:["هنا كتخطط باش تمنع المشاكل قبل ما توقع.","6.1: كتحدد الأخطار (dangers)، وتقيم المخاطر (risques) والفرص، وتعرف القوانين اللي خاصك تحترم، وتخطط actions.","6.2: كتحط objectifs SST قابلة للقياس وكتخطط كيفاش توصل ليهم."],
+ ex:"هاد الفصل هو اللي فيه القلب ديال الوقاية: «شنو ممكن يوقع، شحال خطير، وشنو غادي ندير؟»",app:["⚠️ Écarts","ec"]},
+{id:"danger",g:"m",c:["3.19","3.20"],t:"Danger و Risque : شنو الفرق؟",k:["danger","risque","difference danger risque","الفرق بين الخطر","الخطر والمخاطرة","c est quoi un danger","c est quoi un risque","يعني خطر"],
+ s:["Danger = الشيء اللي ممكن يضر (كابل مكشوف، أرضية مبللة، آلة بلا حماية).","Risque = الاحتمال أن هاد الخطر يضر، مضروب فخطورة الضرر (احتمال × gravité).","نفس الكابل: إيلا كاين غير ديك الزاوية ما كيدوز عليها حد = risque صغير. إيلا فممر كيدوزو فيه ناس = risque كبير."],
+ ex:"المحيط المبلل = danger. شخص كيجري فيه بلا صباط مناسب = risque مرتفع.",app:null},
+{id:"identif",g:"c",c:["6.1.2","6.1.2.1"],t:"تحديد الأخطار (6.1.2.1)",k:["identification des dangers","identifier les dangers","identifier danger","dangers","تحديد الاخطار","كيفاش نحدد الاخطار"],
+ s:["خاصك تحدد الأخطار بشكل مستمر وسباقي، وتدخل فيها:","• الأنشطة العادية وغير العادية · • كل الأشخاص (عمال، sous-traitants، زوار) · • التغييرات (آلة جديدة، عملية جديدة) · • الحوادث السابقة · • حالات الطوارئ."],
+ ex:"الجولة (tournée) وchecklists وتصريحات العمال (remarques) كلها مصادر لتحديد الأخطار.",app:["📝 Remarques","rq"]},
+{id:"evaluation",g:"c",c:["6.1.2.2"],t:"تقييم المخاطر (6.1.2.2)",k:["evaluation des risques","evaluer les risques","matrice","gravite probabilite","cotation","niveau de risque","تقييم المخاطر","document unique"],
+ s:["المعيار ما فرضش طريقة وحدة. الأشهر هي مصفوفة بسيطة:","Gravité (1→5) × Probabilité (1→5) = مستوى الخطر.","1-4 : مقبول","5-9 : خاص مراقبة","10-15 : action مستعجلة","16-25 : وقف الخدمة حتى تتحل","المهم: تطبق hiérarchie ديال المخاطر (حيد، بدل، حماية جماعية…) وتسجل القرار."],
+ ex:"فالتطبيق: P1 = خطر فوري، P2 = مهم، P3 = تحسين. هادي نسخة مبسطة ديال مستوى الخطر.",app:["⚠️ Écarts","ec"]},
+{id:"legal",g:"c",c:["6.1.3","9.1.2"],t:"القوانين والمتطلبات الأخرى (6.1.3)",k:["exigences legales","exigence legale","reglementation","conformite legale","veille reglementaire","القوانين","المتطلبات القانونية"],
+ s:["خاصك تعرف شنو القوانين والمتطلبات اللي كتطبق عليك، وكيفاش كتطبق على المؤسسة.","كتسجل لائحة (registre réglementaire)، وتحيدها من وقت لآخر، وتقيم واش كتحترمها (9.1.2).","المتطلبات الأخرى: عقود الزبناء، قواعد المجموعة، التزامات تطوعية."],
+ ex:"فالمغرب القانون الأساسي هو Code du travail (loi 65-99) والنصوص التطبيقية ديال السلامة. ISO 45001 ما كتعوضش القانون.",n:"ℹ️ لتفاصيل قانونية دقيقة رجع للنصوص الرسمية أو للخبير القانوني.",app:null},
+{id:"objectifs",g:"c",c:["6.2"],t:"أهداف SST (6.2)",k:["objectifs","objectif sst","smart","indicateur d objectif","الاهداف","اهداف السلامة"],
+ s:["الأهداف خاصها تكون: قابلة للقياس (SMART)، منسجمة مع Politique SST، ومراقبة ومحدثة.","وخاصك تخطط: شنو غادي ندير، شكون المسؤول، شحال ديال الوقت، كيفاش غادي نقيس."],
+ ex:"«0 accident avec arrêt هاد العام» · «100% ديال checklists الشهرية» · «إغلاق écarts P1 فأقل من 48 ساعة».",app:["📊 Dashboard","dsh"]},
+{id:"c7",g:"c",c:["7"],t:"Chapitre 7 : Support",k:["chapitre 7","clause 7","support","ressources","الدعم","الموارد"],
+ s:["كتوفر اللي خاصو النظام باش يخدم:","7.1 الموارد (ناس، ميزانية، معدات) · 7.2 الكفاءة · 7.3 الوعي · 7.4 التواصل · 7.5 المعلومات الموثقة."],
+ ex:"بلا موارد، حتى أحسن بلان ما غادي يتنفذ.",app:null},
+{id:"competence",g:"c",c:["7.2","7.3"],t:"الكفاءة والوعي (7.2 و7.3)",k:["competence","formation","sensibilisation","habilitation","sensibiliser","الكفاءة","التكوين","الوعي","تكوين"],
+ s:["Compétence (7.2): العامل خاصو يكون مؤهل (دراسة، تكوين، تجربة) للمهمة، وخاصك تحتافظ بإثباتات (شهادات، émargements).","Sensibilisation (7.3): العامل خاصو يعرف Politique SST، شنو هي الأخطار فخدمتو، وشنو عواقب عدم احترام القواعد، وحقو فالتبليغ."],
+ ex:"الفرق: «تكوين harnais» = compétence. «ملصق فالمعمل ديال خطر السقوط» = sensibilisation.",app:null},
+{id:"communication",g:"c",c:["7.4"],t:"التواصل (7.4)",k:["communication","communiquer","affichage","causerie","toolbox","التواصل"],
+ s:["خاصك تحدد: شنو كنبلغ، لمن، فوقتاش، وكيفاش؟ (داخليا وخارجيا).","مثال: الملصقات، causeries، الاجتماعات، البريد، و«طلب الاستشارة»."],
+ ex:"Causerie صباحية 5 دقايق على خطر اليوم = تواصل داخلي مفيد.",app:null},
+{id:"docs",g:"c",c:["7.5"],t:"المعلومات الموثقة (7.5)",k:["informations documentees","documentation","enregistrements","enregistrement","procedure obligatoire","manuel","preuve","الوثائق","التسجيلات","اثبات"],
+ s:["المعيار كيستعمل «Informations documentées» = documents (سياسة، إجراءات) + enregistrements (مراقبات، حوادث، تكوينات).","ما كيفرضش manuel ولا عدد معين ديال procédures. كيطلب غير اللي ضروري باش النظام يخدم ويتثبت.","فالتدقيق، اللي ما مسجلش كأنه ما تدارش."],
+ ex:"فالتطبيق: الـ checklists، écarts، incidents وregistre des travaux هما الـ enregistrements ديالك.",app:["✅ Checklists","ck"]},
+{id:"c8",g:"c",c:["8","8.1"],t:"Chapitre 8 : Réalisation des activités opérationnelles",k:["chapitre 8","clause 8","operationnel","maitrise operationnelle","realisation des activites","التنفيذ"],
+ s:["هنا كتطبق اللي خططتي: 8.1 maîtrise opérationnelle (حيد الأخطار، gestion du changement، achats/sous-traitance) و8.2 الطوارئ."],
+ ex:"هنا كيدخل: permis de travail، consignation، hiérarchie des mesures، خطة الإخلاء.",app:["🛠 Travaux","tw"]},
+{id:"hierarchie",g:"c",c:["8.1.2"],t:"Hiérarchie des mesures (8.1.2)",k:["hierarchie","hierarchie des mesures","hierarchie des controles","eliminer substituer","elimination substitution","epi","equipement de protection","protection collective","ترتيب الحلول","الهرمية"],
+ s:["المعيار كيطلب ترتيب الحلول من الأقوى للأضعف:","1) Élimination : حيد الخطر نهائيا","2) Substitution : بدلو بشي أقل خطورة","3) Protection collective : حواجز، تهوية، حراس","4) Mesures administratives : تكوين، إجراءات، علامات","5) EPI : آخر حل","علاش EPI آخر؟ حيت كيحمي غير اللي لابسو، وكيعتمد على العامل."],
+ ex:"خطر السقوط: 1) تحيد الشغل فالعلو · 3) سياج حماية · 4) permis + تكوين · 5) harnais.",app:["⚠️ Écarts","ec"]},
+{id:"changement",g:"c",c:["8.1.3"],t:"Gestion du changement (8.1.3)",k:["gestion du changement","changement","modification","nouvelle machine","nouveau process","تدبير التغيير","التغيير"],
+ s:["كل تغيير (آلة جديدة، مادة، طريقة خدمة، عمال جداد، تغيير فالموقع) ممكن يجيب أخطار جداد.","خاصك تقيمو قبل ما يتطبق، وتحدث تحليل المخاطر، وتبلغ المعنيين."],
+ ex:"إيلا جبتي extincteur جديد من نوع آخر، خاصك تكون عارف شنو الحرائق اللي كيتناسب معاها.",app:null},
+{id:"soustraitance",g:"c",c:["8.1.4"],t:"Achats, sous-traitants et prestataires (8.1.4)",k:["sous traitant","sous traitance","prestataire","entrepreneur","fournisseur","achats","contractor","المناولة","المقاول","المناولين"],
+ s:["المعيار كيطلب تنسق مع sous-traitants وprestataires: تعرف الأخطار ديالهم وديالك، وتتأكد من احترام قواعد السلامة (8.1.4).","وكيشمل كذلك المشتريات: الآلات والمواد اللي كتشري خاصها تكون آمنة.","نفس الفكرة ديال permis de travail والـ registre des travaux."],
+ ex:"قبل ما يبدا sous-traitant الخدمة: permis، توضيح الأخطار، التأكد من المعدات والتكوين.",app:["🛠 Travaux","tw"]},
+{id:"urgence",g:"c",c:["8.2"],t:"الطوارئ (8.2)",k:["urgence","situation d urgence","evacuation","plan d urgence","exercice","simulation","pompier","premiers secours","الطوارئ","الاخلاء","المناورة"],
+ s:["كتحدد الحالات المحتملة (حريق، تسرب، إصابة خطيرة، فيضان…).","كتخطط الاستجابة: خطة الإخلاء، موارد (extincteurs، RIA، premiers secours)، وكتكون الناس.","كتدير essais/exercices دورية، وكتراجع الخطة بعد كل تمرين أو حادث (8.2)."],
+ ex:"فالتطبيق: مراقبة extincteurs وRIA والـ armoires = جزء من التحضير للطوارئ.",app:["🧯 Matériel","mh"]},
+{id:"c9",g:"c",c:["9"],t:"Chapitre 9 : Évaluation des performances",k:["chapitre 9","clause 9","evaluation des performances","evaluation","performance","التقييم"],
+ s:["كتراقب وكتقيس: واش النظام كيخدم؟","9.1 surveillance، mesure، analyse (ومنها تقييم المطابقة) · 9.2 audit interne · 9.3 revue de direction."],
+ ex:"Dashboard والـ Score والـ Rapport mensuel كلها أدوات هاد الفصل.",app:["📊 Dashboard","dsh"]},
+{id:"indicateurs",g:"c",c:["9.1","9.1.1"],t:"المؤشرات والمراقبة (9.1.1)",k:["indicateur","indicateurs","kpi","surveillance","mesure","suivi","taux de frequence","leading","lagging","المؤشرات","مؤشر"],
+ s:["كتحدد شنو تراقب، كيفاش، فوقتاش، وكيفاش تحلل النتائج.","جوج ديال المؤشرات:","• Proactifs (leading) : قبل ما يوقع شي، بحال checklists، تكوينات، écarts مسدودة","• Réactifs (lagging) : بعد ما يوقع، بحال الحوادث، TF، TG، أيام التوقف","الأحسن تجمع جوج: السباقية كتنذر، والرجعية كتأكد."],
+ ex:"فالتطبيق: Score، Tendances، Défis، Incidents (jours sans accident).",app:["📊 Dashboard","dsh"]},
+{id:"tftg",g:"m",c:["9.1.1"],t:"TF و TG : كيفاش كيتحسبو؟",k:["taux de frequence","taux de gravite","tf tg","tf et tg","calcul tf","calcul tg","#tf","#tg","معدل التكرار","معدل الخطورة"],
+ s:["TF (taux de fréquence) = (عدد accidents avec arrêt × 1 000 000) ÷ الساعات المخدومة.","TG (taux de gravité) = (عدد الأيام الضائعة × 1 000) ÷ الساعات المخدومة.","TF كيقيس شحال كيوقعو حوادث، وTG كيقيس شحال كتضيع من أيام."],
+ ex:"2 accidents، 300 000 ساعة: TF = 2×1 000 000/300 000 = 6,67.",n:"ℹ️ هادي هي الصيغة الفرنسية المعروفة. شي مؤسسات كتستعمل 200 000 ساعة (OSHA). رجع لطريقة الشركة.",app:["🧮 Calculateur TF/TG","isocalc"]},
+{id:"conformite",g:"c",c:["9.1.2"],t:"تقييم المطابقة (9.1.2)",k:["evaluation de la conformite","conformite","evaluer la conformite","المطابقة"],
+ s:["كل فترة خاصك تتحقق واش كتحترم القوانين والمتطلبات الأخرى، وتحتفظ بنتائج هاد التقييم.","وإيلا لقيتي ثغرة، كتولي non-conformité وكتدير ليها action corrective."],
+ ex:"إيلا طلب القانون مراقبة extincteurs سنويا، دير جدول وسجل النتائج.",app:null},
+{id:"audit",g:"c",c:["9.2"],t:"Audit interne (9.2)",k:["audit","audit interne","auditeur","constat","observation","non conformite majeure","non conformite mineure","programme d audit","التدقيق","المراجعة الداخلية"],
+ s:["Audit interne = تتأكد من داخل المؤسسة واش النظام مطابق للمعيار وللقواعد ديالك، وواش مطبق وفعال.","كتدير برنامج audit (تواريخ، معايير، نطاق)، والمدقق ما خاصوش يدقق خدمتو (استقلالية).","النتائج: conformité · NC mineure · NC majeure · observation/ pistes d'amélioration، وكل NC كتعطي action corrective.","التقرير كيمشي للمسؤولين، وكيدخل فـ revue de direction."],
+ ex:"سولو: «فين كتشوف permis ديال هاد الخدمة؟» والدليل لازم يكون مسجل.",app:null},
+{id:"revue",g:"c",c:["9.3"],t:"Revue de direction (9.3)",k:["revue de direction","revue direction","management review","مراجعة الادارة"],
+ s:["اجتماع دوري للإدارة العليا تراجع فيه النظام: واش مناسب، كافي وفعال.","المدخلات: حالة actions السابقة، التغييرات، أداء SST (حوادث، NC، نتائج المراقبة، audits، مطابقة)، المشاركة، المخاطر والفرص، التحسين.","المخرجات: قرارات، موارد، وفرص تحسين."],
+ ex:"فالتطبيق: Rapport mensuel والـ mode Réunion فـ Dashboard مناسبين لهاد الاجتماع.",app:["📊 Dashboard","dsh"]},
+{id:"c10",g:"c",c:["10","10.1"],t:"Chapitre 10 : Amélioration",k:["chapitre 10","clause 10","amelioration","التحسين"],
+ s:["10.1 عموميات · 10.2 incident، non-conformité، action corrective · 10.3 amélioration continue.","الفكرة: ما تبقاش غير تصلح المشكل، خاصك تعرف السبب وتمنع رجوعو."],
+ ex:"هادي هي «حلقة التعلم» ديال النظام.",app:["🚨 Incidents","inc"]},
+{id:"nc",g:"c",c:["10.2"],t:"Incident, non-conformité, action corrective (10.2)",k:["action corrective","actions correctives","non conformite","non-conformite","nc sst","cause racine","5 pourquoi","analyse des causes","investigation","enquete","الاجراء التصحيحي","عدم المطابقة","السبب الجذري"],
+ s:["الخطوات اللي كيطلبها المعيار ملي يوقع incident ولا NC:","1) تتفاعل فورا وتتحكم فالوضع","2) investigation بمشاركة العمال","3) تحدد الأسباب الجذرية (5 pourquoi)","4) تقرر action corrective وتراجع المخاطر","5) تنفذ","6) تتحقق من فعاليتها","7) تسجل كلشي","الإجراء التصحيحي كيحيد السبب باش ما يتعاودش، ماشي غير يصلح النتيجة."],
+ ex:"سقطة بسبب أرضية مبللة: التنظيف = تصحيح. إصلاح التسرب وتغيير الإجراء = action corrective.",app:["🚨 Incidents","inc"]},
+{id:"amelioration",g:"c",c:["10.3"],t:"التحسين المستمر (10.3)",k:["amelioration continue","ameliorer","continual improvement","التحسين المستمر"],
+ s:["خاصك تحسن بشكل مستمر ملاءمة وفعالية النظام وأداء SST، وتشجع ثقافة السلامة وتشرك العمال.","المصادر: نتائج audits، تحليل الحوادث، اقتراحات العمال، revue de direction."],
+ ex:"فالتطبيق: Améliorations و«Mur d'idées» و Défis du mois.",app:["💡 Améliorations","am"]},
+{id:"vocab",g:"m",c:["3.35","3.36","3.37"],t:"Accident, incident, quasi-accident : الفرق",k:["accident","incident","quasi accident","presque accident","near miss","maladie professionnelle","lesion","evenement indesirable","الفرق بين الحادث","حادث"],
+ s:["Incident = أي حدث وقع بسبب الخدمة أو أثناءها وممكن يضر (المعيار كيجمع هنا الكل).","Accident = incident كان فيه إصابة أو ضرر فالصحة.","Quasi-accident (near miss) = incident بلا إصابة ولكن كان ممكن.","Maladie professionnelle = مرض مرتبط بالخدمة على المدى الطويل.","ماشي كل écart هو incident: écart = ملاحظة/نقص لقيتيه، incident = حدث وقع."],
+ ex:"لقيتي extincteur خايب = écart. سقط عامل = accident. شاريو كاد يضرب عامل = quasi-accident.",app:["🚨 Incidents","inc"]},
+{id:"worker",g:"m",c:["3.3"],t:"شكون هو «Travailleur» فالمعيار؟",k:["travailleur","travailleurs","worker","interimaire","qui est un travailleur","العامل","المستخدم"],
+ s:["Travailleur = أي شخص كيخدم تحت مراقبة المؤسسة: موظفون دائمون، مؤقتون، interimaires، stagiaires، وحتى عمال sous-traitants.","يعني المعيار كيحمي حتى عمال المناولة، ماشي غير ديال الشركة."],
+ ex:"عامل شركة صيانة خارجية كيخدم عندكم = داخل فـ travailleurs.",app:null},
+{id:"partie",g:"m",c:["3.2"],t:"Partie intéressée",k:["partie interessee","stakeholder","qui sont les parties interessees"],
+ s:["كل شخص أو مؤسسة ممكن تتأثر بالنشاط ديالك أو تأثر عليه: عمال، زبناء، سلطات، موردين، جيران، مؤمنين."],
+ ex:"مفتش الشغل والـ CNSS والجيران كلهم parties intéressées.",app:null},
+{id:"certif",g:"m",c:["cert"],t:"الشهادة (certification) كيفاش كتدوز؟",k:["certification","certifie","certificat","organisme certificateur","audit de certification","شهادة","الشهادة","ملف الشهادة"],
+ s:["الشهادة اختيارية، كتعطيها هيئة معتمدة (organisme certificateur).","المراحل: audit documentaire/stade 1 ← audit فعلي/stade 2 ← شهادة صالحة 3 سنوات، مع audits de surveillance كل عام.","الشهادة كتبين أن النظام مطابق للمعيار، ماشي أن المؤسسة مطابقة للقانون 100%."],
+ ex:"ISO 45001 ≠ قانون الشغل. الجوج خاصهم يتحترمو.",n:"ℹ️ الشروط التفصيلية كتتغير من هيئة لأخرى، سول الهيئة اللي غادي تختارها.",app:null},
+{id:"implement",g:"m",c:["impl"],t:"كيفاش نبدا نطبق ISO 45001؟",k:["comment commencer","mise en oeuvre","implementer","implementation","demarche","etapes","كيفاش نبدا","خطوات التطبيق","تطبيق المعيار"],
+ s:["خطوات عملية مختصرة:","1) تشخيص الوضع (gap analysis)","2) التزام الإدارة","3) Politique SST","4) تحديد الأخطار وتقييم المخاطر","5) القوانين والأهداف","6) الأدوار والتكوين","7) تنفيذ الإجراءات والتسجيل","8) مراقبة ومؤشرات","9) audit interne ثم revue de direction","10) audit de certification (إيلا بغيتو الشهادة)","ابدا بحاجة وحدة: الأخطار الكبرى، وتوسع تدريجيا."],
+ ex:"التطبيق ديالك كيغطي جزء كبير من 4 و8 و9 و10.",app:["📘 ISO 45001","iso"]},
+{id:"maroc",g:"m",c:["loi"],t:"المغرب: القانون و ISO 45001",k:["code du travail","65 99","65-99","loi marocaine","maroc","droit du travail","inspection du travail","قانون الشغل","مدونة الشغل","مفتش الشغل"],
+ s:["القانون الأساسي هو Code du travail (loi 65-99) والنصوص التطبيقية فالسلامة والصحة المهنية. هو إلزامي.","ISO 45001 اختيارية وكتساعد على تنظيم الامتثال وتحسينه، ماشي بديل.","كتبني النظام باش تحترم القانون بشكل مستمر وتثبت هادشي."],
+ ex:"حتى إلا كنتي بلا شهادة ISO، القانون كيطبق عليك.",n:"ℹ️ ما خاصش تعتمد عليا للنصوص القانونية الدقيقة. رجع للنصوص الرسمية.",app:null},
+{id:"iso9001",g:"m",c:["sl"],t:"ISO 45001 مقابل 9001 و14001",k:["iso 9001","iso 14001","9001","14001","difference iso","integre","systeme integre","qse","الفرق بين الايزو"],
+ s:["9001 = الجودة · 14001 = البيئة · 45001 = الصحة والسلامة.","الثلاثة كيشتاركو نفس الهيكل (Annex SL): سياق، قيادة، تخطيط، دعم، تنفيذ، تقييم، تحسين.","وكيمكن تجمعهم فنظام مدمج (QSE) باش تقلل الوثائق والتدقيقات."],
+ ex:"Audit واحد كيمكن يغطي الثلاثة فنفس الوقت.",app:null}
+];
+const ISOQ=[
+["ISO 45001 كتهم أي نوع من Management؟",["الجودة","البيئة","الصحة والسلامة المهنية"],2,"45001 = SST. 9001 جودة و14001 بيئة."],
+["شنو هو الفصل ديال Planification (الأخطار والأهداف)؟",["Chapitre 4","Chapitre 6","Chapitre 9"],1,"الفصل 6: تحديد الأخطار وتقييم المخاطر والأهداف."],
+["أول مستوى فـ hiérarchie des mesures هو…",["EPI","Substitution","Élimination"],2,"Élimination: حيد الخطر نهائيا."],
+["فين كيجي EPI فالترتيب؟",["الأول","فالوسط","الأخير"],2,"EPI هو آخر حل لأنو كيحمي غير اللابس."],
+["Quasi-accident هو…",["حادث فيه إصابة","حدث بلا إصابة ولكن كان ممكن","مرض مهني"],1,"Near miss: ما وقعت إصابة ولكن كانت قريبة."],
+["شكون المسؤول النهائي على النظام؟",["مسؤول HSE وحدو","الإدارة العليا","العامل"],1,"المعيار كيحمل المسؤولية للإدارة العليا (5.1)."],
+["Audit interne كيجي فأي فصل؟",["Chapitre 7","Chapitre 9","Chapitre 10"],1,"9.2 فالفصل 9 (Évaluation)."],
+["TF كيتحسب بـ…",["accidents × 1 000 000 ÷ heures","jours perdus ÷ accidents","heures ÷ travailleurs"],0,"TF = accidents avec arrêt × 1 000 000 ÷ heures travaillées."],
+["شنو الهدف ديال action corrective؟",["غير إصلاح النتيجة","حيد السبب باش ما يتعاودش","عقاب المسؤول"],1,"كتحيد السبب الجذري وتمنع الرجوع."],
+["واش عمال sous-traitants داخلين فـ «travailleurs»؟",["لا، غير الموظفين","إيه، إيلا كيخدمو تحت مراقبة المؤسسة","غير المؤقتين"],1,"المعيار كيحمي كل من كيخدم تحت مراقبة المؤسسة."]
+];
+function isoPick(q0,all){
+ const nz=s=>nrm(s).replace(/[-'’_]/g,' '),q=nz(q0),raw=String(q0||'').toLowerCase(),hay=q+' '+raw.replace(/[-'’_]/g,' '),iso=/iso|45001|norme|clause|chapitre|معيار|ايزو|الايزو|استاندار/.test(hay);
+ const cl=raw.match(/(?:clause|article|chapitre|paragraphe|§|section|بند|فصل)\s*(\d{1,2}(?:\.\d{1,2}){0,3})|\b(\d{1,2}\.\d{1,2}(?:\.\d{1,2}){0,2})\b/);
+ if(cl){const n=cl[1]||cl[2],ex=ISO.find(e=>e.c.includes(n))||ISO.find(e=>e.c.some(c=>c.startsWith(n+'.')));if(ex)return {top:ex,rel:[],iso:true}}
+ const sc=ISO.map(e=>{let s=0;e.k.forEach(k=>{const lat=k[0]==='#',kk=nz(lat?k.slice(1):k).trim();if(!kk)return;const hit=/[a-z0-9]/.test(kk)?new RegExp('(^|[^a-z0-9])'+kk.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).test(q):hay.includes(kk);if(hit)s+=kk.length});{const tt=nz(e.t.split(':')[0].split('(')[0]).trim();if(tt.length>3&&hay.includes(tt))s+=tt.length}return [e,s]}).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]);
+ if(!sc.length)return iso?{top:null,rel:ISO.filter(e=>e.g==='b').concat(ISO.filter(e=>e.id==='hierarchie'||e.id==='nc')),iso}:null;
+ const dw=/ecart|pression|checklist|retard|armoire|materiel|tache|badge|priorit|travaux|permis|\bnote\b/.test(hay);if(!iso&&sc[0][1]<(dw?9:1))return null;
+ return {top:sc[0][0],rel:sc.slice(1,4).map(x=>x[0]),iso}}
+function isoLines(e){const L=['📘 '+e.t,...e.s];if(e.ex)L.push('💡 مثال: '+e.ex);if(e.n)L.push(e.n);return L}
+function isoGo(a){if(!a)return;if(a[1]==='isocalc')isoCalc();else goto_(a[1])}
+function isoDlg(e){
+ const d=$('#dlg');d.innerHTML='';d.className='';d.appendChild(el('h2',null,e.t));const bx=el('div','glb');e.s.forEach(l=>bx.appendChild(el('div','note',l)));
+ if(e.ex){const x=el('div','otip');x.style.cursor='default';x.append(el('span',null,'💡'),el('span',null,'مثال: '+e.ex));bx.appendChild(x)}
+ if(e.n)bx.appendChild(el('div','meta',e.n));d.appendChild(bx);
+ const r=el('div','row');if(e.app){const a=el('button','btn',e.app[0]);a.onclick=()=>{d.close();isoGo(e.app)};r.appendChild(a)}
+ const o=el('button','btn pri','💬 سول Ossy');o.onclick=()=>ossyChat(e.t.split(':')[0]);const x=el('button','btn','Fermer');x.onclick=()=>d.close();r.append(o,x);d.appendChild(r);if(!d.open)d.showModal()}
+function isoAnswer(q0){
+ const p=isoPick(q0);if(!p)return null;
+ if(!p.top)return {t:['📘 هادو الموضوعات اللي كنشرح فـ ISO 45001. اختار واحد ولا سول سؤال أوضح:'],a:[...p.rel.slice(0,4).map(e=>['📘 '+e.t.split(':')[0].slice(0,28),()=>ossyChat(e.t.split(':')[0])]),['📘 كل الدروس',()=>{$('#dlg').close();goto_('iso')}]]};
+ const a=[];if(p.top.app)a.push([p.top.app[0],()=>{$('#dlg').close();isoGo(p.top.app)}]);p.rel.slice(0,2).forEach(e=>a.push(['➕ '+e.t.split(':')[0].slice(0,26),()=>ossyChat(e.t.split(':')[0])]));
+ return {t:isoLines(p.top),a}}
+function isoCalc(){
+ const d=$('#dlg');d.innerHTML='';d.className='sheet';d.appendChild(el('h2',null,'🧮 Calculateur TF / TG'));const bd=el('div','fb');d.appendChild(bd);
+ const yr=today().slice(0,4),A=incAll().filter(x=>x.typ==='Accident avec arrêt'&&(x.date||'').slice(0,4)===yr),mk=(l,v)=>{bd.appendChild(el('label',null,l));const i=el('input');i.type='text';i.inputMode='decimal';i.value=v;bd.appendChild(i);return i};
+ const h=mk('Heures travaillées (toute l’entreprise, sur la période)',(UI.get('isoh')||'')),a=mk('Accidents avec arrêt',String(A.length)),j=mk('Jours d’arrêt (jours perdus)',String(A.reduce((s,x)=>s+(+x.jr||0),0)));
+ const out=el('div','note');bd.appendChild(out);bd.appendChild(el('div','meta','Les accidents et jours sont préremplis depuis la section Incidents de cette année. Les heures, tu les saisis.'));
+ const n=s=>parseFloat(String(s).replace(/\s/g,'').replace(',','.'))||0,f=x=>x.toFixed(2).replace('.',',');
+ const calc=()=>{const H=n(h.value),AA=n(a.value),JJ=n(j.value);UI.set('isoh',h.value);out.innerHTML='';if(!H){out.textContent='أدخل عدد الساعات باش يتحسبو TF و TG.';return}
+  out.append(el('div',null,'TF = '+f(AA*1e6/H)+'  (accidents × 1 000 000 ÷ heures)'),el('div',null,'TG = '+f(JJ*1e3/H)+'  (jours perdus × 1 000 ÷ heures)'))};
+ [h,a,j].forEach(i=>i.oninput=calc);calc();
+ const r=el('div','row'),x=el('button','btn pri','Fermer');x.onclick=()=>d.close();r.appendChild(x);d.appendChild(r);if(!d.open)d.showModal()}
+function isoQuiz(){
+ const d=$('#dlg');d.innerHTML='';d.className='';let i=0,sc=0;const bx=el('div');d.appendChild(el('h2',null,'🧠 Quiz ISO 45001'));d.appendChild(bx);
+ const step=()=>{bx.innerHTML='';if(i>=ISOQ.length){const best=Math.max(+UI.get('isoq')||0,sc);UI.set('isoq',String(best));const ok=sc>=8;bx.append(el('div','note','النتيجة: '+sc+' / '+ISOQ.length+(ok?' 🎉 ممتاز!':sc>=5?' 👍 مزيان، عاود باش تحسن.':' 📚 راجع الدروس وعاود.')));if(ok){try{confetti()}catch(_){}try{badgeCheck()}catch(_){}}
+   const r=el('div','row'),b1=el('button','btn','↺ عاود'),b2=el('button','btn pri','Fermer');b1.onclick=isoQuiz;b2.onclick=()=>d.close();r.append(b1,b2);bx.appendChild(r);return}
+  const [q,O,c,ex]=ISOQ[i];bx.appendChild(el('div','meta','السؤال '+(i+1)+' / '+ISOQ.length));bx.appendChild(el('div','note',q));let done=false;
+  O.forEach((o,k)=>{const b=el('button','btn',o);b.style.cssText='display:block;width:100%;margin-top:8px;text-align:start';b.onclick=()=>{if(done)return;done=true;const good=k===c;if(good)sc++;b.style.background=good?'#dff5ea':'#fde4e1';bx.appendChild(el('div','otip',(good?'✔ صحيح. ':'✘ ماشي هكا. ')+ex));ossyPop(good?'cheer':'think',good?'✔ برافو!':'ماشي مشكل، هادي هي الفكرة 👇');const nx=el('button','btn pri',i+1>=ISOQ.length?'النتيجة':'السؤال التالي ›');nx.style.marginTop='10px';nx.onclick=()=>{i++;step()};bx.appendChild(nx)};bx.appendChild(b)})};
+ step();const r=el('div','row'),x=el('button','btn','Fermer');x.onclick=()=>d.close();r.appendChild(x);d.appendChild(r);if(!d.open)d.showModal()}
+function viewIso(m){
+ m.appendChild(el('div','sub','Académie ISO 45001 : دروس مبسطة بالدارجة، أمثلة من خدمتك، quiz وحاسبة. وOssy كيجاوبك على أي سؤال فيها.'));
+ const sr=el('form','qf');sr.style.cssText='padding:8px 16px 0';const i=el('input');i.type='text';i.placeholder='سول Ossy على ISO 45001…';const b=el('button','btn pri','➤');b.type='submit';sr.append(i,b);sr.onsubmit=e=>{e.preventDefault();if(i.value.trim())ossyChat(i.value.trim())};m.appendChild(sr);
+ const card_=e=>{const c=el('div','item');c.style.cursor='pointer';const h=el('div');h.appendChild(el('b',null,e.t));c.appendChild(h);c.appendChild(el('div','desc',e.s[0].slice(0,110)+(e.s[0].length>110?'…':'')));c.onclick=()=>isoDlg(e);return c};
+ const sec=(t,L)=>{m.appendChild(el('div','dgh',t));const bx=el('div','list');L.forEach(e=>bx.appendChild(card_(e)));m.appendChild(bx)};
+ sec('🚀 ابدا من هنا',ISO.filter(e=>['base','hls','pdca','implement'].includes(e.id)));
+ sec('📚 الفصول 4 → 10',ISO.filter(e=>/^c(4|5|6|7|8|9|10)$/.test(e.id)));
+ sec('🔑 مفاهيم أساسية',ISO.filter(e=>['danger','vocab','worker','hierarchie','nc','evaluation','urgence','audit','revue'].includes(e.id)));
+ sec('🧾 ثقافة عامة',ISO.filter(e=>['certif','maroc','iso9001','tftg','docs'].includes(e.id)));
+ m.appendChild(el('div','dgh','🎮 تمارين وأدوات'));const t=el('div','hub');t.append(tile2('📚','Quiz ISO 45001','10 أسئلة · أحسن نتيجة: '+(UI.get('isoq')||0)+'/10','iso',0),tile2('🧮','Calculateur TF / TG','حساب معدل التكرار والخطورة','iso',0));
+ t.children[0].onclick=isoQuiz;t.children[1].onclick=isoCalc;m.appendChild(t);
+ m.appendChild(el('div','meta','ℹ️ شرح مبسط من معرفة Ossy، مبني على بنية ISO 45001:2018. فالتدقيق الرسمي رجع للنص الأصلي.'))}
 
 /* ===== couleur d'accent ===== */
 const ACS={Bleu:['#2383e2','#529cca'],Vert:['#17715a','#4cc2a0'],Orange:['#d9480f','#ff8a5b'],Violet:['#6b4fbb','#a58df0']};
 function acApply(dk){const n=LS.g('oss-ac')||'Bleu',r=document.documentElement;if(thGet()==='sun'||n==='Bleu'){r.style.removeProperty('--acc')}else r.style.setProperty('--acc',(ACS[n]||ACS.Bleu)[dk?1:0])}
 function acSet(n){LS.s('oss-ac',n);thApply()}
 /* ===== corbeille et journal ===== */
-const TRK=['ec','am','mat','nt','tk','pr','tw'],TRL={tw:'Travaux',ec:'Écart',am:'Amélioration',mat:'Équipement',nt:'Note',tk:'Tâche',pr:'Mesure de pression'};
+const TRK=['ec','am','mat','nt','tk','pr','tw','inc'],TRL={inc:'Incident',tw:'Travaux',ec:'Écart',am:'Amélioration',mat:'Équipement',nt:'Note',tk:'Tâche',pr:'Mesure de pression'};
 function trashPurge(){if(!db.trash)return;const lim=Date.now()-30*864e5;db.trash=db.trash.filter(r=>r.ts>lim)}
 function trashSnap(){const o={};TRK.forEach(k=>o[k]=(db[k]||[]).slice());return o}
 function trashDiff(b){TRK.forEach(k=>{(b[k]||[]).forEach(x=>{if(!(db[k]||[]).includes(x))(db.trash=db.trash||[]).unshift({k,ts:Date.now(),x})})});trashPurge()}
 function logAdd(a){(db.log=db.log||[]).unshift({ts:Date.now(),a});if(db.log.length>300)db.log.length=300}
-const lbl=(k,x)=>k==='tw'?twBn(x)+' · '+x.svc:k==='ec'||k==='am'?x.id+' · '+(x.desc||'').slice(0,50):k==='mat'?x.t+' n° '+x.n:k==='nt'?(x.t||'').slice(0,50):k==='tk'?x.t:'Pression '+x.v+' bar '+x.d;
+const lbl=(k,x)=>k==='inc'?x.id+' · '+x.typ:k==='tw'?twBn(x)+' · '+x.svc:k==='ec'||k==='am'?x.id+' · '+(x.desc||'').slice(0,50):k==='mat'?x.t+' n° '+x.n:k==='nt'?(x.t||'').slice(0,50):k==='tk'?x.t:'Pression '+x.v+' bar '+x.d;
 function trashDlg(){
  const d=$('#dlg');d.innerHTML='';d.appendChild(el('h2',null,'🗑 Corbeille'));d.appendChild(el('p','meta','Les éléments supprimés restent 30 jours. Touchez « Restaurer » pour les récupérer.'));
  trashPurge();const L=db.trash||[];
@@ -2984,7 +3271,7 @@ function backupDlg(){
  row.append(b,rs,no);const ab=el('button','btn','ℹ️ À propos');ab.onclick=aboutDlg;row.appendChild(ab);const r2=el('div','row');[['📊 Export Excel',exportXlsx],['🗑 Corbeille',trashDlg],['📜 Journal',logDlg]].forEach(([l,f])=>{const x=el('button','btn',l);x.onclick=f;r2.appendChild(x)});d.append(cloudBox(),remBox(),uiBox(),row,r2,fi);if(!d.open)d.showModal()}
 
 
-const LVL={dsh:0,tw:1,twd:2,rq:2,dh:0,mh:0,sst:0,rp:1,ph:1,nt:1,fl:1,pr:1,ck:1,mat:1,cv:1,pl:1,ec:1,am:1,cz:2,hz:2,fi:2};let _pl=0;
+const LVL={iso:0,inc:1,dsh:0,tw:1,twd:2,rq:2,dh:0,mh:0,sst:0,rp:1,ph:1,nt:1,fl:1,pr:1,ck:1,mat:1,cv:1,pl:1,ec:1,am:1,cz:2,hz:2,fi:2};let _pl=0;
 function ringAnim(root){if(!animOn())return;root.querySelectorAll('circle[stroke-dasharray]').forEach(c=>{const fin=c.getAttribute('stroke-dasharray'),pr=fin.split(/[ ,]+/);if(pr.length<2||!(+pr[0]>0))return;c.style.transition='none';c.setAttribute('stroke-dasharray','0 '+pr[1]);void c.getBoundingClientRect();requestAnimationFrame(()=>{c.style.transition='stroke-dasharray .9s cubic-bezier(.2,.8,.2,1)';c.setAttribute('stroke-dasharray',fin)})})}
 function swipeItem(c,o){const w=el('div','swr'),bg=el('div','swb');bg.append(el('span','a',o.ra||''),el('span','b',o.la||''));w.append(bg,c);
  let sx=0,sy=0,dx=0,mv=false;
@@ -2995,18 +3282,18 @@ function swipeItem(c,o){const w=el('div','swr'),bg=el('div','swb');bg.append(el(
 function render(){
  if(view==='td')view='dh';if(view==='mo')view='mh';
  $('#t').textContent=NAMES[view];{const ti=$('#ti');if(IC[view]&&view!=='ai'){ti.innerHTML=icoSvg(view)}else ti.textContent=ICON[view]||'📄'}{const h=fr(today());$('#hs').textContent=h[0].toUpperCase()+h.slice(1)}refR();
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(['mat','cv','pr','ck','cz','hz','ph','rq'].includes(view)?'mh':['ec','am','pl','fi','fl','rp','tw','twd'].includes(view)?'sst':view==='nt'?'dh':view)));
- navBadges();document.documentElement.dataset.sec=['mat','cv','pr','ck','cz','hz','ph','mh','rq'].includes(view)?'mh':['ec','am','pl','fi','fl','rp','sst','tw','twd'].includes(view)?'sst':'dh';$('#mem').hidden=!mem;const m=$('#main');m.innerHTML='';m.classList.remove('in','rv');void m.offsetWidth;{const lv=LVL[view]==null?1:LVL[view];m.classList.add('in');if(lv<_pl)m.classList.add('rv');_pl=lv}lists();
- $('#add').hidden=['fi','cz','rp','rq'].includes(view);
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(['mat','cv','pr','ck','cz','hz','ph','rq'].includes(view)?'mh':['ec','am','pl','fi','fl','rp','tw','twd','inc'].includes(view)?'sst':view==='nt'?'dh':view)));
+ navBadges();document.documentElement.dataset.sec=['mat','cv','pr','ck','cz','hz','ph','mh','rq'].includes(view)?'mh':['ec','am','pl','fi','fl','rp','sst','tw','twd','inc'].includes(view)?'sst':'dh';$('#mem').hidden=!mem;const m=$('#main');m.innerHTML='';m.classList.remove('in','rv');void m.offsetWidth;{const lv=LVL[view]==null?1:LVL[view];m.classList.add('in');if(lv<_pl)m.classList.add('rv');_pl=lv}lists();
+ $('#add').hidden=['fi','cz','rp','rq','iso'].includes(view);
  if(['mat','cv','pr','ck'].includes(view)){const tb=el('div','tabs'),bb=el('button','chip','← MLCI');bb.onclick=()=>goto_('mh');tb.appendChild(bb);m.appendChild(tb)}
  if(['ec','am','pl'].includes(view)){const tb=el('div','tabs'),bb=el('button','chip','← SST');bb.onclick=()=>goto_('sst');tb.appendChild(bb);m.appendChild(tb)}
  if(!['dh','dsh','cz','fi','td','mh','sst','twd'].includes(view))mascot(m,view);
  if(['cz','fi','twd'].includes(view)&&mcOn()){const tp=ossyDetailTip(view);if(tp)m.appendChild(otipEl(tp[0],tp[1],1))}
  ossyFloat();
  {const sp=['ec','am','pl','mat','cv','pr','ck','nt','fl'].includes(view)?stripFor(view):null;if(sp)m.appendChild(sp)}
- ({dsh:viewDsh,dh:viewHome,mh:viewMh,sst:viewSst,rp:viewRp,ph:viewPh,nt:viewNt,fl:viewFl,pr:viewPr,ck:viewCk,mat:viewMat,cv:viewCv,pl:viewPl,cz:viewCz,hz:viewHz,fi:viewFi,ec:viewTr,am:viewTr,rq:viewRq,tw:viewTw,twd:viewTwd})[view](m);if(view==='dh')countUp(m);ringAnim(m);badgeCheck()}
+ ({iso:viewIso,inc:viewInc,dsh:viewDsh,dh:viewHome,mh:viewMh,sst:viewSst,rp:viewRp,ph:viewPh,nt:viewNt,fl:viewFl,pr:viewPr,ck:viewCk,mat:viewMat,cv:viewCv,pl:viewPl,cz:viewCz,hz:viewHz,fi:viewFi,ec:viewTr,am:viewTr,rq:viewRq,tw:viewTw,twd:viewTwd})[view](m);if(view==='dh')countUp(m);ringAnim(m);badgeCheck()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
-$('#add').onclick=()=>['tw','twd'].includes(view)?twForm():['mat','ec','am'].includes(view)?(view==='mat'?matForm():trForm(view)):quickAdd();$('#sr').onclick=searchDlg;$('#oc').onclick=()=>ossyChat();
+$('#add').onclick=()=>view==='inc'?incForm():['tw','twd'].includes(view)?twForm():['mat','ec','am'].includes(view)?(view==='mat'?matForm():trForm(view)):quickAdd();$('#sr').onclick=searchDlg;$('#oc').onclick=()=>ossyChat();
 $('#bk').onclick=backupDlg;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async()=>{

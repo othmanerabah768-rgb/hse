@@ -820,7 +820,7 @@ html.noanim .em,html.noanim .ee,html.noanim .rpl{animation:none!important}
 /* Ossy images */
 .bird svg.oyw,svg.oyw{overflow:hidden!important}svg.oyw.oyf{overflow:visible!important}.oyb{transform-box:fill-box;transform-origin:50% 100%;animation:oybob 3s ease-in-out infinite}@keyframes oybob{50%{transform:translateY(-2.5px) scale(1.012,.99)}}
 .bird svg.oyw.ch .oyb{animation:jump .55s ease-in-out infinite!important}.bird svg.oyw.wo .oyb{animation:shiv .18s linear infinite!important}.bird svg.oyw.th .oyb{animation:sway 2.6s ease-in-out infinite!important}
-.bird.talk svg.oyw .oyb{animation:tk .3s ease-in-out infinite alternate}.bird svg.oyw image{filter:drop-shadow(0 2px 3px rgba(0,0,0,.18))}
+.bird.talk svg.oyw .oyb{animation:tk .3s ease-in-out infinite alternate}
 @media (prefers-reduced-motion:reduce){.oyb{animation:none!important}}
 </style>
 </head>
@@ -2374,7 +2374,7 @@ function remBox(){
 setInterval(remCheck,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')remCheck()});
 
 /* ===== icônes, toast, recherche, ajout rapide, Ossy ===== */
-const BUILD=95,BUILD_DATE='05/12/2026';
+const BUILD=96,BUILD_DATE='05/12/2026';
 const IC={dh:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',mh:'<path d="M9 3h6v3H9zM10 6v2.500M14 6v2.500M8 8.500h8V20a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1zM8 13h8"/>',sst:'<path d="M12 3l8 3v6c0 4.500-3.300 7.800-8 9-4.700-1.200-8-4.500-8-9V6z"/><path d="M12 8.500v7M8.500 12h7"/>',
  ec:'<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>',am:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500V15h8v-1.500A6 6 0 0 0 12 3z"/>',pl:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
  fl:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/>',rp:'<path d="M5 21V10M12 21V4M19 21v-8M3 21h18"/>',mat:'<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',
@@ -2452,7 +2452,8 @@ function ossySvg(mood,id,full){
  const m=mood==='ch'||mood==='cheer'?'cheer':mood==='wo'||mood==='worried'?'worry':mood==='think'?'think':mood==='wink'?'wink':'base';
  const fr=m==='base'?['base','eyes_closed','mouth_closed','mouth_open','wave_up','wave_down']:[m];
  const cls=m==='cheer'?' ch':m==='worry'?' wo':m==='think'?' th':'';
- return '<svg viewBox="'+(full?'0 0 460 480':'70 0 260 250')+'" aria-hidden="true" class="os oyw'+(full?' oyf':'')+cls+'" data-m="'+m+'" preserveAspectRatio="xMidYMid meet"><g class="oyb">'
+ const mk='oym'+(OSI.n=(OSI.n||0)+1);
+ return '<svg viewBox="'+(full?'0 0 460 480':'60 0 340 300')+'" aria-hidden="true" class="os oyw'+(full?' oyf':'')+cls+'" data-m="'+m+'" preserveAspectRatio="xMidYMid meet">'+(full?'':'<defs><linearGradient id="'+mk+'g" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#fff"/><stop offset=".97" stop-color="#000"/></linearGradient><mask id="'+mk+'" maskUnits="userSpaceOnUse" x="0" y="0" width="460" height="300"><rect x="0" y="0" width="460" height="300" fill="url(#'+mk+'g)"/></mask></defs>')+'<g class="oyb"'+(full?'':' mask="url(#'+mk+')"')+'>'
   +fr.map((k,i)=>'<image href="'+k+'.webp" data-k="'+k+'" x="0" y="0" width="460" height="480"'+(i?' style="display:none"':'')+'/>').join('')+'</g></svg>'}
 document.addEventListener('error',e=>{try{const g=e.target;if(OSI.ok&&g&&g.closest&&g.closest('svg.oyw')){OSI.ok=false;render()}}catch(_){}},true);
 (()=>{let tk=0;setInterval(()=>{if(document.hidden||!OSI.ok||document.documentElement.classList.contains('noanim'))return;tk++;
@@ -3737,6 +3738,7 @@ function rcCard(m){const L=rcList(),t=today(),over=L.filter(o=>o.due<t).length;
 
 /* ===== v94 : Diagnostic, mises à jour, nouveautés ===== */
 const CHG=[
+ [96,['🦅 Ossy بلا خلفية وبحواف نظيفة'  ]],
  [95,['🦅 Ossy جديد: مسكوت بصور كتتحرك (كيغمز، كيهضر، كيسلم، كيفرح، كيقلق)','⚡ إلى ما تحملوش الصور كيرجع الرسم القديم']],
  [94,['🩺 Diagnostic: صفحة تفحص حالة التطبيق والبيانات (فـ 💾)','🔄 إشعار تلقائي إلى كاين نسخة جديدة','🆕 هاد النافذة "شنو جديد"','🧯 فاش تخلق écart كاين زر "Afficher plus" باش تشوف كل المعدات','Écart ديال الـ checklist ولا كيتفتح من تفاصيل الـ armoire']],
  [93,['✨ كل إيقونات المربعات كتتحرك']],

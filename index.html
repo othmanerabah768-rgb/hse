@@ -233,7 +233,7 @@ nav button{font-size:11px}
 #toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:22px;font-size:14px;opacity:0;transition:.25s;z-index:60;pointer-events:none;max-width:86vw}
 #toast.on{opacity:.95;transform:translate(-50%,0)}
 .hb .ib{padding:8px 11px;font-size:16px;line-height:1}
-.ring{display:flex;align-items:center;gap:14px}.ring svg{flex:0 0 96px}.ring .zs{flex:1}
+.ring{display:flex;align-items:center;gap:14px}.ring svg{flex:0 0 96px}.ring .zs{flex:1;min-width:0}
 .zbar{display:flex;align-items:center;gap:8px;font-size:12.5px;margin:4px 0}.zbar span:first-child{flex:0 0 46%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.zbar i{display:block;height:8px;border-radius:4px;background:var(--acc)}.zbar .tr{flex:1;background:var(--line);border-radius:4px}
 .heat{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.heat div{border-radius:10px;padding:10px 6px;text-align:center;font-size:12px;border:1px solid var(--line)}.heat b{display:block;font-size:20px}
 .cmp{display:grid;grid-template-columns:1fr auto auto;gap:6px 14px;font-size:14px}.cmp .d{font-weight:700}.cmp .up{color:var(--p1)}.cmp .dn{color:var(--ok)}
@@ -357,9 +357,9 @@ nav button.on .nb{right:8px}
 .hh .bu{position:relative;z-index:1;margin-top:12px;background:rgba(255,255,255,.18);border-radius:16px;padding:11px 13px;font-size:14.5px;line-height:1.5;cursor:pointer;display:flex;gap:10px;align-items:center;justify-content:space-between}
 .hh .bu button{flex:none;background:#fff;color:#111;border:0;border-radius:999px;padding:8px 14px;font-weight:700;white-space:nowrap}
 .hh .hs{position:relative;z-index:1;display:flex;gap:8px;margin-top:12px}.hh .hs button{flex:1;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:14px;padding:9px 4px;font-size:12px;line-height:1.25}.hh .hs b{display:block;font-size:20px}
-.qa2{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:12px 16px 0}
+.qa2{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;padding:12px 12px 0}
 .qa2 button{display:flex;flex-direction:column;align-items:center;gap:6px;border:0;background:none;color:var(--ink);font-size:12px;font-weight:600}
-.qa2 button span{width:56px;height:56px;border-radius:20px;display:flex;align-items:center;justify-content:center;font-size:26px;transition:transform .15s}
+.qa2 button span{width:52px;height:52px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:26px;transition:transform .15s}
 .qa2 button:active span{transform:scale(.9)}
 
 .sg{display:flex;justify-content:space-between;align-items:center;margin:12px 0 6px;padding:11px 14px;border-radius:14px;background:var(--soft);font-weight:700;cursor:pointer}.sg small{color:var(--mute);font-weight:600;font-size:13px}.sg.dn{background:color-mix(in srgb,#2a9d8f 16%,transparent)}.sg.dn small{color:#2a9d8f}
@@ -414,6 +414,43 @@ nav button.on .nb{right:8px}
 .cfw{position:fixed;inset:0;pointer-events:none;z-index:90;overflow:hidden}.cfw i{position:absolute;top:-12px;width:9px;height:14px;border-radius:2px;animation:cff 2s linear forwards}
 @keyframes cff{to{transform:translate(var(--dx),105vh) rotate(720deg);opacity:.8}}
 html.noanim .cfw{display:none}
+
+/* ===== registre de travaux v70 ===== */
+.twd .badge,.item h .badge{margin-left:8px}
+.twb{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}.badge.twok{background:#17715a;color:#fff}.badge.twwarn{background:#c77700;color:#fff}.badge.twbad{background:#c62d1f;color:#fff}
+.twp{border-left:4px solid var(--acc)}.twk{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin:4px 0;color:inherit;font:inherit;cursor:pointer}
+.twk i{flex:0 0 22px;height:22px;border:2px solid var(--line);border-radius:7px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:14px;color:#fff}.twk.on{background:rgba(23,113,90,.12);border-color:#17715a}.twk.on i{background:#17715a;border-color:#17715a}
+.twf{display:flex;flex-direction:column;background:var(--soft);border-radius:10px;padding:6px 10px;margin:4px 0;cursor:pointer}
+.twg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}.twg img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;cursor:pointer}
+.fp{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px}.fpb{display:flex;gap:6px;flex:0 0 auto}.fpb button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:5px 10px;font:inherit;font-size:13px;color:inherit;cursor:pointer}.fpb button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.fs .btn{margin-left:8px;vertical-align:middle}
+
+/* dashboard v72 */
+.dtb{display:flex;gap:8px;justify-content:flex-end;padding:6px 16px 0}
+.dhero{margin:10px 16px 0;padding:16px;border-radius:22px;color:#fff;background:linear-gradient(135deg,var(--vc),color-mix(in srgb,var(--vc) 58%,#000));box-shadow:0 8px 22px color-mix(in srgb,var(--vc) 35%,transparent)}
+.dhero .r1{display:flex;gap:16px;align-items:center}.dhero .scw{position:relative;width:104px;height:104px;flex:none}.dhero .scw svg{width:100%;height:100%}.dhero .scw b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:800 32px var(--ff,system-ui);color:#fff}
+.dhero .tx small{opacity:.85;font-size:12px}.dhero .tx h3{margin:2px 0 6px;font-size:24px;color:#fff;font-family:var(--ff,system-ui)}.dhero .trd{display:inline-block;background:rgba(255,255,255,.2);border-radius:12px;padding:4px 10px;font-size:12px;font-weight:600}
+.dhero .scc{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.dhero .scc button{border:0;border-radius:12px;padding:5px 9px;font-size:11.5px;color:#fff;background:rgba(255,255,255,.18);display:flex;gap:6px;align-items:center}.dhero .scc i{font-style:normal;font-weight:800;border-radius:8px;padding:1px 6px;background:#fff;color:#17a673}.dhero .scc .o i{color:#c76f00}.dhero .scc .r i{color:#d02f2f}
+.dhero .bub{margin-top:12px;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.18);border-radius:16px;padding:10px;cursor:pointer;font-size:13.5px;line-height:1.45}.dhero .bub .ob{flex:none;width:54px;height:54px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}.dhero .bub .ob svg{width:46px;height:44px}.dhero .bub .bt{flex:1;min-width:0}.dhero .bub button{flex:none;border:0;border-radius:12px;padding:8px 10px;background:#fff;color:#222;font-weight:700;font-size:12px}
+.tch{display:inline-block;border-radius:10px;padding:2px 8px;font-size:11.5px;font-weight:700;background:var(--soft);color:var(--mute);margin-left:8px;white-space:nowrap}.tch.ok{background:#dff5ea;color:#157a52}.tch.bad{background:#fde4e1;color:#c0392b}
+.dfr{display:grid;grid-template-columns:26px 1fr auto;gap:2px 8px;align-items:center;padding:8px 0;cursor:pointer;font-size:13.5px}.dfr .dfb{grid-column:1/4;height:7px;border-radius:4px;background:var(--soft);overflow:hidden}.dfr .dfb i{display:block;height:100%;background:var(--acc);border-radius:4px;transition:width .8s ease}.dfr.ok .dfb i{background:var(--ok,#17a673)}.dfr.ok .dfl{text-decoration:line-through;opacity:.7}.dfe{font-size:18px;text-align:center}
+.tnd{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:10px 16px 0}.tn{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;position:relative;box-shadow:var(--sh)}.tn .n{font:800 28px var(--ff,system-ui)}.tn .l{font-size:12.5px;color:var(--mute);margin-bottom:6px}.tn .tr2 .tch{margin-left:0}.tn .sp{position:absolute;right:8px;top:12px}
+.card .hd{align-items:center}.card .cx{border:0;background:var(--soft);color:var(--ink);border-radius:10px;width:30px;height:30px;font-size:14px;margin-left:8px;flex:none}
+.card.fold>:not(.hd):not(.otip){display:none}
+.otip{display:flex;gap:8px;align-items:center;margin:8px 0 2px;padding:8px 10px;border-radius:14px;background:var(--soft);font-size:12.5px;line-height:1.4;cursor:pointer}.otip>span:first-child{flex:none;width:32px;height:32px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center}.otip svg{width:27px;height:26px}
+dialog#rn{width:100vw;max-width:none;height:100vh;max-height:none;margin:0;border-radius:0;padding:18px;background:linear-gradient(160deg,var(--vc),color-mix(in srgb,var(--vc) 50%,#000));color:#fff;overflow:auto}
+#rn .rh{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:15px}#rn .rsc{text-align:center;padding:20px 0 10px}#rn .rn1{font:800 96px/1 var(--ff,system-ui)}#rn .rn2{font-size:18px;opacity:.9}
+#rn .rg2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}#rn .rk{background:rgba(255,255,255,.16);border-radius:18px;padding:14px}#rn .rk.bad{background:rgba(0,0,0,.3)}#rn .rk .n{font:800 40px/1 var(--ff,system-ui)}#rn .rk .l{font-size:14px;margin-top:4px}#rn .rk .ks{font-size:12px;opacity:.85}#rn .row{margin-top:16px}#rn .rh .btn{background:#fff;color:#222;border:0}
+@media(min-width:900px){#rn .rg2{grid-template-columns:repeat(3,1fr)}.tnd{grid-template-columns:repeat(4,1fr);max-width:900px}.dhero{max-width:760px}}
+
+
+/* v73 */
+#ofl{position:fixed;right:80px;bottom:calc(91px + env(safe-area-inset-bottom,0px));z-index:30;width:50px;height:50px;border-radius:50%;border:0;background:#fff;box-shadow:0 4px 14px rgba(0,0,0,.25);padding:0}
+#ofl[hidden]{display:none}#ofl .of{display:flex;align-items:center;justify-content:center;width:100%;height:100%}#ofl svg{width:40px;height:38px}#ofl i{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;border-radius:9px;background:#e03b3b;color:#fff;font:700 11px/18px system-ui;font-style:normal;text-align:center;padding:0 4px}
+#ofl.solo{right:20px}
+@media(min-width:900px){#ofl{right:104px;bottom:39px}#ofl.solo{right:40px}}
+.chips.q button.on{background:var(--acc);border-color:var(--acc);color:var(--accink,#fff)}.item>div>b+.badge.twbad{margin-left:8px}
+.chips.tpl{margin-top:6px}.chips.tpl button{font-size:12px}.chips.qf{padding:4px 16px 0;margin:0}
 
 /* ===== interface v66 ===== */
 :root[data-theme="usine"]{--bg:#fffbea;--card:#fff;--soft:#fff1c2;--ink:#1c1a12;--mute:#4a4630;--line:#d6b13a;--acc:#d84a00;--accink:#fff;--warn:#b3261e;--ok:#1b7a3a;--tint:#fff0c9;--tinti:#7a3b00;--t1:#fff0c9;--t2:#ffe0b8;--t3:#e2f3d6;--t4:#f1e6fb;--t5:#ffe0dc;--p1:#c62828;--p2:#d86a00;--p3:#1565c0}
@@ -562,6 +599,7 @@ body.cmo{overflow:hidden}
 <button data-v="dh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Accueil<i class="nb" hidden></i></button>
 <button data-v="mh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/></svg>MLCI<i class="nb" hidden></i></button>
 <button data-v="sst"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.500-3.300 7.800-8 9-4.700-1.200-8-4.500-8-9V6z"/><path d="M12 8.500v7M8.500 12h7"/></svg>SST<i class="nb" hidden></i></button>
+<button data-v="dsh"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="5" rx="1.5"/><rect x="13" y="11" width="8" height="10" rx="1.5"/><rect x="3" y="14" width="8" height="7" rx="1.5"/></svg>Dashboard<i class="nb" hidden></i></button>
 </nav>
 <dialog id="dlg"></dialog>
 <dialog id="vw"></dialog>
@@ -573,8 +611,8 @@ const $=s=>document.querySelector(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const ZONES=['Métallurgie','Domestique','Énergie','Administration','Zone extérieure','Magasin B','Magasin C','ADV','Non classé'];
-const NAMES={rq:'Remarques',dh:'Accueil',mh:'MLCI',sst:'SST',rp:'Rapport mensuel',ph:'Historique pression',nt:'Notes',fl:'Fiches d’enquête',td:'Accueil',mo:'MLCI',pr:'Pression RIA',ck:'Checklists',mat:'Liste du matériel',cv:'Cycle de vie',ec:'Écarts',am:'Améliorations',pl:'Plan d’action',cz:'Checklist',hz:'Historique',fi:'Fiche SST'};
-const ICON={rq:'📝',dh:'🏠',mh:'🧯',sst:'🦺',rp:'📑',ph:'💧',nt:'📝',fl:'📄',td:'🏠',mo:'🧯',pr:'💧',ck:'✅',mat:'📦',cv:'⏳',ec:'⚠️',am:'💡',pl:'🗂️',cz:'📋',hz:'🕘',fi:'📄'};
+const NAMES={dsh:'Dashboard',tw:'Registre de travaux',twd:'Travaux',rq:'Remarques',dh:'Accueil',mh:'MLCI',sst:'SST',rp:'Rapport mensuel',ph:'Historique pression',nt:'Notes',fl:'Fiches d’enquête',td:'Accueil',mo:'MLCI',pr:'Pression RIA',ck:'Checklists',mat:'Liste du matériel',cv:'Cycle de vie',ec:'Écarts',am:'Améliorations',pl:'Plan d’action',cz:'Checklist',hz:'Historique',fi:'Fiche SST'};
+const ICON={dsh:'📊',tw:'🛠',twd:'🛠',rq:'📝',dh:'🏠',mh:'🧯',sst:'🦺',rp:'📑',ph:'💧',nt:'📝',fl:'📄',td:'🏠',mo:'🧯',pr:'💧',ck:'✅',mat:'📦',cv:'⏳',ec:'⚠️',am:'💡',pl:'🗂️',cz:'📋',hz:'🕘',fi:'📄'};
 let db=null,view='dh',warned=false;
 const S={ph:null,sst:{},nt:{},fl:{},dh:{n:6},td:{},mo:{},pr:{},ck:{m:''},mat:{q:'',z:'',t:''},ec:{tab:'open',q:''},am:{tab:'open',q:''},cv:{tab:'rempl'},pl:{f:'open',r:'',t:''},cz:{},hz:{},fi:{}};
 
@@ -607,6 +645,7 @@ function openForm(o){
  o.fields.forEach(f=>{
   if(f.h)bd.appendChild(el('div','fs',f.h));
   if(f.t!=='photo')bd.appendChild(el('label',null,f.l));
+  if(f.tip&&f.t!=='photo'&&mcOn())bd.appendChild(otipEl('think',f.tip));
   if(f.t==='photo'){
    bd.appendChild(el('label',null,f.l));const box=el('div'),draw=()=>{box.innerHTML='';if(v[f.k]){const w=el('div','phv'),i=el('img');i.src=v[f.k];const x=el('button',null,'✕ Retirer');x.type='button';x.onclick=()=>{v[f.k]='';draw()};w.append(i,x);box.appendChild(w)}else{const w=el('div','pt2');[['📷','Prendre une photo',1],['🖼','Galerie',0]].forEach(([ic,lb,cap])=>{const fi=el('input');fi.type='file';fi.accept='image/*';if(cap)fi.setAttribute('capture','environment');fi.hidden=true;fi.onchange=async()=>{if(fi.files[0]){try{v[f.k]=await shrink(fi.files[0]);draw()}catch(e){info('Image illisible.')}}};const b=el('button');b.type='button';b.innerHTML='<b>'+ic+'</b>'+lb;b.onclick=()=>fi.click();w.append(b,fi)});box.appendChild(w)}};
    draw();bd.appendChild(box);return}
@@ -634,6 +673,7 @@ function openForm(o){
   i.value=v[f.k]||'';inp[f.k]=i;
   if(f.pick&&f.t!=='eq'){const w=el('div','chips');const build=()=>{w.innerHTML='';const L=f.pick(inp);L.forEach(o=>{const c=el('button',null,o);c.type='button';c.classList.toggle('on',o===i.value);c.onclick=()=>{i.value=i.value===o?'':o;if(inp.n)inp.n.dispatchEvent(new Event('sync'));build()};w.appendChild(c)});const ot=el('button',null,'✏️ Autre');ot.type='button';ot.onclick=()=>{i.value='';build();i.focus()};w.appendChild(ot);if(!L.length)w.insertBefore(el('span','meta','Aucun type enregistré pour cette catégorie : écrivez-le ci-dessous.'),w.firstChild)};build();i.addEventListener('input',build);if(inp.c){const cc=()=>{if(i.value&&!f.pick(inp).includes(i.value))i.value='';build()};inp.c.addEventListener('sync',cc);inp.c.addEventListener('change',cc)}bd.appendChild(w)}
   bd.appendChild(i);
+  if(f.tpl){const w=el('div','chips tpl');f.tpl.forEach(o=>{const c=el('button',null,o);c.type='button';c.onclick=()=>{const s=i.value.trim();i.value=s?s.replace(/[.!?]$/,'')+'. '+o:o;i.dispatchEvent(new Event('input'));i.focus()};w.appendChild(c)});bd.appendChild(w)}
   if(f.hint){const hb=el('div','hint');const run=()=>{hb.innerHTML='';const n=f.hint(i.value,inp,v);if(n)hb.appendChild(n)};i.addEventListener('input',run);i.addEventListener('sync',run);if(inp.z){inp.z.addEventListener('change',run);inp.z.addEventListener('sync',run)}rs=rs?(()=>{const w=el('div');w.append(rs,hb);return w})():hb}
 
   if(i.tagName==='SELECT'&&i.options.length<=16&&f.t!=='resp'){const w=el('div','chips');const build=()=>{w.innerHTML='';[...i.options].filter(o=>o.value!=='').forEach(o=>{const c=el('button',null,o.value==='__new'?'＋ Autre':o.textContent);c.type='button';c.classList.toggle('on',o.value===i.value);c.onclick=()=>{i.value=(i.value===o.value&&o.value!=='__new')?'':o.value;i.dispatchEvent(new Event('change'));build()};w.appendChild(c)})};i.addEventListener('sync',build);build();i.style.display='none';bd.appendChild(w)}
@@ -726,8 +766,8 @@ function trForm(k,x,pre){
   fields:[{k:'date',l:'Date',t:'date',h:'📍 Où et quand ?'},{k:'z',l:'Zone',t:'zone'},
    {k:'mq',l:'Matériel concerné : tapez le numéro ou le type, puis touchez le résultat',t:'eq',pick:(a,n)=>{const lc=n.loc;if(lc&&a.e&&(!lc.value||lc.value===lc._auto)){lc.value=a.e;lc._auto=a.e}const s=n.z;if(s&&a.z){if(![...s.options].some(o=>o.value===a.z)){const o=el('option',null,a.z);o.value=a.z;s.appendChild(o)}s.value=a.z;s.dispatchEvent(new Event('sync'))}}},
    {k:'mo',l:'Autre : si ça ne concerne pas du matériel (ex. stockage, sol glissant…)'},{k:'loc',l:'Emplacement précis (ex. à côté de la porte 3) — facultatif'},
-   {k:'desc',l:ec?'Description de l’écart':'Amélioration proposée',t:'area',mic:1,h:ec?'⚠️ Quoi ?':'💡 Quoi ?',hint:ec?(val,inp)=>sugg(val,inp,x):null},
-   {k:'g',l:'Priorité',t:'prio'},
+   {k:'desc',l:ec?'Description de l’écart':'Amélioration proposée',t:'area',mic:1,h:ec?'⚠️ Quoi ?':'💡 Quoi ?',hint:ec?(val,inp)=>sugg(val,inp,x):null,tpl:ec?['Extincteur manquant','Extincteur à remplacer','Sortie de secours obstruée','Câble électrique dénudé','Sol glissant','Éclairage de secours défaillant','Tuyau RIA détérioré','Armoire incendie ouverte','Panneau manquant','Stockage instable']:['Formation du personnel','Ajout d’un panneau','Meilleur rangement','Éclairage supplémentaire','Marquage au sol'],tip:ec?'وصف قصير وواضح: شنو، فين، وشنو الخطر. تقدر تضغط على اقتراح تحت.':'فكرة تحسين: شنو بغيتي تبدل وعلاش؟'},
+   {k:'g',l:'Priorité',t:'prio',tip:'P1 = خطر فوري (نفس اليوم) · P2 = مهم (هاد السيمانة) · P3 = تحسين ممكن يتأجل.'},
    {k:'act',l:'Action',t:'area',mic:1,h:'🛠 Que faire ?'},{k:'resp',l:'Responsable de l’action',t:'resp'},{k:'typ',l:'Type d’action',t:'select',p:'— Choisir —',o:['Corrective','Préventive']},{k:'ech',l:'Échéance',t:'date'},...(ec?[{k:'evt',l:'Type d’événement',t:'select',p:'NC SST (par défaut)',o:['NC SST','Incident','Presque accident','Réclamation'],h:'🗂 Classement'},{k:'src',l:'Source de l’écart',t:'select',p:'— Choisir —',o:['Tournée SST',...CKN,'Pression RIA','Inspection / audit','Autre']}]:[]),{k:'p1',l:'Avant',t:'photo',h:'📷 Photos'},{k:'p2',l:'Après (une fois corrigé)',t:'photo'}],
   check:v=>ec&&!v.z?'Choisissez la zone de l’écart.':ec&&!v.g?'Choisissez la priorité (P1, P2 ou P3).':v.mq&&!find(v.mq)&&v.mq!==old?'Choisissez le matériel dans la liste proposée (tapez le numéro). Si ce n’est pas du matériel, videz cette case et utilisez « Autre ».':'',
   save:v=>{const f=find(v.mq);
@@ -735,16 +775,17 @@ function trForm(k,x,pre){
    delete v.mq;
    if(x)Object.assign(x,v);else{db.s[k]++;v.id=(ec?'ECA-':'AME-')+String(db.s[k]).padStart(3,'0');v.st=v.st||'open';db[k].unshift(v);if(af)af(v)}
    if(ec&&v.mu){const n=db.ec.filter(a=>a.mu===v.mu&&a!==v&&a!==x).length;if(n>=2)setTimeout(()=>info('Attention : cet équipement a déjà '+n+' autres écarts. Pensez à vérifier s’il doit être remplacé ou réparé.'),400)}},
-  extra:base.st==='done'?{l:'Rouvrir',f:v=>{v.st='open';v.dd=''}}:{l:'✔ Marquer réalisé',f:v=>{v.st='done';v.dd=today()}},
+  extra:base.st==='done'?{l:'Rouvrir',f:v=>{v.st='open';v.dd=''}}:{l:'✔ Marquer réalisé',f:v=>{v.st='done';v.dd=today();setTimeout(ossyWin,400)}},
   del:x?()=>{db[k]=db[k].filter(i=>i!==x)}:null})}
 function viewTr(m){
  const k=view,s=S[k],all=db[k],op=all.filter(x=>x.st!=='done'),dn=all.filter(x=>x.st==='done');
  const tabs=el('div','tabs');
  [['open','En cours ('+op.length+')'],['done','Réalisés ('+dn.length+')']].forEach(([v,t])=>{const b=el('button','chip'+(s.tab===v?' on':''),t);b.onclick=()=>{s.tab=v;render()};tabs.appendChild(b)});
  const bar=el('div','bar'),q=el('input');q.type='search';q.placeholder='Rechercher…';q.value=s.q;bar.appendChild(q);
- const box=el('div','list');m.append(tabs,bar,box);
+ const fc=el('div','chips q qf');[['','Tous'],...(k==='ec'?[['p1','🔴 P1']]:[]),['late','⏰ En retard'],['nr','👤 Sans responsable']].forEach(([v,l])=>{const b=el('button',(s.f||'')===v?'on':'',l);b.type='button';b.onclick=()=>{s.f=v;render()};fc.appendChild(b)});
+ const box=el('div','list');m.append(tabs,bar,fc,box);
  const draw=()=>{
-  const w=s.q.toLowerCase(),rows=(s.tab==='open'?op:dn).filter(x=>!w||[x.id,x.z,x.m,x.mo,x.desc,x.act].join(' ').toLowerCase().includes(w));
+  const w=s.q.toLowerCase(),fl_=s.f||'',rows=(s.tab==='open'?op:dn).filter(x=>(!w||[x.id,x.z,x.m,x.mo,x.desc,x.act].join(' ').toLowerCase().includes(w))&&(!fl_||(fl_==='p1'?gr(x)===1:fl_==='late'?late(x):!x.resp)));
   rows.sort((a,b)=>(gr(a)||4)-(gr(b)||4));box.innerHTML='';
   if(!rows.length){box.appendChild(s.tab==='open'?emptyBox('Rien en cours pour le moment.','＋ Ajouter',()=>trForm(k)):emptyBox('Aucun élément réalisé pour le moment.'));return}
   rows.forEach(x=>{const c=el('div','item'+(x.st==='done'?' done':'')+(gr(x)?' p'+gr(x):''));
@@ -760,7 +801,7 @@ function viewTr(m){
    {const rw=el('div','mini');rw.style.marginTop='8px';if(k==='ec'){const fb=el('button','btn sm',x.fi?'📄 Fiche SST ✔':'📄 Fiche SST');fb.onclick=ev=>{ev.stopPropagation();S.fi={id:x.id};view='fi';render();scrollTo(0,0)};rw.appendChild(fb)}if(x.p1&&x.p2){const cb=el('button','btn sm','↔ Comparer');cb.onclick=ev=>{ev.stopPropagation();cmpDlg(x)};rw.appendChild(cb)}{const db2=el('button','btn sm','⧉ Dupliquer');db2.onclick=ev=>{ev.stopPropagation();dupEc(k,x)};rw.appendChild(db2)}rw.appendChild(shBtn(()=>shareEc(k,x)));c.appendChild(rw)}
    c.onclick=()=>{if(c._sw)return;trForm(k,x)};
    box.appendChild(swipeItem(c,{ra:x.st==='done'?'↺ Rouvrir':'✔ Réalisé',la:'🗑 Supprimer',
-    right:()=>{const was=x.st,wd=x.dd;if(was==='done'){x.st='open';x.dd=''}else{x.st='done';x.dd=today()}save();render();undoBar(was==='done'?'Rouvert':'Marqué réalisé',()=>{x.st=was;x.dd=wd||''})},
+    right:()=>{const was=x.st,wd=x.dd;if(was==='done'){x.st='open';x.dd=''}else{x.st='done';x.dd=today();setTimeout(ossyWin,300)}save();render();undoBar(was==='done'?'Rouvert':'Marqué réalisé',()=>{x.st=was;x.dd=wd||''})},
     left:()=>{const b=trashSnap(),i=db[k].indexOf(x);db[k]=db[k].filter(q=>q!==x);trashDiff(b);save();render();undoBar('Supprimé',()=>{db[k].splice(Math.min(i,db[k].length),0,x);db.trash=(db.trash||[]).filter(q=>q.x!==x)})}}))})};
  q.oninput=()=>{s.q=q.value;draw()};draw()}
 
@@ -999,16 +1040,18 @@ function viewHome(m){
  const nb=el('button','btn sm pri','+ Tâche');nb.onclick=()=>taskForm();
  m.appendChild(secH('☀️ Aujourd’hui',nb));viewTd(m);
  {const nt=db.nt||[],mb=el('button','btn sm','Tout voir ›');mb.onclick=()=>goto_('nt');m.appendChild(secH('📝 Mur d’idées'+(nt.length?' · '+nt.length:''),mb));quickNote(m);wallNotes(m,false)}
- {const bb=el('button','btn sm','📤 Bilan');bb.onclick=()=>shareIt(txtBilan());m.appendChild(secH('📊 Indicateurs',bb))}viewDh(m)}
+ {const c=el('div','tile wide');c.style.margin='14px 16px 0';const e=el('div','e');e.appendChild(icoDiv('dsh'));const tx=el('div','tx');tx.append(el('b',null,'Dashboard'),el('span',null,'Indicateurs : écarts, plan d’action, checklists, travaux…'));c.append(e,tx);c.onclick=()=>goto_('dsh');m.appendChild(c)}}
+
 function viewSst(m){
  const O=db.ec.filter(x=>x.st!=='done'),oe=O.length,oa=db.am.filter(x=>x.st!=='done').length,g=el('div','hub'),lt=[...O,...db.am.filter(x=>x.st!=='done')].filter(late).length,p=n=>O.filter(x=>gr(x)===n).length;
- const it=[];if(p(1))it.push(p(1)+' écart(s) P1 urgent(s) ouvert(s)');if(lt)it.push(lt+' action(s) en retard');if(oe-p(1)>0&&!p(1))it.push(oe+' écart(s) ouvert(s)');
+ const it=[];if(p(1))it.push(p(1)+' écart(s) P1 urgent(s) ouvert(s)');if(lt)it.push(lt+' action(s) en retard');if(twLateN())it.push(twLateN()+' permis de travaux ouvert(s) depuis 3 jours ou plus');if(oe-p(1)>0&&!p(1))it.push(oe+' écart(s) ouvert(s)');
  g.appendChild(hero('📋','À traiter en priorité',it,'Voir le plan d’action','pl'));
  const pp=el('div','pp');[[1,'#e03b3b'],[2,'#e08a1e'],[3,'#2383e2']].forEach(([n,c])=>{const i=el('i','P'+n+' · '+p(n));i.style.background=c;pp.appendChild(i)});
  g.appendChild(tile2('ec','Écarts',oe+' ouvert(s)','ec',p(1)>0,{mid:pp}));
  g.appendChild(tile2('pl','Plan d’action',(oe+oa)+' action(s) à suivre','pl',lt>0,{badge:lt||0}));if(!lt)g.lastChild.querySelector('.bdg')?.remove();
  g.appendChild(tile2('am','Améliorations',oa+' ouverte(s)','am',0));
  g.appendChild(tile2('fl','Fiches d’enquête',db.ec.filter(x=>x.fi).length+' fiche(s)','fl',0));
+ {const op=twAll().filter(x=>x.st!=='done').length,tl=twLateN();g.appendChild(tile2('tw','Registre de travaux',op+' en cours'+(tl?' · '+tl+' permis en retard':''),'tw',tl>0,{badge:tl||0}));if(!tl)g.lastChild.querySelector('.bdg')?.remove()}
  g.appendChild(tile2('rp','Rapport mensuel','PDF du mois · couverture, graphiques','rp',0,{wide:1}));
  const bb=el('button','btn','📤 Partager le bilan SST');bb.style.cssText='margin:6px 16px 0';bb.onclick=()=>shareIt(txtBilan());m.append(el('div','sub','SST : écarts, plan d’action, améliorations et fiches d’enquête.'),g,bb)}
 function viewMh(m){
@@ -1050,10 +1093,10 @@ function homeHero(m){
  const ope=db.ec.filter(x=>x.st!=='done'),all=[...ope,...db.am.filter(x=>x.st!=='done')],cm=t.slice(0,7),ckd=CKN.filter((_,i)=>(db.ck||{})[cm+'|'+i]).length;
  const st=el('div','hs');[[ope.filter(x=>gr(x)===1).length,'P1 ouverts','ec'],[all.filter(late).length,'en retard','pl'],[ckd+'/'+CKN.length,'checklists','ck']].forEach(([n,l,v])=>{const b=el('button');b.innerHTML='<b>'+n+'</b>'+l;b.onclick=()=>goto_(v);st.appendChild(b)});hh.appendChild(st);
  m.appendChild(hh);
- const qa=el('div','qa2');[['⚠️','Écart','#fde4e1',()=>trForm('ec')],['💧','Pression','#dff0fb',()=>goto_('pr')],['📝','Note','#fff3c4',()=>noteForm()],['📌','Tâche','#e5f3e1',()=>taskForm()]].forEach(([e,l,c,f])=>{const b=el('button');const s=el('span',null,e);s.style.background=c;b.append(s,document.createTextNode(l));b.onclick=f;qa.appendChild(b)});m.appendChild(qa)}
+ const qa=el('div','qa2');[['⚠️','Écart','#fde4e1',()=>trForm('ec')],['💧','Pression','#dff0fb',()=>goto_('pr')],['📝','Note','#fff3c4',()=>noteForm()],['📌','Tâche','#e5f3e1',()=>taskForm()],['🛠','Travaux','#ece4f7',()=>twForm()]].forEach(([e,l,c,f])=>{const b=el('button');const s=el('span',null,e);s.style.background=c;b.append(s,document.createTextNode(l));b.onclick=f;qa.appendChild(b)});m.appendChild(qa)}
 function navBadges(){if(!db)return;const t=today(),O=db.ec.filter(x=>x.st!=='done'),late_=[...O,...db.am.filter(x=>x.st!=='done')].filter(late).length,p1=O.filter(x=>gr(x)===1).length;
  const cv=db.mat.filter(x=>{const k=st(x).k;return k==='rempl'||k==='reep'}).length,pd_=REF.filter((_,i)=>nextPr(i).d<=t).length;
- const V={mh:pd_+cv,sst:p1+late_};document.querySelectorAll('nav button').forEach(b=>{const n=V[b.dataset.v]||0,i=b.querySelector('.nb');if(i){i.hidden=!n;i.textContent=n>99?'99+':n}b.setAttribute('aria-label',b.textContent)})}
+ const V={mh:pd_+cv,sst:p1+late_+twLateN()};document.querySelectorAll('nav button').forEach(b=>{const n=V[b.dataset.v]||0,i=b.querySelector('.nb');if(i){i.hidden=!n;i.textContent=n>99?'99+':n}b.setAttribute('aria-label',b.textContent)})}
 
 /* ===== bandeaux de résumé + puces ===== */
 const cps=a=>{const d=el('div','cps');a.filter(Boolean).forEach(x=>{const s=el('span',Array.isArray(x)&&x[1]?'w':null,Array.isArray(x)?x[0]:x);d.appendChild(s)});return d};
@@ -1324,9 +1367,10 @@ function viewDh(m){
  add(ope.filter(x=>!x.resp).length,'écart(s) ouvert(s) sans responsable','ec',0,'👤');
  add(ckLate?CKN.length-ckd:0,'checklist(s) à finir ce mois','ck',1,'✅');
  A.sort((a,b)=>b.u-a.u);
- const ca=el('div','card dtodo'),th=el('div','dth');th.append(el('b',null,'À faire maintenant'),el('span','dtc'+(A.some(a=>a.u)?' u':''),A.length?String(A.reduce((s,a)=>s+a.n,0)):'0'));ca.appendChild(th);
+ const ca=el('div','card dtodo'),th=el('div','dth');th.append(el('b',null,'À faire maintenant'),el('span','dtc'+(A.some(a=>a.u)?' u':''),A.length?A.length+(A.length>1?' points':' point'):'0'));ca.appendChild(th);
  if(!A.length)ca.appendChild(el('div','allok','✔ Rien d’urgent pour le moment. Bravo !'));
- A.forEach(a=>{const r=el('div','dtr'+(a.u?' u':'')),ic=el('span','dti',a.ic),tx=el('span','dtx',a.tx),n=el('b','dtn',String(a.n)),ch=el('span','dch','›');r.append(ic,tx,n,ch);r.onclick=()=>goto_(a.v);ca.appendChild(r)});
+ (s.allTodo?A:A.slice(0,3)).forEach(a=>{const r=el('div','dtr'+(a.u?' u':'')),ic=el('span','dti',a.ic),tx=el('span','dtx',a.tx),n=el('b','dtn',String(a.n)),ch=el('span','dch','›');r.append(ic,tx,n,ch);r.onclick=()=>goto_(a.v);ca.appendChild(r)});
+ if(A.length>3){const mb=el('button','btn sm',s.allTodo?'Réduire ▴':'Voir tout ('+A.length+') ▾');mb.style.cssText='margin:8px auto 2px;display:block';mb.onclick=()=>{s.allTodo=!s.allTodo;render()};ca.appendChild(mb)}
  m.appendChild(ca);
  m.appendChild(el('div','dgh','📈 Suivi du mois'));
  /* checklists : anneau + barres par zone */
@@ -2089,12 +2133,12 @@ function remBox(){
 setInterval(remCheck,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')remCheck()});
 
 /* ===== icônes, toast, recherche, ajout rapide, Ossy ===== */
-const BUILD=69,BUILD_DATE='04/12/2026';
+const BUILD=75,BUILD_DATE='05/12/2026';
 const IC={dh:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',mh:'<path d="M9 3h6v3H9zM10 6v2.500M14 6v2.500M8 8.500h8V20a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1zM8 13h8"/>',sst:'<path d="M12 3l8 3v6c0 4.500-3.300 7.800-8 9-4.700-1.200-8-4.500-8-9V6z"/><path d="M12 8.500v7M8.500 12h7"/>',
  ec:'<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>',am:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500V15h8v-1.500A6 6 0 0 0 12 3z"/>',pl:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
  fl:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/>',rp:'<path d="M5 21V10M12 21V4M19 21v-8M3 21h18"/>',mat:'<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',
  cv:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',pr:'<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>',ck:'<circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/>',nt:'<path d="M5 4h14v11l-5 5H5zM14 20v-5h5M8 9h8M8 13h4"/>',
- ph:'<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>',ai:'',cz:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 12l2 2 4-4"/>',hz:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'};
+ ph:'<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>',ai:'',cz:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 12l2 2 4-4"/>',hz:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',tw:'<path d="M3 19h18M5 19v-2a7 7 0 0 1 14 0v2M12 6v6M9 9V7.500M15 9V7.500M3 19v2h18v-2"/>',dsh:'<rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="5" rx="1.500"/><rect x="13" y="11" width="8" height="10" rx="1.500"/><rect x="3" y="14" width="8" height="7" rx="1.500"/>'};IC.twd=IC.tw;
 const icoSvg=k=>IC[k]?'<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>':'';
 const icoDiv=k=>{const d=el('div','e');if(IC[k])d.innerHTML=icoSvg(k);else d.textContent=k;return d};
 let _tt;function toast(m,mood){let e=$('#toast');if(!e){e=el('div');e.id='toast';document.body.appendChild(e)}e.innerHTML='';if(mood){const b=el('span');b.innerHTML=ossySvg(mood,'t'+Date.now()%1000,false);b.style.display='flex';e.appendChild(b)}e.appendChild(el('span',null,m));e.classList.add('on');clearTimeout(_tt);_tt=setTimeout(()=>e.classList.remove('on'),1800)}
@@ -2120,7 +2164,7 @@ function quickAdd(){
  const it=(l,f)=>{const b=el('button','btn',l);b.onclick=()=>{d.close();f()};g.appendChild(b)};
  it('⚠️ Écart',()=>trForm('ec'));it('💡 Amélioration',()=>trForm('am'));it('📝 Note',()=>noteForm());it('📌 Tâche',()=>taskForm());
  it('💧 Mesure de pression',()=>{const z=el('div'),dd=$('#dlg');dd.innerHTML='';dd.appendChild(el('h2',null,'Quelle zone ?'));REF.forEach((r,i)=>{const b=el('button','btn',r.n);b.style.cssText='display:block;width:100%;margin-top:6px';b.onclick=()=>{dd.close();prForm(i,null,nextPr(i).p)};dd.appendChild(b)});const x=el('button','btn','Annuler');x.style.marginTop='8px';x.onclick=()=>dd.close();dd.appendChild(x);dd.showModal()});
- it('📦 Équipement',()=>matForm());
+ it('📦 Équipement',()=>matForm());it('🛠 Travaux',()=>twForm());
  d.appendChild(g);const r=el('div','row'),no=el('button','btn','Fermer');no.onclick=()=>d.close();r.appendChild(no);d.appendChild(r);if(!d.open)d.showModal()}
 /* Ossy, la mascotte */
 const TIPS=['نصيحة: صوّر المانومتر مع كل قياس، غادي تفيدك فالتقرير.','نصيحة: كتب الـ écart فالحين، ما تأجلوش للعشية.','نصيحة: بالزر 📤 تقدر تصيفط أي écart لمجموعة الخدمة فواتساب.','نصيحة: دير نسخة احتياطية من وقت لآخر (💾)، أو خلي ☁ مفعّل.','نصيحة: تأكد بلي ما كاين حتى شي حاجة مسدودة قدام الـ extincteur.','نصيحة: كل écart خاصو مسؤول وأجل، باش ما يبقاش معلق.','نصيحة: الـ Rapport mensuel كيوجد لك PDF فالحين، شوفو فـ SST.','نصيحة: ضغط الـ RIA خاصو يبقى على الأقل 2,5 bar.','نصيحة: استعمل 🔍 باش تلقى أي معدة أو écart بسرعة.','نصيحة: خلي Notes ديالك فالمور، فكرة مزيانة ما كتضيعش.'];
@@ -2208,7 +2252,9 @@ function ossyFor(v){
  else if(v==='am')A('عندك فكرة تحسين؟ سجلها هنا 💡',()=>trForm('am'),'+ Amélioration');
  else if(v==='pl'){lt?A('فات الأجل ديال '+lt+' action. خاصهم الأولوية!',()=>{S.pl.f='late';render()},'شوف المتأخرة','worried'):A('ما كاين حتى action متأخرة 👍',null,null,'cheer')}
  else if(v==='fl')A('لكل écart تقدر تصاوب Fiche SST بالـ PDF، وتصيفطها.',null,null,'think');
- else if(v==='rp')A('هادا التقرير ديال الشهر. دير 📤 باش تصيفطو للمسؤول.',null,null,'happy');
+ else if(v==='tw'){const tl=twLateN(),nc=twNoCopy(),op=twAll().filter(x=>x.st!=='done').length;tl?A(tl+' permis مفتوح من 3 أيام أو أكثر. دير prolongation ولا سد الخدمة.',null,null,'worried'):0;nc?A(nc+' permis بلا نسخة موقعة. صورها باش يكمل الملف.',null,null,'think'):0;op&&!tl&&!nc?A('عندك '+op+' خدمة جارية، كلشي مضبوط 👍',null,null,'happy'):0;!op?A('ما كاينة حتى خدمة جارية. ملي كتجي وحدة، سجلها بزر ＋.',()=>twForm(),'＋ Travaux','think'):0}
+ else if(v==='rq'){const n=rqItems().filter(x=>!x.s).length;n?A('عندك '+n+' remarque خاصها تتفرز: écart، tâche ولا amélioration.',null,null,'think'):A('كل الـ remarques متفرزين 👏',null,null,'cheer')}
+ else if(v==='rp'){const pm=mAdd(cm,-1),inM=(s,k)=>(s||'').slice(0,7)===k,c1=db.ec.filter(x=>inM(x.date,cm)).length,d1=db.ec.filter(x=>x.st==='done'&&inM(x.dd,cm)).length,c0=db.ec.filter(x=>inM(x.date,pm)).length;A('هادا التقرير ديال الشهر. دير 📤 باش تصيفطو للمسؤول.',null,null,'happy');A('هاد الشهر: '+c1+' écart تفتحو و '+d1+' تسدو'+(c0?' (الشهر الفايت '+c0+' تفتحو).':'.'),null,null,d1>=c1?'cheer':'think')}
  else if(v==='nt')A('كتب أفكارك هنا، و📌 كتخليها الأولى.',null,null,'think');
  return L}
 
@@ -2248,6 +2294,7 @@ function ossyPrio(){
  if(c8Due(cm)&&!(db.ck||{})[cm+'|7'])P(55,'مراقبة trimestriel ديال chariots à mousse هاد الشهر.','ck','Checklists');
  const rest=CKN.filter((_,i)=>!(db.ck||{})[cm+'|'+i]).length;if(rest&&day>=20)P(50+day-20,'باقي '+rest+' checklist(s) قبل نهاية الشهر.','ck','Checklists');
  {const rn=rqItems().filter(x=>!x.s).length;if(rn)P(45,'عندك '+rn+' remarque(s) خاصها تتفرز (écart / tâche / amélioration).','rq','Remarques')}
+ {const tl=twLateN(),nc=twNoCopy();if(tl)P(94,tl+' permis (travaux) مفتوح من 3 أيام أو أكثر.','tw','Travaux','worried');if(nc)P(62,nc+' permis بلا نسخة موقعة.','tw','Travaux')}
  const cvn=db.mat.filter(x=>{const k=st(x).k;return k==='rempl'||k==='reep'}).length;if(cvn)P(40,cvn+' معدة خاصها remplacement ولا réépreuve.','cv','Cycle de vie');
  return L.sort((a,b)=>b.w-a.w)}
 function ossyBrief(){
@@ -2271,6 +2318,7 @@ const BADGES=[
  ['arm','🧯','Armoires nickel','كل الـ armoires conformes هاد الشهر',()=>{const cm=today().slice(0,7),r=db.cd[cm+'|7']||{};return db.c8.arm.length>0&&db.c8.arm.every(a=>r[a.u]&&r[a.u].s==='C')}],
  ['pr','💧','Pression OK','الضغط ≥ 2,5 bar فكل المناطق وما نسيتي حتى قياس',()=>{const t=today();return REF.every((_,i)=>{const n=nextPr(i);return n.L&&n.L.v>=2.5&&n.d>t})}],
  ['p1','🛡️','30 jours sans P1','30 يوم بلا écart P1',()=>{const t=today(),lim=addD(t,-30);return db.ec.some(x=>x.date&&x.date<=lim)&&!db.ec.some(x=>gr(x)===1&&(x.st!=='done'||(x.date||'')>=lim))}],
+ ['defi','🏆','Défi du mois','حققتي défis ديال الشهر كاملين',()=>{const R=dshScore(),cm=today().slice(0,7),dn=db.ec.filter(x=>x.st==='done'&&(x.dd||'').slice(0,7)===cm).length,a=[...db.ec,...db.am].filter(x=>x.st!=='done');return dn>=1&&dn>=Math.max(1,Math.min(5,dn+R.ope))&&R.ckd>=CKN.length&&!a.some(late)}],
  ['tk10','📝','10 tâches','سالّيتي 10 مهام',()=>(db.tk||[]).filter(x=>x.f).length>=10]];
 function badgeCheck(){
  if(!db||!db.ec)return;const first=!db.bd,bd=db.bd=db.bd||{},nw=[];
@@ -2308,14 +2356,14 @@ const GLOS=[
  ['Échéance','آخر أجل لإنجاز action. ملي يفوت كتولي متأخرة.'],
  ['Bilan','ملخص أسبوعي ولا شهري كيتصيفط للمجموعة.'],
  ['Fiche SST','وثيقة PDF كتفصّل écart واحد مع الصور والإجراء.'],
- ['SST','Santé et Sécurité au Travail.']];
+ ['Registre de travaux','قسم كيتبع الخدمات (بون + permis + صور) اللي طلبوها مصالح Imacab ولا المقاولين، من بداية الخدمة حتى تسالي.'],['Bon de travaux','ورقة (من الـ app ديال الشركة) كيطلب بها service الخدمة. كل بون عندو رقم.'],['Permis','ورقة تصريح قبل خدمة خطيرة (feu، hauteur، produits chimiques). خاصها تتوقع وتتصور.'],['SST','Santé et Sécurité au Travail.']];
 const glosFind=q=>{const n=nrm(q),T=n.split(/[^a-z0-9؀-ۿ]+/).filter(w=>w.length>1);return GLOS.map(g=>{const k=nrm(g[0]),ks=k.split(/\s+/);let s=0;ks.forEach(w=>{if(w.length>1&&T.includes(w))s+=2;else if(w.length>3&&n.includes(w))s+=1});if(n.includes(k))s+=3;return [s,g]}).filter(x=>x[0]>0).sort((a,b)=>b[0]-a[0]).map(x=>x[1])};
 function glosDlg(){
  const d=$('#dlg');d.innerHTML='';d.className='';d.appendChild(el('h2',null,'📖 Glossaire'));
  const q=el('input');q.type='search';q.placeholder='🔎 Chercher un mot…';const box=el('div','glb');
  const draw=()=>{box.innerHTML='';const n=nrm(q.value.trim());GLOS.filter(g=>!n||nrm(g[0]+' '+g[1]).includes(n)).forEach(g=>{const c=el('div','note');c.append(el('b',null,g[0].split(' ')[0]==='P1'?'P1 · P2 · P3':g[0]),el('div',null,g[1]));box.appendChild(c)})};
  q.oninput=draw;d.append(q,box);draw();const r=el('div','row'),c=el('button','btn','💬 Ossy'),x=el('button','btn pri','Fermer');c.onclick=()=>ossyChat();x.onclick=()=>d.close();r.append(c,x);d.appendChild(r);if(!d.open)d.showModal()}
-const INTRO={dh:'مرحبا! هادي الصفحة الرئيسية: مهام اليوم، التقدم والاختصارات. وتقدر تسولني بالزر 💬 لفوق.',sst:'هنا قسم SST: écarts، améliorations، Plan d’action، Bilan والتقرير.',mh:'هنا المعدات (MLCI): معدات، Cycle de vie، الضغط والـ checklists.',ec:'Écart = أي نقص لقيتيه. كتب الوصف، الزون، الخطورة (P1 الأخطر) وصوّر.',am:'هنا الأفكار ديال التحسين. سجل أي فكرة وتابعها.',pl:'Plan d’action: كل action عندها مسؤول وأجل. اللي فات أجلها كتبان بالأحمر.',mat:'هنا كاع المعدات. استعمل البحث بالرقم ولا النوع، وكليكي على المعدة للتفاصيل.',cv:'Cycle de vie: المعدات اللي قرب وقت réépreuve ولا remplacement ديالها.',pr:'قياس ضغط RIA. تحت 2,5 bar كتنبهك الـ app.',ck:'الـ checklists الشهرية. كلما كملتي وحدة كتتسجل وتبان فالتقدم.',ph:'سجل صور المانومتر باش تبقى عندك الحجة.',nt:'ملاحظاتك الشخصية. 📌 كتثبت الملاحظة فالأول.',fl:'Fiches SST: PDF ديال كل écart تقدر تصيفطو.',hz:'Historique ديال الشهور اللي دازت.',rp:'التقرير الشهري، تقدر تصيفطو للمسؤول.'};
+const INTRO={tw:'Registre de travaux: كل خدمة طلبوها (بون ورقم) مع الـ permis، لائحة التأكيد قبل البداية والصور.',dh:'مرحبا! هادي الصفحة الرئيسية: مهام اليوم، التقدم والاختصارات. وتقدر تسولني بالزر 💬 لفوق.',sst:'هنا قسم SST: écarts، améliorations، Plan d’action، Bilan والتقرير.',mh:'هنا المعدات (MLCI): معدات، Cycle de vie، الضغط والـ checklists.',ec:'Écart = أي نقص لقيتيه. كتب الوصف، الزون، الخطورة (P1 الأخطر) وصوّر.',am:'هنا الأفكار ديال التحسين. سجل أي فكرة وتابعها.',pl:'Plan d’action: كل action عندها مسؤول وأجل. اللي فات أجلها كتبان بالأحمر.',mat:'هنا كاع المعدات. استعمل البحث بالرقم ولا النوع، وكليكي على المعدة للتفاصيل.',cv:'Cycle de vie: المعدات اللي قرب وقت réépreuve ولا remplacement ديالها.',pr:'قياس ضغط RIA. تحت 2,5 bar كتنبهك الـ app.',ck:'الـ checklists الشهرية. كلما كملتي وحدة كتتسجل وتبان فالتقدم.',ph:'سجل صور المانومتر باش تبقى عندك الحجة.',nt:'ملاحظاتك الشخصية. 📌 كتثبت الملاحظة فالأول.',fl:'Fiches SST: PDF ديال كل écart تقدر تصيفطو.',hz:'Historique ديال الشهور اللي دازت.',rp:'التقرير الشهري، تقدر تصيفطو للمسؤول.'};
 /* chat : Ask Ossy */
 const go=v=>{$('#dlg').close();goto_(v)};
 function ossyAnswer(q0){
@@ -2333,6 +2381,7 @@ function ossyAnswer(q0){
  if(has(/pression|\bria\b|ضغط|manom/)){const l=REF.map((r,i)=>{const n=nextPr(i);return '• '+r.n+' : '+(n.L?n.L.v+' bar ('+frs(n.L.d)+')':'ما كاين قياس')+(n.d<=t?' · خاص قياس':'')});return ret(['آخر قياسات الضغط:',...l],[['💧 Pression',()=>go('pr')]])}
  if(has(/checklist|check|liste|مراقب/)){const dn=CKN.filter((_,i)=>(db.ck||{})[cm+'|'+i]),rest=CKN.filter((_,i)=>!(db.ck||{})[cm+'|'+i]);if(!rest.length)return ret(['كملتي كاع الـ checklists ديال هاد الشهر 🎉']);return ret(['كملتي '+dn.length+' من '+CKN.length+'. الباقي:',...rest.map(x=>'• '+x)],[['Checklists',()=>go('ck')]])}
  if(has(/reepreuve|remplac|cycle|expir|peremp|صلاحية/)){const L=db.mat.filter(x=>{const k=st(x).k;return k==='rempl'||k==='reep'});const sn=db.mat.filter(x=>st(x).k==='soon').length;return ret([L.length?L.length+' معدة خاصها remplacement ولا réépreuve، و '+sn+' قريبة.':'ما كاين حتى معدة خاصها remplacement دابا'+(sn?' ('+sn+' قريبة)':'')+' 👍'],[['Cycle de vie',()=>go('cv')]])}
+ if(has(/travaux|permis|chantier|bon\b|خدمة|خدمات/)){const O=twAll().filter(x=>x.st!=='done');if(!O.length)return ret(['ما كاين حتى خدمة جارية فالـ Registre.'],[['Registre',()=>go('tw')]]);return ret([O.length+' خدمة جارية:',...O.slice(0,5).map(x=>'• '+twBn(x).replace('Bon n° ','بون ')+' · '+x.svc+(x.z?' · '+x.z:'')+(x.pm.some(p=>twLate(p,x))?' ⏱':''))],[['🛠 Registre',()=>go('tw')]])}
  if(has(/tache|task|todo|مهم/)){const L=(db.tk||[]).filter(x=>!x.f&&x.d<=t);return ret([L.length?'عندك '+L.length+' مهمة اليوم:':'ما عندك حتى مهمة اليوم 👏',...L.slice(0,5).map(x=>'• '+x.t+(x.h?' · '+x.h:''))],[['Tâches',()=>go('dh')]])}
  if(has(/note|ملاحظ/)){const n=(db.nt||[]).length;return ret(['عندك '+n+' ملاحظة.'],[['Notes',()=>go('nt')]])}
  if(has(/tournee|streak|serie|متتال/)){const s=tourStreak();return ret([s?'🔥 '+s+' أيام متتالية فالـ Tournée SST.':'ما عندك حتى streak دابا. دير الـ Tournée اليوم وتبدا السلسلة!'])}
@@ -2371,7 +2420,7 @@ function cmpDlg(x){
 function plKanban(box,all,s){
  box.innerHTML='';box.className='kan';
  const rows=all.filter(([k,x])=>(!s.r||x.resp===s.r)&&(!s.t||x.typ===s.t)&&(!s.g||'P'+gr(x)===s.g)),col=x=>x.st==='done'?2:x.pg?1:0;
- const mv=(x,to)=>{const f=col(x);if(to===0){x.st='open';x.dd='';x.pg=0}else if(to===1){x.st='open';x.dd='';x.pg=1}else{x.st='done';x.dd=today();x.pg=0}save();render()};
+ const mv=(x,to)=>{const f=col(x);if(to===0){x.st='open';x.dd='';x.pg=0}else if(to===1){x.st='open';x.dd='';x.pg=1}else{x.st='done';x.dd=today();x.pg=0;setTimeout(ossyWin,300)}save();render()};
  [['À faire','#d9480f'],['En cours','#2383e2'],['Réalisé','#17715a']].forEach(([nm,cl],ci)=>{
   const L=rows.filter(([k,x])=>col(x)===ci).sort((a,b)=>((gr(a[1])||4)-(gr(b[1])||4))||(a[1].ech||'9999').localeCompare(b[1].ech||'9999'));
   const c=el('div','kc'),h=el('div','kh');h.style.borderColor=cl;h.append(el('b',null,nm),el('span','badge',String(L.length)));c.appendChild(h);
@@ -2417,7 +2466,7 @@ function viewRq(m){
  const q=el('div','nq'),i=el('input'),ab=el('button','btn sm pri','Ajouter');i.placeholder='📝 Nouvelle remarque libre…';
  const go=()=>{const v=i.value.trim();if(!v)return;(db.rq=db.rq||[]).unshift({id:uid(),t:v,d:today()});save();render()};ab.onclick=go;i.onkeydown=e=>{if(e.key==='Enter')go()};q.append(i,ab);m.appendChild(q);
  const tabs=el('div','tabs');[['new','À trier ('+nw.length+')'],['done','Triées ('+dn.length+')']].forEach(([k,l])=>{const b=el('button','chip'+(f.tab===k?' on':''),l);b.onclick=()=>{f.tab=k;render()};tabs.appendChild(b)});m.appendChild(tabs);
- const box=el('div','list');m.appendChild(box);const L=f.tab==='new'?nw:dn,mk=(x,s)=>{(db.rs=db.rs||{})[x.id]=s;save();render()};
+ const box=el('div','list');m.appendChild(box);const L=f.tab==='new'?nw:dn,mk=(x,s)=>{(db.rs=db.rs||{})[x.id]=s;save();render();ossyPop('happy','✔ تفرزات الـ remarque.')};
  if(!L.length){box.appendChild(emptyBox(f.tab==='new'?'Aucune remarque à trier 👏 (RAS)':'Rien de trié pour le moment.'));return}
  const LB={ec:'⚠️ Écart',am:'💡 Amélioration',tk:'✅ Tâche',ok:'Sans suite'};
  L.forEach(x=>{const c=el('div','item'),h=el('div');h.appendChild(el('b',null,x.src));if(x.s)h.appendChild(el('span','badge sok',LB[x.s]||x.s));c.appendChild(h);
@@ -2431,17 +2480,331 @@ function viewRq(m){
    b4.onclick=()=>mk(x,'ok');r.append(b1,b2,b3,b4)}
   else{const b=el('button','btn sm','↺ Remettre à trier');b.onclick=()=>{delete db.rs[x.id];save();render()};r.appendChild(b)}
   c.appendChild(r);box.appendChild(c)})}
+/* ===== Registre de travaux v70 ===== */
+const TW_FN=['Responsable de filière','Chef de ligne','Agent de maintenance','Agent technique','Agent 5S','Animateur HSE'];
+const TW_SV=['Service maintenance','Service chaudronnerie','Euromel','Rio Steal','Les Ateliers Mr'];
+const TW_EPI_C=['Lunettes de protection','Gants de protection','Masque respiratoire','Bouchons anti-bruit','Chaussures de protection'];
+const TWT={
+ hau:{n:'Travail en hauteur',i:'🪜',ref:'PS-01/FO-03 · V03',X:[],X2:[],G:[
+  {k:'mat',l:'Matériels utilisés',o:['Échelle simple','Échelle double','Échelle coulisse','Échafaudage','Nacelle'],t:'Autre matériel à préciser'},
+  {k:'ri',l:'Risques identifiés',o:['Plan de stationnement incliné (risque de renversement de la nacelle)','Chute de hauteur','Chute d’objet','Machine en marche','Travail en co-activité','Passage du palan','Proximité de passages engins/piétons','Risque électrique (manipulation des équipements sous tension)','Travaux sur canalisation pleine (eau, air…)','Manipulation des parties tranchantes','Manipulation des pièces lourdes'],t:'Autre à préciser'},
+  {k:'mp',l:'Moyens de prévention et/ou de protection',c:1,o:['Consignation électrique','Fermeture des vannes de la canalisation','Arrêt de la machine','Fiche de vérification d’harnais de sécurité, de la longe et de l’absorbeur d’énergie','Balisage de la zone de travail','Suivi des travaux par un animateur SST','Port des équipements de protection individuelle'],t:'Autre à préciser'},
+  {k:'ep',l:'EPI à utiliser',c:1,o:['Harnais','Absorbeur d’énergie','Longe avec mousquetons','Casque de protection','Lunettes de protection','Gants de protection','Masque respiratoire','Bouchons anti-bruit','Chaussures de protection'],t:'Autre EPI à préciser'}]},
+ feu:{n:'Permis de feu',i:'🔥',ref:'',X:[],X2:[],G:[
+  {k:'tx',l:'Type de travaux',o:['Chalumeau','Meulage','Tronçonnage','Arc électrique'],t:'Autre à préciser'},
+  {k:'ri',l:'Risques identifiés',o:['Produits inflammables à proximité (silane, PE, PVC, cartons)','Machine en marche','Travail en hauteur','Proximité de passages engins/piétons','Risque électrique (manipulation des équipements sous tension)','Travail en co-activité','Manipulation des parties tranchantes','Manipulation des pièces lourdes'],t:'Autre à préciser'},
+  {k:'rd',l:'Risques et/ou dommages potentiels',o:['Explosion','Incendie','Éclatement du disque','Projection des étincelles','Exposition aux poussières','Écrasement','Fracture','Éblouissement','Exposition au bruit','Brûlures','Plaies'],t:'Autre à préciser'},
+  {k:'mp',l:'Moyens de prévention et/ou de protection',c:1,o:['Consignation de l’équipement','Arrêt de la machine','Déplacement de produits inflammables','Utilisation de la nacelle','Couverture anti-feu','Arrosage de la zone de travail','Balisage','Vérification de l’état de la tronçonneuse : câbles de branchement, disque, carter de protection','Vérification de l’état des bouteilles d’acétylène et d’oxygène : clapet anti-retour, flexibles, position des bouteilles, serrage des raccords, état des roues de chariot','Nettoyage de la zone de travail','Suivi des travaux par un animateur SST'],t:'Autre à préciser'},
+  {k:'pi',l:'Moyens de première intervention en cas d’incendie',x:1,t:'Type(s) et nombre(s) d’extincteur(s)'},
+  {k:'ep',l:'EPI à utiliser',c:1,o:['Masque de soudure','Lunettes de protection','Gants de protection','Manchette de protection','Masque respiratoire','Bouchons anti-bruit','Chaussures de protection'],t:'Autre EPI à préciser'}]},
+ chi:{n:'Produits chimiques liquides',i:'🧪',ref:'PS-01/FO-37 · V05',X:[['np','Nom du produit'],['qd','Quantité demandée (L)'],['lu','Lieu d’utilisation'],['ut','Nom(s) et prénom(s) d’utilisateur(s)']],X2:[['qr','Quantité restante (L)'],['zs','Zone de stockage']],G:[
+  {k:'pg',l:'Identification des pictogrammes de danger',o:['Produit toxique','Produit irritant','Produit inflammable','Produit comburant','Produit explosif','Produit dangereux pour l’environnement','Produit corrosif','Produit sous pression']},
+  {k:'ri',l:'Risques identifiés',o:['Produit classé ATEX','Produits non compatibles','Risque électrique (intervention sur des équipements sous tension)','Espace confiné','Machine en marche','Présence des sources de feu à côté','Intervention sur des parties tranchantes','Travail en hauteur','Travail en co-activité'],t:'Autre à préciser'},
+  {k:'mp',l:'Moyens de prévention et/ou de protection',c:1,o:['Consignation de l’équipement','Arrêt de la machine','Arrêt des sources de feu','Balisage','Suivi des travaux par un animateur SST'],t:'Autre à préciser'},
+  {k:'pi',l:'Moyens de première intervention en cas d’incendie',x:1,t:'Type(s) et nombre(s) d’extincteur(s)'},
+  {k:'ep',l:'EPI à utiliser',c:1,o:['Masque facial','Lunettes de protection','Gants de protection','Tenue de travail jetable','Masque respiratoire','Bouchons anti-bruit','Chaussures de protection'],t:'Autre EPI à préciser'},
+  {k:'fn',l:'En fin de travaux',o:['Matière première','Déchet']}]},
+ aut:{n:'Autre permis',i:'📄',ref:'',X:[],X2:[],G:[
+  {k:'ri',l:'Risques identifiés',o:[],t:'Risques à préciser'},
+  {k:'mp',l:'Moyens de prévention et/ou de protection',c:1,o:[],t:'Moyens à préciser (un par ligne)'},
+  {k:'ep',l:'EPI à utiliser',c:1,o:['Casque de protection','Lunettes de protection','Gants de protection','Masque respiratoire','Bouchons anti-bruit','Chaussures de protection'],t:'Autre EPI à préciser'}]}};
+const HFI=[['Harnais de sécurité · éléments de sécurité',['État des sangles (coupures, usure, brûlures, traces de produits chimiques, dommages divers)','État des coutures de sécurité (fils coupés, distendus, usés)','État des anneaux d’accrochage (déformation, marque, usure, corrosion)','État des boucles de fermeture (déformation, marque, usure, corrosion)','Compatibilité et état du connecteur','État des protections (gaine tubulaire pontet, protection cuisses)','Vérification du bon passage de la sangle dans la boucle de fermeture'],'h'],
+ ['Harnais de sécurité · éléments de confort',['État du dosseret, tours de cuisse, gilet, plaque dorsale, écarteur, porte matériel, passants','État des coutures de maintien','Fonctionnement des boucles de réglage'],'h'],
+ ['Longe',['État de la corde (coupure, usure générale, point dur, point mou, brûlure)','État des coutures de sécurité (fils coupés, déchirés, distendus, usés)','État des mousquetons (déformé, marqué, fissuré, usé, corrodé)','Compatibilité des connecteurs (mousquetons)'],'l'],
+ ['Absorbeur d’énergie',['État de la sangle (coupure, usure, brûlure)','État des coutures de sécurité (fils coupés, déchirés, distendus, usés)','État des mousquetons (déformé, marqué, fissuré, usé, corrodé)','État des éléments de verrouillage (rivet, vis d’assemblage)'],'a']];
+const nowT=()=>{const d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const twAll=()=>db.tw||(db.tw=[]);
+const twBn=x=>x.bon?'Bon n° '+x.bon:'Travaux du '+frs(x.date);
+const twFind=id=>twAll().find(a=>a.id===id);
+const twFreq=(k)=>{const c={};twAll().forEach(x=>{if(x[k])c[x[k]]=(c[x[k]]||0)+1});return c};
+const twSvcs=()=>{const c=twFreq('svc');return [...new Set([...TW_SV,...Object.keys(c)])].sort((a,b)=>(c[b]||0)-(c[a]||0)||TW_SV.indexOf(a)-TW_SV.indexOf(b))};
+const twNames=()=>{const m={};twAll().slice().reverse().forEach(x=>{if(x.dem)m[x.dem]=x.fn||m[x.dem]||''});return m};
+const twDays=(p,x)=>{const b=(p.pro&&p.pro.length?p.pro[p.pro.length-1].d:null)||p.d||x.date;return b?dAgo(b):0};
+const twLate=(p,x)=>p.st!=='done'&&twDays(p,x)>=3;
+const twLateN=()=>twAll().filter(x=>x.st!=='done').reduce((n,x)=>n+x.pm.filter(p=>twLate(p,x)).length,0);
+const twNoCopy=()=>twAll().filter(x=>x.st!=='done').reduce((n,x)=>n+x.pm.filter(p=>p.st!=='done'&&!p.ph).length,0);
+function twItems(p){const T=TWT[p.k]||TWT.aut,L=[];T.G.filter(g=>g.c).forEach(g=>{(p.g[g.k]||[]).forEach(o=>L.push(g.k+'|'+o));if(g.t&&(p.go||{})[g.k]&&g.k==='mp')(p.go[g.k]).split('\n').map(s=>s.trim()).filter(Boolean).forEach(s=>L.push(g.k+'|'+s))});return L}
+const twFicheKey=k=>/^mp\|Fiche de vérification/.test(k);
+function twCond(p){const it=twItems(p),ok=it.filter(k=>twFicheKey(k)?(p.fn||[]).length>0:(p.ok||[]).includes(k));return {n:it.length,ok:ok.length,all:it.length>0&&ok.length===it.length}}
+function twBadges(p,x){
+ const B=[],c=twCond(p);
+ if(p.st==='done')B.push(['✔ Clôturé','ok']);
+ else{if(twLate(p,x))B.push(['⏱ '+twDays(p,x)+' j','bad']);
+  if(!p.num)B.push(['📝 N° à saisir','warn']);
+  if(!c.n)B.push(['📝 À compléter','warn']);else B.push([c.all?'✅ Autorisé':'⏳ Conditions '+c.ok+'/'+c.n,c.all?'ok':'warn']);
+  if(!p.ph)B.push(['⚠ Sans copie signée','bad'])}
+ return B}
+function twChips(list,sel,multi,onch,lab){const w=el('div','chips');const build=()=>{w.innerHTML='';list.forEach(o=>{const c=el('button',null,lab?lab(o):o);c.type='button';c.classList.toggle('on',sel.includes(o));c.onclick=()=>{const i=sel.indexOf(o);if(i>=0)sel.splice(i,1);else{if(!multi)sel.length=0;sel.push(o)}build();onch&&onch()};w.appendChild(c)})};build();return w}
+function twSheet(title){const d=$('#dlg');d.innerHTML='';d.className='sheet';if(!d._sh){d._sh=1;d.addEventListener('close',()=>{d.className=''})}d.appendChild(el('h2',null,title));const bd=el('div','fb');d.appendChild(bd);return [d,bd]}
+function twField(bd,lab,type,val,ph){bd.appendChild(el('label',null,lab));const i=el(type==='area'?'textarea':'input');if(type==='area')i.rows=3;else i.type=type||'text';i.value=val||'';if(ph)i.placeholder=ph;bd.appendChild(i);return i}
+function twBtns(d,okL,okF,extra){const r=el('div','row'),ok=el('button','btn pri',okL||'Enregistrer'),no=el('button','btn','Annuler');ok.onclick=okF;no.onclick=()=>d.close();r.append(ok,no);(extra||[]).forEach(e=>r.appendChild(e));d.appendChild(r);if(!d.open)d.showModal()}
+function twForm(x){
+ const nw=!x,v=x||{bon:'',date:today(),heure:nowT(),svc:'',dem:'',fn:'',z:'',desc:''},[d,bd]=twSheet(nw?'🛠 Nouveau travail':'Modifier le travail');
+ const bon=twField(bd,'N° du bon de travaux (facultatif)','text',v.bon,'Ex. 1041895');bon.inputMode='numeric';
+ const dt=twField(bd,'Date de la demande','date',v.date),hr=twField(bd,'Heure','time',v.heure);
+ const sv=twField(bd,'Service / sous-traitant','text',v.svc,'Choisir ou écrire…');const sl=[];
+ bd.appendChild(twChips(twSvcs().slice(0,10),sl,0,()=>{sv.value=sl[0]||''}));
+ const dm=twField(bd,'Demandeur (nom)','text',v.dem,'Nom et prénom');const pk=el('div','pick');bd.appendChild(pk);const nm=twNames(),fnl=[];
+ const fn=twField(bd,'Fonction','text',v.fn,'Choisir ou écrire…');
+ dm.oninput=dm.onfocus=()=>{pk.innerHTML='';const q=dm.value.toLowerCase().trim();Object.keys(nm).filter(n=>q&&n.toLowerCase().includes(q)&&n!==dm.value).slice(0,5).forEach(n=>{const r=el('div','pk',n+(nm[n]?' · '+nm[n]:''));r.onclick=()=>{dm.value=n;if(nm[n])fn.value=nm[n];pk.innerHTML=''};pk.appendChild(r)})};
+ bd.appendChild(twChips(TW_FN,fnl,0,()=>{fn.value=fnl[0]||''}));
+ const z=twField(bd,'Zone d’intervention','text',v.z,'Choisir ou écrire…');const dl=el('datalist');dl.id='twzl';zl().forEach(a=>{const o=el('option');o.value=a;dl.appendChild(o)});bd.appendChild(dl);z.setAttribute('list','twzl');
+ const ds=twField(bd,'Nature / description des travaux','area',v.desc);{const mb=micBox(ds);if(mb)bd.appendChild(mb)}
+ const ty=[];if(nw){bd.appendChild(el('label',null,'Permis nécessaires pour ces travaux'));bd.appendChild(twChips(Object.keys(TWT),ty,1,null,k=>TWT[k].i+' '+TWT[k].n));bd.appendChild(el('div','meta','Tapez ceux dont les travaux ont besoin. Aucun, si pas de permis.'))}
+ twBtns(d,nw?'Créer':'Enregistrer',()=>{
+  const b=bon.value.trim();
+  if(b&&twAll().some(a=>a!==x&&String(a.bon).trim()===b)){info('Ce numéro de bon existe déjà dans le registre.');return}
+  if(!sv.value.trim()){info('Indiquez le service ou le sous-traitant.');return}
+  if(!dm.value.trim()){info('Indiquez le nom du demandeur.');return}
+  const o=nw?{id:uid(),st:'open',pm:[],ph:[]}:x;
+  Object.assign(o,{bon:b,date:dt.value||today(),heure:hr.value,svc:sv.value.trim(),dem:dm.value.trim(),fn:fn.value.trim(),z:z.value.trim(),desc:ds.value.trim()});
+  if(nw){Object.keys(TWT).filter(k=>ty.includes(k)).forEach(k=>o.pm.push(twNewPm(k,o)));twAll().unshift(o);logAdd('Travaux · bon '+b)}
+  save();d.close();S.twId=o.id;goto_('twd')})}
+function twNewPm(k,x){return {u:uid(),k,num:'',d:today(),h1:'',h2:'',svc2:x.svc,eq:[],chg:'',rep:'',g:{},go:{},x:{},ok:[],ph:'',st:'open',fn:[],pro:[]}}
+function twPmForm(x,p){
+ const T=TWT[p.k]||TWT.aut,[d,bd]=twSheet(T.i+' '+T.n);
+ bd.appendChild(el('div','note',x.svc+' · '+x.dem+(x.fn?' ('+x.fn+')':'')+(x.z?' · '+x.z:'')));
+ if(T.ref)bd.appendChild(el('div','meta','Formulaire '+T.ref));
+ const num=twField(bd,'N° du permis','text',p.num,'Numéro donné pour ce permis');
+ const dt=twField(bd,'Date d’exécution','date',p.d),h1=twField(bd,'Heure début','time',p.h1),h2=twField(bd,'Heure fin','time',p.h2);
+ const s2=twField(bd,'Exécution : service / sous-traitant','text',p.svc2||x.svc);
+ bd.appendChild(el('label',null,'Équipe d’intervention'));const eq=[];for(let i=0;i<6;i++){const q=el('input');q.placeholder='Mr '+(i+1);q.value=(p.eq||[])[i]||'';bd.appendChild(q);eq.push(q)}
+ const chg=twField(bd,'Chargé d’opération','text',p.chg),rep=twField(bd,'Représentant de sous-traitant','text',p.rep);
+ const X={};T.X.forEach(([k,l])=>{X[k]=twField(bd,l,'text',(p.x||{})[k])});
+ const G={},GO={};
+ T.G.forEach(g=>{bd.appendChild(el('div','fs',g.l));if(g.o&&g.o.length){G[g.k]=(p.g[g.k]||[]).slice();bd.appendChild(twChips(g.o,G[g.k],1))}
+  if(g.t){GO[g.k]=twField(bd,g.t,'area',(p.go||{})[g.k]);GO[g.k].rows=2}});
+ T.X2.forEach(([k,l])=>{X[k]=twField(bd,l,'text',(p.x||{})[k])});
+ const h={v:p.ph};phField(bd,h,'📷 Copie du permis signé');
+ twBtns(d,'Enregistrer',()=>{
+  Object.assign(p,{num:num.value.trim(),d:dt.value,h1:h1.value,h2:h2.value,svc2:s2.value.trim(),eq:eq.map(q=>q.value.trim()).filter(Boolean),chg:chg.value.trim(),rep:rep.value.trim(),ph:h.v||''});
+  p.x={};Object.keys(X).forEach(k=>p.x[k]=X[k].value.trim());p.g={};Object.keys(G).forEach(k=>p.g[k]=G[k]);p.go={};Object.keys(GO).forEach(k=>p.go[k]=GO[k].value.trim());
+  const it=twItems(p);p.ok=(p.ok||[]).filter(k=>it.includes(k));save();d.close();render()})}
+function twFiche(x,p,f){
+ const nw=!f,v=f||{d:today(),ctl:LS.g('oss-ctl')||'Othmane Rabah',u:'',h1:'',hc:nowT(),h2:'',z:x.z||'',hn:'',ln:'',an:'',pts:{},cc:{},ph:''},[d,bd]=twSheet('Fiche harnais · longe · absorbeur');
+ bd.appendChild(el('div','meta','Formulaire PS-01/FO-34 · V01 · Une fiche par personne'));
+ const dt=twField(bd,'Date de contrôle','date',v.d),ctl=twField(bd,'Contrôleur','text',v.ctl);
+ const nmL=[...(p.eq||[]),p.chg].filter(Boolean),us=twField(bd,'Utilisateur','text',v.u,'Nom de la personne');if(nmL.length)bd.appendChild(twChips(nmL,[],0,null)),[...bd.lastChild.children].forEach(b=>b.onclick=()=>{us.value=b.textContent});
+ const hs=twField(bd,'Heure début','time',v.h1),hc=twField(bd,'Heure de contrôle','time',v.hc),he=twField(bd,'Heure fin','time',v.h2),zz=twField(bd,'Zone de travail','text',v.z);
+ const hn=twField(bd,'Harnais n°','text',v.hn),ln=twField(bd,'Longe n°','text',v.ln),an=twField(bd,'Absorbeur n°','text',v.an);
+ const pts={...v.pts};let n=0;
+ HFI.forEach(([t,L])=>{const h=el('div','fs',t);bd.appendChild(h);const all=el('button','btn sm','Tout Oui');all.type='button';const rows=[];
+  L.forEach(l=>{const k='p'+(n++),r=el('div','fp'),tx=el('span',null,l),b=el('div','fpb');['Oui','Non'].forEach(o=>{const c=el('button',null,o);c.type='button';c.dataset.o=o;c.onclick=()=>{pts[k]=pts[k]===o?'':o;paint()};b.appendChild(c)});r.append(tx,b);bd.appendChild(r);rows.push([k,b])});
+  const paint=()=>rows.forEach(([k,b])=>[...b.children].forEach(c=>c.classList.toggle('on',pts[k]===c.dataset.o)));paint();
+  all.onclick=()=>{rows.forEach(([k])=>pts[k]='Oui');paint()};h.appendChild(all)});
+ bd.appendChild(el('div','fs','Conclusion'));const cc={...v.cc},cr=[['h','Harnais de sécurité'],['l','Longe'],['a','Absorbeur d’énergie']];
+ cr.forEach(([k,l])=>{const r=el('div','fp'),b=el('div','fpb');['Conforme','Non conforme'].forEach(o=>{const c=el('button',null,o);c.type='button';c.onclick=()=>{cc[k]=cc[k]===o?'':o;pa()};b.appendChild(c)});r.append(el('span',null,l),b);bd.appendChild(r);const pa=()=>[...b.children].forEach(c=>c.classList.toggle('on',cc[k]===c.textContent));pa()});
+ const h={v:v.ph};phField(bd,h,'📷 Copie de la fiche signée');
+ twBtns(d,'Enregistrer',()=>{
+  if(!us.value.trim()){info('Indiquez le nom de l’utilisateur.');return}
+  const okk={};let i=0;HFI.forEach(([,L,g])=>{const ok=L.every((_,j)=>pts['p'+(i+j)]==='Oui');i+=L.length;okk[g]=okk[g]===undefined?ok:okk[g]&&ok});Object.keys(okk).forEach(k=>{if(!cc[k]&&okk[k])cc[k]='Conforme'});
+  const o={d:dt.value,ctl:ctl.value.trim(),u:us.value.trim(),h1:hs.value,hc:hc.value,h2:he.value,z:zz.value.trim(),hn:hn.value.trim(),ln:ln.value.trim(),an:an.value.trim(),pts,cc,ph:h.v||''};
+  try{LS.s('oss-ctl',o.ctl)}catch(e){}
+  if(nw){o.u0=uid();(p.fn=p.fn||[]).push(o)}else Object.assign(f,o);
+  save();d.close();render()},nw?[]:[(()=>{const b=el('button','btn bad2','🗑');b.onclick=()=>ask('Supprimer cette fiche ?',()=>{p.fn=p.fn.filter(a=>a!==f);save();d.close();render()},'Supprimer');return b})()])}
+function twPmType(x){
+ const [d,bd]=twSheet('＋ Ajouter un permis'),ty=[];bd.appendChild(twChips(Object.keys(TWT),ty,0,null,k=>TWT[k].i+' '+TWT[k].n));
+ twBtns(d,'Ajouter',()=>{if(!ty.length){info('Choisissez un type de permis.');return}const k=Object.keys(TWT).filter(a=>ty.includes(a))[0],p=twNewPm(k,x);x.pm.push(p);save();d.close();render();twPmForm(x,p)})}
+function twProlong(x,p){
+ const [d,bd]=twSheet('⏱ Prolonger le permis');bd.appendChild(el('div','meta','Les travaux continuent : la nouvelle date remet le compteur à zéro.'));
+ const dt=twField(bd,'Prolongé jusqu’au','date',addD(today(),3)),why=twField(bd,'Raison','area','');
+ twBtns(d,'Prolonger',()=>{(p.pro=p.pro||[]).push({d:today(),to:dt.value,why:why.value.trim()});save();d.close();render()})}
+function twPhotoPick(cb){const fi=el('input');fi.type='file';fi.accept='image/*';fi.onchange=async()=>{if(fi.files[0]){try{cb(await shrink(fi.files[0]))}catch(e){info('Image illisible.')}}};fi.click()}
+function twView(src,del){
+ const d=$('#dlg');d.innerHTML='';d.className='';const i=el('img');i.src=src;i.style.cssText='width:100%;border-radius:12px';d.appendChild(i);const r=el('div','row'),c=el('button','btn pri','Fermer');c.onclick=()=>d.close();r.appendChild(c);
+ if(del){const b=el('button','btn bad2','🗑 Supprimer');b.onclick=()=>ask('Supprimer cette photo ?',()=>{del();d.close()},'Supprimer');r.appendChild(b)}d.appendChild(r);if(!d.open)d.showModal()}
+function twShare(x){
+ const L=['🛠 Travaux · '+twBn(x),'Service : '+x.svc,'Demandeur : '+x.dem+(x.fn?' ('+x.fn+')':''),x.z&&'Zone : '+x.z,x.desc&&'Travaux : '+x.desc,'Statut : '+(x.st==='done'?'Terminé':'En cours')].filter(Boolean);
+ const im=[];x.pm.forEach(p=>{const T=TWT[p.k]||TWT.aut,c=twCond(p);L.push('• '+T.n+(p.num?' n° '+p.num:'')+' — '+(p.st==='done'?'clôturé':c.all?'autorisé':'conditions '+c.ok+'/'+c.n));if(p.ph)im.push([p.ph,'permis-'+(p.num||p.k)])});
+ (x.ph||[]).forEach((o,i)=>im.push([o.i,'travaux-'+(i+1)]));shareIt(L.join('\n'),im)}
+function twClose(x){
+ const op=x.pm.filter(p=>p.st!=='done');
+ ask(op.length?'Terminer ce travail ? '+op.length+' permis ouvert(s) seront clôturés.':'Marquer ce travail comme terminé ?',()=>{const n=new Date().toISOString();op.forEach(p=>{p.st='done';p.fin=n});x.st='done';x.dd=today();save();render();setTimeout(()=>ossyWin('✔ الخدمة تسالات والـ permis تسدو. خدمة مزيانة!'),250)},'Terminer')}
+function twPmCard(x,p){
+ const T=TWT[p.k]||TWT.aut,c=el('div','item twp'),h=el('div','twh');h.appendChild(el('b',null,T.i+' '+T.n+(p.num?' · n° '+p.num:'')));c.appendChild(h);
+ const bg=el('div','twb');twBadges(p,x).forEach(([t,k])=>bg.appendChild(el('span','badge tw'+k,t)));c.appendChild(bg);
+ const inf=[p.d&&frs(p.d),(p.h1||p.h2)&&(p.h1||'…')+'–'+(p.h2||'…'),p.svc2&&p.svc2!==x.svc&&p.svc2].filter(Boolean).join(' · ');if(inf)c.appendChild(el('div','meta',inf));
+ if((p.eq||[]).length)c.appendChild(el('div','meta','Équipe : '+p.eq.join(', ')));
+ if((p.pro||[]).length){const l=p.pro[p.pro.length-1];c.appendChild(el('div','meta','⏱ Prolongé le '+frs(l.d)+(l.to?' jusqu’au '+frs(l.to):'')+(l.why?' · '+l.why:'')))}
+ const it=twItems(p);
+ if(it.length){const cd=twCond(p);c.appendChild(el('div','fs','Contrôle avant démarrage · '+cd.ok+'/'+cd.n));
+  it.forEach(k=>{const lab=k.split('|').slice(1).join('|'),au=twFicheKey(k),on=au?(p.fn||[]).length>0:(p.ok||[]).includes(k),r=el('button','twk'+(on?' on':''));r.type='button';r.append(el('i',null,on?'✔':''),el('span',null,lab+(au?' ('+(p.fn||[]).length+' fiche'+((p.fn||[]).length>1?'s':'')+')':'')));
+   r.onclick=()=>{if(p.st==='done')return;if(au){info('Cette condition est validée par les fiches harnais : ajoutez une fiche ci-dessous.');return}p.ok=p.ok||[];const i=p.ok.indexOf(k);if(i>=0)p.ok.splice(i,1);else p.ok.push(k);if(twCond(p).all&&!p.auth)p.auth=new Date().toISOString();if(!twCond(p).all)delete p.auth;save();render()};c.appendChild(r)})}
+ else if(p.st!=='done')c.appendChild(el('div','meta','Aucun moyen de prévention ni EPI coché : ouvrez « Remplir le permis ».'));
+ if(p.k==='hau'){c.appendChild(el('div','fs','Fiches harnais ('+(p.fn||[]).length+')'));(p.fn||[]).forEach(f=>{const r=el('div','twf'),cc=f.cc||{};r.append(el('b',null,f.u),el('span','meta',[f.hn&&'H n° '+f.hn,f.ln&&'L n° '+f.ln,f.an&&'A n° '+f.an,frs(f.d)].filter(Boolean).join(' · ')+' · '+(['h','l','a'].map(k=>cc[k]==='Conforme'?'✔':cc[k]?'✖':'·').join(' '))));r.onclick=()=>twFiche(x,p,f);c.appendChild(r)});
+  if(p.st!=='done'){const b=el('button','btn sm','＋ Fiche harnais');b.onclick=()=>twFiche(x,p);c.appendChild(b)}}
+ if(p.ph){const w=el('div','phv'),i=el('img');i.src=p.ph;i.onclick=()=>twView(p.ph);w.appendChild(i);c.appendChild(el('div','fs','Copie signée'));c.appendChild(w)}
+ const r=el('div','mini');
+ if(!p.ph){const b=el('button','btn sm pri','📷 Copie signée');b.onclick=()=>twPhotoPick(s=>{p.ph=s;save();render()});r.appendChild(b)}
+ const e=el('button','btn sm','✏ Remplir le permis');e.onclick=()=>twPmForm(x,p);r.appendChild(e);
+ if(p.st!=='done'){const b=el('button','btn sm','⏱ Prolonger');b.onclick=()=>twProlong(x,p);r.appendChild(b);const k=el('button','btn sm','✔ Clôturer');k.onclick=()=>{p.st='done';p.fin=new Date().toISOString();save();render()};r.appendChild(k)}
+ else{const b=el('button','btn sm','↺ Rouvrir');b.onclick=()=>{p.st='open';delete p.fin;x.st='open';delete x.dd;save();render()};r.appendChild(b)}
+ const dl=el('button','btn sm bad2','🗑');dl.onclick=()=>ask('Supprimer ce permis ?',()=>{x.pm=x.pm.filter(a=>a!==p);save();render()},'Supprimer');r.appendChild(dl);c.appendChild(r);return c}
+function viewTwd(m){
+ const x=twFind(S.twId);if(!x){goto_('tw');return}
+ const tb=el('div','tabs'),bb=el('button','chip','← Registre');bb.onclick=()=>goto_('tw');tb.appendChild(bb);m.appendChild(tb);
+ const c=el('div','item twd'),h=el('div');h.append(el('b',null,twBn(x)),el('span','badge '+(x.st==='done'?'tw'+'ok':'tw'+'warn'),x.st==='done'?'Terminé':'En cours'));c.appendChild(h);
+ c.appendChild(el('div',null,x.svc));c.appendChild(el('div','meta',x.dem+(x.fn?' · '+x.fn:'')));
+ c.appendChild(el('div','meta',[fr(x.date)+(x.heure?' à '+x.heure:''),x.z].filter(Boolean).join(' · ')));
+ if(x.desc)c.appendChild(el('div','desc',x.desc));
+ const r=el('div','mini');
+ [['✏ Modifier',()=>twForm(x)],['📤 Partager',()=>twShare(x)]].forEach(([l,f])=>{const b=el('button','btn sm',l);b.onclick=f;r.appendChild(b)});
+ if(x.st!=='done'){const b=el('button','btn sm pri','✔ Terminer');b.onclick=()=>twClose(x);r.appendChild(b)}
+ else{const b=el('button','btn sm','↺ Rouvrir');b.onclick=()=>{x.st='open';delete x.dd;save();render()};r.appendChild(b)}
+ const dl=el('button','btn sm bad2','🗑');dl.onclick=()=>ask('Supprimer ce travail et ses permis ?',()=>{const bf=trashSnap();db.tw=twAll().filter(a=>a!==x);trashDiff(bf);logAdd('Supprimé · Travaux '+twBn(x));save();goto_('tw');toast('تحيد (كاين فـ Corbeille)')},'Supprimer');r.appendChild(dl);c.appendChild(r);m.appendChild(c);
+ m.appendChild(el('div','fs','Permis ('+x.pm.length+')'));
+ if(!x.pm.length)m.appendChild(el('div','meta','Aucun permis pour ce travail.'));
+ x.pm.forEach(p=>m.appendChild(twPmCard(x,p)));
+ {const b=el('button','btn','＋ Ajouter un permis');b.style.cssText='width:100%;margin:6px 0';b.onclick=()=>twPmType(x);m.appendChild(b)}
+ m.appendChild(el('div','fs','📷 Photos des travaux ('+(x.ph||[]).length+'/6)'));
+ const g=el('div','twg');(x.ph||[]).forEach((o,i)=>{const im=el('img');im.src=o.i;im.title=o.t&&new Date(o.t).toLocaleString('fr-FR');im.onclick=()=>twView(o.i,()=>{x.ph.splice(i,1);save();render()});g.appendChild(im)});m.appendChild(g);
+ if((x.ph||[]).length<6){const b=el('button','btn sm pri','📷 Ajouter une photo');b.onclick=()=>twPhotoPick(s=>{(x.ph=x.ph||[]).push({t:new Date().toISOString(),i:s});save();render()});m.appendChild(b)}
+ else m.appendChild(el('div','meta','Maximum de 6 photos atteint : supprimez-en une pour en ajouter.'))}
+
+function twStats(){const A=twAll(),cm=today().slice(0,7),op=A.filter(x=>x.st!=='done'),dn=A.filter(x=>x.st==='done'),P=A.flatMap(x=>x.pm.map(p=>[p,x])),
+ pop=P.filter(([p,x])=>x.st!=='done'&&p.st!=='done'),dl=dn.filter(x=>x.dd&&x.date).map(x=>(PD(x.dd)-PD(x.date))/864e5).filter(n=>n>=0),
+ ty={},sv_={};P.forEach(([p])=>{const n=(TWT[p.k]||TWT.aut).n;ty[n]=(ty[n]||0)+1});A.forEach(x=>{const s=(x.svc||'Non précisé').trim();sv_[s]=(sv_[s]||0)+1});
+ return {n:A.length,op:op.length,dn:dn.length,pop:pop.length,late:twLateN(),nc:twNoCopy(),dm:dn.filter(x=>(x.dd||'').slice(0,7)===cm).length,avg:dl.length?Math.round(dl.reduce((a,b)=>a+b,0)/dl.length):null,
+  fi:P.reduce((n,[p])=>n+(p.fn||[]).length,0),ty,sv:sv_}}
+function twKpis(go){const s=twStats(),K=(n,l,sb,bad,v)=>{const c=el('div','kpi'+(bad?' bad':''));c.append(el('div','n',n),el('div','l',l),el('div','ks',sb));c.onclick=()=>go?goto_(v):0;return c};
+ const k=el('div','kpis');k.append(K(s.op,'Travaux en cours',s.dn+' terminé(s) au total',false,'tw'),K(s.pop,'Permis ouverts',s.late?s.late+' en retard (≥ 3 j)':'aucun en retard',s.late>0,'tw'),
+  K(s.nc,'Sans copie signée',s.nc?'à scanner / photographier':'tout est signé',s.nc>0,'tw'),K(s.dm,'Terminés ce mois',(s.avg!=null?s.avg+' j en moyenne':'durée : —')+' · '+s.fi+' fiche(s) harnais',false,'tw'));return k}
+function twDash(m){const s=twStats();m.appendChild(el('div','dgh','🛠 Registre de travaux'));m.appendChild(twKpis(true));
+ const top=(o,c)=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([l,v])=>({l,v,c}));
+ const c=card('Travaux : analyse',null);
+ if(!s.n){c.appendChild(el('div','meta','Aucun travail enregistré pour le moment.'))}else{
+  c.appendChild(el('div','meta','Permis par type (tous)'));if(Object.keys(s.ty).length)c.appendChild(chartH(top(s.ty,'var(--c2)'),'Permis par type'));else c.appendChild(el('div','meta','Aucun permis.'));
+  c.appendChild(el('div','meta','Travaux par service / sous-traitant'));c.appendChild(chartH(top(s.sv,'var(--acc)'),'Travaux par service'))}
+ c.onclick=()=>goto_('tw');c.style.cursor='pointer';m.appendChild(c)}
+function viewTw(m){
+ const f=S.tw=S.tw||{tab:'open',q:''},A=twAll(),tb=el('div','tabs'),bb=el('button','chip','← SST');bb.onclick=()=>goto_('sst');tb.appendChild(bb);m.appendChild(tb);
+ const op=A.filter(x=>x.st!=='done'),dn=A.filter(x=>x.st==='done'),lt=twLateN(),nc=twNoCopy();
+ m.appendChild(el('div','sub','Registre des travaux : bons, permis, conditions de sécurité et photos.'));m.appendChild(twKpis(false));
+ if(lt||nc){const w=el('div','note warn');w.textContent=[lt&&'⏱ '+lt+' permis ouvert(s) depuis 3 jours ou plus',nc&&'⚠ '+nc+' permis sans copie signée'].filter(Boolean).join(' · ');m.appendChild(w)}
+ const sr=el('input');sr.type='search';sr.placeholder='🔎 N° de bon, service, demandeur, zone…';sr.value=f.q;m.appendChild(sr);
+ const tabs=el('div','tabs');[['open','En cours ('+op.length+')'],['done','Terminés ('+dn.length+')']].forEach(([k,l])=>{const b=el('button','chip'+(f.tab===k?' on':''),l);b.onclick=()=>{f.tab=k;render()};tabs.appendChild(b)});m.appendChild(tabs);
+ const box=el('div','list');m.appendChild(box);
+ const draw=()=>{box.innerHTML='';const q=nrm(f.q||''),L=(f.tab==='open'?op:dn).filter(x=>!q||nrm([x.bon,x.svc,x.dem,x.fn,x.z,x.desc,...x.pm.map(p=>p.num)].join(' ')).includes(q)).sort((a,b)=>(b.pm.some(p=>twLate(p,b))-a.pm.some(p=>twLate(p,a)))||(b.date||'').localeCompare(a.date||''));
+  if(!L.length){box.appendChild(emptyBox(q?'Aucun résultat.':f.tab==='open'?'Aucun travail en cours.':'Aucun travail terminé.',f.tab==='open'&&!q?'＋ Nouveau travail':null,()=>twForm()));return}
+  L.forEach(x=>{const c=el('div','item'),h=el('div');h.append(el('b',null,twBn(x)));if(x.pm.some(p=>twLate(p,x)))h.appendChild(el('span','badge twbad','⏱ retard'));c.appendChild(h);
+   c.appendChild(el('div',null,x.svc+(x.z?' · '+x.z:'')));c.appendChild(el('div','meta',x.dem+(x.fn?' · '+x.fn:'')+' · '+frs(x.date)));if(x.desc)c.appendChild(el('div','desc',x.desc.slice(0,90)));
+   if(x.pm.length){const w=el('div','twb');x.pm.forEach(p=>{const T=TWT[p.k]||TWT.aut,cd=twCond(p),k=p.st==='done'?'ok':twLate(p,x)||!p.ph?'bad':cd.all?'ok':'warn';w.appendChild(el('span','badge tw'+k,T.i+' '+T.n))});c.appendChild(w)}
+   if((x.ph||[]).length)c.appendChild(el('div','meta','📷 '+x.ph.length));
+   c.onclick=()=>{S.twId=x.id;goto_('twd')};box.appendChild(c)})};
+ sr.oninput=()=>{f.q=sr.value;draw()};draw()}
+
+/* ===== dashboard v72 : score, Ossy, défis, tendances, réunion ===== */
+const mAdd=(m,k)=>{const d=new Date(+m.slice(0,4),+m.slice(5)-1+k,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const MFR=['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+function dshScore(){
+ const t=today(),cm=t.slice(0,7),day=+t.slice(8),ope=db.ec.filter(x=>x.st!=='done'),p1=ope.filter(x=>gr(x)===1).length,acts=[...ope,...db.am.filter(x=>x.st!=='done')],lt=acts.filter(late).length,
+  ckd=CKN.filter((_,i)=>(db.ck||{})[cm+'|'+i]).length,e=Math.min(1,day/25),cvn=db.mat.filter(x=>{const k=st(x).k;return k==='rempl'||k==='reep'}).length,tl=twLateN(),nc=twNoCopy(),
+  prs=REF.map((_,i)=>{const n=nextPr(i);return !n.L?50:(n.L.v>=2.5&&n.d>t)?100:n.L.v<2.5?0:60});
+ const C=[
+  ['Écarts',25,Math.max(0,100-p1*30-(ope.length-p1)*5),'ec'],
+  ['Plan d’action',20,Math.max(0,100-lt*20),'pl'],
+  ['Checklists',20,day<3?100:Math.min(100,Math.round(100*(ckd/CKN.length)/e)),'ck'],
+  ['Matériel',15,Math.max(0,100-Math.round(300*cvn/Math.max(1,db.mat.length))),'cv'],
+  ['Pression',10,Math.round(prs.reduce((a,b)=>a+b,0)/Math.max(1,prs.length)),'pr'],
+  ['Travaux',10,Math.max(0,100-tl*35-nc*15),'tw']];
+ const sc=Math.round(C.reduce((a,c)=>a+c[1]*c[2]/100,0));return {sc,C,p1,lt,ckd,cvn,tl,nc,ope:ope.length}}
+function dshHist(sc){const t=today(),h=db.sc=db.sc||{};if(h[t]!==sc){h[t]=sc;const ks=Object.keys(h).sort();while(ks.length>90)delete h[ks.shift()];save()}
+ const ks=Object.keys(h).sort().filter(k=>k<=addD(t,-6));return ks.length?h[ks[ks.length-1]]:null}
+const spk=(v,c)=>{if(v.length<2)return '';const W=64,H=22,mx=Math.max(1,...v),mn=Math.min(0,...v),X=i=>2+i*(W-4)/(v.length-1),Y=x=>H-3-(x-mn)/((mx-mn)||1)*(H-6);
+ return '<svg viewBox="0 0 '+W+' '+H+'" width="'+W+'" height="'+H+'"><polyline fill="none" stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" points="'+v.map((x,i)=>X(i).toFixed(1)+','+Y(x).toFixed(1)).join(' ')+'"/><circle cx="'+X(v.length-1).toFixed(1)+'" cy="'+Y(v[v.length-1]).toFixed(1)+'" r="2.6" fill="'+c+'"/></svg>'};
+const chip=(d,low,unit)=>{const g=d===0?'neu':((d<0)===!!low)?'ok':'bad';return el('span','tch '+g,(d>0?'▲ +':d<0?'▼ −':'＝ ')+(d?Math.abs(d):'')+(unit||''))};
+function dshVerdict(sc){return sc>=80?['#17a673','cheer','Excellent']:sc>=60?['#2383e2','happy','Correct']:sc>=40?['#e08a1e','think','À améliorer']:['#e03b3b','worried','Critique']}
+function dshHero(m){
+ const R=dshScore(),sc=R.sc,[vc,md,vl]=dshVerdict(sc),prev=dshHist(sc),P=ossyPrio();
+ const h=el('div','dhero');h.style.setProperty('--vc',vc);
+ const r1=el('div','r1'),w=el('div','scw'),Rr=44,C=2*Math.PI*Rr;
+ w.innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="'+Rr+'" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="9"/><circle cx="50" cy="50" r="'+Rr+'" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-dasharray="'+(C*sc/100).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 50 50)"/></svg>';
+ const nb=el('b',null,String(sc));w.appendChild(nb);
+ if(animOn()){const t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/900);nb.textContent=Math.round(sc*(1-Math.pow(1-k,3)));if(k<1)requestAnimationFrame(f)};nb.textContent='0';requestAnimationFrame(f)}
+ const tx=el('div','tx');tx.append(el('small',null,'Score SST du jour'),el('h3',null,vl));
+ const tr=el('div','trd');if(prev!=null){const d=sc-prev;tr.textContent=(d>0?'▲ +':d<0?'▼ −':'＝ ')+(d?Math.abs(d):'')+' vs il y a 7 j'}else tr.textContent='Tendance dès la semaine prochaine';tx.appendChild(tr);
+ r1.append(w,tx);h.appendChild(r1);
+ const ch=el('div','scc');R.C.forEach(([n,wt,v,go])=>{const b=el('button',v>=80?'g':v>=50?'o':'r');b.innerHTML='<i>'+v+'</i>'+n;b.onclick=()=>goto_(go);ch.appendChild(b)});h.appendChild(ch);
+ const bub=el('div','bub'),ob=el('span','ob'),bt=el('span','bt'),btn=el('button',null);
+ let i=0;const L=P.length?P:[{tx:'كلشي مزيان، ما كاين حتى حاجة مستعجلة 👏',md:'cheer'}];
+ const show=()=>{const p=L[i%L.length];ob.innerHTML=ossySvg(P.length?(p.md||md):'cheer','dh'+Date.now()%1e5,false);bt.textContent=p.tx+(L.length>1?'  ›':'');btn.hidden=!p.act;if(p.act){btn.textContent=p.lb+' ›';btn.onclick=e=>{e.stopPropagation();goto_(p.act)}}};
+ bub.append(ob,bt,btn);bub.onclick=()=>{i++;show();typeof vib==='function'&&vib(8)};show();h.appendChild(bub);m.appendChild(h);return R}
+function dshChallenges(m,R){
+ const t=today(),cm=t.slice(0,7),day=+t.slice(8),dim=new Date(+cm.slice(0,4),+cm.slice(5),0).getDate(),
+  dn=db.ec.filter(x=>x.st==='done'&&(x.dd||'').slice(0,7)===cm).length,tg=Math.max(1,Math.min(5,dn+R.ope)),
+  acts=[...db.ec,...db.am].filter(x=>x.st!=='done'),ok=acts.length-acts.filter(late).length;
+ const rows=[['🧯','Clôturer '+tg+' écart(s)',dn,tg,'ec'],['✅','Finir les '+CKN.length+' checklists',R.ckd,CKN.length,'ck'],['⏱️','Aucune action en retard',acts.length?ok:1,acts.length||1,'pl']];
+ const c=card('🎯 Défis du mois',null);const sk=tourStreak();c.querySelector('.hd').appendChild(el('span','tch ok','🔥 '+sk+' j'));
+ let all=true;rows.forEach(([e,l,a,b,go])=>{const done=a>=b;if(!done)all=false;const r=el('div','dfr'+(done?' ok':'')),bar=el('span','dfb'),f=el('i');f.style.width=Math.min(100,pct(a,b))+'%';bar.appendChild(f);r.append(el('span','dfe',done?'✔':e),el('span','dfl',l),el('b',null,a+'/'+b),bar);r.onclick=()=>goto_(go);c.appendChild(r)});
+ c.appendChild(el('div','meta',all?'🏆 Défi du mois réussi, bravo !':'Il reste '+(dim-day)+' jour(s) ce mois-ci.'));m.appendChild(c);
+ if(all&&UI.get('dfc-'+cm)!=='1'){UI.set('dfc-'+cm,'1');setTimeout(()=>{confetti();cheer('🏆 Défi du mois réussi !')},900)}return all}
+function dshTrends(m){
+ const t=today(),cm=t.slice(0,7),ms=[5,4,3,2,1,0].map(k=>mAdd(cm,-k)),inM=(s,k)=>(s||'').slice(0,7)===k;
+ const F=[['Écarts créés',k=>db.ec.filter(x=>inM(x.date,k)).length,1,'var(--c2)'],['Écarts clôturés',k=>db.ec.filter(x=>x.st==='done'&&inM(x.dd,k)).length,0,'var(--ok)'],['Checklists faites',k=>CKN.filter((_,i)=>(db.ck||{})[k+'|'+i]).length,0,'var(--acc)'],['Travaux terminés',k=>twAll().filter(x=>x.st==='done'&&inM(x.dd,k)).length,0,'var(--acc)']];
+ m.appendChild(el('div','dgh','📈 Tendances · 6 mois'));const g=el('div','tnd');
+ F.forEach(([l,f,low,c])=>{const v=ms.map(f),cur=v[5],pv=v[4],b=el('div','tn');b.append(el('div','n',String(cur)),el('div','l',l));const r=el('div','tr2');r.appendChild(chip(cur-pv,low,' vs '+MFR[+mAdd(cm,-1).slice(5)-1]));b.appendChild(r);const s=el('div','sp');s.innerHTML=spk(v,c);b.appendChild(s);g.appendChild(b)});m.appendChild(g)}
+function dshTip(title){
+ const t=today(),cm=t.slice(0,7),day=+t.slice(8),ope=db.ec.filter(x=>x.st!=='done');
+ if(title==='Checklists du mois'){const r=CKN.length-CKN.filter((_,i)=>(db.ck||{})[cm+'|'+i]).length;return r?['think','باقي '+r+' checklist(s). '+(day>=20?'الشهر قارب يسالي، يالله!':'عندك الوقت، ولكن ما تنساهاش.')]:['cheer','برافو، كملتي كل الـ checklists هاد الشهر 👏']}
+ if(title==='Analyse des écarts'){const o={};ope.forEach(x=>{const z=x.z||'Sans zone';o[z]=(o[z]||0)+1});const e=Object.entries(o).sort((a,b)=>b[1]-a[1])[0];return e?['worried','أكثر écarts مفتوحة فـ '+e[0]+' ('+e[1]+'). بدا من تما.']:['cheer','ما كاين حتى écart مفتوح، خدمة مزيانة!']}
+ if(title==='Évolution mensuelle'){const c=db.ec.filter(x=>(x.date||'').slice(0,7)===cm).length,d=db.ec.filter(x=>x.st==='done'&&(x.dd||'').slice(0,7)===cm).length;return d>=c?['happy','هاد الشهر سديتي '+d+' écart وتفتحو '+c+'. كتسبق المشاكل 👍']:['think','تفتحو '+c+' écart وسديتي غير '+d+'. خاص شوية تسريع.']}
+ if(title==='Plan d’action'){const a=[...ope,...db.am.filter(x=>x.st!=='done')],lt=a.filter(late).length,se=a.filter(x=>!x.ech).length;return lt?['worried',lt+' action فات أجلها. عاود دير ليها échéance جديدة ولا سدها.']:se?['think',se+' action بلا échéance. حط ليها تاريخ باش ما تتنساش.']:['cheer','Plan d’action نقي، ما كاين حتى تأخير 👏']}
+ if(title.startsWith('Pression')){const L=REF.map((r,i)=>[r.n,nextPr(i).L]).filter(x=>x[1]).sort((a,b)=>a[1].v-b[1].v)[0];return L?(L[1].v<2.5?['worried','الضغط فـ '+L[0]+' هو '+String(L[1].v).replace('.',',')+' bar، أقل من 2,5. خاص تدخل.']:['happy','أضعف ضغط هو '+String(L[1].v).replace('.',',')+' bar فـ '+L[0]+'. مزيان.']):['think','ما كاين حتى قياس مسجل. بدا بقياس واحد.']}
+ if(title==='Parc de matériel'){const n=db.mat.filter(x=>{const k=st(x).k;return k==='rempl'||k==='reep'}).length;return n?['worried',n+' معدة خاصها remplacement ولا réépreuve.']:['cheer','كل المعدات فالقاعدة 👏']}
+ if(title==='Travaux : analyse'){const tl=twLateN(),nc=twNoCopy();return tl||nc?['worried',(tl?tl+' permis متأخر. ':'')+(nc?nc+' بلا نسخة موقعة.':'')]:['happy','الـ permis كلشي مضبوط.']}
+ return null}
+function dshCollapse(m,from){
+ const OPEN=['Checklists du mois','Analyse des écarts'];
+ [...m.children].slice(from).forEach(c=>{if(!c.classList||!c.classList.contains('card'))return;const hd=c.querySelector('.hd'),h3=hd&&hd.querySelector('h3');if(!h3)return;const ti=h3.textContent,key='dc-'+ti.slice(0,14),sv_=UI.get(key),open=sv_==null?OPEN.includes(ti):sv_==='1';
+  const cx=el('button','cx',open?'▾':'▸');cx.setAttribute('aria-label','Plier / déplier');if(!open)c.classList.add('fold');
+  cx.onclick=e=>{e.stopPropagation();const cl=c.classList.toggle('fold');cx.textContent=cl?'▸':'▾';UI.set(key,cl?'0':'1')};hd.appendChild(cx);
+  const tp=dshTip(ti);if(tp){const o=el('div','otip'),i=el('span');i.innerHTML=ossySvg(tp[0],'ot'+Math.floor(Math.random()*1e6),false);o.append(i,el('span',null,tp[1]));o.onclick=e=>{e.stopPropagation();ossyChat()};hd.after(o)}})}
+function dshReunion(){
+ const R=dshScore(),[vc,,vl]=dshVerdict(R.sc),s=twStats(),t=today(),cm=t.slice(0,7);let d=$('#rn');if(!d){d=document.createElement('dialog');d.id='rn';document.body.appendChild(d)}d.innerHTML='';d.style.setProperty('--vc',vc);
+ const hd=el('div','rh');hd.append(el('b',null,'Réunion SST · '+fr(t)),(()=>{const x=el('button','btn sm','✕ Fermer');x.onclick=()=>d.close();return x})());d.appendChild(hd);
+ const sc=el('div','rsc');sc.append(el('div','rn1',String(R.sc)),el('div','rn2','Score SST · '+vl));d.appendChild(sc);
+ const g=el('div','rg2');[[R.ope,'Écarts ouverts',R.p1+' en P1',R.p1>0],[R.lt,'Actions en retard','',R.lt>0],[R.ckd+'/'+CKN.length,'Checklists du mois','',false],[s.op,'Travaux en cours',s.late?s.late+' permis en retard':'',s.late>0],[R.cvn,'Équipements à traiter','remplacement / réépreuve',R.cvn>0],[s.dm,'Travaux terminés','ce mois',false]].forEach(([n,l,sb,bad])=>{const c=el('div','rk'+(bad?' bad':''));c.append(el('div','n',String(n)),el('div','l',l),el('div','ks',sb));g.appendChild(c)});d.appendChild(g);
+ const r=el('div','row'),b=el('button','btn pri','📤 Partager le bilan');b.onclick=()=>shareIt(txtBilan());r.appendChild(b);d.appendChild(r);d.onclick=e=>{if(e.target===d)d.close()};if(!d.open)d.showModal()}
+function viewDsh(m){
+ {const r=el('div','dtb'),bb=el('button','btn sm','📤 Bilan'),rn=el('button','btn sm pri','📺 Réunion');bb.onclick=()=>shareIt(txtBilan());rn.onclick=dshReunion;r.append(rn,bb);m.appendChild(r)}
+ const R=dshHero(m);dshChallenges(m,R);dshTrends(m);
+ const from=m.children.length;viewDh(m);twDash(m);dshCollapse(m,from);
+ {const b=el('button','btn','💬 Demander à Ossy');b.style.cssText='margin:14px 16px 0';b.onclick=()=>ossyChat();m.appendChild(b)}}
+
+
+/* ===== v73 : Ossy partout ===== */
+function otipEl(mood,tx,click){const o=el('div','otip'),i=el('span');i.innerHTML=ossySvg(mood,'ot'+Math.floor(Math.random()*1e6),false);o.append(i,el('span',null,tx));if(click){o.style.margin='8px 16px 0';o.onclick=()=>ossyChat()}else o.style.cursor='default';return o}
+function ossyDetailTip(v){
+ if(v==='cz')return ['think','ملاحظاتك (remarques) كتتسجل، وتقدر تفرزها من بعد فـ Remarques.'];
+ if(v==='fi')return ['think','كمل الـ Fiche SST وصيفطها بالـ PDF للمسؤول.'];
+ if(v==='twd'){const x=twFind(S.twId);if(!x)return null;if(x.st==='done')return ['cheer','الخدمة مسدودة 👏 الملف كامل ومحفوظ.'];
+  const lt=x.pm.filter(p=>twLate(p,x)).length,nc=x.pm.filter(p=>p.st!=='done'&&!p.ph).length,nf=x.pm.filter(p=>p.st!=='done'&&twFicheKey&&twItems(p).some(k=>twFicheKey(k))&&!(p.fn||[]).length).length;
+  if(!x.pm.length)return ['think','ما كاين حتى permis فهاد الخدمة. زيد وحد حسب نوع الخدمة.'];
+  if(lt)return ['worried',lt+' permis فات ليه 3 أيام. دير prolongation إيلا مازال الخدمة، ولا سدو.'];
+  if(nf)return ['think','كاين permis محتاج fiche ديال harnais قبل ما تبدا الخدمة.'];
+  if(nc)return ['think',nc+' permis بلا نسخة موقعة. صورها باش يكمل الملف.'];
+  return ['happy','كلشي مضبوط. ملي تسالي الخدمة، دير «Terminer».']}
+ return null}
+const WINS=['خدمة نقية! 🎉','برافو، واحد أقل 💪','هكا هو الخدمة 👏','واصل على هاد المستوى! 🚀','نقص لينا الشغل، شكرا 🙌'];
+function ossyWin(msg){
+ const left=[...db.ec,...db.am].filter(x=>x.st!=='done').length;
+ if(!msg)msg=left?'✔ تسد! بقاو '+left+' مفتوحين. '+WINS[Math.floor(Math.random()*WINS.length)]:'🎉 ما بقا حتى écart ولا action مفتوحة!';
+ ossyPop(left?'cheer':'cheer',msg);if(!left){try{confetti()}catch(_){}}}
+function ossyFloat(){
+ let f=$('#ofl');if(!f){f=el('button');f.id='ofl';f.setAttribute('aria-label','Ossy');f.onclick=()=>ossyChat();document.body.appendChild(f)}
+ const on=mcOn()&&view!=='dh'&&view!=='dsh';f.hidden=!on;f.classList.toggle('solo',!!($('#add')&&$('#add').hidden));if(!on)return;const n=ossyPrio().length;f.innerHTML='<span class="of">'+ossySvg(n?'think':'cheer','fl'+Date.now()%1e5,false)+'</span>'+(n?'<i>'+Math.min(n,9)+(n>9?'+':'')+'</i>':'')}
+
 /* ===== couleur d'accent ===== */
 const ACS={Bleu:['#2383e2','#529cca'],Vert:['#17715a','#4cc2a0'],Orange:['#d9480f','#ff8a5b'],Violet:['#6b4fbb','#a58df0']};
 function acApply(dk){const n=LS.g('oss-ac')||'Bleu',r=document.documentElement;if(thGet()==='sun'||n==='Bleu'){r.style.removeProperty('--acc')}else r.style.setProperty('--acc',(ACS[n]||ACS.Bleu)[dk?1:0])}
 function acSet(n){LS.s('oss-ac',n);thApply()}
 /* ===== corbeille et journal ===== */
-const TRK=['ec','am','mat','nt','tk','pr'],TRL={ec:'Écart',am:'Amélioration',mat:'Équipement',nt:'Note',tk:'Tâche',pr:'Mesure de pression'};
+const TRK=['ec','am','mat','nt','tk','pr','tw'],TRL={tw:'Travaux',ec:'Écart',am:'Amélioration',mat:'Équipement',nt:'Note',tk:'Tâche',pr:'Mesure de pression'};
 function trashPurge(){if(!db.trash)return;const lim=Date.now()-30*864e5;db.trash=db.trash.filter(r=>r.ts>lim)}
 function trashSnap(){const o={};TRK.forEach(k=>o[k]=(db[k]||[]).slice());return o}
 function trashDiff(b){TRK.forEach(k=>{(b[k]||[]).forEach(x=>{if(!(db[k]||[]).includes(x))(db.trash=db.trash||[]).unshift({k,ts:Date.now(),x})})});trashPurge()}
 function logAdd(a){(db.log=db.log||[]).unshift({ts:Date.now(),a});if(db.log.length>300)db.log.length=300}
-const lbl=(k,x)=>k==='ec'||k==='am'?x.id+' · '+(x.desc||'').slice(0,50):k==='mat'?x.t+' n° '+x.n:k==='nt'?(x.t||'').slice(0,50):k==='tk'?x.t:'Pression '+x.v+' bar '+x.d;
+const lbl=(k,x)=>k==='tw'?twBn(x)+' · '+x.svc:k==='ec'||k==='am'?x.id+' · '+(x.desc||'').slice(0,50):k==='mat'?x.t+' n° '+x.n:k==='nt'?(x.t||'').slice(0,50):k==='tk'?x.t:'Pression '+x.v+' bar '+x.d;
 function trashDlg(){
  const d=$('#dlg');d.innerHTML='';d.appendChild(el('h2',null,'🗑 Corbeille'));d.appendChild(el('p','meta','Les éléments supprimés restent 30 jours. Touchez « Restaurer » pour les récupérer.'));
  trashPurge();const L=db.trash||[];
@@ -2621,7 +2984,7 @@ function backupDlg(){
  row.append(b,rs,no);const ab=el('button','btn','ℹ️ À propos');ab.onclick=aboutDlg;row.appendChild(ab);const r2=el('div','row');[['📊 Export Excel',exportXlsx],['🗑 Corbeille',trashDlg],['📜 Journal',logDlg]].forEach(([l,f])=>{const x=el('button','btn',l);x.onclick=f;r2.appendChild(x)});d.append(cloudBox(),remBox(),uiBox(),row,r2,fi);if(!d.open)d.showModal()}
 
 
-const LVL={rq:2,dh:0,mh:0,sst:0,rp:1,ph:1,nt:1,fl:1,pr:1,ck:1,mat:1,cv:1,pl:1,ec:1,am:1,cz:2,hz:2,fi:2};let _pl=0;
+const LVL={dsh:0,tw:1,twd:2,rq:2,dh:0,mh:0,sst:0,rp:1,ph:1,nt:1,fl:1,pr:1,ck:1,mat:1,cv:1,pl:1,ec:1,am:1,cz:2,hz:2,fi:2};let _pl=0;
 function ringAnim(root){if(!animOn())return;root.querySelectorAll('circle[stroke-dasharray]').forEach(c=>{const fin=c.getAttribute('stroke-dasharray'),pr=fin.split(/[ ,]+/);if(pr.length<2||!(+pr[0]>0))return;c.style.transition='none';c.setAttribute('stroke-dasharray','0 '+pr[1]);void c.getBoundingClientRect();requestAnimationFrame(()=>{c.style.transition='stroke-dasharray .9s cubic-bezier(.2,.8,.2,1)';c.setAttribute('stroke-dasharray',fin)})})}
 function swipeItem(c,o){const w=el('div','swr'),bg=el('div','swb');bg.append(el('span','a',o.ra||''),el('span','b',o.la||''));w.append(bg,c);
  let sx=0,sy=0,dx=0,mv=false;
@@ -2632,16 +2995,18 @@ function swipeItem(c,o){const w=el('div','swr'),bg=el('div','swb');bg.append(el(
 function render(){
  if(view==='td')view='dh';if(view==='mo')view='mh';
  $('#t').textContent=NAMES[view];{const ti=$('#ti');if(IC[view]&&view!=='ai'){ti.innerHTML=icoSvg(view)}else ti.textContent=ICON[view]||'📄'}{const h=fr(today());$('#hs').textContent=h[0].toUpperCase()+h.slice(1)}refR();
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(['mat','cv','pr','ck','cz','hz','ph','rq'].includes(view)?'mh':['ec','am','pl','fi','fl','rp'].includes(view)?'sst':view==='nt'?'dh':view)));
- navBadges();document.documentElement.dataset.sec=['mat','cv','pr','ck','cz','hz','ph','mh','rq'].includes(view)?'mh':['ec','am','pl','fi','fl','rp','sst'].includes(view)?'sst':'dh';$('#mem').hidden=!mem;const m=$('#main');m.innerHTML='';m.classList.remove('in','rv');void m.offsetWidth;{const lv=LVL[view]==null?1:LVL[view];m.classList.add('in');if(lv<_pl)m.classList.add('rv');_pl=lv}lists();
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(['mat','cv','pr','ck','cz','hz','ph','rq'].includes(view)?'mh':['ec','am','pl','fi','fl','rp','tw','twd'].includes(view)?'sst':view==='nt'?'dh':view)));
+ navBadges();document.documentElement.dataset.sec=['mat','cv','pr','ck','cz','hz','ph','mh','rq'].includes(view)?'mh':['ec','am','pl','fi','fl','rp','sst','tw','twd'].includes(view)?'sst':'dh';$('#mem').hidden=!mem;const m=$('#main');m.innerHTML='';m.classList.remove('in','rv');void m.offsetWidth;{const lv=LVL[view]==null?1:LVL[view];m.classList.add('in');if(lv<_pl)m.classList.add('rv');_pl=lv}lists();
  $('#add').hidden=['fi','cz','rp','rq'].includes(view);
  if(['mat','cv','pr','ck'].includes(view)){const tb=el('div','tabs'),bb=el('button','chip','← MLCI');bb.onclick=()=>goto_('mh');tb.appendChild(bb);m.appendChild(tb)}
  if(['ec','am','pl'].includes(view)){const tb=el('div','tabs'),bb=el('button','chip','← SST');bb.onclick=()=>goto_('sst');tb.appendChild(bb);m.appendChild(tb)}
- if(!['dh','cz','fi','td','mh','sst'].includes(view))mascot(m,view);
+ if(!['dh','dsh','cz','fi','td','mh','sst','twd'].includes(view))mascot(m,view);
+ if(['cz','fi','twd'].includes(view)&&mcOn()){const tp=ossyDetailTip(view);if(tp)m.appendChild(otipEl(tp[0],tp[1],1))}
+ ossyFloat();
  {const sp=['ec','am','pl','mat','cv','pr','ck','nt','fl'].includes(view)?stripFor(view):null;if(sp)m.appendChild(sp)}
- ({dh:viewHome,mh:viewMh,sst:viewSst,rp:viewRp,ph:viewPh,nt:viewNt,fl:viewFl,pr:viewPr,ck:viewCk,mat:viewMat,cv:viewCv,pl:viewPl,cz:viewCz,hz:viewHz,fi:viewFi,ec:viewTr,am:viewTr,rq:viewRq})[view](m);if(view==='dh')countUp(m);ringAnim(m);badgeCheck()}
+ ({dsh:viewDsh,dh:viewHome,mh:viewMh,sst:viewSst,rp:viewRp,ph:viewPh,nt:viewNt,fl:viewFl,pr:viewPr,ck:viewCk,mat:viewMat,cv:viewCv,pl:viewPl,cz:viewCz,hz:viewHz,fi:viewFi,ec:viewTr,am:viewTr,rq:viewRq,tw:viewTw,twd:viewTwd})[view](m);if(view==='dh')countUp(m);ringAnim(m);badgeCheck()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
-$('#add').onclick=()=>['mat','ec','am'].includes(view)?(view==='mat'?matForm():trForm(view)):quickAdd();$('#sr').onclick=searchDlg;$('#oc').onclick=()=>ossyChat();
+$('#add').onclick=()=>['tw','twd'].includes(view)?twForm():['mat','ec','am'].includes(view)?(view==='mat'?matForm():trForm(view)):quickAdd();$('#sr').onclick=searchDlg;$('#oc').onclick=()=>ossyChat();
 $('#bk').onclick=backupDlg;
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async()=>{

@@ -2977,7 +2977,7 @@ function xlSheets(){
  S.push(xlSheet('Formations',Q,[['date','Date',12],['typ','Type',26],['typ2','Autre type',16],['org','Réalisée par',16],['role','Rôle',12],['mode','Contenu',16],['dur','Durée (h)',8],['svc','Service',16],[x=>(x.part||[]).length||x.np||'','Participants',11],[x=>(x.part||[]).map(p=>[p.m,p.n].filter(Boolean).join(' ')).join(' · '),'Liste des participants',44],['o','Notes',24]],fmAll(),{skip:['part','ptx','id']}));
  S.push(xlSheet('Simulations',Q,[['date','Date',12],['heure','Heure',8],['typ','Type',22],[x=>x.st==='plan'?'Planifiée':'Réalisée','Statut',11],['org','Réalisée par',16],['z','Zone',16],['sc','Scénario',30],['nbe','Personnes évacuées',10],['tev','Temps d’évacuation',10],['pt','Point de rassemblement',18],['ok','Points forts',30],['ko','Points faibles',30],['o','Notes',24]],simAll(),{skip:['st','part','id'],cf:[{c:'Statut',r:[{t:'Réalisée',d:1},{t:'Planifiée',d:3}]}]}));
  S.push(xlSheet('Aspects env.',Q,[['id','N°',10],['z','Zone / activité',18],['cond','Situation',12],['asp','Aspect',28],['imp','Impact',28],['g','Gravité',9],['f','Fréquence',9],['mai','Maîtrise existante',26],['act','Action',26],['resp','Responsable',14],['ech','Échéance',12]],aspAll(),{skip:['ec']}));
- S.push(xlSheet('Objectifs',Q,[['k','Objectif',24],['v','Cible',12]],Object.entries(db.obj||{}).map(([k,v])=>({k,v})),{auto:false}));
+ S.push(xlSheet('Objectifs',Q,[['k','Objectif',24],['v','Cible',12]],Object.entries(db.obj||{}).map(([k,v])=>({k,v})).concat((db.objc||[]).map(x=>({k:x.l,v:(+x.v||0)+' / '+(+x.t||0)+(x.u?' '+x.u:'')}))),{auto:false}));
  S.push(xlSheet('Tâches',Q,[['t','Tâche',44],['d','Date',12],['h','Heure',8],['pri','Prioritaire',9],['rep','Répétition',10],[x=>x.f?'Faite':'À faire','Statut',10]],db.tk||[],{skip:['f'],cf:[{c:'Statut',r:[{t:'Faite',d:1},{t:'À faire',d:3}]}]}));
  S.push(xlSheet('Notes',Q,[['d','Date',12],['t','Titre',24],['x','Note',60]],db.nt||[],{skip:[]}));
  {const R=rjDB(),L=Object.entries(R.d||{}).map(([d,o])=>Object.assign({d,eq:(RJ_EQ.find(a=>a[0]===rjEqOf(d))||[])[1]},o));
@@ -3237,7 +3237,7 @@ function psSlides(o){const L=PS_T[o.lang],ar=o.lang==='ar',ext=o.aud==='ext',D=p
  if(on('en')){const p=frame(L.enT),A=aspStats(),cc={};aspAll().forEach(x=>{const c=x.cond||'Normale';cc[c]=(cc[c]||0)+1});
   kpis(p,[[A.n,L.asn],[A.sig,L.asg,A.sig>0],[A.sa,L.ass,A.sa>0],[A.ur,L.asu]],140,4,{h:190,s:214});bars(p,64,370,1152,L.acd,['Normale','Anormale','Urgence'].map(c=>[L.asc[c],cc[c]||0]),C.g);S.push({p})}
  /* objectifs */
- if(on('ob')){const p=frame(L.obT);obData().slice(0,8).forEach((q,i)=>{const col=q.s==='ok'?C.g:q.s==='warn'?C.or:C.rd,y=130+i*64,pc=q.m==='low'?(q.v<=q.t?100:Math.max(8,100-Math.min(92,(q.v-q.t)*20))):(q.t>0?Math.min(100,Math.round(q.v*100/q.t)):100);
+ if(on('ob')){const p=frame(L.obT);obData().sort((a,b)=>(b.cu?1:0)-(a.cu?1:0)).slice(0,8).forEach((q,i)=>{const col=q.s==='ok'?C.g:q.s==='warn'?C.or:C.rd,y=130+i*64,pc=q.m==='low'?(q.v<=q.t?100:Math.max(8,100-Math.min(92,(q.v-q.t)*20))):(q.t>0?Math.min(100,Math.round(q.v*100/q.t)):100);
    p.push(R(64,y,1152,56,C.bg,12),Tx(84,y,520,56,(ar&&L.ol[q.k])||q.l,19,1,C.ink,'l','m'),R(620,y+19,370,18,'D5E3DD',9),R(620,y+19,Math.max(10,370*pc/100),18,col,9),Tx(1004,y,86,56,q.v+' / '+q.t,18,0,C.mu,'l','m'),Tx(1092,y,124,56,L.os[q.s],17,1,col,'l','m'))});S.push({p})}
  /* cas concret (photos) */
  if(on('cs')){const e=db.ec.find(x=>x.id===o.cas)||db.ec.filter(x=>x.p1||x.p2).sort((a,b)=>String(b.date).localeCompare(String(a.date)))[0];
@@ -3344,7 +3344,7 @@ function remCheck(){
 setInterval(remCheck,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')remCheck()});
 
 /* ===== icônes, toast, recherche, ajout rapide, Ossy ===== */
-const BUILD=138,BUILD_DATE='06/12/2026';
+const BUILD=139,BUILD_DATE='06/12/2026';
 try{const sv=document.getElementById('spv');if(sv)sv.textContent='v'+BUILD+' · '+BUILD_DATE}catch(_){}
 const IC={dh:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',mh:'<path d="M9 3h6v3H9zM10 6v2.500M14 6v2.500M8 8.500h8V20a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1zM8 13h8"/>',sst:'<path d="M12 3l8 3v6c0 4.500-3.300 7.800-8 9-4.700-1.200-8-4.500-8-9V6z"/><path d="M12 8.500v7M8.500 12h7"/>',
  ec:'<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>',am:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500V15h8v-1.500A6 6 0 0 0 12 3z"/>',pl:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
@@ -5213,6 +5213,18 @@ function viewFm(m){
     left:()=>{const b=trashSnap(),i=fmAll().indexOf(x);db.fm=fmAll().filter(q=>q!==x);trashDiff(b);save();render();undoBar('Supprimé',()=>{fmAll().splice(Math.min(i,fmAll().length),0,x);db.trash=(db.trash||[]).filter(q=>q.x!==x)})}}))})};
  q.oninput=()=>{s.q=q.value;draw()};draw()}
 /* objectifs de l'animateur (mesurés automatiquement) */
+const OBPL={m:'Ce mois',y:'Cette année',n:'Sans date limite'},objcAll=()=>db.objc||(db.objc=[]);
+function objcVis(x){const d=today();return x.per==='m'?x.pk===d.slice(0,7):x.per==='y'?x.pk===d.slice(0,4):true}
+function objForm(x){
+ const rv={'Ce mois':'m','Cette année':'y','Sans date limite':'n'},v=x?{l:x.l,t:x.t,u:x.u,v:x.v,n:x.n,perl:OBPL[x.per||'n'],mdl:x.mdl||'Atteindre au moins'}:{perl:'Ce mois',mdl:'Atteindre au moins',v:0};
+ openForm({title:x?'Modifier l’objectif':'🎯 Nouvel objectif',req:'l',v,
+  fields:[{k:'l',l:'Objectif (ex. 4 simulations, 20 visites…)',h:'🎯 Quoi ?'},{k:'t',l:'Valeur à atteindre',t:'num'},{k:'u',l:'Unité (facultatif : simulations, visites…)'},
+   {k:'perl',l:'Période',t:'select',o:['Ce mois','Cette année','Sans date limite'],h:'📅 Quand ?'},{k:'mdl',l:'Type',t:'select',o:['Atteindre au moins','Ne pas dépasser']},
+   {k:'v',l:'Déjà réalisé (actuel)',t:'num',h:'📈 Où j’en suis'},{k:'n',l:'Notes',t:'area',mic:1}],
+  check:v=>!String(v.l||'').trim()?'Donnez un titre à l’objectif.':(v.t===''||v.t==null||isNaN(+v.t))?'Indiquez la valeur à atteindre.':'',
+  save:v=>{const per=rv[v.perl]||'m',d=today(),pk=per==='m'?d.slice(0,7):per==='y'?d.slice(0,4):'',o={l:String(v.l).trim(),t:+v.t,u:v.u||'',v:+v.v||0,n:v.n||'',per,mdl:v.mdl||'Atteindre au moins'};
+   if(x){const ch=x.per!==per;Object.assign(x,o);if(ch)x.pk=pk}else{o.pk=pk;o.id=Date.now().toString(36);objcAll().unshift(o)}},
+  del:x?()=>{db.objc=objcAll().filter(i=>i!==x)}:null})}
 function obData(){
  const t=today(),yr=t.slice(0,4),cm=t.slice(0,7),mon=+t.slice(5,7),day=+t.slice(8),T=db.obj||{},L=[],num=(k,d)=>T[k]!=null&&T[k]!==''?+T[k]:d;
  const S_=simAll().filter(x=>x.st!=='plan'),dm=new Set(S_.filter(x=>(x.date||'').slice(0,4)===yr).map(x=>+x.date.slice(5,7))),curDone=dm.has(mon),tg=mon-(curDone||rjDX()>=25?0:1),vs=[...dm].filter(i=>i<=mon).length;
@@ -5226,20 +5238,25 @@ function obData(){
  const ft=num('fm',12);L.push({k:'fm',ic:'🎓',l:'Formations cette année',v:fmStats().n,t:ft,m:'high',go:'fm',ed:'fm',edv:ft,edl:'Nombre de formations visées cette année',h:'Formations animées ou observées'});
  const qt=num('qam',1);L.push({k:'qam',ic:'👀',l:'Quasi-accidents déclarés ce mois',v:incStats().qam,t:qt,m:'high',go:'inc',ed:'qam',edv:qt,edl:'Nombre de quasi-accidents à déclarer par mois',h:'Déclarer = prévenir',mo:1});
  const ck=CKN.filter((_,i)=>(db.ck||{})[cm+'|'+i]).length;L.push({k:'ck',ic:'✅',l:'Checklists faites ce mois',v:ck,t:CKN.length,m:'high',go:'ck',h:ck+' / '+CKN.length+' checklists',mo:1});
+ objcAll().filter(objcVis).forEach(x=>{L.push({k:'cx'+x.id,ic:'🎯',l:x.l,v:+x.v||0,t:+x.t||0,m:x.mdl==='Ne pas dépasser'?'low':'high',h:[OBPL[x.per||'n'],x.n].filter(Boolean).join(' · '),mo:x.per==='m'?1:0,cu:x})});
  L.forEach(o=>{o.s=o.m==='low'?(o.v<=o.t?'ok':'bad'):(o.t<=0||o.v>=o.t?'ok':(o.mo&&day<25)||o.v/o.t>=.7?'warn':'bad')});return L}
 const OBC={ok:'#2a9d8f',warn:'#e08a1e',bad:'#e03b3b'},OBL={ok:'✅ Atteint',warn:'🟠 En cours',bad:'🔴 À corriger'};
 function obEdit(o){askText(o.edl+' :',String(o.edv),val=>{const n=parseFloat(String(val).replace(',','.'));if(isNaN(n)||n<0){info('Entrez un nombre valide.');return}db.obj=db.obj||{};db.obj[o.ed]=n;save();render()})}
 function viewOb(m){
  const L=obData(),ok=L.filter(o=>o.s==='ok').length;
- m.appendChild(el('div','sub','Mes objectifs : أهداف على خدمتك أنت، كتتحسب تلقائيا من التطبيق. تقدر تبدل الرقم المستهدف فبعضها (✏️).'));
+ m.appendChild(el('div','sub','Mes objectifs : أهداف على خدمتك أنت، بعضها كتتحسب تلقائيا من التطبيق، وبعضها تزيدو نتا بزر «＋ Ajouter un objectif» (بحال الأهداف اللي كيعطيك المسؤول) وكتحدد فيها التقدم ➕/➖.'));
  {const k=el('div','kpis'),K=(n,l,sb,bad)=>{const c=el('div','kpi'+(bad?' bad':''));c.append(el('div','n',String(n)),el('div','l',l),el('div','ks',sb));return c};
   k.append(K(ok+' / '+L.length,'Objectifs atteints','aujourd’hui',false),K(L.filter(o=>o.s==='bad').length,'À corriger','en rouge',L.some(o=>o.s==='bad')));m.appendChild(k)}
- const box=el('div','list');m.appendChild(box);
+ const box=el('div','list');m.appendChild(box);{const ab=el('button','btn pri','＋ Ajouter un objectif');ab.style.marginBottom='10px';ab.onclick=()=>objForm();box.appendChild(ab)}
  L.forEach(o=>{const c=el('div','item');c.style.borderLeft='5px solid '+OBC[o.s];const h=el('div');h.append(el('b',null,o.ic+' '+o.l+' '),el('span','badge',OBL[o.s]));c.appendChild(h);
-  c.appendChild(el('div','desc',o.m==='low'?o.v+' (maximum '+o.t+')':o.v+' / '+o.t));
+  c.appendChild(el('div','desc',(o.m==='low'?o.v+' (maximum '+o.t+')':o.v+' / '+o.t)+(o.cu&&o.cu.u?' '+o.cu.u:'')));
   {const pr=el('div'),bar=el('div');pr.style.cssText='height:8px;border-radius:6px;background:var(--line);margin:6px 0;overflow:hidden';const pc=o.m==='low'?(o.v<=o.t?100:Math.max(8,100-Math.min(100,(o.v-o.t)*25))):(o.t<=0?100:Math.min(100,Math.round(o.v/o.t*100)));bar.style.cssText='height:100%;width:'+pc+'%;background:'+OBC[o.s];pr.appendChild(bar);c.appendChild(pr)}
   if(o.h)c.appendChild(el('div','meta',o.h));
-  const rw=el('div','mini');rw.style.marginTop='8px';const go=el('button','btn sm','↗ Ouvrir');go.onclick=()=>goto_(o.go);rw.appendChild(go);if(o.ed){const e=el('button','btn sm','✏️ Cible');e.onclick=()=>obEdit(o);rw.appendChild(e)}c.appendChild(rw);box.appendChild(c)});
+  const rw=el('div','mini');rw.style.marginTop='8px';if(o.cu){const x=o.cu,st=n=>{x.v=Math.max(0,(+x.v||0)+n);save();render()},mi=el('button','btn sm','➖'),pl=el('button','btn sm pri','➕ +1'),ed=el('button','btn sm','✏️ Modifier');mi.onclick=()=>st(-1);pl.onclick=()=>st(1);ed.onclick=()=>objForm(x);rw.append(mi,pl,ed)}else{const go=el('button','btn sm','↗ Ouvrir');go.onclick=()=>goto_(o.go);rw.appendChild(go)}if(o.ed){const e=el('button','btn sm','✏️ Cible');e.onclick=()=>obEdit(o);rw.appendChild(e)}c.appendChild(rw);box.appendChild(c)});
+ {const P=objcAll().filter(x=>!objcVis(x));if(P.length){const hb=el('button','btn sm','📁 Objectifs passés ('+P.length+')'),lst=el('div','list');lst.style.display='none';hb.onclick=()=>{lst.style.display=lst.style.display==='none'?'':'none'};
+  P.forEach(x=>{const c=el('div','item'),h=el('div');h.append(el('b',null,'🎯 '+x.l+' '),el('span','badge',(x.per==='m'?x.pk:x.pk)||''));c.appendChild(h);c.appendChild(el('div','desc',(+x.v||0)+' / '+(+x.t||0)+(x.u?' '+x.u:'')));
+   const rw=el('div','mini');rw.style.marginTop='8px';const dp=el('button','btn sm','⧉ Refaire pour la période actuelle'),dl=el('button','btn sm','🗑');dp.onclick=()=>{const d=today();objcAll().unshift(Object.assign({},x,{id:Date.now().toString(36),v:0,pk:x.per==='m'?d.slice(0,7):x.per==='y'?d.slice(0,4):''}));save();render()};dl.onclick=()=>{db.objc=objcAll().filter(i=>i!==x);save();render()};rw.append(dp,dl);c.appendChild(rw);lst.appendChild(c)});
+  m.append(hb,lst)}}
  m.appendChild(el('div','meta','ℹ️ الأرقام كتتحسب من اللي مسجل فالتطبيق. ما كتعوض لا تقييم رسمي ولا مراجعة الإدارة.'))}
 function sfDash(m){const a=simStats(),f=fmStats();m.appendChild(el('div','dgh','🎓 Simulations et formations'));
  const k=el('div','kpis'),K=(n,l,sb,bad,v)=>{const c=el('div','kpi'+(bad?' bad':''));c.append(el('div','n',String(n)),el('div','l',l),el('div','ks',sb));c.onclick=()=>goto_(v);return c};

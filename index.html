@@ -929,6 +929,33 @@ dialog.sheet>.row.st-f .btn{grid-column:1/3}
 .twmore{margin:8px 0;border:1px dashed var(--line);border-radius:12px;padding:6px 10px}.twmore>summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0;color:var(--acc)}.twmore[open]>summary{margin-bottom:4px}
 .twpg{display:flex;gap:5px;margin:10px 0 4px}.twpg span{flex:1;height:7px;border-radius:5px;background:var(--line)}.twpg span.on{background:var(--ok)}.twpg span.cur{background:var(--acc);animation:twp 1.4s ease-in-out infinite}@keyframes twp{50%{opacity:.4}}
 .twst{font-size:13px;font-weight:700;margin-bottom:4px}.twgo{width:100%;margin-top:10px;padding:14px;font-size:15.5px;font-weight:700;border-radius:14px}.twnx{margin-top:6px;font-size:13px;font-weight:700;color:var(--acc)}
+#pv{position:fixed;inset:0;z-index:2147483000;background:linear-gradient(160deg,#0f1720,#17222e 60%,#10261f);color:#e8eef2;display:flex;flex-direction:column;font-family:inherit;padding-top:env(safe-area-inset-top,0)}
+#pv *{box-sizing:border-box}#pv input,#pv textarea{width:100%;padding:13px;border-radius:12px;border:1.5px solid #34475a;background:#0b121a;color:#e8eef2;font-size:16px;margin:4px 0}
+#pv .pvw{margin:auto;width:min(440px,100%);padding:22px}#pv h1{font-size:22px;margin:0 0 12px}#pv .pvp{color:#a9b9c6;font-size:14px;line-height:1.5}#pv .pvp.w{color:#ffd28a}
+#pv .pvm2{min-height:22px;color:#ff8a7a;font-size:14px;margin:6px 0}#pv .pvf{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+#pv .pvb{flex:1;min-width:120px;padding:14px;border-radius:14px;border:0;background:#2fbf8f;color:#052018;font-weight:800;font-size:15px;margin:6px 0;width:100%}#pv .pvb.g{background:#223244;color:#e8eef2}#pv .pvb.r{background:#d6453a;color:#fff}
+#pv .pvck{display:flex;gap:10px;align-items:center;margin:10px 0;color:#e8eef2}#pv .pvck input{width:22px;height:22px;margin:0}
+#pv .pvt{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #243445}#pv .pvi{background:#223244;color:#e8eef2;border:0;border-radius:10px;padding:8px 12px;font-size:14px}
+#pv .pvc{flex:1;overflow:auto;padding:14px 16px 24px;max-width:640px;width:100%;margin:0 auto}
+#pv .pvn{display:flex;border-top:1px solid #243445;background:#0d151d;padding-bottom:env(safe-area-inset-bottom,0)}#pv .pvn button{flex:1;background:none;border:0;color:#8ea2b2;padding:8px 2px;display:flex;flex-direction:column;align-items:center;font-size:11px;gap:2px}#pv .pvn button i{font-style:normal;font-size:20px}#pv .pvn button.on{color:#2fbf8f}
+#pv .pvcard{background:#16222e;border:1px solid #263a4d;border-radius:16px;padding:12px;margin:10px 0}#pv .pvmeta{color:#8ea2b2;font-size:12.5px;margin-top:4px}
+#pv .pvbar{height:8px;border-radius:6px;background:#263a4d;margin:8px 0;overflow:hidden}#pv .pvbar i{display:block;height:100%;background:#2fbf8f;border-radius:6px}
+#pv .pvl{display:block;font-size:12px;font-weight:700;color:#8ea2b2;margin-top:10px}#pv .pvch{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#pv .pvch button{padding:8px 12px;border-radius:99px;border:1.5px solid #34475a;background:#0b121a;color:#e8eef2;font-size:13px}#pv .pvch button.on{background:#2fbf8f;color:#052018;border-color:#2fbf8f;font-weight:700}
+#pv .pvs{position:absolute;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:flex-end;justify-content:center;z-index:3}#pv .pvsp{width:min(560px,100%);max-height:90%;overflow:auto;background:#121c26;border-radius:22px 22px 0 0;padding:16px}#pv .pvsp h2{margin:0 0 6px;font-size:19px}
+#pv .pvst{display:flex;gap:6px;align-items:center}#pv .pvst input[type=checkbox]{width:22px;height:22px;flex:none}
+#pv .pvmo{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}#pv .pvk{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#pv .pvkc{background:#16222e;border:1px solid #263a4d;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:4px}#pv .pvkc small{color:#8ea2b2;font-size:11.5px}#pv .pvkc b{font-size:14.5px}
+#pv .pvrow{display:flex;justify-content:space-between;gap:8px;padding:6px 0;font-size:14px}
+#pv .pvgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0}#pv .pvcd{aspect-ratio:1;border-radius:14px;border:0;background:#223244;color:#fff;font-size:28px}
+#pv .pvq{font-size:34px;font-weight:800;text-align:center;margin:18px 0}
+#pv .pvmap{position:relative;height:56vh;overflow:hidden;border-radius:14px;border:1px solid #263a4d;background:#0b121a;touch-action:none}
+#pv .pvmi{position:absolute;left:0;top:0;transform-origin:0 0}#pv .pvmi img{display:block;pointer-events:none;user-select:none;-webkit-user-drag:none;max-width:none}
+#pv .pvpin{position:absolute;transform:translate(-50%,-100%) scale(var(--inv,1));transform-origin:50% 100%;display:flex;flex-direction:column;align-items:center;line-height:1;filter:drop-shadow(0 1px 2px #000)}#pv .pvpin span{font-size:22px}#pv .pvpin small{font-size:11px;background:rgba(10,16,22,.85);color:#fff;border-radius:6px;padding:1px 5px;white-space:nowrap;margin-top:1px}
+#pv .pvban{position:absolute;left:8px;right:8px;top:8px;background:#2fbf8f;color:#052018;border-radius:12px;padding:8px 10px;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+#pv .pvdet{background:#16222e;border:1px solid #263a4d;border-radius:14px;margin:8px 0;padding:4px 12px}#pv .pvdet summary{padding:10px 0;font-weight:700;cursor:pointer}
+#pv .pvmr{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid #213140;font-size:14.5px}#pv .pvmr input{width:22px;height:22px;margin:0;flex:none}#pv .pvmr span{flex:1}
+dialog.lkov{border-radius:0;position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:linear-gradient(160deg,#0f5a45,#1f7fa3);color:#fff;overflow:auto}dialog.lkov[open]{display:flex}dialog.lkov::backdrop{background:#0f5a45}
+.lkw{margin:auto;width:min(340px,92%);text-align:center;padding:20px}.lkw h1{font-size:26px;margin:0 0 6px;color:#fff}.lkp{opacity:.88;margin:0 0 14px;font-size:14px;color:#fff}.lkd{display:flex;justify-content:center;gap:14px;margin:14px 0 6px}.lkd i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.85)}.lkd i.on{background:#fff}.lkd.sh{animation:lksh .35s}@keyframes lksh{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.lkm{min-height:22px;font-size:13.5px;color:#ffd9d2;margin-bottom:8px}.lkg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:300px;margin:0 auto}.lkg button{height:64px;font-size:24px;border:0;border-radius:18px;background:rgba(255,255,255,.18);color:#fff;font-family:inherit}.lkg button:active{background:rgba(255,255,255,.34)}.lkl{margin-top:16px;background:none;border:0;color:#fff;opacity:.9;text-decoration:underline;font-size:14px;font-family:inherit}
 </style>
 </head>
 <body>
@@ -3316,7 +3343,7 @@ function remCheck(){
 setInterval(remCheck,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')remCheck()});
 
 /* ===== icônes, toast, recherche, ajout rapide, Ossy ===== */
-const BUILD=130,BUILD_DATE='05/12/2026';
+const BUILD=134,BUILD_DATE='05/12/2026';
 try{const sv=document.getElementById('spv');if(sv)sv.textContent='v'+BUILD+' · '+BUILD_DATE}catch(_){}
 const IC={dh:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',mh:'<path d="M9 3h6v3H9zM10 6v2.500M14 6v2.500M8 8.500h8V20a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1zM8 13h8"/>',sst:'<path d="M12 3l8 3v6c0 4.500-3.300 7.800-8 9-4.700-1.200-8-4.500-8-9V6z"/><path d="M12 8.500v7M8.500 12h7"/>',
  ec:'<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>',am:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500V15h8v-1.500A6 6 0 0 0 12 3z"/>',pl:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
@@ -5576,7 +5603,7 @@ function backupDlg(sub){
  const bd=el('div','fb st-b');d.appendChild(bd);
  if(!sub){const c=WSC.col||'#17715A',hero=el('div','st-hero');hero.style.background='linear-gradient(135deg,'+c+',#0b2a3a)';
   const t=el('div','t'),av=el('div','st-av');if(PROF.photo||WSC.logo||(WSC.main&&LOGO)){const i=el('img');i.src=PROF.photo||(WSC.main?LOGO:WSC.logo);av.appendChild(i);if(PROF.photo)av.style.borderRadius='50%'}else av.textContent=COMP.charAt(0).toUpperCase();
-  const tx=el('div');tx.append(el('b',null,COMP),el('small',null,(PROF.name?PROF.name+' · ':'')+'OSS v'+BUILD));t.append(av,tx);hero.appendChild(t);
+  const tx=el('div');tx.append(el('b',null,COMP),pvTap(el('small',null,(PROF.name?PROF.name+' · ':'')+'OSS v'+BUILD)));t.append(av,tx);hero.appendChild(t);
   const ch=el('div','st-chips');[cl?'☁ Cloud connecté':'☁ Hors cloud','💾 Fichier : '+lbT,rmGet().on?'🔔 Rappels ON':'🔕 Rappels OFF'].forEach(x=>ch.appendChild(el('span',null,x)));hero.appendChild(ch);bd.appendChild(hero);
   const bk=el('div','st-bk'+(warnC?' warn':'')),bt=el('div','bt');bt.appendChild(stTx(warnC?'⚠️ Pensez à sauvegarder':'✅ Sauvegarde à jour',lb?'Dernier fichier : '+lbT:'Aucune sauvegarde fichier pour l’instant'));const sb=el('button','btn pri','📤 Envoyer');sb.onclick=()=>shareBackup(()=>backupDlg());bt.appendChild(sb);
   const bar=el('div','bar'),bi=el('i');bi.style.width=(lb?Math.max(6,Math.round(100-Math.min(days,3)/3*94)):0)+'%';bar.appendChild(bi);bk.append(bt,bar,el('small',null,'Vos données vivent dans ce téléphone : envoyez une copie sur Drive ou WhatsApp.'));bk.lastChild.style.cssText='color:var(--mute);font-size:12.5px';bd.appendChild(bk);
@@ -5593,7 +5620,7 @@ function backupDlg(sub){
  else if(sub==='aff'){const g=stGrp('Thème',bd),gr=el('div','st-ths');
   const PV={auto:['linear-gradient(90deg,#f2f5f4 50%,#101a1e 50%)','#4cc2a0'],light:['#f2f5f4','#17715a'],dark:['#101a1e','#4cc2a0'],sun:['#ffffff','#0050b3'],usine:['#fffbea','#d84a00']};
   Object.entries(THN).forEach(([k,l])=>{const b=el('button','st-th'+(thGet()===k?' on':''));b.type='button';const pv=el('div','pv');pv.style.background=PV[k][0];pv.append(el('u'),el('i'));pv.lastChild.style.background=PV[k][1];b.append(pv,document.createTextNode(l));b.onclick=()=>{thSet(k);backupDlg('aff')};gr.appendChild(b)});g.appendChild(gr);bd.appendChild(uiBox())}
- else if(sub==='data'){const g=stGrp('Exporter',bd);g.append(stAct('📊','Export Excel','Tableau de bord + toutes les rubriques, graphiques',xlDlg,STC.data),stAct('🎤','Présentation PowerPoint / PDF','Interne ou externe · français / arabe',psDlg,STC.data));
+ else if(sub==='data'){const gs=stGrp('Sécurité',bd);gs.append(stAct('🔐','Verrouillage par PIN',lkCfg()?'Activé · après '+lkCfg().m+' min sans utilisation':'Désactivé · protéger l’accès à OSS',lkMenu,STC.data));const g=stGrp('Exporter',bd);g.append(stAct('📊','Export Excel','Tableau de bord + toutes les rubriques, graphiques',xlDlg,STC.data),stAct('🎤','Présentation PowerPoint / PDF','Interne ou externe · français / arabe',psDlg,STC.data));
   const g2=stGrp('Historique',bd);g2.append(stAct('🗑️','Corbeille','Récupérer un élément supprimé',trashDlg,STC.data),stAct('📜','Journal des modifications','Dernières actions effectuées',logDlg,STC.data))}
  else if(sub==='aide'){const g=stGrp('Aide',bd);g.append(stAct('🩺','Diagnostic','Vérifier que tout fonctionne',diagDlg,STC.aide),stAct('🆕','Nouveautés','Ce qui a changé dans l’app',chgDlg,STC.aide),stAct('ℹ️','À propos','Version, informations',aboutDlg,STC.aide))}
  const f=el('div','row st-f'),cb=el('button','btn','Fermer');cb.onclick=()=>d.close();f.appendChild(cb);d.appendChild(f);if(!d.open)d.showModal()}
@@ -5773,6 +5800,134 @@ function repHub(){
  const g2=stGrp('Exporter et présenter',bd);
  g2.append(stAct('📗','Export Excel','Tableau de bord + toutes les rubriques QHSE / MLCI',go(xlDlg),STC.data),stAct('🎤','Présentation','PowerPoint / PDF · interne ou externe · FR / عربية',go(psDlg),STC.data));
  const f=el('div','row st-f'),cb=el('button','btn','Fermer');cb.onclick=()=>d.close();f.appendChild(cb);d.appendChild(f);if(!d.open)d.showModal()}
+
+/* ===== v131 : salle privée (verrouillée, chiffrée) ===== */
+const PV={key:null,d:null,enc:1,salt:null,hash:null,t:0,fail:0,lock:0,mo:null,tab:'g'};
+const pvIdb=()=>PV.dbp||(PV.dbp=new Promise((ok,ko)=>{const q=indexedDB.open('hse-priv',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onsuccess=()=>{const d=q.result;d.onversionchange=()=>{d.close();PV.dbp=null};ok(d)};q.onerror=()=>{PV.dbp=null;ko(q.error)}}));
+const pvGet=async(k)=>{try{const d=await pvIdb();return await new Promise(ok=>{const q=d.transaction('k').objectStore('k').get(k||'r');q.onsuccess=()=>ok(q.result||null);q.onerror=()=>ok(null)})}catch(_){return null}};
+const pvPut=async(r,k)=>{const d=await pvIdb();return new Promise((ok,ko)=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(r,k||'r');t.oncomplete=ok;t.onerror=()=>ko(t.error)})};
+const pvKeyOf=async(code,salt)=>{const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])};
+const pvHashOf=async(code,salt)=>{const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(code),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:200000,hash:'SHA-256'},km,256))};
+const pvEmpty=()=>({v:1});
+async function pvSave(){if(!PV.d)return;const js=JSON.stringify(PV.d);
+ if(PV.enc){const iv=crypto.getRandomValues(new Uint8Array(12)),ct=await crypto.subtle.encrypt({name:'AES-GCM',iv},PV.key,new TextEncoder().encode(js));await pvPut({enc:1,salt:PV.salt,iv,ct})}
+ else await pvPut({enc:0,salt:PV.salt,hash:PV.hash,js})}
+const pvSv=()=>{clearTimeout(PV.t);PV.t=setTimeout(()=>pvSave().catch(()=>{}),250)};
+async function pvCreate(code,enc){const salt=crypto.getRandomValues(new Uint8Array(16));PV.d=pvEmpty();PV.enc=enc?1:0;PV.salt=salt;if(enc)PV.key=await pvKeyOf(code,salt);else PV.hash=await pvHashOf(code,salt);await pvSave()}
+async function pvUnlock(code){const r=await pvGet();if(!r)return false;
+ if(r.enc){try{const k=await pvKeyOf(code,r.salt),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:r.iv},k,r.ct);PV.d=Object.assign(pvEmpty(),JSON.parse(new TextDecoder().decode(pt)));PV.key=k;PV.salt=r.salt;PV.enc=1;return true}catch(e){return false}}
+ const h=await pvHashOf(code,r.salt);if(h.length!==r.hash.length||h.some((v,i)=>v!==r.hash[i]))return false;PV.d=Object.assign(pvEmpty(),JSON.parse(r.js));PV.salt=r.salt;PV.hash=r.hash;PV.enc=0;return true}
+function pvLockNow(){clearTimeout(PV.t);if(PV.url){URL.revokeObjectURL(PV.url);PV.url=null}PV.place=null;PV.focus=null;const f=PV.d?pvSave().catch(()=>{}):Promise.resolve();f.then(()=>{PV.key=null;PV.d=null;PV.hash=null});const o=document.getElementById('pv');if(o)o.remove();document.documentElement.style.overflow='';clearTimeout(PV.idle)}
+const pvIdleReset=()=>{clearTimeout(PV.idle);PV.idle=setTimeout(()=>{if(document.getElementById('pv'))pvLockNow()},180000)};
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&document.getElementById('pv'))pvLockNow()});
+const pvB64=u=>{let s='';const a=new Uint8Array(u);for(let i=0;i<a.length;i+=8192)s+=String.fromCharCode.apply(null,a.subarray(i,i+8192));return btoa(s)};
+const pvUnB=s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+const pvEsc=s=>String(s==null?'':s);
+const pvCats=['🛒 Alimentation','🚌 Transport','🏠 Logement','🧾 Factures','💊 Santé','👕 Vêtements','📚 Études','🎉 Loisirs','💼 Autre'];
+const pvGc=['🌱 Perso','💪 Santé','💰 Finances','📚 Études','💼 Carrière'];
+const pvMoney=n=>(Math.round(n*100)/100).toLocaleString('fr-FR')+' DH';
+function pvOpen(){
+ if(!(window.crypto&&crypto.subtle)){info('Cette fonction demande une connexion sécurisée (https).');return}
+ if(document.getElementById('pv'))return;
+ const o=el('div');o.id='pv';document.body.appendChild(o);document.documentElement.style.overflow='hidden';
+ o.addEventListener('pointerdown',pvIdleReset,{passive:true});pvIdleReset();
+ pvGet().then(r=>r?pvLogin(o):pvSetup(o))}
+function pvShell(o,title,body,foot){o.innerHTML='';const w=el('div','pvw');w.appendChild(el('h1',null,title));w.appendChild(body);if(foot)w.appendChild(foot);o.appendChild(w)}
+function pvSetup(o){
+ const b=el('div'),c1=el('input'),c2=el('input'),msg=el('div','pvm2');c1.type=c2.type='password';c1.placeholder='Code secret (6 caractères ou plus)';c2.placeholder='Confirmer le code';c1.autocomplete=c2.autocomplete='new-password';
+ b.appendChild(el('p','pvp','Votre salle privée : objectifs, dépenses, notes et jeux. Elle est invisible dans le reste de l’application, absente des exports et des sauvegardes de travail.'));
+ b.append(c1,c2);
+ const lb=el('label','pvck'),cb=el('input');cb.type='checkbox';cb.checked=true;lb.append(cb,el('span',null,'🔐 Chiffrer les données (recommandé)'));b.appendChild(lb);
+ b.appendChild(el('p','pvp w','⚠️ Si vous oubliez le code, les données sont perdues : personne, moi non plus, ne peut les récupérer. Écrivez-le dans un endroit sûr. Je ne vois jamais ce code.'));b.appendChild(msg);
+ const go=el('button','pvb','Créer ma salle'),cl=el('button','pvb g','Annuler');cl.onclick=pvLockNow;
+ go.onclick=async()=>{const a=c1.value,k=c2.value;if(a.length<6){msg.textContent='Le code doit avoir au moins 6 caractères.';return}if(a!==k){msg.textContent='Les deux codes ne sont pas identiques.';return}go.disabled=true;msg.textContent='Création…';try{await pvCreate(a,cb.checked);pvMain(o)}catch(e){msg.textContent='Erreur : '+(e&&e.message||e);go.disabled=false}};
+ const f=el('div','pvf');f.append(go,cl);pvShell(o,'🔒 Créer la salle privée',b,f)}
+function pvLogin(o){
+ const b=el('div'),c=el('input'),msg=el('div','pvm2');c.type='password';c.placeholder='Code secret';c.autocomplete='current-password';b.append(el('p','pvp','Entrez votre code pour ouvrir.'),c,msg);
+ const go=el('button','pvb','Ouvrir'),cl=el('button','pvb g','Fermer');cl.onclick=pvLockNow;
+ const run=async()=>{if(Date.now()<PV.lock){msg.textContent='Trop d’essais. Attendez '+Math.ceil((PV.lock-Date.now())/1000)+' s.';return}go.disabled=true;msg.textContent='Vérification…';let ok=false;try{ok=await pvUnlock(c.value)}catch(_){}go.disabled=false;
+  if(ok){PV.fail=0;pvMain(o)}else{PV.fail++;if(PV.fail>=5){PV.lock=Date.now()+30000*(PV.fail-4)}msg.textContent='Code incorrect.';c.value='';c.focus()}};
+ go.onclick=run;c.onkeydown=e=>{if(e.key==='Enter')run()};const f=el('div','pvf');f.append(go,cl);pvShell(o,'🔒 Salle privée',b,f);setTimeout(()=>c.focus(),100)}
+function pvMain(o){
+ o.innerHTML='';const top=el('div','pvt'),tt=el('b',null,'🔒 Salle privée'),lk=el('button','pvi','🔒 Verrouiller');lk.onclick=pvLockNow;top.append(tt,lk);
+ const bd=el('div','pvc'),nav=el('div','pvn');o.append(top,bd,nav);
+ const T=[['h','🏠','Accueil',pvHome],['s','⚙️','Réglages',pvSet]];
+ const show=k=>{PV.tab=k;bd.innerHTML='';bd.scrollTop=0;[...nav.children].forEach((x,i)=>x.classList.toggle('on',T[i][0]===k));T.find(t=>t[0]===k)[3](bd,()=>show(k))};
+ T.forEach(([k,ic,l])=>{const b=el('button',null);b.append(el('i',null,ic),el('span',null,l));b.onclick=()=>show(k);nav.appendChild(b)});show(PV.tab==='s'?'s':'h')}
+function pvSheet(title,build,onSave,onDel){
+ const o=document.getElementById('pv');const w=el('div','pvs'),p=el('div','pvsp');w.appendChild(p);p.appendChild(el('h2',null,title));const get=build(p);
+ const f=el('div','pvf'),ok=el('button','pvb','Enregistrer'),no=el('button','pvb g','Annuler');no.onclick=()=>w.remove();ok.onclick=()=>{if(onSave(get())!==false)w.remove()};f.append(ok,no);
+ if(onDel){const d=el('button','pvb r','🗑 Supprimer');d.onclick=()=>pvAsk('Supprimer définitivement ?',()=>{onDel();w.remove()});f.appendChild(d)}
+ p.appendChild(f);o.appendChild(w)}
+function pvAsk(m,fn){const o=document.getElementById('pv'),w=el('div','pvs'),p=el('div','pvsp');p.appendChild(el('p','pvp',m));const f=el('div','pvf'),y=el('button','pvb r','Oui'),n=el('button','pvb g','Non');y.onclick=()=>{w.remove();fn()};n.onclick=()=>w.remove();f.append(y,n);p.appendChild(f);w.appendChild(p);o.appendChild(w)}
+const pvIn=(p,l,v,ph,ty)=>{p.appendChild(el('label','pvl',l));const i=el(ty==='area'?'textarea':'input');if(ty==='area')i.rows=4;else i.type=ty||'text';if(ty==='num'){i.type='text';i.inputMode='decimal'}i.value=v==null?'':v;i.placeholder=ph||'';p.appendChild(i);return i};
+const pvChips=(p,list,cur,cb)=>{const w=el('div','pvch');const dr=()=>{w.innerHTML='';list.forEach(x=>{const b=el('button',x===cur?'on':'',x);b.type='button';b.onclick=()=>{cur=x;cb&&cb(x);dr()};w.appendChild(b)})};dr();p.appendChild(w);return ()=>cur};
+function pvHome(bd){bd.appendChild(el('p','pvp','Salle vide pour l’instant. Rien n’y sera ajouté sans votre accord.'))}
+function pvSet(bd,re){
+ bd.appendChild(el('p','pvp','Mode : '+(PV.enc?'🔐 données chiffrées':'🔓 code simple (non chiffré)')+'. Ces données restent dans ce téléphone et n’apparaissent dans aucune sauvegarde ni export de travail.'));
+ const B=(l,f,c)=>{const b=el('button','pvb '+(c||'g'),l);b.onclick=f;bd.appendChild(b)};
+ B('🔑 Changer le code',()=>pvSheet('Changer le code',p=>{const a=pvIn(p,'Code actuel','','','password'),b=pvIn(p,'Nouveau code (6+)','','','password');return ()=>[a.value,b.value]},async v=>{if(v[1].length<6){info('Le nouveau code doit avoir au moins 6 caractères.');return false}const r=await pvGet();let ok=false;try{if(PV.enc){await crypto.subtle.decrypt({name:'AES-GCM',iv:r.iv},await pvKeyOf(v[0],r.salt),r.ct);ok=true}else{const h=await pvHashOf(v[0],r.salt);ok=h.every((x,i)=>x===r.hash[i])}}catch(_){}if(!ok){info('Code actuel incorrect.');return false}PV.salt=crypto.getRandomValues(new Uint8Array(16));if(PV.enc)PV.key=await pvKeyOf(v[1],PV.salt);else PV.hash=await pvHashOf(v[1],PV.salt);await pvSave();toast('Code changé ✅')}));
+ B('💾 Sauvegarder la salle (fichier)',async()=>{await pvSave();const r=await pvGet();if(!r)return;const o={pv:1,enc:r.enc,salt:pvB64(r.salt)};if(r.enc){o.iv=pvB64(r.iv);o.ct=pvB64(r.ct)}else{o.hash=pvB64(r.hash);o.js=r.js}
+  const bl=new Blob([JSON.stringify(o)],{type:'application/json'}),nm='salle-privee-'+today()+'.json',f=new File([bl],nm,{type:'application/json'});
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm});return}catch(e){if(e&&e.name==='AbortError')return}}
+  const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nm;document.body.appendChild(a);a.click();a.remove();toast('Fichier enregistré ✅')});
+ B('📂 Restaurer depuis un fichier',()=>{const fi=el('input');fi.type='file';fi.accept='.json';fi.onchange=()=>{const f=fi.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);if(!o.pv)throw 0;pvAsk('Remplacer la salle actuelle par ce fichier ? Vous devrez entrer le code de cette sauvegarde.',async()=>{const r={enc:o.enc,salt:pvUnB(o.salt)};if(o.enc){r.iv=pvUnB(o.iv);r.ct=pvUnB(o.ct)}else{r.hash=pvUnB(o.hash);r.js=o.js}await pvPut(r);clearTimeout(PV.t);PV.d=null;pvLockNow();toast('Salle restaurée : rouvrez-la avec son code')})}catch(e){info('Fichier invalide.')}};rd.readAsText(f)};fi.click()});
+ B('🗑 Effacer toute la salle',()=>pvAsk('Effacer définitivement tout le contenu de la salle privée ?',async()=>{try{indexedDB.deleteDatabase('hse-priv')}catch(_){}PV.d=null;PV.key=null;pvLockNow();toast('Salle effacée')}),'r')}
+(function(){const br=document.querySelector('.brand');if(!br)return;let t=null,fired=false;br.style.cssText+=';-webkit-touch-callout:none;-webkit-user-select:none;user-select:none';
+ br.addEventListener('pointerdown',()=>{fired=false;clearTimeout(t);t=setTimeout(()=>{fired=true;try{vib(30)}catch(_){}pvOpen()},800)});
+ ['pointerup','pointerleave','pointercancel'].forEach(e=>br.addEventListener(e,()=>clearTimeout(t)));
+ br.addEventListener('click',e=>{if(fired){e.stopImmediatePropagation();e.preventDefault();fired=false}},true);br.addEventListener('contextmenu',e=>e.preventDefault())})();
+const pvTap=(x)=>{let n=0,tm=0;x.onclick=e=>{e.stopPropagation();n++;clearTimeout(tm);tm=setTimeout(()=>n=0,2500);if(n>=7){n=0;const d=$('#dlg');if(d&&d.open)d.close();pvOpen()}};return x};
+
+/* ===== v134 : verrouillage de l'application par PIN ===== */
+const LKK='oss-lock',LKF='oss-lockf',LK={idle:0,hid:0};
+const lkCfg=()=>{try{return JSON.parse(localStorage.getItem(LKK)||'null')}catch(_){return null}};
+const lkSetCfg=c=>{try{if(c)localStorage.setItem(LKK,JSON.stringify(c));else localStorage.removeItem(LKK)}catch(_){}};
+async function lkHash(pin,salt){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},km,256))}
+async function lkCheck(pin){const c=lkCfg();if(!c)return true;const h=await lkHash(pin,pvUnB(c.s)),r=pvUnB(c.h);return h.length===r.length&&h.every((v,i)=>v===r[i])}
+const lkFail=()=>{try{return JSON.parse(localStorage.getItem(LKF)||'{}')}catch(_){return {}}};
+function lkDlg(){const o=el('dialog','lkov');o.addEventListener('cancel',e=>e.preventDefault());document.body.appendChild(o);o.showModal();return o}
+function lkPadUI(box,title,sub,onPin){
+ box.innerHTML='';const w=el('div','lkw'),dots=el('div','lkd'),msg=el('div','lkm');w.append(el('h1',null,title),el('p','lkp',sub||''),dots,msg);
+ for(let i=0;i<6;i++)dots.appendChild(el('i'));let v='',busy=false;
+ const draw=()=>[...dots.children].forEach((d,i)=>d.classList.toggle('on',i<v.length));
+ const push=async d=>{if(busy||v.length>=6)return;v+=d;draw();msg.textContent='';if(v.length===6){busy=true;let e=null;try{e=await onPin(v)}catch(x){e='Erreur.'}busy=false;if(e){v='';draw();msg.textContent=e;dots.classList.remove('sh');void dots.offsetWidth;dots.classList.add('sh');vib([40,30,40])}}};
+ const pop=()=>{if(busy)return;v=v.slice(0,-1);draw()};
+ const g=el('div','lkg');['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(k=>{if(!k){g.appendChild(el('span'));return}const b=el('button',null,k);b.type='button';b.onclick=()=>k==='⌫'?pop():push(k);g.appendChild(b)});w.appendChild(g);box.appendChild(w);
+ const kd=e=>{if(!box.isConnected){document.removeEventListener('keydown',kd);return}if(/^[0-9]$/.test(e.key))push(e.key);else if(e.key==='Backspace')pop()};document.addEventListener('keydown',kd);
+ return {wrap:w,msg}}
+function lkShow(){if(document.getElementById('lk')||!lkCfg())return;const o=lkDlg();o.id='lk';lkLogin(o)}
+function lkLogin(o){
+ const ctl=lkPadUI(o,'🔒 OSS','Entrez votre code PIN',async pin=>{const f=lkFail();if(f.u&&Date.now()<f.u)return 'Trop d’essais. Attendez '+Math.ceil((f.u-Date.now())/1000)+' s.';
+  let ok=false;try{ok=await lkCheck(pin)}catch(_){}
+  if(ok){try{localStorage.removeItem(LKF)}catch(_){}o.close();o.remove();lkIdleReset();return null}
+  const n=(f.n||0)+1;try{localStorage.setItem(LKF,JSON.stringify({n,u:n>=5?Date.now()+30000*(n-4):0}))}catch(_){}return 'Code incorrect.'+(n>=5?' Attendez avant de réessayer.':'')});
+ const fg=el('button','lkl','PIN oublié ?');fg.onclick=lkForgot;ctl.wrap.appendChild(fg)}
+function lkForgot(){cfDlg('⚠️ Si vous avez oublié le PIN, la seule solution est d’effacer toutes les données de OSS sur cet appareil (vous pourrez ensuite restaurer un fichier de sauvegarde). Tapez EFFACER pour confirmer.',[['Effacer','pri bad2',v=>{if(v.toUpperCase()==='EFFACER')lkWipe();else info('Confirmation incorrecte : rien n’a été effacé.')}],['Annuler','']],'EFFACER')}
+async function lkWipe(){try{if(indexedDB.databases){const l=await indexedDB.databases();await Promise.all(l.map(d=>new Promise(k=>{const q=indexedDB.deleteDatabase(d.name);q.onsuccess=q.onerror=q.onblocked=()=>k()})))}}catch(_){}try{localStorage.clear();sessionStorage.clear()}catch(_){}location.reload()}
+function lkAskPin(title,sub,validate){return new Promise(res=>{const o=lkDlg();o.id='lk2';let done=0;const fin=v=>{if(done)return;done=1;o.close();o.remove();res(v)};
+ const ctl=lkPadUI(o,title,sub,async p=>{const e=validate?await validate(p):null;if(e)return e;fin(p);return null});const c=el('button','lkl','Annuler');c.onclick=()=>fin(null);ctl.wrap.appendChild(c)})}
+const lkWeak=p=>/^(\d)\1{5}$/.test(p)||p==='123456'||p==='654321'?'PIN trop simple, choisissez-en un autre.':null;
+async function lkSetup(){
+ if(!(window.crypto&&crypto.subtle)){info('Cette fonction demande une connexion sécurisée (https).');return}
+ const a=await lkAskPin('Nouveau PIN','Choisissez 6 chiffres',async p=>lkWeak(p));if(!a)return;
+ const b=await lkAskPin('Confirmer le PIN','Saisissez-le une deuxième fois',async p=>p===a?null:'Les deux codes ne sont pas identiques.');if(!b)return;
+ const salt=crypto.getRandomValues(new Uint8Array(16)),h=await lkHash(a,salt),m=(lkCfg()||{}).m||3;lkSetCfg({s:pvB64(salt),h:pvB64(h),m});try{localStorage.removeItem(LKF)}catch(_){}lkIdleReset();toast('PIN activé 🔐')}
+async function lkVerify(){return lkAskPin('Code actuel','Entrez votre PIN',async p=>(await lkCheck(p))?null:'Code incorrect.')}
+function lkMenu(){
+ const c=lkCfg(),[d,bd]=twSheet('🔐 Verrouillage par PIN');
+ bd.appendChild(el('p','note',c?'Le PIN est demandé à l’ouverture et après une période sans utilisation. Il protège l’écran de l’application ; il est propre à cet appareil et n’est inclus dans aucune sauvegarde.':'Protégez l’accès à OSS par un code à 6 chiffres. Vous le choisissez vous-même : personne d’autre ne le voit.'));
+ const act=(l,cls,f)=>{const b=el('button','btn '+cls,l);b.style.width='100%';b.style.marginTop='8px';b.onclick=f;bd.appendChild(b)};
+ if(!c)act('Activer le PIN','pri',async()=>{d.close();await lkSetup();lkMenu()});
+ else{bd.appendChild(el('label',null,'Se verrouiller après'));const sel=[String(c.m)];bd.appendChild(twChips(['1','3','10'],sel,false,()=>{const k=lkCfg();k.m=+sel[0];lkSetCfg(k);lkIdleReset()},x=>x+' min'));
+  act('Changer le PIN','',async()=>{d.close();if(await lkVerify())await lkSetup();lkMenu()});
+  act('Désactiver le PIN','bad2',async()=>{d.close();if(await lkVerify()){lkSetCfg(null);clearTimeout(LK.idle);toast('PIN désactivé')}lkMenu()});
+  bd.appendChild(el('p','note','PIN oublié ? Au verrouillage, « PIN oublié ? » efface les données de cet appareil : gardez un fichier de sauvegarde.'))}
+ const r=el('div','row'),x=el('button','btn','Fermer');x.onclick=()=>d.close();r.appendChild(x);d.appendChild(r);if(!d.open)d.showModal()}
+function lkIdleReset(){clearTimeout(LK.idle);const c=lkCfg();if(!c)return;LK.idle=setTimeout(lkShow,c.m*60000)}
+['pointerdown','keydown'].forEach(e=>document.addEventListener(e,()=>{if(lkCfg()&&!document.getElementById('lk'))lkIdleReset()},{passive:true,capture:true}));
+document.addEventListener('visibilitychange',()=>{const c=lkCfg();if(!c)return;if(document.hidden)LK.hid=Date.now();else if(LK.hid&&Date.now()-LK.hid>=c.m*60000)lkShow()});
+lkShow();
 
 
 

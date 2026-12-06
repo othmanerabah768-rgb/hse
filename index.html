@@ -924,6 +924,11 @@ dialog.sheet>.row.st-f .btn{grid-column:1/3}
 .st-fl{color:var(--mute);font-size:12px;font-weight:700}
 .st-card.st-pad .st-btns{margin-top:12px}
 .hh .pfp{margin-left:auto;flex:none;width:58px;height:58px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.92);box-shadow:0 4px 12px rgba(0,0,0,.3);cursor:pointer}
+.pdr{display:flex;gap:6px;margin:6px 0;align-items:center}.pdr input{min-width:0;padding:10px;font-size:14px}.pdx{flex:none;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--mute);padding:0;min-width:0}
+.pdk{border:1px solid var(--line);border-left:6px solid var(--line);border-radius:12px;padding:10px;margin:8px 0;background:var(--card)}.pdk input,.pdk textarea{display:block;width:100%;box-sizing:border-box;margin:0 0 6px;padding:10px;font-size:14px}
+.twmore{margin:8px 0;border:1px dashed var(--line);border-radius:12px;padding:6px 10px}.twmore>summary{cursor:pointer;font-weight:600;font-size:14px;padding:6px 0;color:var(--acc)}.twmore[open]>summary{margin-bottom:4px}
+.twpg{display:flex;gap:5px;margin:10px 0 4px}.twpg span{flex:1;height:7px;border-radius:5px;background:var(--line)}.twpg span.on{background:var(--ok)}.twpg span.cur{background:var(--acc);animation:twp 1.4s ease-in-out infinite}@keyframes twp{50%{opacity:.4}}
+.twst{font-size:13px;font-weight:700;margin-bottom:4px}.twgo{width:100%;margin-top:10px;padding:14px;font-size:15.5px;font-weight:700;border-radius:14px}.twnx{margin-top:6px;font-size:13px;font-weight:700;color:var(--acc)}
 </style>
 </head>
 <body>
@@ -959,8 +964,8 @@ const $=s=>document.querySelector(s);
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const ZONES=['Métallurgie','Domestique','Énergie','Administration','Zone extérieure','Magasin B','Magasin C','ADV','Non classé'];
-const NAMES={ins:'Inspections',sim:'Simulations',fm:'Formations',ob:'Mes objectifs',asp:'Aspects environnementaux',iso:'Académie',inc:'Incidents',dsh:'Dashboard',tw:'Registre de travaux',twd:'Travaux',rq:'Remarques',dh:'Accueil',mh:'MLCI',sst:'QHSE',rp:'Rapport mensuel',ph:'Historique pression',nt:'Notes',fl:'Fiches d’enquête',td:'Accueil',mo:'MLCI',pr:'Pression RIA',ck:'Checklists',mat:'Liste du matériel',det:'Détection incendie',cv:'Cycle de vie',ec:'Écarts',am:'Améliorations',pl:'Plan d’action',cz:'Checklist',hz:'Historique',fi:'Fiche SST'};
-const ICON={ins:'🔎',sim:'🔁',fm:'🎓',ob:'🎯',asp:'🌿',iso:'📘',inc:'🚨',dsh:'📊',tw:'🛠',twd:'🛠',rq:'📝',dh:'🏠',mh:'🧯',sst:'🦺',rp:'📑',ph:'💧',nt:'📝',fl:'📄',td:'🏠',mo:'🧯',pr:'💧',ck:'✅',mat:'📦',det:'🔔',cv:'⏳',ec:'⚠️',am:'💡',pl:'🗂️',cz:'📋',hz:'🕘',fi:'📄'};
+const NAMES={pdp:'Plans de prévention',ins:'Inspections',sim:'Simulations',fm:'Formations',ob:'Mes objectifs',asp:'Aspects environnementaux',iso:'Académie',inc:'Incidents',dsh:'Dashboard',tw:'Registre de travaux',twd:'Travaux',rq:'Remarques',dh:'Accueil',mh:'MLCI',sst:'QHSE',rp:'Rapport mensuel',ph:'Historique pression',nt:'Notes',fl:'Fiches d’enquête',td:'Accueil',mo:'MLCI',pr:'Pression RIA',ck:'Checklists',mat:'Liste du matériel',det:'Détection incendie',cv:'Cycle de vie',ec:'Écarts',am:'Améliorations',pl:'Plan d’action',cz:'Checklist',hz:'Historique',fi:'Fiche SST'};
+const ICON={pdp:'📑',ins:'🔎',sim:'🔁',fm:'🎓',ob:'🎯',asp:'🌿',iso:'📘',inc:'🚨',dsh:'📊',tw:'🛠',twd:'🛠',rq:'📝',dh:'🏠',mh:'🧯',sst:'🦺',rp:'📑',ph:'💧',nt:'📝',fl:'📄',td:'🏠',mo:'🧯',pr:'💧',ck:'✅',mat:'📦',det:'🔔',cv:'⏳',ec:'⚠️',am:'💡',pl:'🗂️',cz:'📋',hz:'🕘',fi:'📄'};
 let db=null,view='dh',warned=false;
 const S={ph:null,sst:{},nt:{},fl:{},dh:{n:6},td:{},mo:{},pr:{},ck:{m:''},mat:{q:'',z:'',t:''},ec:{tab:'open',q:''},am:{tab:'open',q:''},cv:{tab:'rempl'},pl:{f:'open',r:'',t:''},cz:{},hz:{},fi:{}};
 
@@ -1514,7 +1519,7 @@ function viewHome(m){
 
 function viewSst(m){
  const O=db.ec.filter(x=>x.st!=='done'),oe=O.length,oa=db.am.filter(x=>x.st!=='done').length,g=el('div','hub'),lt=[...O,...db.am.filter(x=>x.st!=='done')].filter(late).length,p=n=>O.filter(x=>gr(x)===n).length;
- const it=[];try{rjHub(it)}catch(_){}if(p(1))it.push(p(1)+' écart(s) P1 urgent(s) ouvert(s)');if(lt)it.push(lt+' action(s) en retard');if(twLateN())it.push(twLateN()+' permis de travaux ouvert(s) depuis 3 jours ou plus');if(oe-p(1)>0&&!p(1))it.push(oe+' écart(s) ouvert(s)');
+ const it=[];try{rjHub(it)}catch(_){}if(p(1))it.push(p(1)+' écart(s) P1 urgent(s) ouvert(s)');if(lt)it.push(lt+' action(s) en retard');{const n=pdpAll().filter(x=>x.st==='sign').length;if(n)it.push(n+' plan(s) de prévention à faire signer')}if(twLateN())it.push(twLateN()+' permis de travaux ouvert(s) depuis 3 jours ou plus');if(oe-p(1)>0&&!p(1))it.push(oe+' écart(s) ouvert(s)');
  g.appendChild(hero('📋','À traiter en priorité',it,'Voir le plan d’action','pl'));
  const pp=el('div','pp');[[1,'#e03b3b'],[2,'#e08a1e'],[3,'#2383e2']].forEach(([n,c])=>{const i=el('i','P'+n+' · '+p(n));i.style.background=c;pp.appendChild(i)});
  g.appendChild(tile2('ec','Écarts',oe+' ouvert(s)','ec',p(1)>0,{mid:pp}));
@@ -1522,14 +1527,12 @@ function viewSst(m){
  g.appendChild(tile2('am','Améliorations',oa+' ouverte(s)','am',0));
  g.appendChild(tile2('fl','Fiches d’enquête',db.ec.filter(x=>x.fi).length+' fiche(s)','fl',0));
  {const op=twAll().filter(x=>x.st!=='done').length,tl=twLateN();g.appendChild(tile2('tw','Registre de travaux',op+' en cours'+(tl?' · '+tl+' permis en retard':''),'tw',tl>0,{badge:tl||0}));if(!tl)g.lastChild.querySelector('.bdg')?.remove()}
+ {const o=pdpAll().filter(x=>x.st!=='done').length,sg=pdpAll().filter(x=>x.st==='sign').length;g.appendChild(tile2('📑','Plans de prévention',o+' en cours'+(sg?' · '+sg+' à signer':''),'pdp',0))}
  {const A=incStats();g.appendChild(tile2('inc','Incidents',A.op+' ouvert(s)'+(A.sans!=null?' · '+A.sans+' j sans accident':''),'inc',A.op>0,{badge:A.op||0}));if(!A.op)g.lastChild.querySelector('.bdg')?.remove()}
  {const a=simStats(),f=fmStats();g.appendChild(tile2('🔁','Simulations',(a.cm?'✅ faite ce mois':'⏳ pas encore ce mois')+' · '+a.yr+' cette année','sim',!a.cm&&rjDX()>=20));g.appendChild(tile2('🎓','Formations',f.n+' cette année · '+f.pp+' personne(s)','fm',0));{const L=obData();g.appendChild(tile2('🎯','Mes objectifs',L.filter(o=>o.s==='ok').length+' / '+L.length+' atteints','ob',L.some(o=>o.s==='bad')))}}
  {const A=aspStats();g.appendChild(tile2('🌿','Aspects environnementaux',A.n+' aspect(s)'+(A.sig?' · '+A.sig+' significatif(s)':''),'asp',A.sa>0))}
- {const t_=tile2('📋','Rapport journalier','PDF du jour · à envoyer au responsable','rp',0,{wide:1});t_.onclick=()=>{S.rp=S.rp||{};S.rp.k='J';S.rp.r=S.rp.r||{};S.rp.r.J=rjShiftDate();goto_('rp')};g.appendChild(t_)}
- {const t2=tile2('rp','Rapports','semaine · mois · année · PDF complet','rp',0,{wide:1});t2.onclick=()=>{S.rp=S.rp||{};if(S.rp.k==='J')S.rp.k='M';goto_('rp')};g.appendChild(t2)};
- {const t3=tile2('📊','Export Excel','tableau de bord + toutes les rubriques QHSE / MLCI','xl',0,{wide:1});t3.onclick=xlDlg;g.appendChild(t3)}
- {const t5=tile2('🎤','Présentation','PowerPoint / PDF · interne ou externe · FR / عربية','ps',0,{wide:1});t5.onclick=psDlg;g.appendChild(t5)}
- const bb=el('button','btn','📤 Partager le bilan SST');bb.style.cssText='margin:6px 16px 0';bb.onclick=()=>shareIt(txtBilan());m.append(el('div','sub','SST et environnement : écarts, plan d’action, incidents, aspects environnementaux.'),g,bb)}
+ {const t_=tile2('📤','Rapports et exports','Journalier · mensuel · Excel · Présentation','rp',0,{wide:1});t_.onclick=repHub;g.appendChild(t_)}
+ m.append(el('div','sub','SST et environnement : écarts, plan d’action, incidents, aspects environnementaux.'),g)}
 /* ===== v110 : Rapport journalier SST + équipes (Normal / matin / après-midi / nuit) ===== */
 const RJ_EQ=[['N','Normal','🏢'],['M','Équipe matin','🌅'],['A','Équipe après-midi','🌇'],['U','Équipe nuit','🌙'],['R','Repos','😴']];
 const RJ_TN=['Matériel / équipement / outil de travail non opérationnel ou endommagé','Manque matériel / équipement / outil de travail','Matériel / équipement / outil de travail non adapté','Manque consignes SST ou standards de travail','Non-respect des consignes SST ou standards de travail','Manque formation','5S','Non port des EPI','EPI non adapté','Manque EPI'];
@@ -3313,14 +3316,14 @@ function remCheck(){
 setInterval(remCheck,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')remCheck()});
 
 /* ===== icônes, toast, recherche, ajout rapide, Ossy ===== */
-const BUILD=126,BUILD_DATE='05/12/2026';
+const BUILD=130,BUILD_DATE='05/12/2026';
 try{const sv=document.getElementById('spv');if(sv)sv.textContent='v'+BUILD+' · '+BUILD_DATE}catch(_){}
 const IC={dh:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',mh:'<path d="M9 3h6v3H9zM10 6v2.500M14 6v2.500M8 8.500h8V20a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1zM8 13h8"/>',sst:'<path d="M12 3l8 3v6c0 4.500-3.300 7.800-8 9-4.700-1.200-8-4.500-8-9V6z"/><path d="M12 8.500v7M8.500 12h7"/>',
  ec:'<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>',am:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500V15h8v-1.500A6 6 0 0 0 12 3z"/>',pl:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
  fl:'<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6"/>',rp:'<path d="M5 21V10M12 21V4M19 21v-8M3 21h18"/>',mat:'<path d="M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8"/>',
  cv:'<path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/>',pr:'<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>',ck:'<circle cx="12" cy="12" r="9"/><path d="M8 12.500l3 3 5-6"/>',nt:'<path d="M5 4h14v11l-5 5H5zM14 20v-5h5M8 9h8M8 13h4"/>',
  ph:'<path d="M12 3s6 6.500 6 11a6 6 0 0 1-12 0c0-4.500 6-11 6-11z"/>',ai:'',cz:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 12l2 2 4-4"/>',hz:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',iso:'<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M9 7h6M9 11h6"/>',inc:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M12 10.500v5M9.500 13h5"/>',tw:'<path d="M3 19h18M5 19v-2a7 7 0 0 1 14 0v2M12 6v6M9 9V7.500M15 9V7.500M3 19v2h18v-2"/>',dsh:'<rect x="3" y="3" width="8" height="8" rx="1.500"/><rect x="13" y="3" width="8" height="5" rx="1.500"/><rect x="13" y="11" width="8" height="10" rx="1.500"/><rect x="3" y="14" width="8" height="7" rx="1.500"/>'};IC.twd=IC.tw;
-const EMO={dh:'🏠',mh:'🧯',sst:'🦺',ec:'⚠️',am:'💡',pl:'📋',fl:'📄',rp:'📊',mat:'📦',cv:'⏳',pr:'💧',ph:'💧',ck:'✅',nt:'📝',cz:'🗂️',hz:'🕐',iso:'📚',inc:'🚑',tw:'🛠️',twd:'🛠️',dsh:'📈'};
+const EMO={pdp:'📑',dh:'🏠',mh:'🧯',sst:'🦺',ec:'⚠️',am:'💡',pl:'📋',fl:'📄',rp:'📊',mat:'📦',cv:'⏳',pr:'💧',ph:'💧',ck:'✅',nt:'📝',cz:'🗂️',hz:'🕐',iso:'📚',inc:'🚑',tw:'🛠️',twd:'🛠️',dsh:'📈'};
 const AMAP={'⚠️':'shake','🚨':'flash','🧯':'shake','💧':'bob','🔁':'spin','🎯':'pulse','🎓':'tilt','🛠️':'tilt','🛠':'tilt','📈':'grow','📊':'grow','💡':'flash','📋':'bob','📄':'bob','✅':'pop','🏠':'bob','🦺':'pulse','📚':'tilt','🌿':'sway','📦':'bob','⏳':'spin','🚑':'drive','🕐':'spin','📝':'tilt','🗂️':'bob','📑':'bob','🧮':'pop','🏅':'pop'};
 const AFB=['bob','tilt','pulse','sway','pop','grow','shake','spin'];
 const emA=e=>{if(AMAP[e])return AMAP[e];let h=0;for(const c of String(e))h=(h*31+c.codePointAt(0))>>>0;return AFB[h%AFB.length]};
@@ -3777,22 +3780,25 @@ function twField(bd,lab,type,val,ph){bd.appendChild(el('label',null,lab));const 
 function twBtns(d,okL,okF,extra){const r=el('div','row'),ok=el('button','btn pri',okL||'Enregistrer'),no=el('button','btn','Annuler');ok.onclick=okF;no.onclick=()=>d.close();r.append(ok,no);(extra||[]).forEach(e=>r.appendChild(e));d.appendChild(r);if(!d.open)d.showModal()}
 function twForm(x){
  const nw=!x,v=x||{bon:'',date:today(),heure:nowT(),svc:'',dem:'',fn:'',z:'',desc:''},[d,bd]=twSheet(nw?'🛠 Nouveau travail':'Modifier le travail');
- const bon=twField(bd,'N° du bon de travaux (facultatif)','text',v.bon,'Ex. 1041895');bon.inputMode='numeric';
- const dt=twField(bd,'Date de la demande','date',v.date),hr=twField(bd,'Heure','time',v.heure);
+ bd.appendChild(el('div','fs','1 · Qui fait les travaux ?'));
  const sv=twField(bd,'Service / sous-traitant','text',v.svc,'Choisir ou écrire…');const sl=[];
- bd.appendChild(twChips(twSvcs().slice(0,10),sl,0,()=>{sv.value=sl[0]||''}));
- const dm=twField(bd,'Demandeur (nom)','text',v.dem,'Nom et prénom');const pk=el('div','pick');bd.appendChild(pk);const nm=twNames(),fnl=[];
- const fn=twField(bd,'Fonction','text',v.fn,'Choisir ou écrire…');
+ bd.appendChild(twChips(twSvcs().slice(0,8),sl,0,()=>{sv.value=sl[0]||''}));
+ bd.appendChild(el('div','fs','2 · Où ?'));
+ const z=twField(bd,'Zone d’intervention','text',v.z,'Choisir ou écrire…');const zs=[];bd.appendChild(twChips(zl().filter(a=>a!=='Non classé').slice(0,12),zs,0,()=>{z.value=zs[0]||''}));
+ bd.appendChild(el('div','fs','3 · Quoi ?'));
+ const ds=twField(bd,'Nature des travaux','area',v.desc,'Décrire en quelques mots…');{const mb=micBox(ds);if(mb)bd.appendChild(mb)}
+ const ty=[];if(nw){bd.appendChild(el('div','fs','4 · Quels permis ?'));bd.appendChild(twChips(Object.keys(TWT),ty,1,null,k=>TWT[k].i+' '+TWT[k].n));bd.appendChild(el('div','meta','Touchez ceux dont les travaux ont besoin. Aucun, si pas de permis.'))}
+ const mo=el('details','twmore');mo.open=!nw;mo.appendChild(el('summary',null,'➕ Plus de détails (n° de bon, date, demandeur…)'));bd.appendChild(mo);
+ const bon=twField(mo,'N° du bon de travaux (facultatif)','text',v.bon,'Ex. 1041895');bon.inputMode='numeric';
+ const dt=twField(mo,'Date de la demande','date',v.date),hr=twField(mo,'Heure','time',v.heure);
+ const dm=twField(mo,'Demandeur (nom)','text',v.dem,'Nom et prénom');const pk=el('div','pick');mo.appendChild(pk);const nm=twNames();
+ const fn=twField(mo,'Fonction','text',v.fn,'Choisir ou écrire…');
  dm.oninput=dm.onfocus=()=>{pk.innerHTML='';const q=dm.value.toLowerCase().trim();Object.keys(nm).filter(n=>q&&n.toLowerCase().includes(q)&&n!==dm.value).slice(0,5).forEach(n=>{const r=el('div','pk',n+(nm[n]?' · '+nm[n]:''));r.onclick=()=>{dm.value=n;if(nm[n])fn.value=nm[n];pk.innerHTML=''};pk.appendChild(r)})};
- bd.appendChild(twChips(TW_FN,fnl,0,()=>{fn.value=fnl[0]||''}));
- const z=twField(bd,'Zone d’intervention','text',v.z,'Choisir ou écrire…');const dl=el('datalist');dl.id='twzl';zl().forEach(a=>{const o=el('option');o.value=a;dl.appendChild(o)});bd.appendChild(dl);z.setAttribute('list','twzl');
- const ds=twField(bd,'Nature / description des travaux','area',v.desc);{const mb=micBox(ds);if(mb)bd.appendChild(mb)}
- const ty=[];if(nw){bd.appendChild(el('label',null,'Permis nécessaires pour ces travaux'));bd.appendChild(twChips(Object.keys(TWT),ty,1,null,k=>TWT[k].i+' '+TWT[k].n));bd.appendChild(el('div','meta','Tapez ceux dont les travaux ont besoin. Aucun, si pas de permis.'))}
+ const fnl=[];mo.appendChild(twChips(TW_FN,fnl,0,()=>{fn.value=fnl[0]||''}));
  twBtns(d,nw?'Créer':'Enregistrer',()=>{
   const b=bon.value.trim();
   if(b&&twAll().some(a=>a!==x&&String(a.bon).trim()===b)){info('Ce numéro de bon existe déjà dans le registre.');return}
   if(!sv.value.trim()){info('Indiquez le service ou le sous-traitant.');return}
-  if(!dm.value.trim()){info('Indiquez le nom du demandeur.');return}
   const o=nw?{id:uid(),st:'open',pm:[],ph:[]}:x;
   Object.assign(o,{bon:b,date:dt.value||today(),heure:hr.value,svc:sv.value.trim(),dem:dm.value.trim(),fn:fn.value.trim(),z:z.value.trim(),desc:ds.value.trim()});
   if(nw){Object.keys(TWT).filter(k=>ty.includes(k)).forEach(k=>o.pm.push(twNewPm(k,o)));twAll().unshift(o);logAdd('Travaux · '+twBn(o))}
@@ -3800,18 +3806,19 @@ function twForm(x){
 function twNewPm(k,x){return {u:uid(),k,num:'',d:today(),h1:'',h2:'',svc2:x.svc,eq:[],chg:'',rep:'',g:{},go:{},x:{},ok:[],ph:'',st:'open',fn:[],pro:[]}}
 function twPmForm(x,p){
  const T=TWT[p.k]||TWT.aut,[d,bd]=twSheet(T.i+' '+T.n);
- bd.appendChild(el('div','note',x.svc+' · '+x.dem+(x.fn?' ('+x.fn+')':'')+(x.z?' · '+x.z:'')));
+ bd.appendChild(el('div','note',x.svc+(x.dem?' · '+x.dem+(x.fn?' ('+x.fn+')':''):'')+(x.z?' · '+x.z:'')));
  if(T.ref)bd.appendChild(el('div','meta','Formulaire '+T.ref));
- const num=twField(bd,'N° du permis','text',p.num,'Numéro donné pour ce permis');
- const dt=twField(bd,'Date d’exécution','date',p.d),h1=twField(bd,'Heure début','time',p.h1),h2=twField(bd,'Heure fin','time',p.h2);
- const s2=twField(bd,'Exécution : service / sous-traitant','text',p.svc2||x.svc);
- bd.appendChild(el('label',null,'Équipe d’intervention'));const eq=[];for(let i=0;i<6;i++){const q=el('input');q.placeholder='Mr '+(i+1);q.value=(p.eq||[])[i]||'';bd.appendChild(q);eq.push(q)}
- const chg=twField(bd,'Chargé d’opération','text',p.chg),rep=twField(bd,'Représentant de sous-traitant','text',p.rep);
  const X={};T.X.forEach(([k,l])=>{X[k]=twField(bd,l,'text',(p.x||{})[k])});
  const G={},GO={};
  T.G.forEach(g=>{bd.appendChild(el('div','fs',g.l));if(g.o&&g.o.length){G[g.k]=(p.g[g.k]||[]).slice();bd.appendChild(twChips(g.o,G[g.k],1))}
   if(g.t){GO[g.k]=twField(bd,g.t,'area',(p.go||{})[g.k]);GO[g.k].rows=2}});
  T.X2.forEach(([k,l])=>{X[k]=twField(bd,l,'text',(p.x||{})[k])});
+ const mo=el('details','twmore');mo.appendChild(el('summary',null,'➕ Détails du permis (n°, horaires, équipe…) · facultatif'));bd.appendChild(mo);
+ const num=twField(mo,'N° du permis','text',p.num,'Numéro donné pour ce permis');
+ const dt=twField(mo,'Date d’exécution','date',p.d),h1=twField(mo,'Heure début','time',p.h1),h2=twField(mo,'Heure fin','time',p.h2);
+ const s2=twField(mo,'Exécution : service / sous-traitant','text',p.svc2||x.svc);
+ mo.appendChild(el('label',null,'Équipe d’intervention'));const eq=[];for(let i=0;i<6;i++){const q=el('input');q.placeholder='Mr '+(i+1);q.value=(p.eq||[])[i]||'';mo.appendChild(q);eq.push(q)}
+ const chg=twField(mo,'Chargé d’opération','text',p.chg),rep=twField(mo,'Représentant de sous-traitant','text',p.rep);
  const h={v:p.ph};phField(bd,h,'📷 Copie du permis signé');
  twBtns(d,'Enregistrer',()=>{
   Object.assign(p,{num:num.value.trim(),d:dt.value,h1:h1.value,h2:h2.value,svc2:s2.value.trim(),eq:eq.map(q=>q.value.trim()).filter(Boolean),chg:chg.value.trim(),rep:rep.value.trim(),ph:h.v||''});
@@ -3865,47 +3872,64 @@ function twAspLink(x,p){
  b.onclick=()=>{const pre=p.k==='chi'?{act:'Utilisation de produit chimique'+(xx.np?' : '+xx.np:'')+(xx.lu?' ('+xx.lu+')':''),asp:'Produit chimique'+(xx.np?' : '+xx.np:'')+(fin.includes('Déchet')?' · déchet en fin de travaux':'')+(xx.qd?' · '+xx.qd+' L':''),imp:'Pollution du sol ou de l’eau, déchet dangereux'}:{act:'Nettoyage'+(xx.en?' : '+xx.en:xx.mz?' : '+xx.mz:''),asp:'Eaux de nettoyage, produits utilisés, chiffons souillés'+(xx.mpu?' ('+xx.mpu+')':''),imp:'Pollution de l’eau et production de déchets'};
   aspForm(null,Object.assign(pre,{z:x.z||'',src:(/^Permis/.test(T.n)?'':'Permis ')+T.n+' · '+twBn(x),_after:v=>{p.asp=v.id;save();render()}}))};
  return b}
+const TWSTL=['Remplir le permis','Contrôle avant démarrage','Copie signée','Clôture'];
+function twStep(p){const c=twCond(p);return p.st==='done'?4:!c.n?0:!c.all?1:!p.ph?2:3}
+function twNextTxt(p){const s=twStep(p);return s===0?'✏️ remplir le permis':s===1?'☑ cocher les conditions':s===2?'📷 copie signée':s===3?'✔ clôturer':''}
+function twPmMenu(x,p){
+ const T=TWT[p.k]||TWT.aut,[d,bd]=twSheet(T.i+' '+T.n);d.querySelector('.row')&&0;
+ const B=(l,f)=>{const b=el('button','btn',l);b.style.cssText='width:100%;margin:5px 0;text-align:left;padding:13px';b.onclick=()=>{d.close();f()};bd.appendChild(b)};
+ B('✏️ Modifier le permis (tous les champs)',()=>twPmForm(x,p));
+ B('🔢 Numéro du permis'+(p.num?' : '+p.num:''),()=>askText('N° du permis','Numéro donné pour ce permis',n=>{p.num=n||'';save();render()}));
+ if(p.st!=='done')B('⏱ Prolonger le permis',()=>twProlong(x,p));
+ B(p.ph?'📷 Remplacer la copie signée':'📷 Ajouter la copie signée',()=>twPhotoPick(s=>{p.ph=s;save();render()}));
+ if(p.ph)B('🗑 Retirer la copie signée',()=>{p.ph='';save();render()});
+ if(p.k==='hau'&&p.st!=='done')B('🪢 Nouvelle fiche harnais',()=>twFiche(x,p));
+ if((p.k==='chi'||p.k==='net')){const b=twAspLink(x,p);b.style.cssText='width:100%;margin:5px 0;text-align:left;padding:13px';bd.appendChild(b)}
+ if(p.st==='done')B('↺ Rouvrir le permis',()=>{p.st='open';delete p.fin;x.st='open';delete x.dd;save();render()});
+ B('🗑 Supprimer le permis',()=>ask('Supprimer ce permis ?',()=>{x.pm=x.pm.filter(a=>a!==p);save();render()},'Supprimer'));
+ const r=el('div','row'),c=el('button','btn','Fermer');c.onclick=()=>d.close();r.appendChild(c);d.appendChild(r);if(!d.open)d.showModal()}
 function twPmCard(x,p){
- const T=TWT[p.k]||TWT.aut,c=el('div','item twp'),h=el('div','twh');h.appendChild(el('b',null,T.i+' '+T.n+(p.num?' · n° '+p.num:'')));c.appendChild(h);
- const bg=el('div','twb');twBadges(p,x).forEach(([t,k])=>bg.appendChild(el('span','badge tw'+k,t)));c.appendChild(bg);
- const inf=[p.d&&frs(p.d),(p.h1||p.h2)&&(p.h1||'…')+'–'+(p.h2||'…'),p.svc2&&p.svc2!==x.svc&&p.svc2].filter(Boolean).join(' · ');if(inf)c.appendChild(el('div','meta',inf));
- if((p.eq||[]).length)c.appendChild(el('div','meta','Équipe : '+p.eq.join(', ')));
+ const T=TWT[p.k]||TWT.aut,c=el('div','item twp'),s=twStep(p),cd=twCond(p);
+ const h=el('div','twh');h.style.cssText='display:flex;align-items:center;gap:8px';const tt=el('b',null,T.i+' '+T.n);tt.style.flex='1';h.appendChild(tt);
+ const nb=el('button','btn sm',p.num?'n° '+p.num:'＋ N°');nb.onclick=()=>askText('N° du permis','Numéro donné pour ce permis',n=>{p.num=n||'';save();render()});h.appendChild(nb);
+ const mb=el('button','btn sm','⋯');mb.setAttribute('aria-label','Plus d’actions');mb.onclick=()=>twPmMenu(x,p);h.appendChild(mb);c.appendChild(h);
+ const pg=el('div','twpg');for(let i=0;i<4;i++)pg.appendChild(el('span',s>i?'on':s===i?'cur':''));c.appendChild(pg);
+ c.appendChild(el('div','twst',s===4?'✔ Permis clôturé':'Étape '+(s+1)+'/4 · '+TWSTL[s]+(s===1?' · '+cd.ok+'/'+cd.n:'')+(twLate(p,x)?' · ⏱ '+twDays(p,x)+' j':'')));
+ const inf=[p.d&&frs(p.d),(p.h1||p.h2)&&(p.h1||'…')+'–'+(p.h2||'…'),p.svc2&&p.svc2!==x.svc&&p.svc2,(p.eq||[]).length&&'👥 '+p.eq.length].filter(Boolean).join(' · ');if(inf)c.appendChild(el('div','meta',inf));
  if((p.pro||[]).length){const l=p.pro[p.pro.length-1];c.appendChild(el('div','meta','⏱ Prolongé le '+frs(l.d)+(l.to?' jusqu’au '+frs(l.to):'')+(l.why?' · '+l.why:'')))}
  const it=twItems(p);
- if(it.length){const cd=twCond(p);c.appendChild(el('div','fs','Contrôle avant démarrage · '+cd.ok+'/'+cd.n));
+ if(it.length){const dd=el('details','twmore');dd.open=s===1;dd.appendChild(el('summary',null,'☑ Contrôle avant démarrage · '+cd.ok+'/'+cd.n+(cd.all?' ✅':'')));
   it.forEach(k=>{const lab=k.split('|').slice(1).join('|'),au=twFicheKey(k),on=au?(p.fn||[]).length>0:(p.ok||[]).includes(k),r=el('button','twk'+(on?' on':''));r.type='button';r.append(el('i',null,on?'✔':''),el('span',null,lab+(au?' ('+(p.fn||[]).length+' fiche'+((p.fn||[]).length>1?'s':'')+')':'')));
-   r.onclick=()=>{if(p.st==='done')return;if(au){info('Cette condition est validée par les fiches harnais : ajoutez une fiche ci-dessous.');return}p.ok=p.ok||[];const i=p.ok.indexOf(k);if(i>=0)p.ok.splice(i,1);else p.ok.push(k);if(twCond(p).all&&!p.auth)p.auth=new Date().toISOString();if(!twCond(p).all)delete p.auth;save();render()};c.appendChild(r)})}
- else if(p.st!=='done')c.appendChild(el('div','meta','Aucun moyen de prévention ni EPI coché : ouvrez « Remplir le permis ».'));
- if(p.k==='hau'){c.appendChild(el('div','fs','Fiches harnais ('+(p.fn||[]).length+')'));(p.fn||[]).forEach(f=>{const r=el('div','twf'),cc=f.cc||{};r.append(el('b',null,f.u),el('span','meta',[f.hn&&'H n° '+f.hn,f.ln&&'L n° '+f.ln,f.an&&'A n° '+f.an,frs(f.d)].filter(Boolean).join(' · ')+' · '+(['h','l','a'].map(k=>cc[k]==='Conforme'?'✔':cc[k]?'✖':'·').join(' '))));r.onclick=()=>twFiche(x,p,f);c.appendChild(r)});
-  if(p.st!=='done'){const b=el('button','btn sm','＋ Fiche harnais');b.onclick=()=>twFiche(x,p);c.appendChild(b)}}
- if(p.ph){const w=el('div','phv'),i=el('img');i.src=p.ph;i.onclick=()=>twView(p.ph);w.appendChild(i);c.appendChild(el('div','fs','Copie signée'));c.appendChild(w)}
- const r=el('div','mini');
- if(!p.ph){const b=el('button','btn sm pri','📷 Copie signée');b.onclick=()=>twPhotoPick(s=>{p.ph=s;save();render()});r.appendChild(b)}
- const e=el('button','btn sm','✏ Remplir le permis');e.onclick=()=>twPmForm(x,p);r.appendChild(e);
- if(p.k==='chi'||p.k==='net')r.appendChild(twAspLink(x,p));
- if(p.st!=='done'){const b=el('button','btn sm','⏱ Prolonger');b.onclick=()=>twProlong(x,p);r.appendChild(b);const k=el('button','btn sm','✔ Clôturer');k.onclick=()=>{p.st='done';p.fin=new Date().toISOString();save();render()};r.appendChild(k)}
- else{const b=el('button','btn sm','↺ Rouvrir');b.onclick=()=>{p.st='open';delete p.fin;x.st='open';delete x.dd;save();render()};r.appendChild(b)}
- const dl=el('button','btn sm bad2','🗑');dl.onclick=()=>ask('Supprimer ce permis ?',()=>{x.pm=x.pm.filter(a=>a!==p);save();render()},'Supprimer');r.appendChild(dl);c.appendChild(r);return c}
+   r.onclick=()=>{if(p.st==='done')return;if(au){info('Cette condition est validée par les fiches harnais : ajoutez une fiche.');return}p.ok=p.ok||[];const i=p.ok.indexOf(k);if(i>=0)p.ok.splice(i,1);else p.ok.push(k);if(twCond(p).all&&!p.auth)p.auth=new Date().toISOString();if(!twCond(p).all)delete p.auth;save();render()};dd.appendChild(r)});
+  if(p.k==='hau'){dd.appendChild(el('div','fs','Fiches harnais ('+(p.fn||[]).length+')'));(p.fn||[]).forEach(f=>{const r=el('div','twf'),cc=f.cc||{};r.append(el('b',null,f.u),el('span','meta',[f.hn&&'H n° '+f.hn,f.ln&&'L n° '+f.ln,f.an&&'A n° '+f.an,frs(f.d)].filter(Boolean).join(' · ')+' · '+(['h','l','a'].map(k=>cc[k]==='Conforme'?'✔':cc[k]?'✖':'·').join(' '))));r.onclick=()=>twFiche(x,p,f);dd.appendChild(r)});
+   if(p.st!=='done'){const b=el('button','btn sm','＋ Fiche harnais');b.onclick=()=>twFiche(x,p);dd.appendChild(b)}}
+  c.appendChild(dd)}
+ if(p.ph){const w=el('div','phv'),i=el('img');i.src=p.ph;i.onclick=()=>twView(p.ph);w.appendChild(i);w.style.maxWidth='140px';c.appendChild(w)}
+ if(s===0){const b=el('button','btn pri twgo','✏️ Remplir le permis');b.onclick=()=>twPmForm(x,p);c.appendChild(b)}
+ else if(s===1)c.appendChild(el('div','meta','👆 Touchez chaque condition vérifiée sur place.'));
+ else if(s===2){const b=el('button','btn pri twgo','📷 Prendre la copie signée');b.onclick=()=>twPhotoPick(u=>{p.ph=u;save();render()});c.appendChild(b)}
+ else if(s===3){const b=el('button','btn pri twgo','✔ Clôturer le permis');b.onclick=()=>{p.st='done';p.fin=new Date().toISOString();save();render()};c.appendChild(b)}
+ return c}
 function viewTwd(m){
  const x=twFind(S.twId);if(!x){goto_('tw');return}
- const tb=el('div','tabs'),bb=el('button','chip','← Registre');bb.onclick=()=>goto_('tw');tb.appendChild(bb);m.appendChild(tb);
- const c=el('div','item twd'),h=el('div');h.append(el('b',null,twBn(x)),el('span','badge '+(x.st==='done'?'tw'+'ok':'tw'+'warn'),x.st==='done'?'Terminé':'En cours'));c.appendChild(h);
- c.appendChild(el('div',null,x.svc));c.appendChild(el('div','meta',x.dem+(x.fn?' · '+x.fn:'')));
- c.appendChild(el('div','meta',[fr(x.date)+(x.heure?' à '+x.heure:''),x.z].filter(Boolean).join(' · ')));
+ const tb=el('div','tabs'),bb=el('button','chip','← Travaux');bb.onclick=()=>goto_('tw');tb.appendChild(bb);m.appendChild(tb);
+ const c=el('div','item twd'),h=el('div');h.append(el('b',null,twBn(x)),el('span','badge '+(x.st==='done'?'twok':'twwarn'),x.st==='done'?'Terminé':'En cours'));c.appendChild(h);
+ c.appendChild(el('div',null,x.svc+(x.z?' · '+x.z:'')));
+ c.appendChild(el('div','meta',[x.dem&&x.dem+(x.fn?' ('+x.fn+')':''),fr(x.date)+(x.heure?' à '+x.heure:'')].filter(Boolean).join(' · ')));
  if(x.desc)c.appendChild(el('div','desc',x.desc));
  const r=el('div','mini');
  [['✏ Modifier',()=>twForm(x)],['📤 Partager',()=>twShare(x)]].forEach(([l,f])=>{const b=el('button','btn sm',l);b.onclick=f;r.appendChild(b)});
- if(x.st!=='done'){const b=el('button','btn sm pri','✔ Terminer');b.onclick=()=>twClose(x);r.appendChild(b)}
- else{const b=el('button','btn sm','↺ Rouvrir');b.onclick=()=>{x.st='open';delete x.dd;save();render()};r.appendChild(b)}
- const dl=el('button','btn sm bad2','🗑');dl.onclick=()=>ask('Supprimer ce travail et ses permis ?',()=>{const bf=trashSnap();db.tw=twAll().filter(a=>a!==x);trashDiff(bf);logAdd('Supprimé · Travaux '+twBn(x));save();goto_('tw');toast('تحيد (كاين فـ Corbeille)')},'Supprimer');r.appendChild(dl);c.appendChild(r);m.appendChild(c);
+ const dl=el('button','btn sm bad2','🗑');dl.setAttribute('aria-label','Supprimer');dl.onclick=()=>ask('Supprimer ce travail et ses permis ?',()=>{const bf=trashSnap();db.tw=twAll().filter(a=>a!==x);trashDiff(bf);logAdd('Supprimé · Travaux '+twBn(x));save();goto_('tw');toast('تحيد (كاين فـ Corbeille)')},'Supprimer');r.appendChild(dl);c.appendChild(r);m.appendChild(c);
  m.appendChild(el('div','fs','Permis ('+x.pm.length+')'));
- if(!x.pm.length)m.appendChild(el('div','meta','Aucun permis pour ce travail.'));
+ if(!x.pm.length)m.appendChild(el('div','meta','Aucun permis pour ce travail. Ajoutez-en un si nécessaire.'));
  x.pm.forEach(p=>m.appendChild(twPmCard(x,p)));
  {const b=el('button','btn','＋ Ajouter un permis');b.style.cssText='width:100%;margin:6px 0';b.onclick=()=>twPmType(x);m.appendChild(b)}
- m.appendChild(el('div','fs','📷 Photos des travaux ('+(x.ph||[]).length+'/6)'));
+ const ph=el('div','fs','📷 Photos des travaux ('+(x.ph||[]).length+'/6)');m.appendChild(ph);
  const g=el('div','twg');(x.ph||[]).forEach((o,i)=>{const im=el('img');im.src=o.i;im.title=o.t&&new Date(o.t).toLocaleString('fr-FR');im.onclick=()=>twView(o.i,()=>{x.ph.splice(i,1);save();render()});g.appendChild(im)});m.appendChild(g);
- if((x.ph||[]).length<6){const b=el('button','btn sm pri','📷 Ajouter une photo');b.onclick=()=>twPhotoPick(s=>{(x.ph=x.ph||[]).push({t:new Date().toISOString(),i:s});save();render()});m.appendChild(b)}
- else m.appendChild(el('div','meta','Maximum de 6 photos atteint : supprimez-en une pour en ajouter.'))}
+ if((x.ph||[]).length<6){const b=el('button','btn sm','📷 Ajouter une photo');b.onclick=()=>twPhotoPick(s=>{(x.ph=x.ph||[]).push({t:new Date().toISOString(),i:s});save();render()});m.appendChild(b)}
+ if(x.st!=='done'){const op=x.pm.filter(p=>p.st!=='done');if(x.pm.length&&!op.length){const w=el('div','note');w.textContent='✅ Tous les permis sont clôturés : vous pouvez terminer le travail.';m.appendChild(w)}
+  const b=el('button','btn pri','🏁 Terminer le travail');b.style.cssText='width:100%;margin:14px 0;padding:15px;font-size:16px;font-weight:700;border-radius:14px';b.onclick=()=>twClose(x);m.appendChild(b)}
+ else{const b=el('button','btn','↺ Rouvrir le travail');b.style.cssText='width:100%;margin:14px 0';b.onclick=()=>{x.st='open';delete x.dd;save();render()};m.appendChild(b)}}
 
 function twStats(){const A=twAll(),cm=today().slice(0,7),op=A.filter(x=>x.st!=='done'),dn=A.filter(x=>x.st==='done'),P=A.flatMap(x=>x.pm.map(p=>[p,x])),
  pop=P.filter(([p,x])=>x.st!=='done'&&p.st!=='done'),dl=dn.filter(x=>x.dd&&x.date).map(x=>(PD(x.dd)-PD(x.date))/864e5).filter(n=>n>=0),
@@ -3924,17 +3948,19 @@ function twDash(m){const s=twStats();m.appendChild(el('div','dgh','🛠 Registre
  c.onclick=()=>goto_('tw');c.style.cursor='pointer';m.appendChild(c)}
 function viewTw(m){
  const f=S.tw=S.tw||{tab:'open',q:''},A=twAll(),tb=el('div','tabs'),bb=el('button','chip','← QHSE');bb.onclick=()=>goto_('sst');tb.appendChild(bb);m.appendChild(tb);
- const op=A.filter(x=>x.st!=='done'),dn=A.filter(x=>x.st==='done'),lt=twLateN(),nc=twNoCopy();
- m.appendChild(el('div','sub','Registre des travaux : bons, permis, conditions de sécurité et photos.'));m.appendChild(twKpis(false));
- if(lt||nc){const w=el('div','note warn');w.textContent=[lt&&'⏱ '+lt+' permis ouvert(s) depuis 3 jours ou plus',nc&&'⚠ '+nc+' permis sans copie signée'].filter(Boolean).join(' · ');m.appendChild(w)}
+ const op=A.filter(x=>x.st!=='done'),dn=A.filter(x=>x.st==='done'),lt=twLateN(),nc=twNoCopy(),st=twStats();
+ m.appendChild(el('div','sub','Un travail = un dossier. Ouvrez-le : chaque permis vous guide étape par étape.'));
+ {const w=el('div','twb');w.style.margin='4px 16px 10px';[[op.length+' en cours','ok'],[st.pop+' permis ouvert(s)',st.pop?'warn':'ok'],lt&&['⏱ '+lt+' en retard','bad'],nc&&['⚠ '+nc+' sans copie signée','bad']].filter(Boolean).forEach(([t,k])=>w.appendChild(el('span','badge tw'+k,t)));m.appendChild(w)}
+ const nw=el('button','btn pri','🛠 Nouveau travail');nw.style.cssText='width:100%;margin:0 0 10px;padding:14px;font-size:16px;font-weight:700;border-radius:14px';nw.onclick=()=>twForm();m.appendChild(nw);
  const sr=el('input');sr.type='search';sr.placeholder='🔎 N° de bon, service, demandeur, zone…';sr.value=f.q;m.appendChild(sr);
  const tabs=el('div','tabs');[['open','En cours ('+op.length+')'],['done','Terminés ('+dn.length+')']].forEach(([k,l])=>{const b=el('button','chip'+(f.tab===k?' on':''),l);b.onclick=()=>{f.tab=k;render()};tabs.appendChild(b)});m.appendChild(tabs);
  const box=el('div','list');m.appendChild(box);
  const draw=()=>{box.innerHTML='';const q=nrm(f.q||''),L=(f.tab==='open'?op:dn).filter(x=>!q||nrm([x.bon,x.svc,x.dem,x.fn,x.z,x.desc,...x.pm.map(p=>p.num)].join(' ')).includes(q)).sort((a,b)=>(b.pm.some(p=>twLate(p,b))-a.pm.some(p=>twLate(p,a)))||(b.date||'').localeCompare(a.date||''));
   if(!L.length){box.appendChild(emptyBox(q?'Aucun résultat.':f.tab==='open'?'Aucun travail en cours.':'Aucun travail terminé.',f.tab==='open'&&!q?'＋ Nouveau travail':null,()=>twForm()));return}
   L.forEach(x=>{const c=el('div','item'),h=el('div');h.append(el('b',null,twBn(x)));if(x.pm.some(p=>twLate(p,x)))h.appendChild(el('span','badge twbad','⏱ retard'));c.appendChild(h);
-   c.appendChild(el('div',null,x.svc+(x.z?' · '+x.z:'')));c.appendChild(el('div','meta',x.dem+(x.fn?' · '+x.fn:'')+' · '+frs(x.date)));if(x.desc)c.appendChild(el('div','desc',x.desc.slice(0,90)));
-   if(x.pm.length){const w=el('div','twb');x.pm.forEach(p=>{const T=TWT[p.k]||TWT.aut,cd=twCond(p),k=p.st==='done'?'ok':twLate(p,x)||!p.ph?'bad':cd.all?'ok':'warn';w.appendChild(el('span','badge tw'+k,T.i+' '+T.n))});c.appendChild(w)}
+   c.appendChild(el('div',null,x.svc+(x.z?' · '+x.z:'')));if(x.desc)c.appendChild(el('div','desc',x.desc.slice(0,90)));c.appendChild(el('div','meta',(x.dem?x.dem+' · ':'')+frs(x.date)));
+   if(x.pm.length){const w=el('div','twb');x.pm.forEach(p=>{const T=TWT[p.k]||TWT.aut,s=twStep(p),k=p.st==='done'?'ok':twLate(p,x)||s===2?'bad':s===3?'ok':'warn';w.appendChild(el('span','badge tw'+k,T.i+' '+T.n+' · '+(s===4?'✔':(s+1)+'/4')))});c.appendChild(w);
+    if(x.st!=='done'){const nx=x.pm.find(p=>p.st!=='done');if(nx){const T=TWT[nx.k]||TWT.aut;c.appendChild(el('div','twnx','👉 '+twNextTxt(nx)+' · '+T.n))}else c.appendChild(el('div','twnx','👉 🏁 terminer le travail'))}}
    if((x.ph||[]).length)c.appendChild(el('div','meta','📷 '+x.ph.length));
    c.onclick=()=>{S.twId=x.id;goto_('twd')};box.appendChild(c)})};
  sr.oninput=()=>{f.q=sr.value;draw()};draw()}
@@ -5219,7 +5245,7 @@ const ACS={Bleu:['#2383e2','#529cca'],Vert:['#17715a','#4cc2a0'],Orange:['#d9480
 function acApply(dk){const n=LS.g('oss-ac')||'Bleu',r=document.documentElement;if(thGet()==='sun'||n==='Bleu'){r.style.removeProperty('--acc')}else r.style.setProperty('--acc',(ACS[n]||ACS.Bleu)[dk?1:0])}
 function acSet(n){LS.s('oss-ac',n);thApply()}
 /* ===== corbeille et journal ===== */
-const TRK=['ec','am','mat','nt','tk','pr','tw','inc','asp','sim','fm'],TRL={sim:'Simulation',fm:'Formation',asp:'Aspect environnemental',inc:'Incident',tw:'Travaux',ec:'Écart',am:'Amélioration',mat:'Équipement',nt:'Note',tk:'Tâche',pr:'Mesure de pression'};
+const TRK=['ec','am','mat','nt','tk','pr','tw','inc','asp','sim','fm','pdp'],TRL={pdp:'Plan de prévention',sim:'Simulation',fm:'Formation',asp:'Aspect environnemental',inc:'Incident',tw:'Travaux',ec:'Écart',am:'Amélioration',mat:'Équipement',nt:'Note',tk:'Tâche',pr:'Mesure de pression'};
 function trashPurge(){if(!db.trash)return;const lim=Date.now()-30*864e5;db.trash=db.trash.filter(r=>r.ts>lim)}
 function trashSnap(){const o={};TRK.forEach(k=>o[k]=(db[k]||[]).slice());return o}
 function trashDiff(b){TRK.forEach(k=>{(b[k]||[]).forEach(x=>{if(!(db[k]||[]).includes(x))(db.trash=db.trash||[]).unshift({k,ts:Date.now(),x})})});trashPurge()}
@@ -5608,9 +5634,149 @@ function snapList(box,close){snapAll().then(L=>{box.innerHTML='';if(!L.length){b
  L.forEach(x=>{const dt=new Date(x.t),lab=(x.tag==='auto'?'':'↩ Avant restauration · ')+dt.toLocaleDateString('fr-FR',{weekday:'short',day:'2-digit',month:'short'})+' · '+dt.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
   box.appendChild(stAct(x.tag==='auto'?'🕓':'↩️',lab,Math.round(x.n/1024)+' Ko · toucher pour restaurer',()=>ask('Restaurer cette copie ? Vos données actuelles seront remplacées (une copie de sécurité est gardée).',async()=>{try{await snapPut('avant-'+Date.now(),JSON.stringify(db),'avant');db=JSON.parse(x.js);ensureIds();await save();$('#dlg').close();render();toast('Copie restaurée ✅')}catch(e){info('Restauration impossible.')}},'Restaurer'),STC.cloud))})})}
 
+/* ===== v127 : Plan de prévention ===== */
+const pdpAll=()=>db.pdp||(db.pdp=[]);
+const PDPST={draft:['📝','Brouillon'],sign:['✍️','À signer'],valid:['✅','Validé'],run:['🛠','En cours'],done:['🏁','Terminé']},PDPNX={draft:'sign',sign:'valid',valid:'run',run:'done'};
+const PDPREF=WSC.main?{ref:'PS-01/FO-18',ver:'05',maj:'21/07/2025'}:{ref:'',ver:'',maj:''};
+const PDPURG=WSC.main?['Responsable sécurité : 8085 / 654 (06-60-11-58-49)','Infirmier : 8101 / 670']:[];
+const PDPGC=['','#cfe8d0','#dcefc4','#fff0b3','#ffd2a6','#f5b5b0'];
+const PDPT={desinst:{n:'Désinstallation d’une machine',nat:'Travaux de désinstallation de la machine',
+ steps:['Déplacement de matériel et de l’outillage vers la zone de travail','Consignation et vérification de l’absence d’énergie (électrique, pneumatique, hydraulique)','Déconnexion des alimentations et des fluides','Démontage et découpe des éléments de la machine','Levage, manutention et évacuation des éléments','Nettoyage et remise en état de la zone'],
+ risks:[{e:'Déplacement de matériel et d’outillage',s:'Circulation d’engins et de piétons dans la zone',r:'Collision, écrasement',g:4,m:'Balisage de la zone, gilet haute visibilité, cheminement balisé, signaleur si besoin'},
+ {e:'Manutention manuelle',s:'Port de charges lourdes ou encombrantes',r:'TMS, lombalgie, blessure aux mains',g:3,m:'Aides à la manutention, gants, travail à plusieurs, gestes et postures'},
+ {e:'Consignation / déconnexion',s:'Énergie résiduelle ou remise sous tension involontaire',r:'Électrisation, électrocution',g:5,m:'Consignation par personnel habilité, vérification d’absence de tension, affichage « Ne pas manœuvrer », habilitation électrique vérifiée'},
+ {e:'Déconnexion des fluides',s:'Fluides résiduels sous pression (air, huile, eau)',r:'Projection, brûlure, glissade',g:3,m:'Purge et dépressurisation, lunettes et gants, absorbants, bacs de rétention'},
+ {e:'Démontage / découpe',s:'Outils coupants, étincelles, éléments tranchants',r:'Coupure, projection, incendie',g:4,m:'Outillage adapté et contrôlé, EPI (gants, lunettes, chaussures), permis de feu si point chaud, extincteur à proximité'},
+ {e:'Levage et évacuation',s:'Chute ou balancement de charge, mauvais élingage',r:'Écrasement',g:5,m:'Plan de levage, engin et élingues contrôlés, opérateur autorisé, interdiction de passer sous la charge, zone balisée'},
+ {e:'Toutes les étapes',s:'Bruit et poussières',r:'Atteinte auditive, irritation respiratoire',g:2,m:'Protections auditives, masque anti-poussières, ventilation'},
+ {e:'Toutes les étapes',s:'Sol encombré ou glissant',r:'Chute de plain-pied',g:2,m:'Rangement permanent, zone dégagée, chaussures de sécurité'},
+ {e:'Remise en état de la zone',s:'Matériel et déchets laissés sur place',r:'Chute, pollution',g:2,m:'Nettoyage, tri des déchets, contrôle de la zone avec le HSE avant remise en service'}]},
+ vide:{n:'Plan vide',nat:'',steps:[],risks:[]}};
+const pdpNew=()=>({id:'',st:'draft',date:today(),org:'Sous-traitant',ent:'',rep:'',chg:'',lieu:'',nat:'',steps:'',hor:'Horaire normal',d1:today(),h1:'',d2:'',h2:'',pers:[{n:'',o:''},{n:'',o:''}],cond:[{n:'',t:'',num:''}],hab:[{n:'',t:'',num:''}],eq:[{t:'',cert:''}],uc:'',ut:'',risks:[],val:[{d:fd(today()),n:PROF.name||'',o:COMP,q:PROF.title||''}]});
+function pdpRows(bd,arr,cols){const w=el('div'),draw=()=>{w.innerHTML='';arr.forEach((r,i)=>{const row=el('div','pdr');cols.forEach(([k,ph,f])=>{const t=el('input');t.placeholder=ph;t.value=r[k]||'';t.style.flex=f||1;t.oninput=()=>{r[k]=t.value};row.appendChild(t)});const x=el('button','pdx','✕');x.type='button';x.onclick=()=>{arr.splice(i,1);draw()};row.appendChild(x);w.appendChild(row)});const a=el('button','btn sm','＋ Ajouter une ligne');a.type='button';a.onclick=()=>{const o={};cols.forEach(([k])=>o[k]='');arr.push(o);draw()};w.appendChild(a)};draw();bd.appendChild(w);return w}
+function pdpRisks(bd,arr){const w=el('div');
+ const draw=()=>{w.innerHTML='';arr.forEach((r,i)=>{const c=el('div','pdk');c.style.borderLeftColor=PDPGC[r.g||1]==='#cfe8d0'?'#2d7a31':PDPGC[r.g||1]==='#dcefc4'?'#6b9a1e':PDPGC[r.g||1]==='#fff0b3'?'#e0a81e':PDPGC[r.g||1]==='#ffd2a6'?'#e07a1e':'#d6322b';
+  const f=(k,ph,ml)=>{const t=el(ml?'textarea':'input');if(ml)t.rows=2;t.placeholder=ph;t.value=r[k]||'';t.oninput=()=>{r[k]=t.value};c.appendChild(t)};
+  f('e','Étape ou tâche de travail');f('s','Situation dangereuse');f('r','Risque HSE');
+  c.appendChild(el('div','fh','Gravité (1 = faible · 5 = très grave)'));const g=el('div','chips q');[1,2,3,4,5].forEach(n=>{const b=el('button',(r.g||0)===n?'on':'','G'+n);b.type='button';b.onclick=()=>{r.g=n;draw()};g.appendChild(b)});c.appendChild(g);
+  f('m','Moyens de maîtrise (prévention / protection)',1);
+  const bt=el('div','st-btns'),sv=el('button','btn sm','⭐ Mémoriser'),x=el('button','btn sm','🗑 Retirer');sv.type=x.type='button';
+  sv.onclick=()=>{if(!(r.s||r.r)){info('Écrivez au moins la situation ou le risque.');return}const L=db.pdpl=db.pdpl||[];if(!L.some(z=>z.s===r.s&&z.r===r.r))L.push({e:r.e||'',s:r.s||'',r:r.r||'',g:r.g||3,m:r.m||''});save();toast('Risque mémorisé ⭐');draw()};
+  x.onclick=()=>{arr.splice(i,1);draw()};bt.append(sv,x);c.appendChild(bt);w.appendChild(c)});
+  const a=el('button','btn sm','＋ Ajouter un risque');a.type='button';a.onclick=()=>{arr.push({e:'',s:'',r:'',g:3,m:''});draw()};w.appendChild(a);
+  const L=db.pdpl||[];if(L.length){w.appendChild(el('div','fh','⭐ Mes risques mémorisés (toucher pour ajouter)'));const ch=el('div','chips q');L.forEach(z=>{const b=el('button',null,(z.s||z.r).slice(0,34));b.type='button';b.onclick=()=>{arr.push(Object.assign({},z));draw()};ch.appendChild(b)});w.appendChild(ch)}};
+ draw();w.draw=draw;bd.appendChild(w);return w}
+function pdpForm(x){
+ const nw=!x,P=nw?pdpNew():JSON.parse(JSON.stringify(x)),[d,bd]=twSheet(nw?'📑 Nouveau plan de prévention':'📑 '+P.id);
+ let nat,steps,rk;
+ const sec=t=>bd.appendChild(el('div','fs',t));
+ if(nw){sec('Modèle');const ts=[];bd.appendChild(twChips(Object.keys(PDPT),ts,0,()=>{const t=PDPT[ts[0]];if(!t)return;nat.value=t.nat;steps.value=t.steps.join('\n');P.risks=t.risks.map(r=>Object.assign({},r));rk.draw()},k=>PDPT[k].n));bd.appendChild(el('div','meta','Le modèle remplit les étapes et les risques : c’est une base indicative à relire et adapter à la situation réelle.'))}
+ const ss=[P.st];bd.appendChild(el('label',null,'Statut'));bd.appendChild(twChips(Object.keys(PDPST),ss,0,()=>{if(ss[0])P.st=ss[0];else{ss[0]=P.st}},k=>PDPST[k][0]+' '+PDPST[k][1]));
+ sec('1 · Opération');
+ const dt=twField(bd,'Date','date',P.date);
+ bd.appendChild(el('label',null,'Organisme intervenant'));const os=[P.org];bd.appendChild(twChips(['Imacab','Sous-traitant'],os,0,()=>{if(os[0])P.org=os[0];else os[0]=P.org},k=>k==='Imacab'?COMP:k));
+ const ent=twField(bd,'Entreprise extérieure','text',P.ent,'Nom du sous-traitant');const entL=[...new Set(pdpAll().map(a=>a.ent).filter(Boolean))];if(entL.length){const dl=el('datalist');dl.id='pdel';entL.forEach(a=>{const o=el('option');o.value=a;dl.appendChild(o)});bd.appendChild(dl);ent.setAttribute('list','pdel')}
+ const rep=twField(bd,'Représentant du sous-traitant (nom / prénom)','text',P.rep),chg=twField(bd,'Chargé d’opération','text',P.chg,'Responsable côté '+COMP);
+ const lieu=twField(bd,'Lieu de l’intervention','text',P.lieu,'Zone');const dl2=el('datalist');dl2.id='pdzl';zl().forEach(a=>{const o=el('option');o.value=a;dl2.appendChild(o)});bd.appendChild(dl2);lieu.setAttribute('list','pdzl');
+ nat=twField(bd,'Nature de l’opération','area',P.nat);{const mb=micBox(nat);if(mb)bd.appendChild(mb)}
+ steps=twField(bd,'Étapes et tâches de travail (une par ligne)','area',P.steps);steps.rows=5;
+ bd.appendChild(el('label',null,'Horaires de travail'));const hs=[P.hor];bd.appendChild(twChips(['Horaire normal','Équipes','Autre'],hs,0,()=>{if(hs[0])P.hor=hs[0];else hs[0]=P.hor}));
+ const d1=twField(bd,'Début des travaux (date)','date',P.d1),h1=twField(bd,'Heure de début','time',P.h1),d2=twField(bd,'Fin approximative (date)','date',P.d2),h2=twField(bd,'Heure de fin','time',P.h2);
+ sec('2 · Personnel intervenant');pdpRows(bd,P.pers,[['n','Nom / Prénom',2],['o','Organisme',1.4]]);
+ sec('3 · Autorisations de conduite');pdpRows(bd,P.cond,[['n','Nom / Prénom',1.6],['t','Type d’engin',1.2],['num','N° permis',1]]);
+ sec('4 · Habilitation électrique');pdpRows(bd,P.hab,[['n','Nom',1.6],['t','Type',1.2],['num','N°',1]]);
+ sec('5 · Conformité des équipements');pdpRows(bd,P.eq,[['t','Engin ou matériel',1.4],['cert','Certificat / rapport de contrôle',1.6]]);
+ sec('6 · Urgences');if(PDPURG.length)bd.appendChild(el('div','meta',PDPURG.join(' · ')));
+ const uc=twField(bd,'Personne à contacter (sous-traitant)','text',P.uc,'Nom / Prénom'),ut=twField(bd,'Téléphone','tel',P.ut);
+ sec('7 · Dangers et risques HSE');rk=pdpRisks(bd,P.risks);
+ sec('8 · Validation de l’identification des risques');pdpRows(bd,P.val,[['d','Date',1],['n','Nom / Prénom',1.6],['o','Organisme',1.2],['q','Qualité',1.2]]);
+ bd.appendChild(el('div','meta','Le PDF contient une colonne signature et le cadre « Visa et cachet » à remplir à la main.'));
+ const collect=()=>{Object.assign(P,{date:dt.value||today(),ent:ent.value.trim(),rep:rep.value.trim(),chg:chg.value.trim(),lieu:lieu.value.trim(),nat:nat.value.trim(),steps:steps.value.trim(),d1:d1.value,h1:h1.value,d2:d2.value,h2:h2.value,uc:uc.value.trim(),ut:ut.value.trim()});
+  const k=(a,ks)=>a.filter(r=>ks.some(z=>String(r[z]||'').trim()));P.pers=k(P.pers,['n','o']);P.cond=k(P.cond,['n','t','num']);P.hab=k(P.hab,['n','t','num']);P.eq=k(P.eq,['t','cert']);P.val=k(P.val,['d','n','o','q']);P.risks=P.risks.filter(r=>(r.s||r.r||r.e||'').toString().trim())};
+ const commit=()=>{collect();if(!P.nat&&!P.ent){info('Indiquez au moins la nature de l’opération ou l’entreprise.');return null}
+  const o=nw?{}:x;Object.assign(o,P);if(nw){db.s.pdp=(db.s.pdp||0)+1;o.id='PDP-'+String(db.s.pdp).padStart(3,'0');pdpAll().unshift(o);logAdd('Plan de prévention · '+o.id)}save();return o};
+ const ex=[],pb=el('button','btn','📄 PDF');pb.onclick=async()=>{const o=commit();if(!o)return;d.close();render();await pdpOut(o)};ex.push(pb);
+ if(!nw){const dp=el('button','btn','⧉ Dupliquer');dp.onclick=()=>{const o=commit();if(!o)return;const n=JSON.parse(JSON.stringify(o));db.s.pdp=(db.s.pdp||0)+1;n.id='PDP-'+String(db.s.pdp).padStart(3,'0');n.st='draft';n.date=today();pdpAll().unshift(n);logAdd('Plan de prévention · '+n.id);save();d.close();render();toast('Copie créée : '+n.id)};ex.push(dp);
+  const del=el('button','btn','🗑 Supprimer');del.onclick=()=>ask('Supprimer ce plan de prévention ? (récupérable 30 jours dans la corbeille)',()=>{const b=trashSnap();db.pdp=pdpAll().filter(a=>a!==x);trashDiff(b);save();d.close();render()},'Supprimer');ex.push(del)}
+ twBtns(d,nw?'Créer':'Enregistrer',()=>{const o=commit();if(!o)return;d.close();render()},ex)}
+async function pdpOut(o){try{const pg=await pdpDraw(o),bl=mkPdf(pg),nm='Plan-prevention-'+o.id+'.pdf',f=new File([bl],nm,{type:'application/pdf'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:nm});return}catch(e){if(e&&e.name==='AbortError')return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(bl);a.download=nm;document.body.appendChild(a);a.click();a.remove();toast('PDF enregistré ✅')}catch(e){info('PDF impossible : '+((e&&e.message)||e))}}
+async function pdpDraw(o){
+ const W=1240,H=1754,M=60,CW=W-2*M,TOP=250,BOT=H-70,logo=await imgOf(LOGO),pages=[];let c,x,y;
+ const np=()=>{c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.fillStyle='#000';x.strokeStyle='#000';x.textBaseline='alphabetic';pages.push(c);y=TOP};
+ const F=(sz,st)=>{x.font=(st?st+' ':'')+sz+'px Arial, Helvetica, sans-serif'};
+ const wrap=(tx,w)=>{const out=[];String(tx||'').split('\n').forEach(p=>{let l='';p.split(/\s+/).filter(Boolean).forEach(wd=>{const t=l?l+' '+wd:wd;if(x.measureText(t).width>w&&l){out.push(l);l=wd}else l=t});out.push(l)});return out};
+ const need=h=>{if(y+h>BOT)np()};
+ const sec=t=>{need(80);y+=18;F(27,'bold');x.fillText(t,M,y+26);y+=46};
+ const para=(t,sz,w,b)=>{F(sz||23,b?'bold':'');wrap(t,w||CW).forEach(l=>{need(34);x.fillText(l,M,y+26);y+=34})};
+ const cb=(px,py,on)=>{x.lineWidth=2;x.strokeRect(px,py-20,24,24);if(on)x.fillRect(px+5,py-15,14,14)};
+ const tbl=(cols,rows,op)=>{op=op||{};const cw=cols.map(z=>z.w),xs=[];let ax=M;cw.forEach(w=>{xs.push(ax);ax+=w});
+  const row=(cells,o2)=>{o2=o2||{};F(22,o2.b?'bold':'');const ls=cells.map((t,i)=>wrap(t,cw[i]-20)),h=Math.max(o2.minH||0,Math.max(1,...ls.map(l=>l.length))*28+16);
+   if(y+h>BOT){np();if(!o2.hd)row(cols.map(z=>z.l),{b:1,fill:'#e4ebe8',hd:1})}
+   x.lineWidth=1.5;cells.forEach((t,i)=>{const f=(o2.fills&&o2.fills[i])||o2.fill;if(f){x.fillStyle=f;x.fillRect(xs[i],y,cw[i],h);x.fillStyle='#000'}x.strokeRect(xs[i],y,cw[i],h);F(22,o2.b?'bold':'');ls[i].forEach((l,k)=>x.fillText(l,xs[i]+10,y+31+k*28))});y+=h};
+  if(op.hd!==false)row(cols.map(z=>z.l),{b:1,fill:'#e4ebe8',hd:1});rows.forEach(r=>row(r.cells||r,r.cells?r:{minH:op.minH}));if(!rows.length)row(cols.map(()=>''),{minH:op.minH||50})};
+ np();
+ /* identité */
+ need(60);F(25,'bold');x.fillText('Date : '+fd(o.date),M,y+26);F(25);x.fillText('Organisme intervenant :',M+330,y+26);cb(M+640,y+26,o.org==='Imacab');F(25);x.fillText(COMP.toUpperCase(),M+675,y+26);const cx=M+675+x.measureText(COMP.toUpperCase()).width+30;cb(cx,y+26,o.org!=='Imacab');F(25);x.fillText('Sous-traitant',cx+34,y+26);y+=56;
+ F(24);[['Lieu de l’intervention : ',o.lieu],['Nature de l’opération : ',o.nat]].forEach(([a,b])=>{F(24,'bold');const aw=x.measureText(a).width;F(24);const ls=wrap(b||'',CW-aw-10);need(36*Math.max(1,ls.length));F(24,'bold');x.fillText(a,M,y+26);F(24);(ls.length?ls:['']).forEach((l,i)=>x.fillText(l,M+aw,y+26+i*34));y+=34*Math.max(1,ls.length)+10});
+ sec('Entreprise extérieure');tbl([{l:'Entreprise extérieure',w:380},{l:'Représentant du sous-traitant (nom / prénom avec cachet)',w:420},{l:'Chargé d’opération',w:320}],[[o.ent||'',o.rep||'',o.chg||'']],{minH:90});
+ sec('Personnel intervenant');{const r=(o.pers||[]).map(p=>['Mr : '+(p.n||''),'Organisme : '+(p.o||'')]);while(r.length<3)r.push(['Mr :','Organisme :']);tbl([{l:'Nom / Prénom',w:620},{l:'Organisme',w:500}],r,{minH:50})}
+ sec('Autorisation de conduite');{const r=(o.cond||[]).map(p=>[p.n||'',p.t||'',p.num||'']);while(r.length<2)r.push(['','','']);tbl([{l:'Nom / Prénom',w:480},{l:'Type d’engin',w:340},{l:'N° du permis',w:300}],r,{minH:50})}
+ sec('Autorisation d’habilitation électrique');{const r=(o.hab||[]).map(p=>[p.n||'',p.t||'',p.num||'']);while(r.length<2)r.push(['','','']);tbl([{l:'Nom',w:480},{l:'Type d’habilitation',w:340},{l:'N° d’habilitation',w:300}],r,{minH:50})}
+ sec('Conformité des équipements de travail');{const r=(o.eq||[]).map(p=>[p.t||'',p.cert||'']);while(r.length<2)r.push(['','']);tbl([{l:'Type d’engin ou matériel',w:520},{l:'Certificat de contrôle ou rapport de contrôle de conformité',w:600}],r,{minH:50})}
+ {F(23);const L0=[...PDPURG,'Personne à contacter en cas d’urgence (sous-traitant) : '+(o.uc||'……………………………………')+'   Tél : '+(o.ut||'……………………')],h0=L0.flatMap(t=>wrap(t,CW-30)).length*34+20;need(h0+110)}sec('En cas d’incendie, incident ou d’accident');{const L=[...PDPURG,'Personne à contacter en cas d’urgence (sous-traitant) : '+(o.uc||'……………………………………')+'   Tél : '+(o.ut||'……………………')];F(23);const ls=L.flatMap(t=>wrap(t,CW-30)),h=ls.length*34+20;need(h);F(23);x.lineWidth=1.5;x.strokeRect(M,y,CW,h);ls.forEach((l,i)=>x.fillText(l,M+14,y+34+i*34));y+=h+8}
+ sec('Étapes et tâches de travail');{const L=String(o.steps||'').split('\n').map(s=>s.trim()).filter(Boolean);F(23);if(!L.length)para('………………………………………………………………………………',23);L.forEach((t,i)=>{wrap((i+1)+'. '+t,CW-20).forEach((l,k)=>{need(34);x.fillText(l,M+(k?30:0),y+26);y+=34})})}
+ y+=8;para('Horaires de travail : '+(o.hor||'Horaire normal'),23,CW,1);para('Début des travaux : '+(o.d1?fd(o.d1):'………………………')+'  à  '+(o.h1||'……')+' H        Fin (approximative) : '+(o.d2?fd(o.d2):'………………………')+'  à  '+(o.h2||'……')+' H',23);
+ sec('Identification des dangers et évaluation des risques HSE');
+ tbl([{l:'Étape ou tâche de travail',w:200},{l:'Situation dangereuse',w:250},{l:'Risque HSE',w:200},{l:'Gravité 1≤G≤5',w:90},{l:'Moyen de maîtrise (prévention et/ou protection)',w:380}],(o.risks||[]).map(r=>({cells:[r.e||'',r.s||'',r.r||'',String(r.g||''),r.m||''],fills:[null,null,null,PDPGC[r.g||0]||null],minH:50})),{minH:60});
+ sec('Validation de l’identification des dangers et de l’évaluation des risques HSE');
+ {const r=(o.val||[]).map(v=>({cells:[v.d||'',v.n||'',v.o||'',v.q||'',''],minH:80}));while(r.length<2)r.push({cells:['','','','',''],minH:80});tbl([{l:'Date',w:170},{l:'Nom / Prénom',w:270},{l:'Organisme',w:220},{l:'Qualité',w:200},{l:'Signature',w:260}],r)}
+ need(330);y+=20;F(23,'bold');x.fillText('Engagement du sous-traitant',M,y+26);y+=44;
+ para('Je soussigné Monsieur '+(o.rep||'………………………………………………………………')+'  Représentant de l’entreprise '+(o.ent||'………………………………………………………………')+'  je m’engage à :',23);
+ ['Respecter les règles de santé et de sécurité au travail en vigueur, conformément au Code du travail marocain ;','Appliquer les exigences stipulées dans le standard HSE d’'+COMP+' ;','Mettre en œuvre et respecter les modalités convenues dans le présent plan de prévention durant toutes les phases d’exécution des travaux ;','Dans le cas contraire, assumer toutes les poursuites et responsabilités légales.'].forEach(t=>para('- '+t,23,CW-20));
+ need(130);y+=14;F(23);x.fillText('Date : ……………………………………',M,y+26);x.fillText('Visa et cachet :',M+620,y+26);x.lineWidth=1.5;x.strokeRect(M+620,y+40,440,90);y+=140;
+ /* en-têtes */
+ const logo2=logo;pages.forEach((c,i)=>{const g=c.getContext('2d');g.fillStyle='#000';g.strokeStyle='#000';g.lineWidth=2;const hy=40,hh=170;g.strokeRect(M,hy,CW,hh);g.beginPath();g.moveTo(M+240,hy);g.lineTo(M+240,hy+hh);g.moveTo(M+CW-290,hy);g.lineTo(M+CW-290,hy+hh);g.stroke();
+  if(logo2){const k=Math.min(205/logo2.width,135/logo2.height);g.drawImage(logo2,M+17,hy+(hh-logo2.height*k)/2,logo2.width*k,logo2.height*k)}
+  g.textAlign='center';g.font='bold 34px Arial, Helvetica, sans-serif';['PV des travaux :','Plan de prévention HSE','des travaux'].forEach((t,k)=>g.fillText(t,M+240+(CW-530)/2,hy+55+k*44));
+  g.textAlign='left';g.font='22px Arial, Helvetica, sans-serif';const rx=M+CW-290+16;let ry=hy+42;[PDPREF.ref,PDPREF.ver&&'Version : '+PDPREF.ver,PDPREF.maj&&'Date de màj : '+PDPREF.maj,'Page : '+(i+1)+'/'+pages.length].filter(Boolean).forEach(t=>{g.fillText(t,rx,ry);ry+=36})});
+ return pages}
+function viewPdp(m){
+ const f=S.pdp=S.pdp||{tab:'open',q:''},A=pdpAll(),tb=el('div','tabs'),bb=el('button','chip','← QHSE');bb.onclick=()=>goto_('sst');tb.appendChild(bb);m.appendChild(tb);
+ m.appendChild(el('div','sub','Plans de prévention : avant tout travail d’une entreprise extérieure ou d’une opération à risque. Remplissez, exportez en PDF, faites signer.'));
+ const op=A.filter(x=>x.st!=='done'),dn=A.filter(x=>x.st==='done'),sg=A.filter(x=>x.st==='sign').length,cm=today().slice(0,7);
+ {const k=el('div','kpis'),K=(n,l,sb)=>{const c=el('div','kpi');c.append(el('div','n',String(n)),el('div','l',l),el('div','ks',sb));return c};k.append(K(op.length,'En cours','non terminés'),K(sg,'À signer','en attente'),K(A.filter(x=>(x.date||'').slice(0,7)===cm).length,'Ce mois-ci',''),K(A.length,'Total','enregistrés'));m.appendChild(k)}
+ if(sg){const w=el('div','note warn');w.textContent='✍️ '+sg+' plan(s) de prévention à faire signer';m.appendChild(w)}
+ const sr=el('input');sr.type='search';sr.placeholder='🔎 N°, entreprise, lieu, nature…';sr.value=f.q;m.appendChild(sr);
+ const tabs=el('div','tabs');[['open','En cours ('+op.length+')'],['done','Terminés ('+dn.length+')']].forEach(([k,l])=>{const b=el('button','chip'+(f.tab===k?' on':''),l);b.onclick=()=>{f.tab=k;render()};tabs.appendChild(b)});m.appendChild(tabs);
+ const box=el('div','list');m.appendChild(box);
+ const draw=()=>{box.innerHTML='';const q=nrm(f.q||''),L=(f.tab==='open'?op:dn).filter(x=>!q||nrm([x.id,x.ent,x.lieu,x.nat,x.rep,x.chg].join(' ')).includes(q)).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  if(!L.length){box.appendChild(emptyBox(q?'Aucun résultat.':f.tab==='open'?'Aucun plan de prévention en cours.':'Aucun plan terminé.',f.tab==='open'&&!q?'＋ Nouveau plan':null,()=>pdpForm()));return}
+  L.forEach(x=>{const c=el('div','item'),h=el('div');h.append(el('b',null,x.id+' '),el('span','badge',PDPST[x.st][0]+' '+PDPST[x.st][1]));c.appendChild(h);
+   c.appendChild(el('div',null,(x.ent||COMP)+(x.lieu?' · '+x.lieu:'')));c.appendChild(el('div','meta',frs(x.date)+(x.nat?' · '+x.nat.slice(0,70):'')));
+   const mx=Math.max(0,...(x.risks||[]).map(r=>+r.g||0));if((x.risks||[]).length)c.appendChild(el('div','meta','⚠️ '+x.risks.length+' risque(s)'+(mx?' · G max '+mx:'')));
+   const rw=el('div','mini');rw.style.marginTop='8px';const pb=el('button','btn sm','📄 PDF');pb.onclick=e=>{e.stopPropagation();pdpOut(x)};rw.appendChild(pb);
+   if(PDPNX[x.st]){const nb=el('button','btn sm pri','→ '+PDPST[PDPNX[x.st]][1]);nb.onclick=e=>{e.stopPropagation();x.st=PDPNX[x.st];save();render()};rw.appendChild(nb)}c.appendChild(rw);
+   c.onclick=()=>{if(c._sw)return;pdpForm(x)};
+   box.appendChild(swipeItem(c,{ra:'✏️ Modifier',la:'🗑 Supprimer',right:()=>{render();pdpForm(x)},left:()=>{const b=trashSnap(),i=pdpAll().indexOf(x);db.pdp=pdpAll().filter(q=>q!==x);trashDiff(b);save();render();undoBar('Supprimé',()=>{pdpAll().splice(Math.min(i,pdpAll().length),0,x);db.trash=(db.trash||[]).filter(q=>q.x!==x)})}}))})};
+ sr.oninput=()=>{f.q=sr.value;draw()};draw()}
+INTRO.pdp='Plan de prévention: الوثيقة اللي كتدار قبل ما مقاول خارجي يبدا الخدمة. عمر المعلومات، اختار قالب المخاطر، وصدر PDF للتوقيع.';
+
+function repHub(){
+ const d=$('#dlg');d.innerHTML='';d.className='sheet';
+ const hd=el('div','st-h');hd.appendChild(stIco('📤',STC.data));const h2=el('h2',null,'Rapports et exports');h2.appendChild(el('small',null,'Tout ce qui sort de l’application, au même endroit'));hd.appendChild(h2);d.appendChild(hd);
+ const bd=el('div','fb st-b');d.appendChild(bd);const go=f=>()=>{d.close();f()};
+ const g=stGrp('Rapports PDF',bd);
+ g.append(stAct('📋','Rapport journalier','PDF du jour · à envoyer au responsable',go(()=>{S.rp=S.rp||{};S.rp.k='J';S.rp.r=S.rp.r||{};S.rp.r.J=rjShiftDate();goto_('rp')}),STC.data),
+  stAct('📊','Rapports','Semaine · mois · année · PDF complet',go(()=>{S.rp=S.rp||{};if(S.rp.k==='J')S.rp.k='M';goto_('rp')}),STC.data));
+ const g2=stGrp('Exporter et présenter',bd);
+ g2.append(stAct('📗','Export Excel','Tableau de bord + toutes les rubriques QHSE / MLCI',go(xlDlg),STC.data),stAct('🎤','Présentation','PowerPoint / PDF · interne ou externe · FR / عربية',go(psDlg),STC.data));
+ const f=el('div','row st-f'),cb=el('button','btn','Fermer');cb.onclick=()=>d.close();f.appendChild(cb);d.appendChild(f);if(!d.open)d.showModal()}
 
 
-const LVL={ins:1,sim:1,fm:1,ob:1,asp:1,iso:0,inc:1,dsh:0,tw:1,twd:2,rq:2,dh:0,mh:0,sst:0,rp:1,ph:1,nt:1,fl:1,pr:1,ck:1,mat:1,det:1,cv:1,pl:1,ec:1,am:1,cz:2,hz:2,fi:2};let _pl=0;
+
+const LVL={pdp:1,ins:1,sim:1,fm:1,ob:1,asp:1,iso:0,inc:1,dsh:0,tw:1,twd:2,rq:2,dh:0,mh:0,sst:0,rp:1,ph:1,nt:1,fl:1,pr:1,ck:1,mat:1,det:1,cv:1,pl:1,ec:1,am:1,cz:2,hz:2,fi:2};let _pl=0;
 function ringAnim(root){if(!animOn())return;root.querySelectorAll('circle[stroke-dasharray]').forEach(c=>{const fin=c.getAttribute('stroke-dasharray'),pr=fin.split(/[ ,]+/);if(pr.length<2||!(+pr[0]>0))return;c.style.transition='none';c.setAttribute('stroke-dasharray','0 '+pr[1]);void c.getBoundingClientRect();requestAnimationFrame(()=>{c.style.transition='stroke-dasharray .9s cubic-bezier(.2,.8,.2,1)';c.setAttribute('stroke-dasharray',fin)})})}
 function swipeItem(c,o){const w=el('div','swr'),bg=el('div','swb');bg.append(el('span','a',o.ra||''),el('span','b',o.la||''));w.append(bg,c);
  let sx=0,sy=0,dx=0,mv=false;
@@ -5634,19 +5800,19 @@ function heroStat(v){
 function render(){
  if(view==='td')view='dh';if(view==='mo')view='mh';
  $('#t').textContent=NAMES[view];{const ti=$('#ti');if(IC[view]&&view!=='ai'){ti.innerHTML=icoSvg(view)}else ti.textContent=ICON[view]||'📄'}{const h=fr(today());$('#hs').textContent=h[0].toUpperCase()+h.slice(1)}refR();
- document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(['mat','cv','ins','det','pr','ck','cz','hz','ph','rq'].includes(view)?'mh':['ec','am','pl','fi','fl','rp','tw','twd','inc','asp','sim','fm','ob'].includes(view)?'sst':view==='nt'?'dh':view)));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(['mat','cv','ins','det','pr','ck','cz','hz','ph','rq'].includes(view)?'mh':['ec','am','pl','fi','fl','rp','tw','twd','pdp','inc','asp','sim','fm','ob'].includes(view)?'sst':view==='nt'?'dh':view)));
  {const D=document.documentElement;D.dataset.view=view;D.style.setProperty('--wm','"'+(EMO[view]||ICON[view]||'📄')+'"');try{const hs=heroStat(view);if(hs){const sp=el('span','hst',hs);$('#hs').appendChild(sp)}}catch(_){}}
- navBadges();document.documentElement.dataset.sec=['mat','cv','ins','det','pr','ck','cz','hz','ph','mh','rq'].includes(view)?'mh':['ec','am','pl','fi','fl','rp','sst','tw','twd','inc','asp','sim','fm','ob'].includes(view)?'sst':'dh';$('#mem').hidden=!mem;const m=$('#main');m.innerHTML='';m.classList.remove('in','rv');void m.offsetWidth;{const lv=LVL[view]==null?1:LVL[view];m.classList.add('in');if(lv<_pl)m.classList.add('rv');_pl=lv}lists();
+ navBadges();document.documentElement.dataset.sec=['mat','cv','ins','det','pr','ck','cz','hz','ph','mh','rq'].includes(view)?'mh':['ec','am','pl','fi','fl','rp','sst','tw','twd','pdp','inc','asp','sim','fm','ob'].includes(view)?'sst':'dh';$('#mem').hidden=!mem;const m=$('#main');m.innerHTML='';m.classList.remove('in','rv');void m.offsetWidth;{const lv=LVL[view]==null?1:LVL[view];m.classList.add('in');if(lv<_pl)m.classList.add('rv');_pl=lv}lists();
  $('#add').hidden=['fi','cz','rp','rq','iso','ob'].includes(view);
  if(['mat','cv','ins','det','pr','ck'].includes(view)){const tb=el('div','tabs'),bb=el('button','chip','← MLCI');bb.onclick=()=>goto_('mh');tb.appendChild(bb);m.appendChild(tb)}
  if(['ec','am','pl'].includes(view)){const tb=el('div','tabs'),bb=el('button','chip','← QHSE');bb.onclick=()=>goto_('sst');tb.appendChild(bb);m.appendChild(tb)}
- if(!['dh','dsh','cz','fi','td','mh','sst','twd'].includes(view))mascot(m,view);
+ if(!['dh','dsh','cz','fi','td','mh','sst','twd','pdp'].includes(view))mascot(m,view);
  if(['cz','fi','twd'].includes(view)&&mcOn()){const tp=ossyDetailTip(view);if(tp)m.appendChild(otipEl(tp[0],tp[1],1))}
  ossyFloat();
  {const sp=['ec','am','pl','mat','cv','pr','ck','nt','fl'].includes(view)?stripFor(view):null;if(sp)m.appendChild(sp)}
- ({ins:viewIns,sim:viewSim,fm:viewFm,ob:viewOb,asp:viewAsp,iso:viewIso,inc:viewInc,dsh:viewDsh,dh:viewHome,mh:viewMh,sst:viewSst,rp:viewRp,ph:viewPh,nt:viewNt,fl:viewFl,pr:viewPr,ck:viewCk,mat:viewMat,cv:viewCv,det:viewDet,pl:viewPl,cz:viewCz,hz:viewHz,fi:viewFi,ec:viewTr,am:viewTr,rq:viewRq,tw:viewTw,twd:viewTwd})[view](m);if(view==='dh')countUp(m);ringAnim(m);badgeCheck()}
+ ({ins:viewIns,sim:viewSim,fm:viewFm,ob:viewOb,asp:viewAsp,iso:viewIso,inc:viewInc,dsh:viewDsh,dh:viewHome,mh:viewMh,sst:viewSst,rp:viewRp,ph:viewPh,nt:viewNt,fl:viewFl,pr:viewPr,ck:viewCk,mat:viewMat,cv:viewCv,det:viewDet,pl:viewPl,cz:viewCz,hz:viewHz,fi:viewFi,ec:viewTr,am:viewTr,rq:viewRq,tw:viewTw,twd:viewTwd,pdp:viewPdp})[view](m);if(view==='dh')countUp(m);ringAnim(m);badgeCheck()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
-$('#add').onclick=()=>view==='ins'?insDlg():view==='det'?detAdd():view==='inc'?incForm():view==='asp'?aspForm():view==='sim'?simForm():view==='fm'?fmForm():['tw','twd'].includes(view)?twForm():['mat','ec','am'].includes(view)?(view==='mat'?matForm():trForm(view)):quickAdd();$('#sr').onclick=searchDlg;$('#oc').onclick=()=>ossyChat();
+$('#add').onclick=()=>view==='pdp'?pdpForm():view==='ins'?insDlg():view==='det'?detAdd():view==='inc'?incForm():view==='asp'?aspForm():view==='sim'?simForm():view==='fm'?fmForm():['tw','twd'].includes(view)?twForm():['mat','ec','am'].includes(view)?(view==='mat'?matForm():trForm(view)):quickAdd();$('#sr').onclick=searchDlg;$('#oc').onclick=()=>ossyChat();
 $('#bk').onclick=()=>backupDlg();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async()=>{

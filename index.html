@@ -956,6 +956,7 @@ dialog.sheet>.row.st-f .btn{grid-column:1/3}
 dialog.lkov{border-radius:0;position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;border:0;padding:0;background:linear-gradient(160deg,#0f5a45,#1f7fa3);color:#fff;overflow:auto}dialog.lkov[open]{display:flex}dialog.lkov::backdrop{background:#0f5a45}
 .lkw{margin:auto;width:min(340px,92%);text-align:center;padding:20px}.lkw h1{font-size:26px;margin:0 0 6px;color:#fff}.lkp{opacity:.88;margin:0 0 14px;font-size:14px;color:#fff}.lkd{display:flex;justify-content:center;gap:14px;margin:14px 0 6px}.lkd i{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.85)}.lkd i.on{background:#fff}.lkd.sh{animation:lksh .35s}@keyframes lksh{20%{transform:translateX(-10px)}40%{transform:translateX(10px)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
 .lkm{min-height:22px;font-size:13.5px;color:#ffd9d2;margin-bottom:8px}.lkg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:300px;margin:0 auto}.lkg button{height:64px;font-size:24px;border:0;border-radius:18px;background:rgba(255,255,255,.18);color:#fff;font-family:inherit}.lkg button:active{background:rgba(255,255,255,.34)}.lkl{margin-top:16px;background:none;border:0;color:#fff;opacity:.9;text-decoration:underline;font-size:14px;font-family:inherit}
+dialog.lkov.lks{background:transparent}dialog.lkov.lks::backdrop{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}#sp .lkb{display:flex;flex-direction:column;align-items:center;margin-top:16px;position:relative;z-index:2;animation:spfi .7s ease .2s both}#sp .lkb input{width:210px;height:42px;border-radius:99px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.16);color:#fff;font-size:18px;text-align:center;letter-spacing:.42em;padding:0 0 0 .42em;outline:none;box-shadow:none;margin:0;font-family:inherit;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}#sp .lkb input:focus{border-color:#fff;background:rgba(255,255,255,.24)}#sp .lkb input::placeholder{letter-spacing:.04em;font-size:13.5px;color:rgba(255,255,255,.8)}#sp .lkb input.sh{animation:lksh .35s}#sp .lkb .lkm{min-height:18px;font-size:12.5px;color:#ffe0da;margin:6px 0 0}#sp .lkb .lkl{margin:0;font-size:12px;opacity:.85}#sp.lkon .spl{display:none}#sp.lksm .spc{transform:scale(.62);margin:-52px 0}#sp.lksm .spt{font-size:32px}
 </style>
 </head>
 <body>
@@ -3343,7 +3344,7 @@ function remCheck(){
 setInterval(remCheck,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')remCheck()});
 
 /* ===== icônes, toast, recherche, ajout rapide, Ossy ===== */
-const BUILD=134,BUILD_DATE='05/12/2026';
+const BUILD=136,BUILD_DATE='05/12/2026';
 try{const sv=document.getElementById('spv');if(sv)sv.textContent='v'+BUILD+' · '+BUILD_DATE}catch(_){}
 const IC={dh:'<path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',mh:'<path d="M9 3h6v3H9zM10 6v2.500M14 6v2.500M8 8.500h8V20a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1zM8 13h8"/>',sst:'<path d="M12 3l8 3v6c0 4.500-3.300 7.800-8 9-4.700-1.200-8-4.500-8-9V6z"/><path d="M12 8.500v7M8.500 12h7"/>',
  ec:'<path d="M12 3l10 18H2zM12 10v5M12 18v.5"/>',am:'<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.500V15h8v-1.500A6 6 0 0 0 12 3z"/>',pl:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
@@ -5898,11 +5899,23 @@ function lkPadUI(box,title,sub,onPin){
  return {wrap:w,msg}}
 function lkShow(){if(document.getElementById('lk')||!lkCfg())return;const o=lkDlg();o.id='lk';lkLogin(o)}
 function lkLogin(o){
- const ctl=lkPadUI(o,'🔒 OSS','Entrez votre code PIN',async pin=>{const f=lkFail();if(f.u&&Date.now()<f.u)return 'Trop d’essais. Attendez '+Math.ceil((f.u-Date.now())/1000)+' s.';
-  let ok=false;try{ok=await lkCheck(pin)}catch(_){}
-  if(ok){try{localStorage.removeItem(LKF)}catch(_){}o.close();o.remove();lkIdleReset();return null}
-  const n=(f.n||0)+1;try{localStorage.setItem(LKF,JSON.stringify({n,u:n>=5?Date.now()+30000*(n-4):0}))}catch(_){}return 'Code incorrect.'+(n>=5?' Attendez avant de réessayer.':'')});
- const fg=el('button','lkl','PIN oublié ?');fg.onclick=lkForgot;ctl.wrap.appendChild(fg)}
+ o.classList.add('lks');let sp=document.getElementById('sp');
+ if(!sp&&LK.sp){const t=document.createElement('div');t.innerHTML=LK.sp;sp=t.firstChild;delete sp.dataset.h}
+ if(!sp){o.textContent='';sp=el('div');sp.id='sp'}
+ sp.dataset.h='1';sp.classList.remove('out');sp.classList.add('lkon');sp.querySelectorAll('.lkb').forEach(x=>x.remove());o.innerHTML='';o.appendChild(sp);
+ const w=el('div','lkb'),inp=el('input'),msg=el('div','lkm'),fg=el('button','lkl','PIN oublié ?');
+ inp.type='password';inp.inputMode='numeric';inp.maxLength=6;inp.placeholder='Code PIN';inp.autocomplete='off';inp.setAttribute('aria-label','Code PIN');w.append(inp,msg,fg);sp.appendChild(w);
+ const vv=window.visualViewport,fit=()=>{if(!o.isConnected){if(vv){vv.removeEventListener('resize',fit);vv.removeEventListener('scroll',fit)}return}const h=vv?vv.height:innerHeight;sp.style.height=h+'px';sp.style.top=(vv?vv.offsetTop:0)+'px';sp.classList.toggle('lksm',h<700)};
+ if(vv){vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit)}fit();
+ let busy=false;
+ inp.oninput=async()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,6);msg.textContent='';if(inp.value.length<6||busy)return;busy=true;
+  const f=lkFail();let err=null,ok=false;
+  if(f.u&&Date.now()<f.u)err='Trop d’essais. Attendez '+Math.ceil((f.u-Date.now())/1000)+' s.';
+  else{try{ok=await lkCheck(inp.value)}catch(_){}
+   if(ok){try{localStorage.removeItem(LKF)}catch(_){}inp.blur();sp.classList.add('out');setTimeout(()=>{o.close();o.remove()},520);lkIdleReset();busy=false;return}
+   const n=(f.n||0)+1;try{localStorage.setItem(LKF,JSON.stringify({n,u:n>=5?Date.now()+30000*(n-4):0}))}catch(_){}err='Code incorrect.'+(n>=5?' Attendez avant de réessayer.':'')}
+  inp.value='';msg.textContent=err;inp.classList.remove('sh');void inp.offsetWidth;inp.classList.add('sh');vib([40,30,40]);busy=false};
+ fg.onclick=lkForgot;setTimeout(()=>{try{inp.focus()}catch(_){}},250)}
 function lkForgot(){cfDlg('⚠️ Si vous avez oublié le PIN, la seule solution est d’effacer toutes les données de OSS sur cet appareil (vous pourrez ensuite restaurer un fichier de sauvegarde). Tapez EFFACER pour confirmer.',[['Effacer','pri bad2',v=>{if(v.toUpperCase()==='EFFACER')lkWipe();else info('Confirmation incorrecte : rien n’a été effacé.')}],['Annuler','']],'EFFACER')}
 async function lkWipe(){try{if(indexedDB.databases){const l=await indexedDB.databases();await Promise.all(l.map(d=>new Promise(k=>{const q=indexedDB.deleteDatabase(d.name);q.onsuccess=q.onerror=q.onblocked=()=>k()})))}}catch(_){}try{localStorage.clear();sessionStorage.clear()}catch(_){}location.reload()}
 function lkAskPin(title,sub,validate){return new Promise(res=>{const o=lkDlg();o.id='lk2';let done=0;const fin=v=>{if(done)return;done=1;o.close();o.remove();res(v)};
@@ -5927,7 +5940,7 @@ function lkMenu(){
 function lkIdleReset(){clearTimeout(LK.idle);const c=lkCfg();if(!c)return;LK.idle=setTimeout(lkShow,c.m*60000)}
 ['pointerdown','keydown'].forEach(e=>document.addEventListener(e,()=>{if(lkCfg()&&!document.getElementById('lk'))lkIdleReset()},{passive:true,capture:true}));
 document.addEventListener('visibilitychange',()=>{const c=lkCfg();if(!c)return;if(document.hidden)LK.hid=Date.now();else if(LK.hid&&Date.now()-LK.hid>=c.m*60000)lkShow()});
-lkShow();
+LK.sp=(document.getElementById('sp')||{}).outerHTML||'';lkShow();
 
 
 

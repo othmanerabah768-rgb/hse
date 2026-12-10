@@ -99,7 +99,7 @@ body.appendChild(el('div','gmin',LX('ضغط على مبنى باش Ossy يمشي
 function gmHub(){
 const body=gmShell(LX('🏔️ مغامرة QHSE','🏔️ Aventure QHSE')),r=gmRank();
 const rk=el('div','gmrk rk'+GMR.reduce((a,x,i)=>gmTotal()>=x[0]?i:a,0));rk.append(el('span','gmre',r.e),(()=>{const t=el('div','gmrt');t.append(el('b',null,r.n),el('small',null,gmI('⭐ '+r.t+' / '+gmMax())+(r.nx!=null?' · '+LX('الرتبة الجاية: ','Prochain rang : ')+r.nn+' '+gmI('('+r.nx+'⭐)'):LX(' · أعلى رتبة 🎉',' · Rang maximum 🎉'))));const bar=el('div','gmbar'),f=el('div');f.style.width=(r.nx!=null?Math.round((r.t-r.from)/(r.nx-r.from)*100):100)+'%';bar.appendChild(f);t.appendChild(bar);return t})());body.appendChild(rk);{const hr=el('div','gmhrow');hr.append(gmHBar(),el('small',null,(()=>{const n=gmHn(),nx=gmNxt();return n>=GMH?LX('القلوب: '+gmI(n+' / '+GMH)+' · كل غلطة كتنقص قلب','Cœurs : '+gmI(n+' / '+GMH)+' · chaque erreur en retire un'):LX('القلوب: '+gmI(n+' / '+GMH)+' · ❤️ جديد من بعد '+gmI(gmMin(nx))+' د','Cœurs : '+gmI(n+' / '+GMH)+' · ❤️ dans '+gmI(gmMin(nx)+' min'))})()));body.appendChild(hr)}
-try{body.appendChild(gmGoCard())}catch(_){}
+try{body.appendChild(gmGoCard())}catch(_){}try{body.appendChild(gmWorkCard())}catch(_){}
 gmHubX(body);
 gmSite(body)}
 function gmNextStage(){const g=db.gm||(db.gm={}),lw=g._lw&&GMW.find(x=>x[0]===g._lw.w)?g._lw.w:null;
@@ -129,7 +129,9 @@ b.setAttribute('aria-label',(boss?LX('الامتحان','Examen'):LX('المرح
 b.onclick=()=>{if(!open){gmVib(25);toast(LX('🔒 كمل المرحلة السابقة الأول.','🔒 Terminez d’abord l’étape précédente.'));return}gmPlay(w,i)};
 mp.appendChild(b);if(open&&!st&&!curEl)curEl=b});
 const fl=el('span','gmfl',LX('🚩 البداية','🚩 Départ'));fl.style.top=((H-30)/H*100)+'%';mp.appendChild(fl);
-if(curEl){const av=el('span','gmme','🦺');av.style.left=(parseFloat(curEl.style.left)+13)+'%';av.style.top=(parseFloat(curEl.style.top)-1.5)+'%';mp.appendChild(av)}
+if(curEl){const av=el('span','gmme gmmo'),im=el('img');im.alt='';im.src=OSI.ok?'base.webp':OS_FULL;av.appendChild(im);const to=[parseFloat(curEl.style.left)+13,parseFloat(curEl.style.top)-3];const g=db.gm||(db.gm={}),mv=g._mv;let fromEl=null;if(mv&&mv.w===w&&mv.t&&Date.now()-mv.t<6e5){fromEl=mp.querySelectorAll('.gmn')[mv.si]||null}delete g._mv;
+if(fromEl&&fromEl!==curEl){av.style.left=(parseFloat(fromEl.style.left)+13)+'%';av.style.top=(parseFloat(fromEl.style.top)-3)+'%';mp.appendChild(av);setTimeout(()=>{av.classList.add('walk');av.style.left=to[0]+'%';av.style.top=to[1]+'%';try{(curEl).scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}setTimeout(()=>{av.classList.remove('walk');if(OSI.ok)im.src='cheer.webp';curEl.classList.add('gmarr');gmSnd('step');setTimeout(()=>{if(OSI.ok)im.src='base.webp'},1400)},1300)},450)}
+else{av.style.left=to[0]+'%';av.style.top=to[1]+'%';mp.appendChild(av)}}
 {const bl=el('span','gmbl',LX('👑 الامتحان','👑 Examen'));bl.style.left=(pts[n-1].x/Wd*100)+'%';bl.style.top=((pts[n-1].y-46)/H*100)+'%';mp.appendChild(bl)}
 body.appendChild(mp);setTimeout(()=>{try{(curEl||mp.lastChild).scrollIntoView({block:'center'})}catch(_){}},80)}
 function gmPlay(w,si){
@@ -143,11 +145,11 @@ const shuf=L=>{const a=[...Array(L).keys()];for(let i=L-1;i>0;i--){const j=Math.
 const top0=()=>body.querySelector('.gmhr');
 const step=()=>{clearInterval(tm);body.innerHTML='';
 const top=el('div','gmtop'),bk=el('button','btn sm',LX('‹ الخريطة','‹ Carte'));bk.type='button';bk.onclick=()=>gmMap(w);top.append(bk,gmHBar(lost),el('span','gmts',dtx));body.appendChild(top);lost=false;if(streak>=2){const cb=el('div','gmcb','🔥 '+gmI('×'+streak)+LX(' متتالية',' d’affilée'));body.appendChild(cb)}
-const pp=el('div','gmpips');pips=Qs.map((_,i)=>{const p=el('i',i<qi?(miss.includes(i)?'ko':'ok'):i===qi?'cu':'');pp.appendChild(p);return p});body.appendChild(pp);
+const pp=el('div','gmpips');pips=Qs.map((_,i)=>{const p=el('i',i<qi?(miss.includes(i)?'ko':'ok'):i===qi?'cu':'');pp.appendChild(p);return p});body.appendChild(pp);try{body.appendChild(gmOz(qi,Qs.length,streak))}catch(_){}
 const q=Qs[qi],L=(fr&&q.f)?q.f:q.a,perm=shuf(L.o.length),cd=perm.indexOf(L.c);
 const card=el('div','gmq');card.appendChild(el('div','gmqn',LX('السؤال ','Question ')+gmI((qi+1)+' / '+Qs.length)));card.appendChild(el('div','gmqt',gmT(L.q)));
 const ob=el('div','gmops');let done=false;
-const settle=(good,k,et)=>{gmSnd(good?'ok':'ko');
+const settle=(good,k,et)=>{gmSnd(good?'ok':'ko');try{gmFx(body,card,good,good?streak+1:0,k>=0?ob.children[k]:null)}catch(_){}
 if(!good){miss.push(qi);gmMxAdd(w,q);streak=0;const hh=gmHr();hh.n=Math.max(0,hh.n-1);hh.k=0;if(hh.n===0)gmReset();save();{const hb=top0();if(hb)hb.replaceWith(gmHBar(true))}gmVib([40,40,40])}else{streak++;gmVib(18);if(TM&&Date.now()-t0<8000){spd++;toast('⚡ '+LX('سريع!','Rapide !'))}{const h2=gmHr();h2.k=(h2.k||0)+1;if(h2.k>=5){h2.k=0;if(h2.n<GMH){h2.n++;toast('❤️ '+LX('5 صحاح متتالية = قلب جديد!','5 bonnes de suite = un cœur gagné !'));const hb=top0();if(hb)hb.replaceWith(gmHBar())}}save()}}pips[qi].className=good?'ok':'ko';try{if(good&&streak===3)ossyPop('cheer','🔥 '+LX('3 متتالية! كمل هكا','3 de suite ! Continuez'));else if(good&&streak===5)ossyPop('cheer','⚡ '+LX('5 متتالية، ما شاء الله!','5 de suite, bravo !'));else if(!good&&gmHn()===1)ossyPop('worried','💔 '+LX('بقى ليك قلب واحد، ركز!','Il ne reste qu’un cœur, concentrez-vous !'));else if(!good)ossyPop('think','💡 '+LX('ماشي مشكل، قرا الشرح وغادي تحفظها','Pas grave, lisez l’explication et vous la retiendrez'))}catch(_){}
 const ex=el('div','gmex'+(good?' g':' b'));ex.append(el('b',null,good?LX('✔ صحيح! ','✔ Correct ! '):(k<0?LX('⏱ سالا الوقت. ','⏱ Temps écoulé. '):LX('✘ ماشي هكا. ','✘ Pas tout à fait. '))),document.createTextNode(gmT(et||'')));card.appendChild(ex);{const lb=gmLsnBox(w,q);if(lb)card.appendChild(lb)}
 const empty=gmHn()<=0,nx=el('button','btn pri gmnx',empty?'💔 ›':qi+1>=Qs.length?LX('النتيجة ›','Résultat ›'):LX('السؤال التالي ›','Question suivante ›'));nx.type='button';nx.onclick=()=>{if(empty){gmOut(body,w,miss.map(i=>Qs[i]));return}qi++;qi>=Qs.length?fin():step()};card.appendChild(nx);try{nx.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(_){}};
@@ -167,7 +169,7 @@ const pick=k=>{if(done)return;done=true;clearInterval(tm);{const j0=card.querySe
 card.appendChild(ob);body.appendChild(card);extra()};
 const rk0=gmRank();const fin=()=>{body.innerHTML='';const pass=miss.length<=1,need=Qs.length-1,fails=(W.f[si]||0)+(pass?0:1);gmSnd(pass?'win':'lose');
 let stars=0;if(pass){stars=miss.length?1:(W.f[si]||0)?2:3;W.s[si]=Math.max(W.s[si]||0,stars)}else W.f[si]=fails;
-let gain=false;if(pass){W.f[si]=W.f[si]||0;if(boss){const h=gmHr();if(h.n<GMH){h.n++;gain=true}}}save();if(pass){try{badgeCheck()}catch(_){}gmWkAdd('stg');if(stars===3)gmWkAdd('s3')}
+let gain=false;if(pass){W.f[si]=W.f[si]||0;if(boss){const h=gmHr();if(h.n<GMH){h.n++;gain=true}}}save();if(pass){g_mv(w,si);try{badgeCheck()}catch(_){}gmWkAdd('stg');if(stars===3)gmWkAdd('s3')}
 const rs=el('div','gmres'+(pass?' win':' lose'));
 rs.appendChild(el('div','gmrb',pass?(boss?'🏆':'🎉'):'💪'));
 rs.appendChild(el('h3',null,pass?(boss?LX('كملتي العالم! 👑','Monde terminé ! 👑'):LX('برافو! المرحلة دازت','Bravo ! Étape réussie')):(miss.length<=2?LX('قريب! خاصك '+gmI(need+' / '+Qs.length),'Presque ! Il faut '+need+' / '+Qs.length):LX('ماشي هاد المرة 💪 خاصك '+gmI(need+' / '+Qs.length),'Pas cette fois 💪 Il faut '+need+' / '+Qs.length))));

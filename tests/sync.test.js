@@ -8,8 +8,11 @@ async function mock(route){const req=route.request(),u=new URL(req.url()),m=req.
  if(u.pathname.startsWith('/storage/v1/object/')){
   const key=u.pathname.replace('/storage/v1/object/authenticated/','').replace('/storage/v1/object/','');
   if(S.noBucket)return route.fulfill({status:400,body:'{"statusCode":"404","error":"Bucket not found"}'});
-  if(m==='POST'){if(S.obj[key])return route.fulfill({status:400,body:'{"statusCode":"409","error":"Duplicate"}'});S.obj[key]={b:req.postDataBuffer(),ct:req.headers()['content-type']};return route.fulfill({status:200,body:'{}'})}
+  if(m==='POST'&&key==='list/photos'){const b=JSON.parse(req.postData()),pre='photos/'+b.prefix+'/';const L=Object.keys(S.obj).filter(k=>k.startsWith(pre)).sort().slice(b.offset,b.offset+b.limit).map(k=>({name:k.slice(pre.length),id:'id-'+k,created_at:new Date(S.obj[k].t).toISOString()}));return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(L)})}
+  if(m==='DELETE'&&key==='photos'){const b=JSON.parse(req.postData()),L=[];b.prefixes.forEach(k=>{if(S.obj['photos/'+k]){delete S.obj['photos/'+k];L.push({name:k})}});return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(L)})}
+  if(m==='POST'){if(S.obj[key])return route.fulfill({status:400,body:'{"statusCode":"409","error":"Duplicate"}'});S.obj[key]={b:req.postDataBuffer(),ct:req.headers()['content-type'],t:Date.now()};return route.fulfill({status:200,body:'{}'})}
   const o=S.obj[key];if(!o)return route.fulfill({status:400,body:'{"statusCode":"404","error":"not_found"}'});return route.fulfill({status:200,body:o.b,headers:{'content-type':o.ct}})}
+ if(u.pathname==='/auth/v1/token'){S.refresh=(S.refresh||0)+1;if(S.authStatus&&S.authStatus!==200)return route.fulfill({status:S.authStatus,body:'{}'});return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({access_token:TOK,refresh_token:'r2',expires_in:3600})})}
  const tb=u.pathname.split('/').pop(),q=u.searchParams,ws=tb==='state'?'main':(q.get('ws')||'').replace('eq.','');
  const mk=r=>{const o={};(q.get('select')||'').split(',').forEach(k=>o[k]=r[k]);return o};
  if(tb==='ws_state'&&S.noWsTable)return route.fulfill({status:404,body:'{"code":"PGRST205","message":"Could not find the table public.ws_state"}'});
@@ -74,4 +77,32 @@ const mkPh=(p,col)=>p.evaluate(c=>{const v=document.createElement('canvas');v.wi
  assert(!S.rows['ws_state/wx1']&&!(await A.evaluate(()=>WSR.list.some(w=>w.id==='wx1'))),'deleted workspace stays deleted');
  // 9) missing ws_state table: main still syncs
  S.noWsTable=true;await A.evaluate(()=>{db.zz.n2=1;save()});r=await sync(A);assert(r.st==='ok','main sync ok without ws_state table');
+ // 10) storage cleanup: only old photos that nothing uses are removed
+ const H32='f'.repeat(32),old=Date.now()-40*864e5;S.obj['photos/u1/'+H32]={b:Buffer.from('x'),ct:'image/jpeg',t:old};
+ Object.keys(S.obj).forEach(k=>{S.obj[k].t=old});S.obj['photos/u1/'+'e'.repeat(32)]={b:Buffer.from('x'),ct:'image/jpeg',t:Date.now()};const before=Object.keys(S.obj).length;
+ const nDel=await A.evaluate(()=>phClean(true));
+ assert(nDel===1&&!S.obj['photos/u1/'+H32]&&Object.keys(S.obj).length===before-1,'cleanup removes only the old unused photo ('+nDel+')');
+ // 11) a photo that comes back (restore) is sent again even if this phone thinks it was already sent
+ const h2=await A.evaluate(a=>phHash(a),p2);
+ await A.evaluate(()=>{db.zz.ph=db.zz.ph.filter(x=>typeof x==='string');save()});r=await sync(A);
+ delete S.obj['photos/u1/'+h2];
+ await A.evaluate(([a])=>{db.zz.ph.push({u:'k1',img:a});save()},[p2]);r=await sync(A);
+ assert(r.st==='ok'&&!!S.obj['photos/u1/'+h2],'restored photo uploaded again');
+ // 12) temporary auth server error does not log out; a real refusal does
+ await A.evaluate(()=>{const s=JSON.parse(localStorage.getItem('oss-sess'));s.exp=0;localStorage.setItem('oss-sess',JSON.stringify(s))});
+ S.authStatus=503;await A.evaluate(()=>{db.zz.n3=1;save()});r=await sync(A);
+ assert(r.st==='net'&&await A.evaluate(()=>!!sess()),'503 on token refresh keeps the session ('+r.st+')');
+ S.authStatus=0;r=await sync(A);assert(r.st==='ok'&&S.rows['state/main'].data.zz.n3===1,'sync resumes after server is back');
+ await A.evaluate(()=>{const s=JSON.parse(localStorage.getItem('oss-sess'));s.exp=0;localStorage.setItem('oss-sess',JSON.stringify(s))});
+ S.authStatus=400;r=await sync(A);assert(r.st==='auth'&&await A.evaluate(()=>!sess()),'invalid session (400) asks to log in again');
+ S.authStatus=0;
+ // 13) a failed save is retried automatically
+ const sv=await A.evaluate(async()=>{_idb=Promise.reject(new Error('test'));db.zz.n4=4;await save();const shown=!$('#mem').hidden;await new Promise(r=>setTimeout(r,3000));
+  const d=await idb(),v=await new Promise(ok=>{const q=d.transaction('k').objectStore('k').get('state');q.onsuccess=()=>ok(q.result)});return {shown,hidden:$('#mem').hidden,mem,saved:v.zz.n4}});
+ assert(sv.shown&&sv.hidden&&!sv.mem&&sv.saved===4,'failed save warns, retries and saves '+JSON.stringify(sv));
+ // 14) daily copies keep each photo once
+ const sp=await A.evaluate(async()=>{await snapPut('auto-t1',db,'auto');await snapPut('auto-t2',db,'auto');const L=await snapAll(),x=L.find(y=>y.k==='auto-t2');
+  const d=await snapIdb(),np=await new Promise(ok=>{const q=d.transaction('p').objectStore('p').count();q.onsuccess=()=>ok(q.result)});const back=await snapData(x);
+  return {inline:x.js.includes('data:image'),np,photos:phList(db,isPh).size,same:JSON.stringify(back)===JSON.stringify(db)}});
+ assert(!sp.inline&&sp.np===sp.photos&&sp.same,'snapshots store photos once and restore them '+JSON.stringify(sp));
  await br.close()})().catch(e=>{console.log('ERR',e);process.exitCode=1});

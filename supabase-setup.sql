@@ -23,3 +23,4 @@ create table if not exists public.ws_state (
 alter table public.ws_state enable row level security;
 create policy "oss ws ses lignes" on public.ws_state for all to authenticated
 using (owner = auth.uid()) with check (owner = auth.uid());
+grant select, insert, update, delete on public.ws_state to authenticated;

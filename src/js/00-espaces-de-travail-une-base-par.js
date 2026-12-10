@@ -19,9 +19,22 @@ const S={ph:null,sst:{},nt:{},fl:{},dh:{n:6},td:{},mo:{},pr:{},ck:{m:''},mat:{q:
 /* stockage (IndexedDB) */
 const to=(p,ms)=>Promise.race([p,new Promise((_,ko)=>setTimeout(()=>ko(new Error('timeout')),ms))]);
 let mem=false;
-const idb=()=>to(new Promise((ok,ko)=>{const r=indexedDB.open(WSID==='main'?'hse-v1':'hse-ws-'+WSID,1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>ok(r.result);r.onerror=()=>ko(r.error);r.onblocked=()=>ko(new Error('blocked'))}),3000);
-async function load(){try{const d=await idb();return await to(new Promise((ok,ko)=>{const q=d.transaction('k').objectStore('k').get('state');q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)}),10000)}catch(e){mem=true;return null}}
-async function save(){if(typeof markDirty==='function')markDirty();if(mem)return;try{const d=await idb();await to(new Promise((ok,ko)=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(db,'state');t.oncomplete=ok;t.onerror=()=>ko(t.error)}),10000)}catch(e){mem=true;$('#mem').hidden=false}}
+/* une seule connexion gardée ouverte (refermée si une autre page veut modifier ou effacer la base) */
+let _idb=null;
+const idb=(ms)=>_idb||(_idb=to(new Promise((ok,ko)=>{const r=indexedDB.open(WSID==='main'?'hse-v1':'hse-ws-'+WSID,1);r.onupgradeneeded=()=>r.result.createObjectStore('k');r.onsuccess=()=>{const d=r.result;d.onversionchange=()=>{d.close();_idb=null};d.onclose=()=>{_idb=null};ok(d)};r.onerror=()=>ko(r.error);r.onblocked=()=>ko(new Error('blocked'))}),ms||3000).catch(e=>{_idb=null;throw e}));
+/* au démarrage, un téléphone lent peut mettre plusieurs secondes : on réessaie avant de conclure que le stockage est indisponible (sinon l'app s'ouvrirait vide) */
+async function load(){for(const ms of [4000,8000,15000]){try{const d=await idb(ms);return await to(new Promise((ok,ko)=>{const q=d.transaction('k').objectStore('k').get('state');q.onsuccess=()=>ok(q.result);q.onerror=()=>ko(q.error)}),ms*2)}catch(e){_idb=null}}mem=true;return null}
+/* un échec d'enregistrement n'est plus définitif : on réessaie tout seul et on prévient tant que ce n'est pas enregistré */
+const SV={n:0,t:0,run:null,again:false};
+function memMsg(t){const m=$('#mem');if(!m)return;if(!m._t)m._t=m.textContent;m.textContent=t||m._t;m.hidden=false}
+async function idbPut(){
+if(SV.run){SV.again=true;return SV.run}
+SV.run=(async()=>{do{SV.again=false;clearTimeout(SV.t);
+try{const d=await idb();await to(new Promise((ok,ko)=>{const t=d.transaction('k','readwrite');t.objectStore('k').put(db,'state');t.oncomplete=ok;t.onerror=()=>ko(t.error);t.onabort=()=>ko(t.error||new Error('abort'))}),15000);
+if(SV.n){SV.n=0;const m=$('#mem');if(m){m.hidden=true;if(m._t)m.textContent=m._t}toast('✅ Données enregistrées sur le téléphone')}}
+catch(e){_idb=null;SV.n++;memMsg('⚠️ Enregistrement sur le téléphone en échec ('+(e&&(e.name||e.message)||'erreur')+'). Nouvel essai automatique… Gardez l’application ouverte.');SV.t=setTimeout(()=>idbPut(),Math.min(30000,2000*SV.n))}
+}while(SV.again)})().finally(()=>{SV.run=null});return SV.run}
+async function save(){if(typeof markDirty==='function')markDirty();if(mem){memMsg();return}return idbPut()}
 /* photos */
 const shrink=f=>new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.65))};i.onerror=ko;i.src=r.result};r.onerror=ko;r.readAsDataURL(f)});
 function zoom(src){const v=$('#vw');v.innerHTML='';const i=el('img');i.src=src;v.appendChild(i);v.onclick=()=>v.close();v.showModal()}

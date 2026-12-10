@@ -6,12 +6,17 @@ const SY={busy:false,st:'off',msg:'',t:null};
 const sess=()=>{try{return JSON.parse(LS.g('oss-sess')||'null')}catch(e){return null}};
 function csShow(){const e=$('#cs');if(!e)return;const M={off:'☁ non connecté',ok:'☁ synchronisé',wait:'☁ en attente…',sync:'☁ synchro…',net:'☁ hors ligne',auth:'☁ reconnexion',err:'☁ erreur'};e.textContent=M[SY.st]||'';e.className=(SY.st==='ok'?'ok':SY.st==='off'?'':'wr')}
 const setSt=(s,m)=>{SY.st=s;SY.msg=m||'';csShow();const x=$('#csm');if(x)x.textContent=SY.msg}
+/* renouvellement du jeton : un seul à la fois ; on ne déconnecte que si Supabase refuse vraiment la session (400/401/403), pas pour une panne passagère */
+let _tokP=null;
 async function sbTok(){
 const s=sess();if(!s)throw {code:'auth'};
 if(Date.now()<s.exp-60000)return s.at;
+if(_tokP)return _tokP;
+_tokP=(async()=>{
 const r=await fetch(SB.url+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:SB.key,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.rt})});
-if(!r.ok){LS.d('oss-sess');throw {code:'auth'}}
-const j=await r.json();LS.s('oss-sess',JSON.stringify({at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1000,em:s.em}));return j.access_token}
+if(!r.ok){if(r.status===400||r.status===401||r.status===403){const c=sess();if(c&&c.rt===s.rt)LS.d('oss-sess');throw {code:'auth'}}throw {code:'net',txt:'Serveur indisponible ('+r.status+')'}}
+const j=await r.json();LS.s('oss-sess',JSON.stringify({at:j.access_token,rt:j.refresh_token,exp:Date.now()+j.expires_in*1000,em:s.em}));return j.access_token})();
+try{return await _tokP}finally{_tokP=null}}
 async function sbFetch(path,opt){
 const tk=await sbTok(),r=await fetch(SB.url+'/rest/v1/'+path,Object.assign({},opt,{headers:Object.assign({apikey:SB.key,Authorization:'Bearer '+tk,'Content-Type':'application/json'},(opt&&opt.headers)||{})}));
 if(!r.ok){const t=await r.text().catch(()=>'');throw {code:r.status,txt:t}}return r.json()}

@@ -24,3 +24,9 @@ alter table public.ws_state enable row level security;
 create policy "oss ws ses lignes" on public.ws_state for all to authenticated
 using (owner = auth.uid()) with check (owner = auth.uid());
 grant select, insert, update, delete on public.ws_state to authenticated;
+
+-- 3) v210 : nettoyage des photos supprimées (à exécuter une fois, même si 1 et 2 sont déjà faits).
+-- Sans ça, l'app essaie le nettoyage mais Supabase refuse simplement : rien n'est cassé.
+drop policy if exists "oss photos supprimer" on storage.objects;
+create policy "oss photos supprimer" on storage.objects for delete to authenticated
+using (bucket_id = 'photos' and (storage.foldername(name))[1] = auth.uid()::text);

@@ -11,7 +11,7 @@ const m=await phIn(r.meta);WSR.list.push(Object.assign({id:r.ws},m));n.push(m.na
 if(n.length&&wsSave())toast('☁ Espace reçu du cloud : '+n.join(', '))}catch(e){}}
 /* envoi : PATCH conditionnel (seulement si le cloud n'a pas changé depuis raw), sinon on recommence en fusionnant */
 async function cloudUp(raw){
-const lm0=lmGet(),snap=JSON.parse(JSON.stringify(db)),o={data:await phOut(snap),updated_at:new Date().toISOString()};
+const lm0=lmGet(),snap=JSON.parse(JSON.stringify(db)),known=raw==null?null:await phKnown(await baseGet()),o={data:await phOut(snap,known),updated_at:new Date().toISOString()};
 if(!WSC.main){o.ws=WSID;o.meta=await phOut(wsMeta())}
 const body=JSON.stringify(o);
 const rows=raw==null?await sbFetch(SBT+'?on_conflict='+(WSC.main?'owner':'owner,ws')+'&select=updated_at',{method:'POST',headers:{Prefer:'resolution=merge-duplicates,return=representation'},body})
@@ -45,6 +45,7 @@ if(LS.g('oss-bt')!==String(lsGet())){const t=lsGet(),snap=JSON.parse(JSON.string
 break}
 {const n0=phList(db,isRef).size;if(n0){const d2=await phIn(db);if(phList(d2,isRef).size<n0){SY.busy=true;try{db=d2;await save()}finally{SY.busy=false}render()}}}
 await wsPull();
+if(WSC.main)phClean().then(n=>{if(n)toast('🧹 '+n+' ancienne'+(n>1?'s':'')+' photo'+(n>1?'s':'')+' supprimée'+(n>1?'s':'')+' du stockage cloud')}).catch(()=>{});
 setSt('ok',(PH.err?'⚠️ Photos pas encore dans le stockage cloud ('+PH.err+'). ':'')+'Dernière synchronisation : '+new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}));
 }catch(e){
 if(e&&e.code==='auth')setSt('auth','Reconnectez-vous pour continuer la synchronisation.');

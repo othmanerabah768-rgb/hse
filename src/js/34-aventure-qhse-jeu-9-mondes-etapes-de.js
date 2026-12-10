@@ -116,12 +116,16 @@ if(!d.open){d.showModal();d.addEventListener('close',()=>{if(GMREF&&GMREF.isConn
 const gmI=x=>'\u2066'+x+'\u2069',gmT=x=>x==null?'':acFr()?String(x):bdx(x).replace(/\([^()]*\)/g,m=>'\u2067'+m+'\u2069');
 const gmVib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(_){}};
 const GMH=3;
-function gmHr(){const g=db.gm||(db.gm={}),d=today();if(!g._h||g._h.d!==d)g._h={d:d,n:GMH};return g._h}
+const GMRF=30*6e4;
+function gmHr(){const g=db.gm||(db.gm={}),d=today();if(!g._h||g._h.d!==d)g._h={d:d,n:GMH};const h=g._h,now=Date.now();
+if(h.n<GMH){if(!h.t)h.t=now;while(h.n<GMH&&now-h.t>=GMRF){h.n++;h.t+=GMRF}if(h.n>=GMH)delete h.t}else if(h.t)delete h.t;return h}
+const gmNxt=()=>{const h=gmHr();if(h.n>=GMH||!h.t)return 0;return Math.max(0,GMRF-(Date.now()-h.t))};
+const gmMin=ms=>Math.max(1,Math.ceil(ms/6e4));
 const gmHn=()=>gmHr().n;
 function gmHBar(lose){const n=gmHn(),b=el('div','gmhr');for(let i=0;i<GMH;i++){const s=el('span',i<n?'on':'off',i<n?'❤️':'🖤');if(lose&&i===n)s.classList.add('lose');b.appendChild(s)}b.setAttribute('aria-label',n+' / '+GMH);return b}
 function gmOut(body,w,miss){body.innerHTML='';const ks=GMW.find(x=>x[0]===w),nw=new Date(),ms=new Date(nw.getFullYear(),nw.getMonth(),nw.getDate()+1)-nw,hh=Math.floor(ms/36e5),mm=Math.floor(ms%36e5/6e4);
-const rs=el('div','gmres lose');rs.appendChild(el('div','gmrb','💔'));rs.appendChild(el('h3',null,LX('سالاو القلوب ديال اليوم','Plus de cœurs pour aujourd’hui')));
-rs.appendChild(el('p',null,LX('كل نهار عندك '+GMH+' قلوب، وكل جواب غالط كيمشي قلب. رجع غدا (من بعد '+hh+' ساعة و '+mm+' دقيقة) وكمل المغامرة. دابا هي الفرصة باش تراجع الدروس 📚','Vous avez '+GMH+' cœurs par jour ; chaque erreur en coûte un. Revenez demain (dans '+gmI(hh+' h '+mm+' min')+') pour continuer. C’est le bon moment de réviser 📚')));
+const rs=el('div','gmres lose');rs.appendChild(el('div','gmrb','💔'));{const nm=gmMin(gmNxt()||GMRF);rs.appendChild(el('h3',null,LX('سالاو القلوب 💔','Plus de cœurs 💔')));
+rs.appendChild(el('p',null,LX('كل جواب غالط كيمشي قلب، وكل 30 دقيقة كيرجع قلب بوحدو. القلب الجاي من بعد '+gmI(nm)+' دقيقة. وإلا بغيتي دابا: راجع الأخطاء (2 صحاح = ❤️) ولا قرا الدروس 📚','Chaque erreur coûte un cœur ; un cœur revient toutes les 30 min. Prochain cœur dans '+gmI(nm+' min')+'. Sinon : révisez vos erreurs (2 justes = ❤️) ou relisez les leçons 📚')))}
 if(miss&&miss.length){const ls=el('div','gmls'),fr=acFr();miss.forEach(q=>{const L=(fr&&q.f)?q.f:q.a,it=el('div','gmli');it.append(el('b',null,gmT((q.ti?(fr&&q.ti.f?q.ti.f:q.ti.a):L.q))),el('span',null,'✔ '+gmT(q.st?((fr&&q.st.f)?q.st.f:q.st.a).join(' ← '):L.o[L.c])));ls.appendChild(it)});rs.appendChild(ls)}
 const bt=el('div','gmbt2');{const nR=gmMxList(true).length;if(nR){const b0=el('button','btn pri',LX('🧠 راجع الأخطاء (2 صحاح = ❤️)','🧠 Réviser les erreurs (2 justes = ❤️)'));b0.type='button';b0.onclick=gmReview;bt.appendChild(b0)}}const b1=el('button','btn'+(gmMxList(true).length?'':' pri'),LX('📚 راجع دروس '+(ks?ks[1]:''),'📚 Réviser les leçons'));b1.type='button';b1.onclick=()=>{const d=$('#dlg');try{d.close()}catch(_){}S.iso={std:w};go('iso')};
 const b2=el('button','btn',LX('🗺 الخريطة','🗺 Carte'));b2.type='button';b2.onclick=()=>gmMap(w);bt.append(b1,b2);rs.appendChild(bt);body.appendChild(rs)}

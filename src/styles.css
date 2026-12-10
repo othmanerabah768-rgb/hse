@@ -1254,3 +1254,16 @@ nav .ne .nb,nav button.on .ne .nb{right:-12px;top:-6px}
 :root:not([data-theme="light"]):not([data-theme="sun"]):not([data-theme="usine"]) .hh{background:linear-gradient(135deg,color-mix(in srgb,var(--sc,var(--acc)) 50%,#11161a),color-mix(in srgb,var(--sc,var(--acc)) 24%,#0b0e11));box-shadow:0 10px 26px rgba(0,0,0,.35)}
 :root:not([data-theme="light"]):not([data-theme="sun"]):not([data-theme="usine"]) .qa2 span{background:color-mix(in srgb,var(--q,var(--soft)) 20%,var(--card))}
 }
+/* v208 : jeu de l'Académie, bouton Continuer */
+.gmgo{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 12px;padding:14px 16px;border:0;border-radius:18px;cursor:pointer;text-align:start;color:#fff;font:inherit;background:linear-gradient(135deg,var(--c,#2383e2),color-mix(in srgb,var(--c,#2383e2) 55%,#0b1230));box-shadow:0 8px 22px color-mix(in srgb,var(--c,#2383e2) 40%,transparent);animation:gmgoP 2.4s ease-in-out infinite}
+.gmgo:active{transform:scale(.98)}
+.gmgoe{font-size:34px;line-height:1;flex:none;width:52px;height:52px;display:grid;place-items:center;border-radius:14px;background:rgba(255,255,255,.18)}
+.gmgot{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.gmgot b{font-size:19px}
+.gmgot small{opacity:.9;font-size:13px}
+.gmgob{height:6px;border-radius:6px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:4px}
+.gmgob i{display:block;height:100%;background:#fde047;border-radius:6px}
+.gmgoa{font-size:30px;font-weight:700;opacity:.85;flex:none}
+[dir="rtl"] .gmgoa,.gmd[dir="rtl"] .gmgoa{transform:scaleX(-1)}
+@keyframes gmgoP{0%,100%{box-shadow:0 8px 22px color-mix(in srgb,var(--c,#2383e2) 40%,transparent)}50%{box-shadow:0 8px 30px color-mix(in srgb,var(--c,#2383e2) 65%,transparent)}}
+@media (prefers-reduced-motion:reduce){.gmgo{animation:none}}

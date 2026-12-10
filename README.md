@@ -11,7 +11,7 @@
 | `src/js/NN-*.js` | الـ JavaScript مقسوم على حساب الأقسام (`/* ===== … ===== */`). الرقم كيعطي الترتيب |
 | `src/loader.html` | الصفحة الصغيرة اللي كتفك الضغط وكتحل التطبيق (`{{BLOB}}` = الكود مضغوط) |
 | `index.html` | **مبني أوتوماتيكيا** من `src/` (gzip + base64). ماشي خاصك تبدلو بيديك |
-| `sw.js` | الـ service worker. رقم `hse-cache-vNNN` كيطلع بوحدو ملي كيتبنى `index.html` جديد |
+| `sw.js` | الـ service worker. رقم `hse-cache-vNNN` كيطلع بوحدو ملي كيتبنى `index.html` جديد، ومعاه `BUILD` ديال التطبيق (نفس الرقم) |
 | `tests/` | التجارب (`node tests/run.mjs`) |
 | `tools/` | `build.mjs` (src → index.html)، `split.mjs` (index.html → src)، `sync.mjs` (للـ GitHub Action) |
 

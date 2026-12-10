@@ -99,6 +99,26 @@ export function split(page, loader, srcDir = SRC) {
   return Object.keys(files);
 }
 
+// Le numéro BUILD de l'application (src/js) doit être le même que la version du cache de sw.js :
+// sinon l'écran Diagnostic annonce toujours « Nouvelle version disponible ».
+export function swVersion(root = ROOT) {
+  const m = fs.readFileSync(path.join(root, 'sw.js'), 'utf8').match(/hse-cache-v(\d+)/);
+  if (!m) throw new Error('sw.js : nom de cache hse-cache-vNNN introuvable');
+  return +m[1];
+}
+export function appBuild(srcDir = SRC) {
+  for (const f of fs.readdirSync(path.join(srcDir, 'js'))) {
+    const m = fs.readFileSync(path.join(srcDir, 'js', f), 'utf8').match(/const BUILD=(\d+),BUILD_DATE='[^']*'/);
+    if (m) return { file: path.join(srcDir, 'js', f), build: +m[1] };
+  }
+  throw new Error("src/js : « const BUILD=…,BUILD_DATE='…' » introuvable");
+}
+export function setAppBuild(v, srcDir = SRC) {
+  const { file } = appBuild(srcDir), d = new Date();
+  const date = [d.getUTCDate(), d.getUTCMonth() + 1].map(n => String(n).padStart(2, '0')).join('/') + '/' + d.getUTCFullYear();
+  fs.writeFileSync(file, fs.readFileSync(file, 'utf8').replace(/const BUILD=\d+,BUILD_DATE='[^']*'/, `const BUILD=${v},BUILD_DATE='${date}'`));
+}
+
 export function bumpSw(root = ROOT) {
   const f = path.join(root, 'sw.js');
   const s = fs.readFileSync(f, 'utf8');

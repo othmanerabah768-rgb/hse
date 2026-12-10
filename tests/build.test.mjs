@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { ROOT, assemble, pack, unpack, split } from '../tools/lib.mjs';
+import { ROOT, assemble, pack, unpack, split, swVersion, appBuild } from '../tools/lib.mjs';
 const assert = (c, m) => { if (!c) { console.log('FAIL', m); process.exitCode = 1 } else console.log('ok  ', m) };
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
@@ -19,5 +19,6 @@ const same = d => fs.readdirSync(path.join(ROOT, 'src', d)).every(f => fs.readFi
 assert(same('js'), 'split gives the same files as src/js');
 const sw = fs.readFileSync(path.join(ROOT, 'sw.js'), 'utf8');
 assert(/hse-cache-v\d+/.test(sw), 'sw.js has a cache version');
+assert(appBuild().build === swVersion(), `app BUILD (${appBuild().build}) = sw.js cache version (${swVersion()})`);
 assert(!/<!-- include /.test(page), 'no include marker left in the page');
 fs.rmSync(tmp, { recursive: true });

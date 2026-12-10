@@ -1,5 +1,6 @@
 /* ===== v94 : Diagnostic, mises à jour, nouveautés ===== */
 const CHG=[
+[206,['☁️ Synchro cloud: ملي كتبدل فجوج تيليفونات، التبديلات كتجمع وما كتمسحش','📷 التصاور كيتحطو فـ Supabase Storage، والمزامنة ولات لكاع espaces de travail','🔐 مفاتيح IA محميين فالسيرفر، ماشي فالتيليفون','🔢 رقم النسخة ولا صحيح فـ Diagnostic']],
 [105,['📘 APSAD R7 فالأكاديمية: 16 درس + quiz + ترجمة فرنسية','🧮 حاسبة implantation ديال détecteurs (Amax، k، D)','🤖 Ossy كيفهم R7']],
 [104,['🔔 Détection incendie (R7) : inventaire، visites LFS مع خطة النصف، registre des événements مع تحليل zones وتنبيه arrêt > 12 h']],
 [103,['🌐 الحاسبات (دوطاسيون و TF/TG) كيتبعو اللغة لي مختارة فالأكاديمية']],

@@ -5,11 +5,11 @@
 //   node tools/build.mjs --bump   reconstruit et, si la page a changé, augmente la version du cache dans sw.js
 import fs from 'node:fs';
 import path from 'node:path';
-import { ROOT, assemble, pack, unpack, bumpSw } from './lib.mjs';
+import { ROOT, assemble, pack, unpack, bumpSw, setAppBuild } from './lib.mjs';
 
 const arg = process.argv[2] || '';
 const file = path.join(ROOT, 'index.html');
-const page = assemble();
+let page = assemble();
 const cur = fs.existsSync(file) ? unpack(fs.readFileSync(file, 'utf8')) : { page: null };
 const same = cur.page === page && cur.loader === fs.readFileSync(path.join(ROOT, 'src/loader.html'), 'utf8');
 
@@ -19,6 +19,11 @@ if (arg === '--check') {
   process.exit(1);
 }
 if (same) { console.log('index.html déjà à jour'); process.exit(0); }
+if (arg === '--bump') {
+  const v = bumpSw();
+  setAppBuild(v);
+  page = assemble();
+  console.log('sw.js : cache v' + v + ' ; BUILD=' + v + ' dans src/js');
+}
 fs.writeFileSync(file, pack(page));
 console.log('index.html reconstruit (' + Buffer.byteLength(page) + ' octets de page)');
-if (arg === '--bump') console.log('sw.js : cache v' + bumpSw());

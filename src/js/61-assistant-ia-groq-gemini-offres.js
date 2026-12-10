@@ -123,16 +123,17 @@ fi.onchange=async()=>{const f=fi.files[0];if(!f)return;try{s.img=await iaImg(f)}
 if(s.img){const i=el('img');i.src=s.img;const x=el('button','btn sm','✕');x.onclick=()=>{s.img=null;pvw.innerHTML=''};pvw.append(i,x)}
 const row=el('div','iarow');row.append(cam,ta,sd);bar.append(pvw,row,fi);box.appendChild(bar);draw()}
 function iaCard(m){const b=el('button','mcell');b.type='button';b.style.cssText='margin:12px 16px 0;width:calc(100% - 32px)';b.append(el('div','mi','🤖 Assistant IA'),el('b',null,'Posez une question, comme dans une discussion'),el('div','mi','Rédiger · résumer · photo · Académie — gratuit'));b.onclick=()=>goto_('ia');m.appendChild(b)}
-function agenda(m){
+function agenda(m,home){
 const T=today(),lim=addD(T,14),R=[],cm=T.slice(0,7),me=cm+'-'+String(new Date(+T.slice(0,4),+T.slice(5,7),0).getDate()).padStart(2,'0');
 [...db.ec,...db.am].filter(x=>x.st!=='done'&&x.ech&&x.ech<=lim).forEach(x=>R.push([x.ech,'⚠️',(x.desc||x.act||'Écart').slice(0,70),[x.z,x.resp].filter(Boolean).join(' · '),db.ec.includes(x)?'ec':'am',x.ech<T&&late(x)]));
 (db.tk||[]).filter(x=>!x.f&&x.d<=lim).forEach(x=>R.push([x.d,'📌',tkInfo(x).ti,x.h||'','dh',x.d<T]));
 {const P=[];REF.forEach((r,i)=>{const n=nextPr(i);if(n.d<=lim)P.push([n.d,r.n])});if(P.length){P.sort();R.push([P[0][0],'💧','Pression RIA : '+P.length+' zone'+(P.length>1?'s':'')+' à relever',P.map(x=>x[1]).slice(0,3).join(', ')+(P.length>3?'…':''),'pr',P[0][0]<T])}}
 if(me<=lim){const k=CKN.filter((_,i)=>(db.ck||{})[cm+'|'+i]).length;if(k<CKN.length)R.push([me,'✅','Checklists du mois : '+k+' / '+CKN.length,'fin de mois','ck',false]);
 const M=simMonth();if(M.todo.length)R.push([me,'🔁','Simulations à faire : '+M.todo.map(r=>r.n).join(', '),'fin de mois','sim',false])}
-R.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+if(home){for(let i=R.length-1;i>=0;i--)if(R[i][0]<=T||['ck','sim'].includes(R[i][4]))R.splice(i,1)}
+R.sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);if(home&&!R.length)return;
 const sk=tourStreak(),ch=el('button','btn sm','🔥 '+sk+' j');ch.onclick=()=>badgeDlg();
-m.appendChild(secH('📌 Prochaines échéances · 14 jours',sk>=2?ch:null));
+m.appendChild(secH(home?'📌 À venir · 14 jours':'📌 Prochaines échéances · 14 jours',sk>=2&&!home?ch:null));
 const w=el('div','agw');
 if(!R.length)w.appendChild(el('div','agm','Rien d’urgent dans les 14 prochains jours. ✅'));
 const row=r=>{const b=el('button','agr'+(r[5]?' lt':''));b.type='button';const d=r[0]<T?'En retard':r[0]===T?'Aujourd’hui':r[0]===addD(T,1)?'Demain':frs(r[0]);b.append(el('span','agd',d),el('span','agi',r[1]),(()=>{const c=el('span','agt');c.append(el('b',null,r[2]));if(r[3])c.appendChild(el('small',null,r[3]));return c})());b.onclick=()=>goto_(r[4]);return b};

@@ -1,9 +1,10 @@
 /* ===== accueil + hub matériel ===== */
 const secH=(tx,btn)=>{const d=el('div','sec');d.appendChild(el('span',null,tx));if(btn)d.appendChild(btn);return d};
 function viewHome(m){
-homeHero(m);try{favRow(m)}catch(_){}try{monthStrip(m)}catch(_){}try{agenda(m)}catch(_){}try{iaCard(m)}catch(_){}warnBox(m);
+warnBox(m);homeHero(m);try{favRow(m)}catch(_){}
 const nb=el('button','btn sm pri','+ Tâche');nb.onclick=()=>taskForm();
 m.appendChild(secH('☀️ Aujourd’hui',nb));viewTd(m);
+try{agenda(m,1)}catch(_){}try{iaCard(m)}catch(_){}
 {const nt=db.nt||[],mb=el('button','btn sm','Tout voir ›');mb.onclick=()=>goto_('nt');m.appendChild(secH('📝 Mur d’idées'+(nt.length?' · '+nt.length:''),mb));quickNote(m);wallNotes(m,false)}
 {const c=el('div','tile wide');c.style.margin='14px 16px 0';const e=el('div','e');e.appendChild(icoDiv('dsh'));const tx=el('div','tx');tx.append(el('b',null,'Dashboard'),el('span',null,'Indicateurs : écarts, plan d’action, checklists, travaux…'));c.append(e,tx);c.onclick=()=>goto_('dsh');m.appendChild(c)}}
 function viewSst(m){

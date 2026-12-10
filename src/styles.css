@@ -1217,3 +1217,40 @@ dialog.lkov.lks{background:transparent}dialog.lkov.lks::backdrop{background:tran
 .lex{margin:14px 0 6px;padding:11px 12px;border-radius:14px;background:#fffbeb;border:1.5px dashed #f59e0b;color:#78350f;font-size:14px;line-height:1.6;unicode-bidi:plaintext}.lex .lkh{color:#b45309}
 .lsrc{margin:10px 0 4px;font-size:12px;color:var(--mute);line-height:1.5;unicode-bidi:plaintext}
 #dlg.lsn .row{flex-wrap:wrap}#dlg.lsn .row .lapp{flex:1 1 100%}#dlg.lsn .row .pri{flex:1}.lnav{display:flex;justify-content:space-between;gap:8px;margin-top:8px}.lnav .btn{flex:1;font-size:13px}.lnav .btn:disabled{opacity:.35}
+/* ===== v207 : finitions design ===== */
+/* un seul style d'écriture : sans empattement partout (titres compris) */
+:root{--ff:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif}
+h1,h2,h3,.tile b,.hero b,.hh h3,.aht b,.item b,.ss h4{letter-spacing:-.01em}
+h1{font-weight:800}.tile b{font-weight:700}
+/* arabe + français mélangés */
+.bdx{unicode-bidi:plaintext}
+/* Ossy flottant : rangé au-dessus du bouton +, sans couvrir le contenu */
+@media(max-width:899px){
+#ofl{right:24px;bottom:calc(156px + env(safe-area-inset-bottom,0px));width:42px;height:42px}
+#ofl svg{width:33px;height:31px}
+#ofl.solo{right:24px;bottom:calc(93px + env(safe-area-inset-bottom,0px))}
+body{padding-bottom:190px}
+/* barre du bas : nom visible sous chaque icône */
+nav button{flex:1!important;flex-direction:column;gap:2px;font-size:10.5px;font-weight:600;padding:8px 2px 6px;line-height:1.1}
+nav button.on{flex:1!important;font-size:10.5px}
+nav .ne{margin:0 auto}
+nav .ne .nb,nav button.on .ne .nb{right:-12px;top:-6px}
+}
+/* bandeau « sauvegarde » : texte à gauche, bouton entier à droite */
+.wb{margin:12px 16px 4px}.wb>span{flex:1;min-width:0}.wb .btn{flex:none;white-space:nowrap}
+/* Dashboard : groupes pliables */
+.dgh.dgx{cursor:pointer;user-select:none;padding:6px 0}
+.dgh.dgx::after{content:'▾';margin-left:auto;font-size:14px;transition:transform .2s}
+.dgh.dgx.shut::after{transform:rotate(-90deg)}
+.dgoff{display:none!important}
+/* actions rapides de l'accueil */
+.qa2 span{background:var(--q,var(--soft))}
+/* mode sombre : en-tête et pastilles moins éclatants */
+:root[data-theme="dark"] header{background:linear-gradient(135deg,color-mix(in srgb,var(--sc,var(--acc)) 42%,#11161a),color-mix(in srgb,var(--sc,var(--acc)) 18%,#0b0e11))!important;box-shadow:0 8px 24px rgba(0,0,0,.35)!important}
+:root[data-theme="dark"] .hh{background:linear-gradient(135deg,color-mix(in srgb,var(--sc,var(--acc)) 50%,#11161a),color-mix(in srgb,var(--sc,var(--acc)) 24%,#0b0e11));box-shadow:0 10px 26px rgba(0,0,0,.35)}
+:root[data-theme="dark"] .qa2 span{background:color-mix(in srgb,var(--q,var(--soft)) 20%,var(--card))}
+@media (prefers-color-scheme:dark){
+:root:not([data-theme="light"]):not([data-theme="sun"]):not([data-theme="usine"]) header{background:linear-gradient(135deg,color-mix(in srgb,var(--sc,var(--acc)) 42%,#11161a),color-mix(in srgb,var(--sc,var(--acc)) 18%,#0b0e11))!important;box-shadow:0 8px 24px rgba(0,0,0,.35)!important}
+:root:not([data-theme="light"]):not([data-theme="sun"]):not([data-theme="usine"]) .hh{background:linear-gradient(135deg,color-mix(in srgb,var(--sc,var(--acc)) 50%,#11161a),color-mix(in srgb,var(--sc,var(--acc)) 24%,#0b0e11));box-shadow:0 10px 26px rgba(0,0,0,.35)}
+:root:not([data-theme="light"]):not([data-theme="sun"]):not([data-theme="usine"]) .qa2 span{background:color-mix(in srgb,var(--q,var(--soft)) 20%,var(--card))}
+}

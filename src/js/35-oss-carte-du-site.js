@@ -95,12 +95,22 @@ site.appendChild(os);
 const hd=el('div','gmsh'),ev=g._ev||{ok:0,ko:0};hd.append(el('span','gmacc','🟢 '+gmI(gmDays())+LX(' أيام بلا حادث',' j sans accident')),el('small',null,'🛡️ '+gmI(ev.ok)+' · 💥 '+gmI(ev.ko)));
 body.appendChild(hd);body.appendChild(site);
 body.appendChild(el('div','gmin',LX('ضغط على مبنى باش Ossy يمشي ليه. المباني كتبنى وتكبر بالنجوم، وكل ما تبان 🚨 جاوب بسرعة باش تنقذ الموقع. وأي نورم أو درس جديد كيتزاد، كيبان مبنى فيه ولا مرحلة جديدة فمبناه.','Touchez un bâtiment : Ossy s’y rend. Les bâtiments se construisent et grandissent avec vos étoiles ; quand une alerte apparaît, répondez vite pour sauver le site. Toute nouvelle norme ou leçon ajoutée apparaît ici.')));
-setTimeout(()=>{try{os.scrollIntoView({block:'center'})}catch(_){}},120)}
+}
 function gmHub(){
 const body=gmShell(LX('🏔️ مغامرة QHSE','🏔️ Aventure QHSE')),r=gmRank();
-const rk=el('div','gmrk rk'+GMR.reduce((a,x,i)=>gmTotal()>=x[0]?i:a,0));rk.append(el('span','gmre',r.e),(()=>{const t=el('div','gmrt');t.append(el('b',null,r.n),el('small',null,gmI('⭐ '+r.t+' / '+gmMax())+(r.nx!=null?' · '+LX('الرتبة الجاية: ','Prochain rang : ')+r.nn+' '+gmI('('+r.nx+'⭐)'):LX(' · أعلى رتبة 🎉',' · Rang maximum 🎉'))));const bar=el('div','gmbar'),f=el('div');f.style.width=(r.nx!=null?Math.round((r.t-r.from)/(r.nx-r.from)*100):100)+'%';bar.appendChild(f);t.appendChild(bar);return t})());body.appendChild(rk);{const hr=el('div','gmhrow');hr.append(gmHBar(),el('small',null,gmHn()>0?LX('قلوب اليوم: '+gmI(gmHn()+' / '+GMH)+' · كل غلطة كتنقص قلب','Cœurs du jour : '+gmI(gmHn()+' / '+GMH)+' · chaque erreur en retire un'):LX('سالاو القلوب 💔 رجع غدا','Plus de cœurs 💔 à demain')));body.appendChild(hr)}
+const rk=el('div','gmrk rk'+GMR.reduce((a,x,i)=>gmTotal()>=x[0]?i:a,0));rk.append(el('span','gmre',r.e),(()=>{const t=el('div','gmrt');t.append(el('b',null,r.n),el('small',null,gmI('⭐ '+r.t+' / '+gmMax())+(r.nx!=null?' · '+LX('الرتبة الجاية: ','Prochain rang : ')+r.nn+' '+gmI('('+r.nx+'⭐)'):LX(' · أعلى رتبة 🎉',' · Rang maximum 🎉'))));const bar=el('div','gmbar'),f=el('div');f.style.width=(r.nx!=null?Math.round((r.t-r.from)/(r.nx-r.from)*100):100)+'%';bar.appendChild(f);t.appendChild(bar);return t})());body.appendChild(rk);{const hr=el('div','gmhrow');hr.append(gmHBar(),el('small',null,(()=>{const n=gmHn(),nx=gmNxt();return n>=GMH?LX('القلوب: '+gmI(n+' / '+GMH)+' · كل غلطة كتنقص قلب','Cœurs : '+gmI(n+' / '+GMH)+' · chaque erreur en retire un'):LX('القلوب: '+gmI(n+' / '+GMH)+' · ❤️ جديد من بعد '+gmI(gmMin(nx))+' د','Cœurs : '+gmI(n+' / '+GMH)+' · ❤️ dans '+gmI(gmMin(nx)+' min'))})()));body.appendChild(hr)}
+try{body.appendChild(gmGoCard())}catch(_){}try{body.appendChild(gmWorkCard())}catch(_){}
 gmHubX(body);
 gmSite(body)}
+function gmNextStage(){const g=db.gm||(db.gm={}),lw=g._lw&&GMW.find(x=>x[0]===g._lw.w)?g._lw.w:null;
+const left=w=>{const W=gmWd(w),n=gmN(w);for(let i=0;i<n;i++)if(!(W.s[i]>0))return i;return -1};
+const order=lw?[lw,...GMW.map(x=>x[0]).filter(x=>x!==lw&&gmDone(x)>0),...GMW.map(x=>x[0]).filter(x=>gmDone(x)===0)]:[...GMW.map(x=>x[0]).filter(x=>gmDone(x)>0),...GMW.map(x=>x[0]).filter(x=>gmDone(x)===0)];
+for(const w of order){const i=left(w);if(i>=0)return {w,si:i}}return null}
+function gmGoCard(){const nx=gmNextStage(),c=el('button','gmgo');c.type='button';
+if(!nx){c.append(el('span','gmgoe','🏆'),(()=>{const t=el('div','gmgot');t.append(el('b',null,LX('كملتي كاع العوالم!','Tous les mondes terminés !')),el('small',null,LX('دوز الامتحان النهائي ولا جيب 3 نجوم فكل مرحلة','Passez l’examen final ou visez 3 étoiles partout')));return t})());c.onclick=()=>gmExam();return c}
+const ks=GMW.find(x=>x[0]===nx.w),n=gmN(nx.w),boss=nx.si===n-1,fresh=!gmTotal();c.style.setProperty('--c',ks[4]);
+c.append(el('span','gmgoe',ks[3]),(()=>{const t=el('div','gmgot');t.append(el('b',null,(fresh?LX('▶ ابدا اللعب','▶ Commencer'):LX('▶ كمل','▶ Continuer'))),el('small',null,gmI(ks[1])+' · '+(boss?LX('الامتحان 👑','Examen 👑'):LX('المرحلة ','Étape ')+gmI((nx.si+1)+' / '+n))));const bar=el('div','gmgob'),f=el('i');f.style.width=Math.round(gmDone(nx.w)/n*100)+'%';bar.appendChild(f);t.appendChild(bar);return t})(),el('span','gmgoa','›'));
+c.onclick=()=>{const g=db.gm||(db.gm={}),v=g._v||(g._v={});if(!v[nx.w]){v[nx.w]=1;save()}gmPlay(nx.w,nx.si)};return c}
 function gmMap(w){
 const ks=GMW.find(x=>x[0]===w),S_=gmBuild(w),n=S_.length,W=gmWd(w),done=gmDone(w);
 const body=gmShell(ks[3]+' '+gmI(ks[1]));body.style.setProperty('--c',ks[4]);
@@ -119,7 +129,9 @@ b.setAttribute('aria-label',(boss?LX('الامتحان','Examen'):LX('المرح
 b.onclick=()=>{if(!open){gmVib(25);toast(LX('🔒 كمل المرحلة السابقة الأول.','🔒 Terminez d’abord l’étape précédente.'));return}gmPlay(w,i)};
 mp.appendChild(b);if(open&&!st&&!curEl)curEl=b});
 const fl=el('span','gmfl',LX('🚩 البداية','🚩 Départ'));fl.style.top=((H-30)/H*100)+'%';mp.appendChild(fl);
-if(curEl){const av=el('span','gmme','🦺');av.style.left=(parseFloat(curEl.style.left)+13)+'%';av.style.top=(parseFloat(curEl.style.top)-1.5)+'%';mp.appendChild(av)}
+if(curEl){const av=el('span','gmme gmmo'),im=el('img');im.alt='';im.src=OSI.ok?'base.webp':OS_FULL;av.appendChild(im);const to=[parseFloat(curEl.style.left)+13,parseFloat(curEl.style.top)-3];const g=db.gm||(db.gm={}),mv=g._mv;let fromEl=null;if(mv&&mv.w===w&&mv.t&&Date.now()-mv.t<6e5){fromEl=mp.querySelectorAll('.gmn')[mv.si]||null}delete g._mv;
+if(fromEl&&fromEl!==curEl){av.style.left=(parseFloat(fromEl.style.left)+13)+'%';av.style.top=(parseFloat(fromEl.style.top)-3)+'%';mp.appendChild(av);setTimeout(()=>{av.classList.add('walk');av.style.left=to[0]+'%';av.style.top=to[1]+'%';try{(curEl).scrollIntoView({block:'center',behavior:'smooth'})}catch(_){}setTimeout(()=>{av.classList.remove('walk');if(OSI.ok)im.src='cheer.webp';curEl.classList.add('gmarr');gmSnd('step');setTimeout(()=>{if(OSI.ok)im.src='base.webp'},1400)},1300)},450)}
+else{av.style.left=to[0]+'%';av.style.top=to[1]+'%';mp.appendChild(av)}}
 {const bl=el('span','gmbl',LX('👑 الامتحان','👑 Examen'));bl.style.left=(pts[n-1].x/Wd*100)+'%';bl.style.top=((pts[n-1].y-46)/H*100)+'%';mp.appendChild(bl)}
 body.appendChild(mp);setTimeout(()=>{try{(curEl||mp.lastChild).scrollIntoView({block:'center'})}catch(_){}},80)}
 function gmPlay(w,si){
@@ -127,16 +139,17 @@ const ks=GMW.find(x=>x[0]===w),S_=gmBuild(w),Qs=S_[si].slice(),n=S_.length,boss=
 const body=gmShell(ks[3]+' '+gmI(ks[1])+' · '+(boss?LX('الامتحان 👑','Examen 👑'):LX('المرحلة ','Étape ')+gmI(si+1)));body.style.setProperty('--c',ks[4]);
 const dl=Qs.reduce((a,x)=>a+x.d,0)/Qs.length,dtx=boss?LX('👑 امتحان','👑 Examen'):dl<1.6?LX('🟢 سهل','🟢 Facile'):dl<2.5?LX('🟠 متوسط','🟠 Moyen'):LX('🔴 صعب','🔴 Difficile');
 if(gmHn()<=0){gmOut(body,w,[]);return}
+{const g0=db.gm||(db.gm={});g0._lw={w,si}}
 let qi=0,miss=[],pips=[],streak=0,lost=false,tm=null,t0=0,spd=0;const TM=UI.get('gmtm')==='1';
 const shuf=L=>{const a=[...Array(L).keys()];for(let i=L-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const top0=()=>body.querySelector('.gmhr');
 const step=()=>{clearInterval(tm);body.innerHTML='';
 const top=el('div','gmtop'),bk=el('button','btn sm',LX('‹ الخريطة','‹ Carte'));bk.type='button';bk.onclick=()=>gmMap(w);top.append(bk,gmHBar(lost),el('span','gmts',dtx));body.appendChild(top);lost=false;if(streak>=2){const cb=el('div','gmcb','🔥 '+gmI('×'+streak)+LX(' متتالية',' d’affilée'));body.appendChild(cb)}
-const pp=el('div','gmpips');pips=Qs.map((_,i)=>{const p=el('i',i<qi?(miss.includes(i)?'ko':'ok'):i===qi?'cu':'');pp.appendChild(p);return p});body.appendChild(pp);
+const pp=el('div','gmpips');pips=Qs.map((_,i)=>{const p=el('i',i<qi?(miss.includes(i)?'ko':'ok'):i===qi?'cu':'');pp.appendChild(p);return p});body.appendChild(pp);try{body.appendChild(gmOz(qi,Qs.length,streak))}catch(_){}
 const q=Qs[qi],L=(fr&&q.f)?q.f:q.a,perm=shuf(L.o.length),cd=perm.indexOf(L.c);
 const card=el('div','gmq');card.appendChild(el('div','gmqn',LX('السؤال ','Question ')+gmI((qi+1)+' / '+Qs.length)));card.appendChild(el('div','gmqt',gmT(L.q)));
 const ob=el('div','gmops');let done=false;
-const settle=(good,k,et)=>{gmSnd(good?'ok':'ko');
+const settle=(good,k,et)=>{gmSnd(good?'ok':'ko');try{gmFx(body,card,good,good?streak+1:0,k>=0?ob.children[k]:null)}catch(_){}
 if(!good){miss.push(qi);gmMxAdd(w,q);streak=0;const hh=gmHr();hh.n=Math.max(0,hh.n-1);hh.k=0;if(hh.n===0)gmReset();save();{const hb=top0();if(hb)hb.replaceWith(gmHBar(true))}gmVib([40,40,40])}else{streak++;gmVib(18);if(TM&&Date.now()-t0<8000){spd++;toast('⚡ '+LX('سريع!','Rapide !'))}{const h2=gmHr();h2.k=(h2.k||0)+1;if(h2.k>=5){h2.k=0;if(h2.n<GMH){h2.n++;toast('❤️ '+LX('5 صحاح متتالية = قلب جديد!','5 bonnes de suite = un cœur gagné !'));const hb=top0();if(hb)hb.replaceWith(gmHBar())}}save()}}pips[qi].className=good?'ok':'ko';try{if(good&&streak===3)ossyPop('cheer','🔥 '+LX('3 متتالية! كمل هكا','3 de suite ! Continuez'));else if(good&&streak===5)ossyPop('cheer','⚡ '+LX('5 متتالية، ما شاء الله!','5 de suite, bravo !'));else if(!good&&gmHn()===1)ossyPop('worried','💔 '+LX('بقى ليك قلب واحد، ركز!','Il ne reste qu’un cœur, concentrez-vous !'));else if(!good)ossyPop('think','💡 '+LX('ماشي مشكل، قرا الشرح وغادي تحفظها','Pas grave, lisez l’explication et vous la retiendrez'))}catch(_){}
 const ex=el('div','gmex'+(good?' g':' b'));ex.append(el('b',null,good?LX('✔ صحيح! ','✔ Correct ! '):(k<0?LX('⏱ سالا الوقت. ','⏱ Temps écoulé. '):LX('✘ ماشي هكا. ','✘ Pas tout à fait. '))),document.createTextNode(gmT(et||'')));card.appendChild(ex);{const lb=gmLsnBox(w,q);if(lb)card.appendChild(lb)}
 const empty=gmHn()<=0,nx=el('button','btn pri gmnx',empty?'💔 ›':qi+1>=Qs.length?LX('النتيجة ›','Résultat ›'):LX('السؤال التالي ›','Question suivante ›'));nx.type='button';nx.onclick=()=>{if(empty){gmOut(body,w,miss.map(i=>Qs[i]));return}qi++;qi>=Qs.length?fin():step()};card.appendChild(nx);try{nx.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(_){}};
@@ -154,16 +167,17 @@ else{const pool=S_.flatMap((s2,i2)=>i2===si?[]:s2).filter(z=>!Qs.includes(z));if
 b.disabled=true;b.classList.add('off')};jr.appendChild(b)});card.appendChild(jr)};
 const pick=k=>{if(done)return;done=true;clearInterval(tm);{const j0=card.querySelector('.gmjk');if(j0)j0.remove();const tb0=card.querySelector('.gmtm');if(tb0)tb0.remove()}const good=k===cd;[...ob.children].forEach((x,j)=>{x.disabled=true;if(j===cd)x.classList.add('ok');else if(j===k)x.classList.add('ko');else x.classList.add('dim')});settle(good,k,L.e||'')};
 card.appendChild(ob);body.appendChild(card);extra()};
-const rk0=gmRank();const fin=()=>{body.innerHTML='';const pass=miss.length===0,fails=(W.f[si]||0)+(pass?0:1);gmSnd(pass?'win':'lose');
-let stars=0;if(pass){stars=Math.max(1,3-Math.min(2,W.f[si]||0));W.s[si]=Math.max(W.s[si]||0,stars)}else W.f[si]=fails;
-let gain=false;if(pass){W.f[si]=W.f[si]||0;if(boss){const h=gmHr();if(h.n<GMH){h.n++;gain=true}}}save();if(pass){try{badgeCheck()}catch(_){}gmWkAdd('stg');if(stars===3)gmWkAdd('s3')}
+const rk0=gmRank();const fin=()=>{body.innerHTML='';const pass=miss.length<=1,need=Qs.length-1,fails=(W.f[si]||0)+(pass?0:1);gmSnd(pass?'win':'lose');
+let stars=0;if(pass){stars=miss.length?1:(W.f[si]||0)?2:3;W.s[si]=Math.max(W.s[si]||0,stars)}else W.f[si]=fails;
+let gain=false;if(pass){W.f[si]=W.f[si]||0;if(boss){const h=gmHr();if(h.n<GMH){h.n++;gain=true}}}save();if(pass){g_mv(w,si);try{badgeCheck()}catch(_){}gmWkAdd('stg');if(stars===3)gmWkAdd('s3')}
 const rs=el('div','gmres'+(pass?' win':' lose'));
 rs.appendChild(el('div','gmrb',pass?(boss?'🏆':'🎉'):'💪'));
-rs.appendChild(el('h3',null,pass?(boss?LX('كملتي العالم! 👑','Monde terminé ! 👑'):LX('برافو! المرحلة دازت','Bravo ! Étape réussie')):LX('قريب! خاصك '+gmI(Qs.length+' / '+Qs.length),'Presque ! Il faut '+Qs.length+' / '+Qs.length)));
-if(pass){const sr=el('div','gmsr');for(let i=0;i<3;i++){const s=el('span',i<stars?'on':'','⭐');s.style.animationDelay=(i*.18+.15)+'s';sr.appendChild(s)}rs.appendChild(sr);rs.appendChild(el('p',null,LX('جاوبتي على ','Vous avez répondu juste à ')+gmI(Qs.length+' / '+Qs.length)+(stars<3?LX(' · عاود المرحلة باش تجيب 3 نجوم.',' · Refaites l’étape pour viser 3 étoiles.'):LX(' · 3 نجوم من أول مرة! 🌟',' · 3 étoiles du premier coup ! 🌟'))));
+rs.appendChild(el('h3',null,pass?(boss?LX('كملتي العالم! 👑','Monde terminé ! 👑'):LX('برافو! المرحلة دازت','Bravo ! Étape réussie')):(miss.length<=2?LX('قريب! خاصك '+gmI(need+' / '+Qs.length),'Presque ! Il faut '+need+' / '+Qs.length):LX('ماشي هاد المرة 💪 خاصك '+gmI(need+' / '+Qs.length),'Pas cette fois 💪 Il faut '+need+' / '+Qs.length))));
+if(pass){const sr=el('div','gmsr');for(let i=0;i<3;i++){const s=el('span',i<stars?'on':'','⭐');s.style.animationDelay=(i*.18+.15)+'s';sr.appendChild(s)}rs.appendChild(sr);rs.appendChild(el('p',null,LX('جاوبتي صح على ','Vous avez répondu juste à ')+gmI((Qs.length-miss.length)+' / '+Qs.length)+(stars<3?(miss.length?LX(' · بلا حتى غلطة = 3 نجوم. عاود باش تجيبهم.',' · Sans faute = 3 étoiles. Rejouez pour les avoir.'):LX(' · عاود المرحلة باش تجيب 3 نجوم.',' · Refaites l’étape pour viser 3 étoiles.')):LX(' · 3 نجوم من أول مرة! 🌟',' · 3 étoiles du premier coup ! 🌟'))));
 if(gain)rs.appendChild(el('p',null,LX('🎁 هدية الامتحان: +1 قلب ❤️','🎁 Cadeau de l’examen : +1 cœur ❤️')));if(spd>0)rs.appendChild(el('p',null,'⚡ '+LX('أجوبة سريعة: ','Réponses rapides : ')+gmI(spd)));rs.appendChild(gmRkBar(rk0,gmRank()));try{confetti()}catch(_){}try{ossyPop('cheer',boss?LX('👑 كملتي عالم '+ks[1]+'!','👑 Monde '+ks[1]+' terminé !'):LX('⭐ مرحلة '+(si+1)+' دازت!','⭐ Étape '+(si+1)+' réussie !'))}catch(_){}}
 else{rs.appendChild(el('p',null,LX('جاوبتي صح على ','Bonnes réponses : ')+gmI((Qs.length-miss.length)+' / '+Qs.length)+LX('. راجع الشروحات وعاود، السبق ما كيضيعش.','. Relisez les explications et réessayez.')));
 const ls=el('div','gmls');miss.forEach(i=>{const q=Qs[i],L=(fr&&q.f)?q.f:q.a;const it=el('div','gmli');it.append(el('b',null,gmT((q.ti?(fr&&q.ti.f?q.ti.f:q.ti.a):L.q))),el('span',null,'✔ '+gmT(q.st?((fr&&q.st.f)?q.st.f:q.st.a).join(' ← '):L.o[L.c])));ls.appendChild(it)});rs.appendChild(ls)}
+if(pass&&miss.length){const ls=el('div','gmls');miss.forEach(i=>{const q=Qs[i],L=(fr&&q.f)?q.f:q.a;const it=el('div','gmli');it.append(el('b',null,gmT((q.ti?(fr&&q.ti.f?q.ti.f:q.ti.a):L.q))),el('span',null,'✔ '+gmT(q.st?((fr&&q.st.f)?q.st.f:q.st.a).join(' ← '):L.o[L.c])));ls.appendChild(it)});rs.appendChild(ls)}
 const bt=el('div','gmbt2');
 if(pass&&si<n-1){const b=el('button','btn pri',LX('▶ المرحلة التالية','▶ Étape suivante'));b.type='button';b.onclick=()=>gmPlay(w,si+1);bt.appendChild(b)}
 const rp=el('button','btn'+(pass?'':' pri'),pass?LX('↺ عاود','↺ Rejouer'):LX('↺ عاود المرحلة','↺ Réessayer'));rp.type='button';rp.onclick=()=>gmPlay(w,si);bt.appendChild(rp);

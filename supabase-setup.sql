@@ -30,3 +30,24 @@ grant select, insert, update, delete on public.ws_state to authenticated;
 drop policy if exists "oss photos supprimer" on storage.objects;
 create policy "oss photos supprimer" on storage.objects for delete to authenticated
 using (bucket_id = 'photos' and (storage.foldername(name))[1] = auth.uid()::text);
+
+-- 4) v221 : chiffres clés du portfolio mis à jour automatiquement (à exécuter une fois).
+-- Une seule ligne publique avec 3 chiffres agrégés (aucun nom, aucune photo). Le premier compte qui l'écrit en devient
+-- le propriétaire : lui seul peut ensuite la modifier. Tout le monde peut la lire (le portfolio).
+create table if not exists public.pf_stats (
+  id text primary key default 'main',
+  owner uuid not null default auth.uid() references auth.users on delete cascade,
+  data jsonb not null,
+  updated_at timestamptz not null default now()
+);
+alter table public.pf_stats enable row level security;
+drop policy if exists "pf lire" on public.pf_stats;
+create policy "pf lire" on public.pf_stats for select to anon, authenticated using (true);
+drop policy if exists "pf creer" on public.pf_stats;
+create policy "pf creer" on public.pf_stats for insert to authenticated
+with check (owner = auth.uid() and not exists (select 1 from public.pf_stats));
+drop policy if exists "pf modifier" on public.pf_stats;
+create policy "pf modifier" on public.pf_stats for update to authenticated
+using (owner = auth.uid()) with check (owner = auth.uid());
+grant select on public.pf_stats to anon, authenticated;
+grant insert, update on public.pf_stats to authenticated;

@@ -27,9 +27,10 @@ function c8Write(key,u,label,zone,rec,ph){
 const m=db.cd[key]=db.cd[key]||{};if(rec){rec.d=today();m[u]=rec}else delete m[u];
 const k=key+'|'+u;let e=db.ec.find(a=>a.ckk===k);
 if(rec&&rec.s==='NC'){const ds=label+' — NC : '+(rec.dd||rec.nc.map(q=>clbl('abc',q)).join(', '))+(hasRem(rec.o)?' ('+rec.o+')':'');
-if(e)e.desc=ds;else{db.s.ec++;db.ec.unshift({id:'ECA-'+String(db.s.ec).padStart(3,'0'),date:today(),z:zone||'',m:label,desc:ds,act:'',src:CKN[7],st:'open',ckk:k,g:'2 · Importante'})}
-if(ph!=null){const e2=db.ec.find(a=>a.ckk===k);if(e2)e2.p1=ph}}
-else if(e&&e.st!=='done')db.ec=db.ec.filter(a=>a!==e);
+if(!e)e=ncOpenEc(key,u)[0];
+if(e)e.desc=ds;else{db.s.ec++;e={id:'ECA-'+String(db.s.ec).padStart(3,'0'),date:today(),z:zone||'',m:label,desc:ds,act:'',src:CKN[7],st:'open',ckk:k,g:'2 · Importante'};db.ec.unshift(e)}
+if(ph!=null)e.p1=ph}
+else{if(e&&e.st!=='done')db.ec=db.ec.filter(a=>a!==e);if(rec)ncFix(key,u)}
 autoDone(key,7);save()}
 const scTxt=(n,t)=>t?(n+'/'+t+' · '+Math.round(100*n/t)+' %'):'';
 function phField(d,h,lab){d.appendChild(el('label',null,lab||'📷 Photo du problème (facultatif)'));const box=el('div');d.appendChild(box);
@@ -210,11 +211,13 @@ m.append(top,h,pw,by);z.op=z.op||{};
 const sec=(id,ttl,sub,fill)=>{const open=z.op[id]!==false,hd=el('div','sub'),b=el('b',null,(open?'▾ ':'▸ ')+ttl);hd.style.cursor='pointer';hd.append(b,el('div','meta',sub));hd.onclick=()=>{z.op[id]=!open;render()};m.appendChild(hd);if(open){const bx=el('div','list');fill(bx);m.appendChild(bx)}};
 const row=(u,t1,t2,r,go,quick,scr)=>{const it=el('div','item eqr'),tx=el('div','tx');tx.appendChild(el('b',null,t1));if(t2)tx.appendChild(el('div','meta',t2));
 if(r&&r.s==='NC')tx.appendChild(el('div','note warn',r.dd||r.nc.map(q=>clbl('abc',q)).join(', ')));
+if(r&&r.cr)tx.appendChild(el('div','meta ncr','⟳ Non corrigée depuis '+mlab(r.cr)));
 if(!r){const pr=rec8(c8Prev(key),u);if(pr&&pr.s==='NC')tx.appendChild(el('div','meta','⚠ Mois précédent : '+(pr.dd||pr.nc.map(q=>clbl('abc',q)).join(', '))))}
 if(r&&scr)tx.appendChild(el('div','meta','Score : '+scTxt(r.tot-r.nc.length,r.tot)));
 if(r&&r.v)tx.appendChild(el('div','meta','Valeur relevée : '+r.v));
 const b=el('span','st'+(r?(r.s==='NC'?' n':' c'):''),r?(r.s==='NC'?'NC':'✔ C'):'À vérifier');it.append(tx,b);
 if(!r&&quick){const q=el('button','btn sm pri','✔');q.title='Tout conforme';q.onclick=e=>{e.stopPropagation();quick();render()};it.appendChild(q)}
+if(r&&r.ca&&quick){const q=el('button','btn sm pri','✔ Corrigée');q.title='La NC est corrigée : conforme ce mois';q.onclick=e=>{e.stopPropagation();quick();render()};it.appendChild(q)}
 it.onclick=go;return it};
 const ptsQ=(u,t,n)=>()=>c8Write(key,u,t,'',{s:'C',nc:[],v:'',tot:n,o:''});
 sec('arm','🗄️ Armoires d’incendie (FC-83)',c.arm.filter(a=>rec8(key,a.u)).length+' / '+c.arm.length+' · mensuel',bx=>{
@@ -317,9 +320,32 @@ const recOf=(key,x)=>(db.cd[key]||{})[x.u];
 function syncEc(key,i,x,rec,ph){
 const k=key+'|'+x.u,f=famOf(x);let e=db.ec.find(a=>a.ckk===k);
 if(rec&&rec.s==='NC'){const ds=x.t+' n° '+x.n+' — NC : '+rec.nc.map(q=>clbl(f,q)).join(', ')+(hasRem(rec.o)?' ('+rec.o+')':'');
+if(!e){e=ncOpenEc(key,x.u)[0];if(e&&ph!=null)e.p1=ph}
 if(e)e.desc=ds;else{db.s.ec++;db.ec.unshift({id:'ECA-'+String(db.s.ec).padStart(3,'0'),date:today(),z:x.z,m:x.t+' n° '+x.n,desc:ds,act:'',src:CKN[i],st:'open',ckk:k,mu:x.u,g:'2 · Importante'});setTimeout(()=>ossyPop('worried','تسجل écart جديد: '+x.t+' n° '+x.n,'ec','Écarts'),300)}
 if(ph!=null){const e2=db.ec.find(a=>a.ckk===k);if(e2)e2.p1=ph}}
-else if(e&&e.st!=='done')db.ec=db.ec.filter(a=>a!==e)}
+else{if(e&&e.st!=='done')db.ec=db.ec.filter(a=>a!==e);if(rec)ncFix(key,x.u)}}
+/* NC reportées : une NC non corrigée reste NC dans la checklist des mois suivants, jusqu’à ce qu’elle soit corrigée
+   (contrôle conforme, ou écart d’origine clôturé dans le plan d’action). Enregistrement reporté = {…, cr:'AAAA-MM' (mois d’origine), ca:1} */
+const ncOpenEc=(key,u)=>{const[mo,i]=key.split('|');return db.ec.filter(e=>{if(e.st==='done'||!e.ckk)return false;const p=e.ckk.split('|');return p[1]===i&&p[2]===u&&p[0]<mo})};
+function ncFix(key,u){ncOpenEc(key,u).forEach(e=>{e.st='done';e.dd=today();if(!e.act)e.act='Corrigé (constaté conforme au contrôle de '+mlab(key.slice(0,7))+')'})}
+function ncCarryRec(i,u,r,E,key){
+let c=JSON.parse(JSON.stringify(r));
+if(i===7&&u.startsWith('c8a')&&r.q){const a=((db.c8||{}).arm||[]).find(z=>z.u===u);if(!a)return null;
+const op=new Set(E.map(e=>e.ckk.split('|')[3]).filter(Boolean)),q=Object.assign({},r.q),ns=new Set(r.ns||[]);
+(r.nc||[]).forEach(k=>{if(op.has(k))return;const kk=k.slice(2),j=ARI.findIndex(x=>x[0]===kk);if(k[0]==='a')q[kk]=a.imp[j];else ns.delete(kk)});
+c=c8ArmRec(a,q,ns,r.o);if(c.s!=='NC')return null}
+c.d=r.d;c.cr=r.cr||key.slice(0,7);c.ca=1;return c}
+function ncCarry(mo){
+mo=mo||today().slice(0,7);if(!db||!db.cd||!db.ec)return 0;let ch=0;const last={};
+Object.keys(db.cd).filter(k=>k.slice(0,7)<mo).sort().forEach(k=>{const i=k.split('|')[1],m=db.cd[k]||{};Object.keys(m).forEach(u=>{if(m[u])last[i+'|'+u]=[k,m[u]]})});
+for(let i=0;i<CKN.length;i++){const key=mo+'|'+i,cur=db.cd[key]||{};let T;try{T=new Set(reqOf(i,key))}catch(_){continue}
+Object.keys(cur).forEach(u=>{const r=cur[u];if(!r||!r.ca)return;const E=ncOpenEc(key,u),L=last[i+'|'+u];const n=E.length&&L?ncCarryRec(i,u,L[1],E,L[0]):null;
+if(!n){delete cur[u];ch=1}else if(JSON.stringify(n.nc)!==JSON.stringify(r.nc)){cur[u]=n;ch=1}});
+T.forEach(u=>{if(cur[u])return;const L=last[i+'|'+u];if(!L||L[1].s!=='NC')return;const E=ncOpenEc(key,u);if(!E.length)return;
+const n=ncCarryRec(i,u,L[1],E,L[0]);if(n){cur[u]=n;db.cd[key]=cur;ch=1}})}
+if(ch)save();return ch}
+const ncCount=key=>Object.values(db.cd[key]||{}).filter(r=>r&&r.ca).length;
+{const _r=render;render=function(){try{ncCarry()}catch(e){console.warn('ncCarry',e)}return _r.apply(this,arguments)}}
 function autoDone(key,i){
 const T=reqOf(i,key),V=T.filter(u=>(db.cd[key]||{})[u]).length,ck=db.ck=db.ck||{};
 if(T.length&&V===T.length&&!ck[key]){ck[key]={d:today(),o:'Complétée dans l’application',a:1};setTimeout(()=>ossyDone(i),500)}
@@ -332,6 +358,7 @@ function eqSheet(key,i,x){
 const f=famOf(x),cr=critOf(cfam(x)),old=recOf(key,x)||{},nc=new Set(old.nc||[]),d=$('#dlg');d.innerHTML='';d.className='';
 d.appendChild(el('h2',null,x.t+' · n° '+x.n));
 d.appendChild(el('div','meta',[x.z,x.e].filter(Boolean).join(' · ')));
+if(old.cr)d.appendChild(el('div','note warn','⟳ NC non corrigée depuis '+mlab(old.cr)+'. Elle reste NC chaque mois jusqu’à sa correction : mettez C quand c’est réparé.'));
 const ph=(db.ph||{})[x.t],w=el('div','dsk');let vv=null,mk=null;
 if(ph&&ph.img){const b=el('div','pho'),im=el('img');im.src=ph.img;mk=el('div','mk');mk.hidden=true;b.append(im,mk);w.appendChild(b)}else{vv=d3view(drawing(f));w.appendChild(vv.el)}
 const hlk=(k,p)=>{if(vv)vv.hl(p);else if(mk){const q=ph.pts&&ph.pts[k];mk.hidden=!q;if(q){mk.style.left=q.x+'%';mk.style.top=q.y+'%'}}};
@@ -388,7 +415,7 @@ const z=S.cz||{};if(z.i==null){view='ck';return viewCk(m)}
 const i=z.i,key=z.key;if(i===7)return viewC8(m,key);const T=eqOf(i),V=T.filter(x=>recOf(key,x)),NC=V.filter(x=>recOf(key,x).s==='NC').length;
 const top=el('div','tabs'),bk=el('button','chip','← Checklists');bk.onclick=()=>{view='ck';render();scrollTo(0,0)};
 const ed=el('button','chip','Critères');ed.onclick=critEdit;const td=el('button','chip'+(z.todo?' on':''),'À vérifier');td.onclick=()=>{z.todo=!z.todo;render()};const hh=el('button','chip','Historique');hh.onclick=()=>{S.hz={i};view='hz';render();scrollTo(0,0)};const shc=el('button','chip','📤');shc.onclick=()=>shareIt(txtCk(i,key));top.append(bk,td,ed,hh,shc);
-const h=el('div','sub');h.append(el('b',null,CKN[i]+' · '+key.slice(0,7)),el('div',null,'Vérifiés : '+V.length+' / '+T.length+' · Non conformes : '+NC));
+const h=el('div','sub');h.append(el('b',null,CKN[i]+' · '+key.slice(0,7)),el('div',null,'Vérifiés : '+V.length+' / '+T.length+' · Non conformes : '+NC+(ncCount(key)?' (dont '+ncCount(key)+' reportée(s), pas encore corrigée(s))':'')));
 const pg=el('div','prog'),pi=el('i');pi.style.width=pct(V.length,T.length)+'%';pg.appendChild(pi);
 const by=el('div','sub');const bi=el('input');bi.placeholder='Contrôle fait par (nom)';bi.value=db.who[key]||'';bi.onchange=()=>{db.who[key]=bi.value.trim();save()};by.appendChild(bi);
 const pw=el('div','sub');pw.appendChild(pg);m.append(top,h,pw,by);
@@ -399,10 +426,12 @@ const byN=(p,q)=>p.t.localeCompare(q.t,'fr',{numeric:true})||String(p.n).localeC
 const rowOf=(x,showFam)=>{const f=famOf(x),r=recOf(key,x),c=el('div','item eqr'),tx=el('div','tx');
 tx.appendChild(el('b',null,x.t+' · n° '+x.n));tx.appendChild(el('div','meta',(showFam?'🧯 '+FAMN[f]+(x.e?' · ':''):'')+(x.e||'')));
 if(r&&r.s==='NC')tx.appendChild(el('div','note warn',r.nc.map(q=>clbl(f,q)).join(', ')));
+if(r&&r.cr)tx.appendChild(el('div','meta ncr','⟳ Non corrigée depuis '+mlab(r.cr)));
 if(r&&r.w)tx.appendChild(el('div','meta','Poids : '+r.w+' kg'));
 const b=el('span','st'+(r?(r.s==='NC'?' n':' c'):''),r?(r.s==='NC'?'NC':'✔ C'):'À vérifier');
 c.append(tx,b);
 if(!r){const q=el('button','btn sm pri','✔');q.title='Tout conforme';q.onclick=e=>{e.stopPropagation();ckWrite(key,i,x,{s:'C',nc:[],w:'',o:''});render()};c.appendChild(q)}
+if(r&&r.ca){const q=el('button','btn sm pri','✔ Corrigée');q.title='La NC est corrigée : conforme ce mois';q.onclick=e=>{e.stopPropagation();ckWrite(key,i,x,{s:'C',nc:[],w:r.w||'',o:'NC corrigée'});render()};c.appendChild(q)}
 c.onclick=()=>eqSheet(key,i,x);return c};
 const draw=()=>{wrap.innerHTML='';const q=nrm((z.q||'').trim());
 if(q){const dig=/^\d+$/.test(q),qn=dig?String(+q):q;

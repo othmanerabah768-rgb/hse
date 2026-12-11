@@ -56,6 +56,7 @@ CKN.forEach((nm,i)=>{const key=s.m+'|'+i,r=ck[key],n=db.ec.filter(x=>x.src===nm&
 const c=el('div','item');c.appendChild(el('b',null,nm));
 c.appendChild(el('div','note'+(!r&&end?' warn':''),r?'✔ Fait le '+frs(r.d)+(r.o?' · '+r.o:''):(end?'Pas encore fait':'À faire ce mois')));
 c.appendChild(el('div','meta','Écarts de ce mois : '+n));
+{const nr=ncCount(key);if(nr)c.appendChild(el('div','note warn','⟳ '+nr+' NC non corrigée(s) des mois précédents'))}
 const row=el('div','mini'),b=el('button','btn sm'+(r?'':' pri'),r?'Modifier':'✔ Fait');
 b.onclick=()=>openForm({title:nm,req:'d',v:r||{d:today()},fields:[{k:'d',l:'Date de la checklist',t:'date'},{k:'o',l:'Remarque (vide = RAS)',t:'area'}],save:v=>{ck[key]={d:v.d,o:(v.o||'').trim()||'RAS'}},del:r?()=>{delete ck[key]}:null});
 if(i<8){const T=reqOf(i,key),V=T.filter(u=>(db.cd[key]||{})[u]).length;c.appendChild(el('div','meta','Équipements vérifiés : '+V+' / '+T.length));const o=el('button','btn sm pri','Ouvrir la checklist');o.onclick=()=>{S.cz={i,key};view='cz';render();scrollTo(0,0)};row.appendChild(o);b.classList.remove('pri');b.textContent=r?'Modifier':'Fait (manuel)'}

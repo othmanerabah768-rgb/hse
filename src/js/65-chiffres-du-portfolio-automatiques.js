@@ -8,11 +8,27 @@ function pfStats(){
  const eq=(db.mat||[]).length+(typeof c8n==='function'?c8n():0);
  const ds=E.map(e=>String(e.date||'').slice(0,7)).filter(d=>/^\d{4}-\d{2}$/.test(d)).sort(),d0=ds[0];
  const per=d0?(()=>{const y=d0.slice(0,4),m=PF_MOIS[+d0.slice(5,7)-1];return {fr:'Depuis '+m[0]+' '+y,ar:'منذ '+m[1]+' '+y,en:'Since '+m[2]+' '+y}})():null;
- const t=today(),upd=t.slice(8,10)+'/'+t.slice(5,7)+'/'+t.slice(0,4);
- return {upd,per,auto:1,nums:[
+ const t=today(),upd=t.slice(8,10)+'/'+t.slice(5,7)+'/'+t.slice(0,4),cm=t.slice(0,7);
+ const since=ym=>{const m=PF_MOIS[+ym.slice(5,7)-1],y=ym.slice(0,4);return {fr:'Depuis '+m[0]+' '+y,ar:'منذ '+m[1]+' '+y,en:'Since '+m[2]+' '+y}};
+ const N=[
   {v:String(dn),fr:'Écarts SST traités et clôturés',ar:'ملاحظات SST تمت معالجتها وإغلاقها',en:'Safety findings handled and closed'},
   {v:tx+' %',fr:'Taux de clôture des écarts',ar:'نسبة إغلاق الملاحظات',en:'Findings closure rate'},
-  {v:String(eq),fr:'Équipements de lutte incendie suivis',ar:'معدات مكافحة الحريق تحت التتبع',en:'Firefighting items tracked'}]}}
+  {v:String(eq),fr:'Équipements de lutte incendie suivis',ar:'معدات مكافحة الحريق تحت التتبع',en:'Firefighting items tracked'}];
+ /* checklists : 8 par mois. Avant le 1er mois enregistré dans l'app (poste occupé depuis le 08/08/2025, mois complets à partir de septembre 2025)
+    on compte 8 par mois ; ensuite seulement celles réellement terminées dans l'app (jamais les deux pour un même mois). */
+ try{const K=new Set([...Object.keys(db.cd||{}),...Object.keys(db.ck||{})].filter(k=>/^\d{4}-\d{2}\|\d+$/.test(k)));
+  const ok=k=>{const i=+k.split('|')[1];if((db.ck||{})[k])return true;try{const Q=reqOf(i,k),cd=(db.cd||{})[k]||{};return Q.length>0&&Q.every(u=>cd[u])}catch(_){return false}};
+  const ms=[...K].map(k=>k.slice(0,7)).sort(),m0=ms[0]||cm;let est=0;
+  for(let y=2025,m=9;(y+'-'+String(m).padStart(2,'0'))<m0&&(y+'-'+String(m).padStart(2,'0'))<cm;m===12?(m=1,y++):m++)est+=CKN.length;
+  const real=[...K].filter(ok).length,tot=est+real;
+  if(tot>0)N.push({v:String(tot),fr:'Checklists incendie mensuelles réalisées',ar:'checklists شهرية ديال الحريق تدارت',en:'Monthly fire safety checklists completed',per:since('2025-09')})}catch(_){}
+ /* personnes formées / sensibilisées : uniquement ce qui est enregistré dans l'app, avec sa date de début */
+ try{const F=(db.fm||[]).filter(x=>x&&x.date);if(F.length){const u=new Set();let an=0;F.forEach(x=>{const P=(x.part||[]).filter(q=>q&&(q.m||q.n));if(P.length)P.forEach(q=>u.add(q.m||q.n));else an+=+x.np||0});
+  const pp=u.size+an,f0=F.map(x=>x.date.slice(0,7)).sort()[0];if(pp>0)N.push({v:String(pp),fr:'Personnes formées ou sensibilisées',ar:'أشخاص تكونو ولا تحسسو',en:'People trained or briefed',per:since(f0)})}}catch(_){}
+ /* délai moyen de clôture : seulement si au moins 5 écarts ont une date de création et de clôture fiables */
+ try{const D=E.filter(e=>e.st==='done'&&/^\d{4}-\d{2}-\d{2}/.test(e.date||'')&&/^\d{4}-\d{2}-\d{2}/.test(e.dd||'')).map(e=>(PD(e.dd.slice(0,10))-PD(e.date.slice(0,10)))/864e5).filter(d=>d>=0&&d<730);
+  if(D.length>=5)N.push({v:String(Math.round(D.reduce((a,b)=>a+b,0)/D.length)),fr:'Jours en moyenne pour clôturer un écart',ar:'يوم فالمعدل باش تتسد ملاحظة',en:'Average days to close a finding'})}catch(_){}
+ return {upd,per,auto:1,nums:N}}
 let _pfBusy=false;
 async function pfPub(force){
  if(_pfBusy||WSID!=='main'||!sess()||!navigator.onLine)return;

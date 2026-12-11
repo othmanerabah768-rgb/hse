@@ -1,4 +1,4 @@
-const C='hse-cache-v211';
+const C='hse-cache-v212';
 const F=['./','index.html','manifest.webmanifest','eagle-192.png','eagle-512.png','eagle-maskable-512.png','base.webp','eyes_closed.webp','mouth_closed.webp','mouth_open.webp','wave_up.webp','wave_down.webp','think.webp','worry.webp','cheer.webp','wink.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

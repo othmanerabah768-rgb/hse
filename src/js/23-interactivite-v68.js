@@ -24,7 +24,7 @@ it.appendChild(el('div',null,(x.act||x.desc||'').slice(0,90)));it.appendChild(el
 const bt=el('div','kb');if(ci>0){const b=el('button','btn sm','◀');b.onclick=e=>{e.stopPropagation();mv(x,ci-1)};bt.appendChild(b)}if(ci<2){const b=el('button','btn sm pri','▶');b.onclick=e=>{e.stopPropagation();mv(x,ci+1)};bt.appendChild(b)}it.appendChild(bt);it.onclick=()=>trForm(k,x);c.appendChild(it)});
 box.appendChild(c)})}
 function prSpark(ms){
-const L=ms.slice().sort((a,b)=>(a.d+a.p).localeCompare(b.d+b.p)).slice(-14);if(L.length<2)return null;
+const L=ms.slice().sort((a,b)=>prK(a).localeCompare(prK(b))).slice(-14);if(L.length<2)return null;
 const W=300,H=74,mn=Math.min(1.5,...L.map(x=>x.v))-.1,mx=Math.max(3.5,...L.map(x=>x.v))+.1,X=i=>10+i*(W-20)/(L.length-1),Y=v=>H-8-(v-mn)/(mx-mn)*(H-16);
 const pts=L.map((x,i)=>X(i)+','+Y(x.v)).join(' ');
 const w=el('div','spk');w.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Courbe de pression"><line x1="0" x2="'+W+'" y1="'+Y(2.5)+'" y2="'+Y(2.5)+'" stroke="#d9480f" stroke-dasharray="4 4" stroke-width="1.2"/><text x="'+(W-4)+'" y="'+(Y(2.5)-3)+'" text-anchor="end" font-size="9" fill="#d9480f">2,5 bar</text><polyline points="'+pts+'" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-linejoin="round"/>'+L.map((x,i)=>'<circle cx="'+X(i)+'" cy="'+Y(x.v)+'" r="3.4" fill="'+(x.v<2.5?'#d9480f':'var(--acc)')+'"/>').join('')+'<text x="'+X(L.length-1)+'" y="'+(Y(L[L.length-1].v)-7)+'" text-anchor="end" font-size="10" font-weight="700" fill="currentColor">'+L[L.length-1].v+'</text></svg>';return w}

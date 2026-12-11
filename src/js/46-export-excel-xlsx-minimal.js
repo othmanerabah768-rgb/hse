@@ -28,7 +28,7 @@ function exportXlsx(){
 const stt=e=>e.st==='done'?'Réalisé':late(e)?'En retard':'En cours';
 const ecR=[['N°','Date','Zone','Matériel','Emplacement','Description','Priorité','Action','Type d’action','Responsable','Échéance','Statut','Réalisé le','Source','Type d’événement']].concat(db.ec.map(e=>[e.id,e.date||'',e.z||'',e.m||e.mo||'',e.loc||'',e.desc||'',gr(e)||'',e.act||'',e.typ||'',e.resp||'',e.ech||'',stt(e),e.dd||'',e.src||'',e.evt||'NC SST']));
 const amR=[['N°','Date','Zone','Description','Action','Responsable','Échéance','Statut','Réalisé le']].concat(db.am.map(e=>[e.id,e.date||'',e.z||'',e.desc||'',e.act||'',e.resp||'',e.ech||'',stt(e),e.dd||'']));
-const prR=[['Zone','Date','Moment','Pression (bar)','Remarque']].concat((db.pr||[]).slice().sort((a,b)=>(a.d+a.p).localeCompare(b.d+b.p)).map(r=>[REF[r.s]?REF[r.s].n:'',r.d,r.p,r.v,r.o||'']));
+const prR=[['Zone','Date','Moment','Pression (bar)','Remarque']].concat((db.pr||[]).slice().sort((a,b)=>prK(a).localeCompare(prK(b))).map(r=>[REF[r.s]?REF[r.s].n:'',r.d,r.p,r.v,r.o||'']));
 const bl=xlsxBlob([{name:'Écarts',rows:ecR,w:[10,12,18,22,22,50,9,36,14,16,12,11,12,22,16]},{name:'Améliorations',rows:amR,w:[10,12,18,50,36,16,12,11,12]},{name:'Pression RIA',rows:prR,w:[20,12,12,14,36]}]);
 const nm='OSS-export-'+today()+'.xlsx';
 try{const f=new File([bl],nm,{type:bl.type});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f]}).catch(()=>{});return}}catch(e){}

@@ -15,8 +15,10 @@ const ecC=db.ec.filter(e=>inR(e.date)),ecD=db.ec.filter(e=>e.st==='done'&&inR(e.
 const I=incAll().filter(x=>inR(x.date)),pm=[];twAll().forEach(x=>(x.pm||[]).forEach(p=>{if(inR(p.d||x.date))pm.push([x,p])}));
 const D=detDB(),pr=(db.pr||[]).filter(r=>inR(r.d));
 return {inR,ecC,ecD,amC,amD,I,at:I.filter(incAcc),qa:I.filter(x=>x.typ==='Quasi-accident'),pm,tw:twAll().filter(x=>inR(x.date)),fm:fmAll().filter(x=>inR(x.date)),sm:simAll().filter(x=>inR(x.date)&&x.st!=='plan'),dv:D.vis.filter(v=>inR(v.date)),de:D.ev.filter(e=>inR(e.d)),cf:(db.cf||[]).filter(r=>inR(r.date)),pr,lo:pr.filter(r=>r.v<2.5)}}
+/* en retard à la date « at » : même règle que late() (au moins un jour ouvré, hors jours fériés, passé après l’échéance) */
+function lateAt(e,at){const ec=String(e.ech||'').slice(0,10);if(!ec||ec>=at)return false;try{for(let i=1;i<=60;i++){const d=addD(ec,i);if(d>at)return false;if(rjWork(d)&&!(db.hol||[]).includes(d))return true}}catch(_){}return true}
 function rpOpen(b){const t=today(),at=b<t?b:t,cur=at===t,d10=v=>String(v||'').slice(0,10);
-const op=e=>d10(e.date)<=at&&!(e.st==='done'&&(!e.dd||d10(e.dd)<=at)),lt=e=>cur?late(e):!!e.ech&&d10(e.ech)<at;
+const op=e=>d10(e.date)<=at&&!(e.st==='done'&&(!e.dd||d10(e.dd)<=at)),lt=e=>cur?late(e):lateAt(e,at);
 const ecO=db.ec.filter(op),amO=db.am.filter(op);return {ecO,amO,lt:[...ecO,...amO].filter(lt),cur,lab:cur?'à ce jour':'au '+MD(at)}}
 function rpCk(k,r){const cur=today().slice(0,7),ms=k==='A'?[...Array(12)].map((_,i)=>r+'-'+String(i+1).padStart(2,'0')).filter(m=>m<=cur):[k==='M'?r:(k==='S'?rpMon(r).slice(0,7):r.slice(0,7))];
 let d=0;ms.forEach(m=>{d+=CKN.filter((_,i)=>(db.ck||{})[m+'|'+i]).length});return [d,CKN.length*ms.length]}
@@ -68,8 +70,8 @@ table([{h:'N°',w:9},{h:'Date',w:10},{h:'Type',w:18},{h:'Zone',w:16},{h:'Descrip
 sec('NC SST · écarts créés '+P+' ('+ecC.length+')');
 table([{h:'N°',w:9},{h:'Date',w:10},{h:'Zone / matériel',w:20},{h:'Description',w:30},{h:'Prio',w:6},{h:'Typologie',w:15},{h:'Statut',w:16}],srt(ecC).map(e=>[e.id,MD(e.date),mt(e),e.desc||'',gp(gr(e)),e.tn?RJ_TNS[RJ_TN.indexOf(e.tn)]||e.tn:'—',stx(e)]),'Aucun écart créé '+P+'.');
 if(ecC.length){const tl=RJ_TN.map((t,i)=>[RJ_TNS[i],String(ecC.filter(e=>e.tn===t).length)]).filter(r=>r[1]!=='0'),nc=ecC.filter(e=>!e.tn).length;if(nc)tl.push(['Non classées',String(nc)]);
-F(24,'bold');need(170);x.fillText('Typologie des NC · majeures (P1) : '+ecC.filter(e=>gr(e)===1).length+' · mineures : '+ecC.filter(e=>gr(e)!==1).length,M,y+24);y+=40;table([{h:'Typologie',w:70},{h:'Nombre',w:30}],tl)}
-if(k!=='J'){const old=ecO.filter(e=>e.date<a);sec('Écarts encore ouverts, créés avant '+({S:'cette semaine',M:'ce mois',A:'cette année'})[k]+' ('+old.length+')');
+F(24,'bold');need(170);x.fillText('Typologie des NC · majeures (P1) : '+ecC.filter(e=>gr(e)===1).length+' · mineures (P2/P3) : '+ecC.filter(e=>gr(e)===2||gr(e)===3).length+(ecC.some(e=>!gr(e))?' · non définies : '+ecC.filter(e=>!gr(e)).length:''),M,y+24);y+=40;table([{h:'Typologie',w:70},{h:'Nombre',w:30}],tl)}
+if(k!=='J'){const old=ecO.filter(e=>String(e.date||'').slice(0,10)<a);sec('Écarts encore ouverts, créés avant '+({S:'cette semaine',M:'ce mois',A:'cette année'})[k]+' ('+old.length+')');
 table([{h:'N°',w:9},{h:'Date',w:10},{h:'Zone / matériel',w:22},{h:'Description',w:34},{h:'Prio',w:6},{h:'Échéance / resp.',w:19}],srt(old).slice(0,40).map(e=>[e.id,MD(e.date),mt(e),e.desc||'',gp(gr(e)),[e.ech&&MD(e.ech),e.resp].filter(Boolean).join(' · ')]),'Aucun.')}
 sec('Actions · améliorations');
 txt('Planifiées (créées '+P+') : '+(ecC.length+amC.length)+' · Réalisées : '+(ecD.length+amD.length)+' · En retard : '+lt.length);
@@ -91,7 +93,7 @@ sec('Pression RIA');
 table([{h:'Zone',w:26},{h:'Mesures',w:12},{h:'Moyenne',w:14},{h:'Min / max',w:16},{h:'Sous 2,5 bar',w:14}].concat(k==='M'?[{h:'Manquantes',w:18}]:[]),REF.map((r,i)=>{const ms=pr.filter(q=>q.s===i),v=ms.map(q=>q.v);return [r.n,String(ms.length),v.length?(v.reduce((s,t)=>s+t,0)/v.length).toFixed(2)+' bar':'—',v.length?Math.min(...v)+' / '+Math.max(...v):'—',String(ms.filter(q=>q.v<2.5).length)].concat(k==='M'?[String(prMissing(i,ref).length)]:[])}));
 /* checklists */
 if(k==='M'){sec('Checklists mensuelles');
-table([{h:'Zone',w:34},{h:'Statut',w:24},{h:'Fait par',w:16},{h:'Vérifiés',w:13},{h:'Non conf.',w:13}],CKN.map((n,i)=>{const kk=ref+'|'+i,ckk=(db.ck||{})[kk],cd=db.cd[kk]||{};return [n,ckk?'Faite le '+MD(ckk.d):'Non faite',db.who[kk]||'',i<8?Object.keys(cd).length+' / '+reqOf(i,kk).length:'—',i<8?String(Object.values(cd).filter(r=>r.s==='NC').length):'—']}))}
+table([{h:'Zone',w:34},{h:'Statut',w:24},{h:'Fait par',w:16},{h:'Vérifiés',w:13},{h:'Non conf.',w:13}],CKN.map((n,i)=>{const kk=ref+'|'+i,ckk=(db.ck||{})[kk],cd=db.cd[kk]||{};return [n,ckk?'Faite le '+MD(ckk.d):'Non faite',db.who[kk]||'',...(()=>{const Q=reqOf(i,kk),V=Q.filter(u=>cd[u]),nc=V.filter(u=>cd[u].s==='NC'),ca=nc.filter(u=>cd[u].ca).length;return [V.length+' / '+Q.length,nc.length+(ca?' (dont '+ca+' reportée'+(ca>1?'s':'')+')':'')]})()]}))}
 /* extras jour */
 if(k==='J'){sec('Suivi du jour');
 const rec=fm.filter(f=>/recrue|nouveau|accueil/i.test((f.typ||'')+(f.typ2||''))).length,sens=fm.filter(f=>/sensib/i.test((f.typ||'')+(f.typ2||''))).length+(+RJd.sens||0);

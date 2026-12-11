@@ -3,6 +3,8 @@ const CKN=['Métallurgie','Domestique','Énergie BT','Zone extérieure + Adminis
 const REF=[{n:'Zone extérieure',t:'RIA 33/30',k:'2'},{n:'ADV',t:'RIA 33/30',k:'19'},{n:'Magasin C',t:'RIA 33/30',k:'30'},{n:'Magasin B',t:'RIA 33/30',k:'37'}];
 const refR=()=>REF.forEach(r=>{const x=db.mat.find(y=>y.t===r.t&&y.n===r.k&&y.z===r.n);r.r=x?x.t+' n°'+x.n+(x.e?' · '+x.e:''):r.t+' n°'+r.k});
 const MA='matin',AP='après-midi';
+/* ordre chronologique des mesures : le matin avant l’après-midi le même jour (« après-midi » < « matin » en ordre alphabétique) */
+const prK=x=>(x.d||'')+(x.p===MA?'0':'1');
 const PD=s=>{const[a,b,c]=s.split('-');return new Date(+a,+b-1,+c)};
 const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const addD=(s,n)=>{const d=PD(s);d.setDate(d.getDate()+n);return iso(d)};
@@ -10,7 +12,7 @@ const fr=s=>PD(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month
 const frs=s=>PD(s).toLocaleDateString('fr-FR',{weekday:'short',day:'numeric',month:'short'});
 const okDay=(s,p)=>{const w=PD(s).getDay();let wk=w!==0;try{wk=rjWork(s)}catch(_){}return wk&&!(db.hol||[]).includes(s)&&!(w===6&&p===AP&&(()=>{try{return rjEqOf(s)==='N'}catch(_){return true}})())};
 function nextPr(i){
-const L=(db.pr||[]).filter(x=>x.s===i).sort((a,b)=>(a.d+a.p).localeCompare(b.d+b.p)).pop();
+const L=(db.pr||[]).filter(x=>x.s===i).sort((a,b)=>prK(a).localeCompare(prK(b))).pop();
 const p=L?(L.p===MA?AP:MA):MA;let d=L?addD(L.d,2):today();
 while(!okDay(d,p))d=addD(d,1);return {d,p,L}}
 function prForm(i,x,p){
@@ -22,7 +24,7 @@ if(n<2.5)ask('Pression sous 2,5 bar. Créer un écart ?',()=>{db.s.ec++;db.ec.un
 del:x?()=>{db.pr=db.pr.filter(z=>z!==x)}:null})}
 function hist(i){
 const d=$('#dlg');d.innerHTML='';d.className='';d.appendChild(el('h2',null,'Historique · '+REF[i].n));
-const L=(db.pr||[]).filter(x=>x.s===i).sort((a,b)=>(b.d+b.p).localeCompare(a.d+a.p)).slice(0,20);
+const L=(db.pr||[]).filter(x=>x.s===i).sort((a,b)=>prK(b).localeCompare(prK(a))).slice(0,20);
 if(!L.length)d.appendChild(el('p','meta','Aucune mesure.'));
 L.forEach(x=>{const b=el('button','btn',frs(x.d)+' · '+x.p+' · '+x.v+' bar'+(x.v<2.5?' ⚠':''));b.style.cssText='display:block;width:100%;text-align:left;margin-top:6px';b.onclick=()=>prForm(i,x);d.appendChild(b)});
 const r=el('div','row'),no=el('button','btn','Fermer');no.onclick=()=>d.close();r.appendChild(no);d.appendChild(r);if(!d.open)d.showModal()}

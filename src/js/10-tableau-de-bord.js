@@ -73,7 +73,7 @@ sv0.appendChild(sv('circle',{cx:50,cy:50,r:R,fill:'none',stroke:'var(--soft)','s
 sv0.appendChild(sv('circle',{cx:50,cy:50,r:R,fill:'none',stroke:'var(--acc)','stroke-width':10,'stroke-linecap':'round','stroke-dasharray':(C*pc/100)+' '+C,transform:'rotate(-90 50 50)'}));
 sv0.appendChild(sv('text',{x:50,y:56,'text-anchor':'middle','font-size':20,'font-weight':700,fill:'var(--ink)'},pc+'%'));
 const rg=el('div','ring'),zs=el('div','zs');rg.append(sv0,zs);
-for(let i=0;i<7;i++){const key=cm+'|'+i,V=Object.keys((db.cd||{})[key]||{}).length,T=eqOf(i).length,p=(db.ck||{})[key]?100:pct(V,T),r=el('div','zbar'),tr=el('span','tr'),bar=el('i');bar.style.width=p+'%';bar.style.background=p>=100?'var(--ok)':p>=50?'var(--acc)':p>0?'var(--p2)':'transparent';r.style.cursor='pointer';r.onclick=()=>{S.cz={i,key};view='cz';render();scrollTo(0,0)};tr.appendChild(bar);r.append(el('span',null,CKN[i]),tr,el('span',null,p+'%'));zs.appendChild(r)}
+for(let i=0;i<CKN.length;i++){const key=cm+'|'+i,cd=(db.cd||{})[key]||{},Q=reqOf(i,key),V=Q.filter(u=>cd[u]).length,T=Q.length,p=(db.ck||{})[key]?100:pct(V,T),r=el('div','zbar'),tr=el('span','tr'),bar=el('i');bar.style.width=p+'%';bar.style.background=p>=100?'var(--ok)':p>=50?'var(--acc)':p>0?'var(--p2)':'transparent';r.style.cursor='pointer';r.onclick=()=>{S.cz={i,key};view='cz';render();scrollTo(0,0)};tr.appendChild(bar);r.append(el('span',null,CKN[i]),tr,el('span',null,p+'%'));zs.appendChild(r)}
 rc.appendChild(rg);m.appendChild(rc)}
 /* analyse des écarts : un seul bloc à onglets */
 {const cz0={},sc={},tc={};ope.forEach(x=>{const z=x.z||'Sans zone';cz0[z]=(cz0[z]||0)+1});
@@ -111,7 +111,7 @@ cc.appendChild(g);m.appendChild(cc)}
 m.appendChild(el('div','dgh','🧯 Pression et parc'));
 /* pression RIA */
 const cr=card('Pression RIA (seuil 2,5 bar)');cr.appendChild(legend([['var(--acc)','Mesures'],['var(--warn)','Seuil 2,5 bar']]));
-REF.forEach((r,i)=>{const ms=(db.pr||[]).filter(x=>x.s===i).sort((a,b)=>(a.d+a.p).localeCompare(b.d+b.p)),L=ms[ms.length-1];
+REF.forEach((r,i)=>{const ms=(db.pr||[]).filter(x=>x.s===i).sort((a,b)=>prK(a).localeCompare(prK(b))),L=ms[ms.length-1];
 const row=el('div','prow'),lf=el('div');lf.appendChild(el('b',null,r.n));
 lf.appendChild(el('div','meta',L?frs(L.d)+' · '+(L.p===MA?'matin':'après-midi'):'Aucune mesure'));
 const rt=el('div');rt.style.cssText='display:flex;align-items:center;gap:10px';
@@ -119,10 +119,10 @@ if(L)rt.appendChild(el('span','pv'+(L.v<2.5?' low':''),String(L.v).replace('.','
 rt.appendChild(spark(ms.slice(-10).map(x=>x.v)));row.append(lf,rt);cr.appendChild(row)});
 cr.onclick=()=>goto_('pr');cr.style.cursor='pointer';m.appendChild(cr);
 /* parc matériel */
-const cmat=card('Parc de matériel'),ext=db.mat.filter(x=>x.c==='Extincteur'),conf=ext.filter(x=>st(x).k==='ok').length;
+const cmat=card('Parc de matériel'),ext=db.mat.filter(x=>x.c==='Extincteur'),conf=ext.filter(x=>{const k=st(x).k;return k==='ok'||k==='soon'}).length,soon=ext.filter(x=>st(x).k==='soon').length;
 const cn=el('div','cnt');[['Extincteurs',ext.length],['RIA',db.mat.filter(x=>x.c==='RIA').length],['PIA',db.mat.filter(x=>x.c==='PIA').length]].forEach(([l,n])=>{const d=el('div');d.append(el('b',null,n),el('span',null,l));cn.appendChild(d)});
 const pg=el('div','prog'),pi=el('i');pi.style.width=pct(conf,ext.length)+'%';pg.appendChild(pi);
-cmat.append(cn,el('div','meta','Extincteurs en règle : '+conf+' / '+ext.length+' ('+pct(conf,ext.length)+' %)'),pg);
+cmat.append(cn,el('div','meta','Extincteurs en règle : '+conf+' / '+ext.length+' ('+pct(conf,ext.length)+' %)'+(soon?' · dont '+soon+' à échéance dans moins de 6 mois':'')),pg);
 [['Extincteurs par type','Extincteur'],['RIA par type','RIA'],['PIA par type','PIA']].forEach(([h,c])=>{
 const cc={};db.mat.filter(x=>x.c===c).forEach(x=>{const k=x.t||'Type non précisé';cc[k]=(cc[k]||0)+1});
 const es=Object.entries(cc).sort((a,b)=>a[0].localeCompare(b[0],'fr',{numeric:true}));if(!es.length)return;

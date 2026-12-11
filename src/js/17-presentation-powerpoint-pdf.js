@@ -26,7 +26,7 @@ mo:['يناير','فبراير','مارس','أبريل','ماي','يونيو','�
 function psPeriod(o){const t=today();let k=o.per.startsWith('M')?'M':'A',ref;
 if(k==='M'){ref=t.slice(0,7);if(o.per==='M1')ref=rpShift('M',ref,-1)}else{ref=t.slice(0,4);if(o.per==='A1')ref=String(+ref-1)}
 const R=rpRange(k,ref);return {k,ref,R}}
-function psData(o){const {k,ref,R}=psPeriod(o),T=rpData(R.a,R.b),ecO=db.ec.filter(e=>e.st!=='done'),amO=db.am.filter(e=>e.st!=='done'),lt=[...ecO,...amO].filter(late),ck=rpCk(k,ref);
+function psData(o){const {k,ref,R}=psPeriod(o),T=rpData(R.a,R.b),{ecO,amO,lt}=rpOpen(R.b),ck=rpCk(k,ref);
 const zc={};ecO.forEach(e=>{const z=e.z||'—';zc[z]=(zc[z]||0)+1});const zs=Object.entries(zc).sort((a,b)=>b[1]-a[1]).slice(0,5);
 const ty={};T.fm.forEach(f=>{ty[f.typ||'—']=(ty[f.typ||'—']||0)+1});const fty=Object.entries(ty).sort((a,b)=>b[1]-a[1]).slice(0,5);
 const pa=T.fm.reduce((s,f)=>s+((f.part||[]).length||+f.np||0),0),hr=T.fm.reduce((s,f)=>s+(+f.dur||0),0);

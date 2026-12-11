@@ -15,6 +15,9 @@ const ecC=db.ec.filter(e=>inR(e.date)),ecD=db.ec.filter(e=>e.st==='done'&&inR(e.
 const I=incAll().filter(x=>inR(x.date)),pm=[];twAll().forEach(x=>(x.pm||[]).forEach(p=>{if(inR(p.d||x.date))pm.push([x,p])}));
 const D=detDB(),pr=(db.pr||[]).filter(r=>inR(r.d));
 return {inR,ecC,ecD,amC,amD,I,at:I.filter(incAcc),qa:I.filter(x=>x.typ==='Quasi-accident'),pm,tw:twAll().filter(x=>inR(x.date)),fm:fmAll().filter(x=>inR(x.date)),sm:simAll().filter(x=>inR(x.date)&&x.st!=='plan'),dv:D.vis.filter(v=>inR(v.date)),de:D.ev.filter(e=>inR(e.d)),cf:(db.cf||[]).filter(r=>inR(r.date)),pr,lo:pr.filter(r=>r.v<2.5)}}
+function rpOpen(b){const t=today(),at=b<t?b:t,cur=at===t,d10=v=>String(v||'').slice(0,10);
+const op=e=>d10(e.date)<=at&&!(e.st==='done'&&(!e.dd||d10(e.dd)<=at)),lt=e=>cur?late(e):!!e.ech&&d10(e.ech)<at;
+const ecO=db.ec.filter(op),amO=db.am.filter(op);return {ecO,amO,lt:[...ecO,...amO].filter(lt),cur,lab:cur?'à ce jour':'au '+MD(at)}}
 function rpCk(k,r){const cur=today().slice(0,7),ms=k==='A'?[...Array(12)].map((_,i)=>r+'-'+String(i+1).padStart(2,'0')).filter(m=>m<=cur):[k==='M'?r:(k==='S'?rpMon(r).slice(0,7):r.slice(0,7))];
 let d=0;ms.forEach(m=>{d+=CKN.filter((_,i)=>(db.ck||{})[m+'|'+i]).length});return [d,CKN.length*ms.length]}
 async function drawRapportP(k,ref){
@@ -24,23 +27,25 @@ const F=(sz,st)=>{x.font=(st?st+' ':'')+sz+'px Arial, Helvetica, sans-serif'};
 const wrap=(tx,w)=>{const out=[];String(tx||'').split('\n').forEach(p=>{let l='';p.split(/\s+/).filter(Boolean).forEach(wd=>{const t=l?l+' '+wd:wd;if(x.measureText(t).width>w&&l){out.push(l);l=wd}else l=t});out.push(l)});return out};
 const need=h=>{if(y+h>H-100)np()};
 const rr=(a,b,w,h,q)=>{x.beginPath();x.moveTo(a+q,b);x.arcTo(a+w,b,a+w,b+h,q);x.arcTo(a+w,b+h,a,b+h,q);x.arcTo(a,b+h,a,b,q);x.arcTo(a,b,a+w,b,q);x.closePath();x.fill()};
-const sec=tx=>{need(110);y+=26;x.fillStyle='#17715a';x.fillRect(M,y+2,10,40);F(32,'bold');x.fillText(tx,M+26,y+34);x.fillStyle='#d3dcd9';x.fillRect(M,y+52,CW,2);x.fillStyle='#111';y+=72};
+const sec=(tx,ex)=>{need(110+(ex||0));y+=26;x.fillStyle='#17715a';x.fillRect(M,y+2,10,40);F(32,'bold');x.fillText(tx,M+26,y+34);x.fillStyle='#d3dcd9';x.fillRect(M,y+52,CW,2);x.fillStyle='#111';y+=72};
 const kpis=L=>{const n=4,g=16,w=(CW-g*(n-1))/n,rows=Math.ceil(L.length/n);need(rows*128);L.forEach(([v,l,bad],i)=>{const bx=M+(i%n)*(w+g),by=y+Math.floor(i/n)*128;x.fillStyle=bad?'#fdebe3':'#eef4f2';rr(bx,by,w,112,14);x.fillStyle=bad?'#d6322b':'#17715a';x.fillRect(bx,by+16,6,80);x.fillStyle=bad?'#b84a12':'#111';F(46,'bold');x.fillText(String(v),bx+16,by+55);x.fillStyle='#444';F(20);wrap(l,w-28).slice(0,2).forEach((s,kk)=>x.fillText(s,bx+16,by+82+kk*22))});x.fillStyle='#111';y+=rows*128+8};
 const txt=(s,sz,col)=>{F(sz||22);x.fillStyle=col||'#111';wrap(s,CW).forEach(l=>{need(34);x.fillText(l,M,y+26);y+=32});x.fillStyle='#111'};
 const table=(cols,rows,empty)=>{
 const tw=cols.reduce((s,q)=>s+q.w,0),cw=cols.map(q=>q.w/tw*CW);
 const head=()=>{need(60);x.fillStyle='#17715a';x.fillRect(M,y,CW,44);x.fillStyle='#fff';F(20,'bold');let px=M;cols.forEach((q,i)=>{x.fillText(q.h,px+8,y+29);px+=cw[i]});x.fillStyle='#111';y+=44};
 if(!rows.length){F(22);x.fillStyle='#666';x.fillText(empty||'Aucun élément.',M+8,y+30);x.fillStyle='#111';y+=50;return}
-head();rows.forEach((r,ri)=>{F(20);const ls=r.map((v,i)=>wrap(v,cw[i]-14)),n=Math.min(6,Math.max(...ls.map(q=>q.length))),h=n*26+16;
+const NL=8,cut=q=>{if(q.length<=NL)return q;const o=q.slice(0,NL);let l=o[NL-1]+'…';while(l.length>2&&x.measureText(l).width>q.w0)l=l.slice(0,-2)+'…';o[NL-1]=l;return o};
+F(20);{const r0=rows[0].map((v,i)=>Math.min(NL,wrap(v,cw[i]-14).length));need(60+Math.max(...r0)*26+16)}
+head();rows.forEach((r,ri)=>{F(20);const ls=r.map((v,i)=>{const q=wrap(v,cw[i]-14);q.w0=cw[i]-14;return cut(q)}),n=Math.max(1,...ls.map(q=>q.length)),h=n*26+16;
 if(y+h>H-100){np();head()}
 if(ri%2){x.fillStyle='#f6f8f7';x.fillRect(M,y,CW,h);x.fillStyle='#111'}
-F(20);let px=M;ls.forEach((q,i)=>{q.slice(0,6).forEach((s,kk)=>x.fillText(s,px+8,y+30+kk*26));px+=cw[i]});
+F(20);let px=M;ls.forEach((q,i)=>{q.forEach((s,kk)=>x.fillText(s,px+8,y+30+kk*26));px+=cw[i]});
 x.fillStyle='#ccc';x.fillRect(M,y+h-1,CW,1);x.fillStyle='#111';y+=h});y+=10};
 const gp=g=>g?'P'+g:'—',stx=e=>e.st==='done'?'Réalisé'+(e.dd?' le '+MD(e.dd):''):'En cours'+(e.ech?' (éch. '+MD(e.ech)+')':'');
 const srt=q=>q.slice().sort((p,r)=>(gr(p)||4)-(gr(r)||4)),mt=e=>[e.z,e.m||e.mo].filter(Boolean).join(' · ');
 const P=k==='J'?'ce jour':k==='S'?'cette semaine':k==='M'?'ce mois':'cette année';
 const T=rpData(a,b),{ecC,ecD,amC,amD,I,at,qa,pm,fm,sm,dv,de,cf,pr,lo}=T;
-const ecO=db.ec.filter(e=>e.st!=='done'),amO=db.am.filter(e=>e.st!=='done'),lt=[...ecO,...amO].filter(late),ck=rpCk(k,ref);
+const OP=rpOpen(b),{ecO,amO,lt}=OP,ck=rpCk(k,ref);
 const RJd=(rjDB().d[ref]||{});
 np();
 {const cv=k==='M'||k==='A',g=x.createLinearGradient(0,0,W,0);g.addColorStop(0,'#0f5a47');g.addColorStop(.6,'#17715a');g.addColorStop(1,'#0e7490');x.fillStyle=g;x.fillRect(0,0,W,cv?100:300);
@@ -50,11 +55,11 @@ x.fillStyle='rgba(255,255,255,.72)';F(22,'bold');x.fillText('RAPPORT QHSE',M+290
 if(cv)x.fillStyle='rgba(0,0,0,0)'}
 x.fillText(k==='J'?'Animateur SST : '+(rjDB().cfg.nm||FIC.emit)+' · '+rjLbl(ref,rjEqOf(ref)).replace(/^\S+\s/,''):'Établi par '+FIC.emit+' · le '+PD(today()).toLocaleDateString('fr-FR',{day:'numeric',month:'long',year:'numeric'}),M+290,242);x.fillStyle='#111';y=(k==='M'||k==='A')?140:332;
 sec('Indicateurs · '+R.lab);
-kpis([[ecC.length,'Écarts créés '+P],[ecD.length,'Écarts clôturés '+P],[ecO.length,'Écarts ouverts à ce jour',ecO.length>0],[lt.length,'Actions en retard',lt.length>0],
+kpis([[ecC.length,'Écarts créés '+P],[ecD.length,'Écarts clôturés '+P],[ecO.length,'Écarts ouverts '+OP.lab,ecO.length>0],[lt.length,'Actions en retard '+OP.lab,lt.length>0],
 [amC.length,'Améliorations créées'],[amD.length,'Améliorations réalisées'],[I.length,'Incidents / quasi-accidents',at.length>0],[at.length,'Accidents (AT)',at.length>0],
 [pm.length,'Permis de travail'],[fm.length,'Formations'],[sm.length,'Simulations'],[pr.length,'Mesures de pression RIA'],
 [lo.length,'Mesures sous 2,5 bar',lo.length>0],[ck[0]+' / '+ck[1],'Checklists mensuelles',ck[0]<ck[1]],[cf.length,'Rondes conformité incendie'],[de.length,'Événements détection']]);
-{const B=[['Écarts créés',ecC.length,'#17715a'],['Écarts clôturés',ecD.length,'#2d7a31'],['Ouverts à ce jour',ecO.length,'#e0a81e'],['Actions en retard',lt.length,'#d6322b']],mxv=Math.max(1,...B.map(q=>q[1])),bw=CW-340;need(250);F(26,'bold');x.fillStyle='#111';x.fillText('Écarts · vue d’ensemble',M,y+28);y+=48;
+{const B=[['Écarts créés',ecC.length,'#17715a'],['Écarts clôturés',ecD.length,'#2d7a31'],['Ouverts '+OP.lab,ecO.length,'#e0a81e'],['Actions en retard',lt.length,'#d6322b']],mxv=Math.max(1,...B.map(q=>q[1])),bw=CW-340;need(250);F(26,'bold');x.fillStyle='#111';x.fillText('Écarts · vue d’ensemble',M,y+28);y+=48;
 B.forEach(q=>{F(22);x.fillStyle='#444';x.fillText(q[0],M,y+25);x.fillStyle='#e9eeec';rr(M+290,y+4,bw,28,8);if(q[1]){x.fillStyle=q[2];rr(M+290,y+4,Math.max(16,bw*q[1]/mxv),28,8)}x.fillStyle='#111';F(22,'bold');x.fillText(String(q[1]),M+CW-40,y+26);y+=44});y+=10}
 /* événements indésirables */
 sec('Événements indésirables ('+I.length+')');
@@ -63,7 +68,7 @@ table([{h:'N°',w:9},{h:'Date',w:10},{h:'Type',w:18},{h:'Zone',w:16},{h:'Descrip
 sec('NC SST · écarts créés '+P+' ('+ecC.length+')');
 table([{h:'N°',w:9},{h:'Date',w:10},{h:'Zone / matériel',w:20},{h:'Description',w:30},{h:'Prio',w:6},{h:'Typologie',w:15},{h:'Statut',w:16}],srt(ecC).map(e=>[e.id,MD(e.date),mt(e),e.desc||'',gp(gr(e)),e.tn?RJ_TNS[RJ_TN.indexOf(e.tn)]||e.tn:'—',stx(e)]),'Aucun écart créé '+P+'.');
 if(ecC.length){const tl=RJ_TN.map((t,i)=>[RJ_TNS[i],String(ecC.filter(e=>e.tn===t).length)]).filter(r=>r[1]!=='0'),nc=ecC.filter(e=>!e.tn).length;if(nc)tl.push(['Non classées',String(nc)]);
-F(24,'bold');need(60);x.fillText('Typologie des NC · majeures (P1) : '+ecC.filter(e=>gr(e)===1).length+' · mineures : '+ecC.filter(e=>gr(e)!==1).length,M,y+24);y+=40;table([{h:'Typologie',w:70},{h:'Nombre',w:30}],tl)}
+F(24,'bold');need(170);x.fillText('Typologie des NC · majeures (P1) : '+ecC.filter(e=>gr(e)===1).length+' · mineures : '+ecC.filter(e=>gr(e)!==1).length,M,y+24);y+=40;table([{h:'Typologie',w:70},{h:'Nombre',w:30}],tl)}
 if(k!=='J'){const old=ecO.filter(e=>e.date<a);sec('Écarts encore ouverts, créés avant '+({S:'cette semaine',M:'ce mois',A:'cette année'})[k]+' ('+old.length+')');
 table([{h:'N°',w:9},{h:'Date',w:10},{h:'Zone / matériel',w:22},{h:'Description',w:34},{h:'Prio',w:6},{h:'Échéance / resp.',w:19}],srt(old).slice(0,40).map(e=>[e.id,MD(e.date),mt(e),e.desc||'',gp(gr(e)),[e.ech&&MD(e.ech),e.resp].filter(Boolean).join(' · ')]),'Aucun.')}
 sec('Actions · améliorations');
@@ -104,17 +109,27 @@ table([{h:'Indicateur',w:38},{h:R.lab.length>22?'Période':R.lab,w:20},{h:R.plab
 if(k!=='J'){need(CR.length*50+50);F(22,'bold');x.fillStyle='#111';x.fillText('Période (vert) · précédente (gris)',M,y+22);y+=40;
 CR.forEach(([l,p,q])=>{const mx=Math.max(1,p,q),bw=CW-380;F(19);x.fillStyle='#111';x.fillText(l,M,y+20);x.fillStyle='#bbb';x.fillRect(M+340,y+2,bw*q/mx,16);x.fillStyle='#17715a';x.fillRect(M+340,y+20,bw*p/mx,16);x.fillStyle='#111';F(16);x.fillText(String(q),M+346+bw*q/mx,y+15);x.fillText(String(p),M+346+bw*p/mx,y+33);y+=50});y+=10}}
 /* année : évolution mensuelle */
-if(k==='A'){sec('Évolution mensuelle');const rows=[];for(let i=1;i<=12;i++){const m=ref+'-'+String(i).padStart(2,'0'),d=rpData(m+'-01',rpEnd(m)),cc=rpCk('M',m);rows.push([mlab(m).split(' ')[0],String(d.ecC.length),String(d.ecD.length),String(d.amC.length),String(d.I.length),String(d.pm.length),cc[0]+' / '+cc[1],String(d.lo.length)])}
+if(k==='A'){sec('Évolution mensuelle',200);const rows=[];for(let i=1;i<=12;i++){const m=ref+'-'+String(i).padStart(2,'0'),d=rpData(m+'-01',rpEnd(m)),cc=rpCk('M',m);rows.push([mlab(m).split(' ')[0],String(d.ecC.length),String(d.ecD.length),String(d.amC.length),String(d.I.length),String(d.pm.length),cc[0]+' / '+cc[1],String(d.lo.length)])}
 table([{h:'Mois',w:16},{h:'Écarts créés',w:13},{h:'Clôturés',w:12},{h:'Amélior.',w:12},{h:'Incidents',w:12},{h:'Permis',w:11},{h:'Checklists',w:14},{h:'< 2,5 bar',w:10}],rows);
 need(300);F(24,'bold');x.fillText('Écarts créés (vert) et clôturés (gris) par mois',M,y+24);y+=44;const bw=(CW-20)/12,bh=200,mx=Math.max(1,...rows.map(r=>Math.max(+r[1],+r[2])));
 rows.forEach((r,i)=>{const bx=M+10+i*bw;x.fillStyle='#17715a';x.fillRect(bx+4,y+bh-bh*r[1]/mx,bw/2-6,bh*r[1]/mx);x.fillStyle='#bbb';x.fillRect(bx+bw/2,y+bh-bh*r[2]/mx,bw/2-6,bh*r[2]/mx);x.fillStyle='#111';F(15);x.fillText(r[0].slice(0,3),bx+4,y+bh+20)});y+=bh+40}
 /* graphique pression (mois) */
-if(k==='M'){sec('Graphiques');need(320);F(24,'bold');x.fillText('Pression RIA par zone (bar)',M,y+24);y+=44;const cw2=(CW-30)/2,ch=230;
+if(k==='M'&&pr.length){sec('Graphiques',320);F(24,'bold');x.fillText('Pression RIA par zone (bar)',M,y+24);y+=44;const cw2=(CW-30)/2,ch=230;
 REF.forEach((r,i)=>{if(i%2===0)need(ch+60);const bx=M+(i%2)*(cw2+30),by=y;x.strokeStyle='#999';x.lineWidth=1;x.strokeRect(bx,by+28,cw2,ch-40);F(19,'bold');x.fillStyle='#111';x.fillText(r.n,bx,by+18);
 const ms=prMonth(i,ref),mn=0,mx=Math.max(4,...ms.map(q=>q.v))+0.5,X=kk=>bx+20+(ms.length<2?cw2/2-20:kk*(cw2-40)/(ms.length-1)),Y=v=>by+28+(ch-40)*(1-(v-mn)/(mx-mn));
 x.setLineDash([6,6]);x.strokeStyle='#c0392b';x.beginPath();x.moveTo(bx,Y(2.5));x.lineTo(bx+cw2,Y(2.5));x.stroke();x.setLineDash([]);F(15);x.fillStyle='#c0392b';x.fillText('2,5',bx+cw2-30,Y(2.5)-4);
 if(!ms.length){x.fillStyle='#777';F(18);x.fillText('Aucune mesure',bx+20,by+70)}else{x.strokeStyle='#17715a';x.lineWidth=3;x.beginPath();ms.forEach((q,kk)=>kk?x.lineTo(X(kk),Y(q.v)):x.moveTo(X(kk),Y(q.v)));x.stroke();ms.forEach((q,kk)=>{x.fillStyle=q.v<2.5?'#c0392b':'#17715a';x.beginPath();x.arc(X(kk),Y(q.v),5,0,7);x.fill()})}
 x.lineWidth=1;x.fillStyle='#111';if(i%2===1||i===REF.length-1)y+=ch+20})}
+/* photos avant / après */
+{const isI=v=>typeof v==='string'&&v.startsWith('data:image/'),L=[...ecC,...ecD,...amC,...amD].filter((e,i,q)=>q.indexOf(e)===i&&(isI(e.p1)||isI(e.p2))).slice(0,30);
+if(L.length){sec('Photos · avant / après ('+L.length+')',420);const bw=(CW-30)/2,bh=330;
+for(const e of L){const A=[[e.p1,'Avant'],[e.p2,'Après']].filter(q=>isI(q[0]));need(bh+110);
+F(22,'bold');x.fillStyle='#111';let t=[e.id,e.z,e.desc].filter(Boolean).join(' · ');while(t.length>3&&x.measureText(t).width>CW)t=t.slice(0,-2);x.fillText(t===[e.id,e.z,e.desc].filter(Boolean).join(' · ')?t:t+'…',M,y+24);
+F(19);x.fillStyle=e.st==='done'?'#2d7a31':'#b84a12';x.fillText(stx(e),M,y+52);y+=66;
+for(let i=0;i<A.length;i++){const im=await imgOf(A[i][0]),bx=M+i*(bw+30);x.fillStyle='#f1f4f3';rr(bx,y,bw,bh,12);
+if(im){const q=Math.min((bw-16)/im.width,(bh-50)/im.height),w=im.width*q,h=im.height*q;x.drawImage(im,bx+(bw-w)/2,y+8+(bh-50-h)/2,w,h)}
+F(19,'bold');x.fillStyle=A[i][1]==='Avant'?'#b84a12':'#2d7a31';x.fillText(A[i][1],bx+12,y+bh-14)}
+x.fillStyle='#111';y+=bh+30}}}
 /* couverture (mois, année) */
 if(k==='M'||k==='A'){const cc=document.createElement('canvas');cc.width=W;cc.height=H;const g=cc.getContext('2d');
 const R2=(a,b,w,h,q)=>{g.beginPath();g.moveTo(a+q,b);g.arcTo(a+w,b,a+w,b+h,q);g.arcTo(a+w,b+h,a,b+h,q);g.arcTo(a,b+h,a,b,q);g.arcTo(a,b,a+w,b,q);g.closePath();g.fill()};
@@ -137,7 +152,7 @@ const tb=el('div','tabs'),bk=el('button','chip','← QHSE');bk.onclick=()=>goto_
 const kt=el('div','tabs');RP_K.forEach(([q,l])=>{const b=el('button','chip'+(q===k?' on':''),l);b.onclick=()=>{s.k=q;render()};kt.appendChild(b)});
 const nav=el('div','tabs'),pv=el('button','chip','◀'),nx=el('button','chip','▶'),lb=el('span',null,R.lab);lb.style.cssText='flex:1;text-align:center;align-self:center;font-weight:600';
 pv.onclick=()=>{s.r[k]=rpShift(k,ref,-1);render()};nx.onclick=()=>{s.r[k]=rpShift(k,ref,1);render()};nav.append(pv,lb,nx);
-m.append(tb,kt,nav,el('div','sub',R.title+' : indicateurs, événements, écarts, actions, permis, formations, détection, conformité, pression RIA et checklists, prêt à envoyer en PDF.'));
+m.append(tb,kt,nav,el('div','sub',R.title+' : indicateurs, événements, écarts, actions, permis, formations, détection, conformité, pression RIA, checklists et photos avant / après, prêt à envoyer en PDF.'));
 const prev=el('div','fprev');let cur=null;const nm='Rapport-SST-'+R.file+'.pdf';
 const mkb=async()=>{if(!cur)cur=await drawRapportP(k,ref);return mkPdf(cur)};
 const mark=()=>{if(k==='J'){(rjDB().d[ref]=rjDB().d[ref]||{}).sent=1;save()}};

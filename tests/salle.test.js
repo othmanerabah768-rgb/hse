@@ -91,6 +91,8 @@ const unlock=(p,c)=>p.evaluate(async c=>{const d=document.getElementById('dlg');
  assert(await B.evaluate(()=>{const x=pvTap(document.createElement('small'));for(let k=0;k<8;k++)x.click();return !document.getElementById('pv')}),'7 taps open nothing');
  assert(!(await unlock(B,'mauvais-code-1')),'wrong code in search does not open the room');
  assert(await B.evaluate(()=>{const d=document.getElementById('dlg');searchDlg();const i=d.querySelector('input');i.value='Extincteur';i.dispatchEvent(new Event('input'));const ok=d.open;d.close();return ok}),'search still works normally');
+ assert(await B.evaluate(async()=>{const d=document.getElementById('dlg');searchDlg();const i=d.querySelector('input');for(const ch of 'nouveau-777'){i.value+=ch;i.dispatchEvent(new Event('input'))}for(let k=0;k<50&&!document.getElementById('pv');k++)await new Promise(r=>setTimeout(r,100));return !!document.getElementById('pv')&&!d.open}),'code opens the room without Enter (pause after typing)');
+ await B.evaluate(()=>pvLockNow());await wait(1000);
  // 9) une fenêtre de l'application attend la fermeture de la salle
  assert(await unlock(B,'nouveau-777'),'open again');
  await B.evaluate(()=>{const d=document.getElementById('dlg');d.innerHTML='<p>Résumé du jour</p>';d.showModal()});await wait(200);

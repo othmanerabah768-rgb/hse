@@ -31,12 +31,13 @@ async function open(p){await p.goto('http://localhost:8765/index.html');await p.
 const CODE='code-123456';
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const push=p=>p.evaluate(async()=>{clearTimeout(PV.pt);await pvPush();return pvSyGet()});
-const unlock=(p,c)=>p.evaluate(async c=>{pvOpen();await new Promise(r=>setTimeout(r,600));const ok=await pvUnlock(c);if(ok)pvMain(document.getElementById('pv'));await new Promise(r=>setTimeout(r,800));return ok},c);
+const unlock=(p,c)=>p.evaluate(async c=>{const d=document.getElementById('dlg');if(d.open)d.close();searchDlg();const i=d.querySelector('input');i.value=c;i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}));for(let k=0;k<40&&!document.getElementById('pv');k++)await new Promise(r=>setTimeout(r,100));await new Promise(r=>setTimeout(r,1000));const ok=!!document.getElementById('pv');if(d.open)d.close();return ok},c);
 (async()=>{const br=await chromium.launch();
  const A=await phone(br);
  // 1) création : toujours chiffrée, plus de case « non chiffré »
  await A.evaluate(()=>pvOpen());await wait(600);
  assert(!(await A.$('#pv .pvck')),'setup has no unencrypted option');
+ assert(await A.evaluate(()=>document.getElementById('pv').classList.contains('pvplain')&&!!document.querySelector('#pv img.pvlg')),'setup screen uses the normal app look');
  await A.evaluate(async c=>{await pvCreate(c,true);pvMain(document.getElementById('pv'))},CODE);
  let r=await A.evaluate(()=>pvGet());assert(r.enc===1&&!r.js,'room stored encrypted');
  // 2) journal : le texte tapé est gardé sans toucher « Enregistrer »
@@ -64,11 +65,10 @@ const unlock=(p,c)=>p.evaluate(async c=>{pvOpen();await new Promise(r=>setTimeou
  await push(A);assert(S.obj['photos/u1/pv/d1'],'coffre document uploaded under pv/');
  // wsPull ignore la ligne de la salle
  const wsn=await A.evaluate(async()=>{await wsPull();return WSR.list.length});
- // 5) nouveau téléphone : écran de code (pas création), puis tout revient
+ // 5) nouveau téléphone : l'appui long ne montre rien (une salle existe dans le cloud), le code dans la recherche ouvre la copie du cloud
  const B=await phone(br);
  await B.evaluate(()=>pvOpen());await wait(1200);
- assert(await B.evaluate(()=>{const h=document.querySelector('#pv h1');return h&&/Vérification/.test(h.textContent)}),'new phone shows code screen, not setup');
- await B.evaluate(()=>pvLockNow());
+ assert(!(await B.$('#pv')),'long press shows nothing when a room exists in the cloud');
  assert(!(await unlock(B,'mauvais-code')),'wrong code refused on new phone');
  assert(await unlock(B,CODE),'right code opens cloud copy on new phone');
  const bd=await B.evaluate(()=>JSON.stringify(PV.d));assert(bd.includes('MotTresSecret')&&bd.includes('Pensée secrète'),'new phone has the data');
@@ -85,12 +85,20 @@ const unlock=(p,c)=>p.evaluate(async c=>{pvOpen();await new Promise(r=>setTimeou
  await A.evaluate(async()=>{PV.salt=crypto.getRandomValues(new Uint8Array(16));PV.key=await pvKeyOf('nouveau-777',PV.salt);await pvSave()});await push(A);
  await B.evaluate(()=>pvLockNow());await wait(300);
  assert(await unlock(B,'nouveau-777'),'B opens with the new code from the cloud');
- // 8) essais ratés mémorisés après rechargement
- await B.evaluate(()=>{pvLockNow();localStorage.removeItem('oss-vf')});await wait(300);await B.evaluate(()=>pvOpen());await wait(1200);
- for(let i=0;i<5;i++){await B.evaluate(i=>{const c=document.querySelector('#pv input');c.value='faux'+i;document.querySelector('#pv .pvf .pvb:not(.g)').click()},i);await wait(2500)}
- await open(B);const fl=await B.evaluate(()=>JSON.parse(localStorage.getItem('oss-vf')||'{}'));
- assert(fl.n>=5&&fl.u>Date.now(),'failed attempts kept after reload: '+JSON.stringify(fl));
- // 9) ancienne salle non chiffrée -> chiffrée à l'ouverture
+ // 8) entrée discrète : appui long et 7 touches n'ouvrent rien, mauvais code = recherche normale
+ await B.evaluate(()=>pvLockNow());await wait(300);
+ await B.evaluate(()=>pvOpen());await wait(800);assert(!(await B.$('#pv')),'long press does nothing once a room exists');
+ assert(await B.evaluate(()=>{const x=pvTap(document.createElement('small'));for(let k=0;k<8;k++)x.click();return !document.getElementById('pv')}),'7 taps open nothing');
+ assert(!(await unlock(B,'mauvais-code-1')),'wrong code in search does not open the room');
+ assert(await B.evaluate(()=>{const d=document.getElementById('dlg');searchDlg();const i=d.querySelector('input');i.value='Extincteur';i.dispatchEvent(new Event('input'));const ok=d.open;d.close();return ok}),'search still works normally');
+ // 9) une fenêtre de l'application attend la fermeture de la salle
+ assert(await unlock(B,'nouveau-777'),'open again');
+ await B.evaluate(()=>{const d=document.getElementById('dlg');d.innerHTML='<p>Résumé du jour</p>';d.showModal()});await wait(200);
+ assert(!(await B.evaluate(()=>document.getElementById('dlg').open)),'app dialog not shown over the room');
+ await B.evaluate(()=>pvLockNow());await wait(1000);
+ assert(await B.evaluate(()=>document.getElementById('dlg').open),'app dialog shown after the room closes');
+ await B.evaluate(()=>document.getElementById('dlg').close());
+ // 10) ancienne salle non chiffrée -> chiffrée à l'ouverture
  const C=await (async()=>{const c=await br.newContext({serviceWorkers:'block'});const p=await c.newPage();await open(p);return p})();
  await C.evaluate(async()=>{await pvCreate('simple-123',false);pvLockNow()});await wait(400);
  assert((await C.evaluate(()=>pvGet())).enc===0,'legacy plain room');

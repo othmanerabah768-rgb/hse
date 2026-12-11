@@ -1302,3 +1302,12 @@ nav .ne .nb,nav button.on .ne .nb{right:-12px;top:-6px}
 .gmwmr.rdy{background:color-mix(in srgb,#22c55e 10%,transparent);border-radius:12px}
 .gmwmr.got .gmwmt{text-decoration:line-through;opacity:.6}.gmwmr.got .gmwmk{color:#16a34a;opacity:1}
 @media (prefers-reduced-motion:reduce){.gmoz img,.gmozb,.gmspk,.gmcmb,.gmshk,.gmme.gmmo.walk{animation:none!important}}
+/* v218 : création de la salle privée dans l'apparence normale de l'application */
+#pv.pvplain{background:var(--bg)!important;color:var(--ink)!important}
+#pv.pvplain h1{color:var(--ink)!important;-webkit-text-fill-color:currentColor;background:none!important;text-shadow:none!important;font-family:inherit!important}
+#pv.pvplain .pvp,#pv.pvplain .pvm2{color:var(--mute)!important}
+#pv.pvplain input{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important;box-shadow:none!important}
+#pv.pvplain .pvb{background:var(--acc)!important;color:var(--accink)!important;box-shadow:none!important;border:0!important}
+#pv.pvplain .pvb.g{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
+#pv.pvplain .pvlg{width:72px;height:72px;border-radius:18px;filter:none!important}
+#pv.pvplain::before,#pv.pvplain::after{display:none!important}

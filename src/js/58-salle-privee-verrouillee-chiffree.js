@@ -15,7 +15,9 @@ async function pvUnlock(code){if(await pvUnlock0(code)){pvPull(code).catch(()=>{
 async function pvUnlock0(code){const r=await pvGet();if(!r)return false;
 if(r.enc){try{const k=await pvKeyOf(code,r.salt),pt=await crypto.subtle.decrypt({name:'AES-GCM',iv:r.iv},k,r.ct);PV.d=Object.assign(pvEmpty(),JSON.parse(new TextDecoder().decode(pt)));PV.key=k;PV.salt=r.salt;PV.enc=1;return true}catch(e){return false}}
 const h=await pvHashOf(code,r.salt);if(h.length!==r.hash.length||h.some((v,i)=>v!==r.hash[i]))return false;PV.d=Object.assign(pvEmpty(),JSON.parse(r.js));PV.salt=crypto.getRandomValues(new Uint8Array(16));PV.key=await pvKeyOf(code,PV.salt);PV.hash=null;PV.enc=1;await pvSave();return true}
-function pvLockNow(){clearTimeout(PV.t);if(PV.url){URL.revokeObjectURL(PV.url);PV.url=null}PV.place=null;PV.focus=null;const f=PV.d?pvSave().catch(()=>{}):Promise.resolve();f.then(()=>{PV.key=null;PV.d=null;PV.hash=null});const o=document.getElementById('pv');if(o)o.remove();document.documentElement.style.overflow='';clearTimeout(PV.idle)}
+function pvLockNow(){clearTimeout(PV.t);if(PV.url){URL.revokeObjectURL(PV.url);PV.url=null}PV.place=null;PV.focus=null;const f=PV.d?pvSave().catch(()=>{}):Promise.resolve();f.then(()=>{PV.key=null;PV.d=null;PV.hash=null});const o=document.getElementById('pv');if(o)o.remove();document.documentElement.style.overflow='';clearTimeout(PV.idle);const q=PV.dq||[];PV.dq=[];if(q.length)setTimeout(()=>{if(document.getElementById('pv'))return;q.forEach(d=>{try{if(d.isConnected&&!d.open)PV_SM.call(d)}catch(_){}})},700)}
+/* v218 : aucune fenêtre de l'application ne s'ouvre par-dessus la salle (elle attend la fermeture) ; le verrou de l'application passe toujours */
+const PV_SM=HTMLDialogElement.prototype.showModal;HTMLDialogElement.prototype.showModal=function(){if(document.getElementById('pv')&&!this.closest('#pv')&&!this.classList.contains('lkov')){PV.dq=(PV.dq||[]).filter(x=>x!==this).concat(this);return}return PV_SM.apply(this,arguments)};
 const pvIdleReset=()=>{clearTimeout(PV.idle);PV.idle=setTimeout(()=>{if(document.getElementById('pv'))pvLockNow()},180000)};
 document.addEventListener('visibilitychange',()=>{if(!document.getElementById('pv')){PV.hidAt=0;return}if(document.hidden){if(Date.now()<(PV.grace||0))PV.hidAt=Date.now();else pvLockNow()}else{const h=PV.hidAt;PV.hidAt=0;PV.grace=0;if(h&&Date.now()-h>180000)pvLockNow();else pvIdleReset()}});
 function pvAway(){PV.grace=Date.now()+180000;pvIdleReset()}
@@ -29,20 +31,23 @@ const pvLogo=(sm)=>{const d=document.createElement('span');d.innerHTML='<svg cla
 function pvDoor(o,mode,cb){const d=el('div','pvdr '+mode);d.append(el('i'),el('i'));o.appendChild(d);try{navigator.vibrate&&navigator.vibrate(mode==='op'?[18,40,30]:[25])}catch(_){}setTimeout(()=>{if(mode==='op')d.remove();if(cb)cb()},mode==='op'?950:600)}
 function pvExit(){const o=document.getElementById('pv');if(!o||o.querySelector('.pvdr')){pvLockNow();return}pvDoor(o,'cl',pvLockNow)}
 function pvOpen(){
-if(!(window.crypto&&crypto.subtle)){info('Cette fonction demande une connexion sécurisée (https).');return}
-if(document.getElementById('pv'))return;
+if(!(window.crypto&&crypto.subtle)||document.getElementById('pv')||PV.op)return;PV.op=1;
+/* v218 : une salle existe déjà (ici ou dans le cloud) -> rien ne se passe ; seule la recherche l'ouvre */
+pvGet().then(async r=>{if(r||await pvCloudHas()||document.getElementById('pv'))return;
 const o=el('div');o.id='pv';document.body.appendChild(o);document.documentElement.style.overflow='hidden';
-['pointerdown','keydown','input'].forEach(e=>o.addEventListener(e,pvIdleReset,{passive:true}));pvIdleReset();
-pvGet().then(async r=>{if(!r&&await pvCloudHas())r=1;if(document.getElementById('pv')!==o)return;r?pvLogin(o):pvSetup(o)})}
+['pointerdown','keydown','input'].forEach(e=>o.addEventListener(e,pvIdleReset,{passive:true}));pvIdleReset();pvSetup(o)}).catch(()=>{}).finally(()=>{PV.op=0})}
+/* v218 : entrée discrète — le code tapé dans la recherche (Entrée) ouvre directement la salle */
+function pvOpenWith(){if(document.getElementById('pv'))return;const o=el('div');o.id='pv';document.body.appendChild(o);document.documentElement.style.overflow='hidden';['pointerdown','keydown','input'].forEach(e=>o.addEventListener(e,pvIdleReset,{passive:true}));pvIdleReset();pvMain(o);pvDoor(o,'op')}
+async function pvSearchKey(i,d){const v=i.value;if(v.length<6||!(window.crypto&&crypto.subtle)||PV.sk)return;PV.sk=1;try{const r=await pvGet();let ok=false,loc=false;if(r)ok=loc=await pvUnlock0(v);if(!ok&&pvCanCloud())ok=await pvFromCloud(v);if(!ok||i.value!==v)return;i.value='';i.dispatchEvent(new Event('input'));if(d&&d.open)d.close();pvOpenWith();if(loc)pvPull(v).catch(()=>{})}catch(_){}finally{PV.sk=0}}
 function pvShell(o,title,body,foot){o.innerHTML='';const w=el('div','pvw');w.appendChild(pvLogo());w.appendChild(el('h1',null,title));w.appendChild(body);if(foot)w.appendChild(foot);o.appendChild(w)}
 function pvSetup(o){
 const b=el('div'),c1=el('input'),c2=el('input'),msg=el('div','pvm2');c1.type=c2.type='password';c1.placeholder='Code secret (6 caractères ou plus)';c2.placeholder='Confirmer le code';c1.autocomplete=c2.autocomplete='new-password';
-b.appendChild(el('p','pvp','Votre salle privée : objectifs, dépenses, notes et jeux. Elle est invisible dans le reste de l’application, absente des exports et des sauvegardes de travail.'));
+b.appendChild(el('p','pvp','Votre salle privée : objectifs, dépenses, notes et jeux. Elle est invisible dans le reste de l’application, absente des exports et des sauvegardes de travail. Pour l’ouvrir ensuite : tapez votre code dans la recherche puis Entrée.'));
 b.append(c1,c2);
 b.appendChild(el('p','pvp w','⚠️ Si vous oubliez le code, les données sont perdues : personne, moi non plus, ne peut les récupérer. Écrivez-le dans un endroit sûr. Je ne vois jamais ce code.'));b.appendChild(msg);
 const go=el('button','pvb','Créer ma salle'),cl=el('button','pvb g','Annuler');cl.onclick=pvLockNow;
 go.onclick=async()=>{const a=c1.value,k=c2.value;if(a.length<6){msg.textContent='Le code doit avoir au moins 6 caractères.';return}if(a!==k){msg.textContent='Les deux codes ne sont pas identiques.';return}go.disabled=true;msg.textContent='Création…';try{await pvCreate(a,true);pvMain(o)}catch(e){msg.textContent='Erreur : '+(e&&e.message||e);go.disabled=false}};
-const f=el('div','pvf');f.append(go,cl);pvShell(o,'🔒 Créer la salle privée',b,f)}
+const f=el('div','pvf');f.append(go,cl);pvShell(o,'Créer un espace personnel',b,f);o.classList.add('pvplain');const lg=o.querySelector('.pvlg');if(lg){const im=el('img','pvlg');im.src='eagle-192.png';im.alt='';lg.replaceWith(im)}}
 function pvLogin(o){
 const b=el('div'),c=el('input'),msg=el('div','pvm2');c.type='password';c.placeholder='Code de vérification';c.autocomplete='current-password';b.append(el('p','pvp','Version installée : '+BUILD+'. Saisissez un code pour rechercher une mise à jour.'),c,msg);
 const go=el('button','pvb','Vérifier'),cl=el('button','pvb g','Fermer');cl.onclick=pvLockNow;

@@ -3,7 +3,7 @@ const HC=['1 · Élimination','2 · Substitution','3 · Protection collective','
 const INCT=[['Accident avec arrêt','🚑','#e03b3b'],['Accident sans arrêt','🩹','#e08a1e'],['Soin bénin','💊','#c99a00'],['Quasi-accident','👀','#2383e2'],['Maladie professionnelle','🫁','#8a5cc2'],['Dégât matériel','🔧','#7a7a7a'],['Déversement / pollution','🛢','#2a9d8f']];
 const incAll=()=>db.inc||(db.inc=[]),incT=n=>INCT.find(t=>t[0]===n)||INCT[3],incAcc=x=>x.typ==='Accident avec arrêt'||x.typ==='Accident sans arrêt';
 function incStats(){const A=incAll(),cm=today().slice(0,7),acc=A.filter(incAcc).sort((a,b)=>(b.date||'').localeCompare(a.date||'')),ty={};A.forEach(x=>{ty[x.typ]=(ty[x.typ]||0)+1});
-return {n:A.length,op:A.filter(x=>x.st!=='done').length,cm:A.filter(x=>(x.date||'').slice(0,7)===cm).length,qam:A.filter(x=>x.typ==='Quasi-accident'&&(x.date||'').slice(0,7)===cm).length,acc:acc.length,sans:acc.length?Math.max(0,dAgo(acc[0].date)):null,jr:A.reduce((s,x)=>s+(+x.jr||0),0),ty}}
+return {n:A.length,op:A.filter(x=>x.st!=='done').length,cm:A.filter(x=>(x.date||'').slice(0,7)===cm).length,qam:A.filter(x=>x.typ==='Quasi-accident'&&(x.date||'').slice(0,7)===cm).length,acc:acc.length,sans:(acc.find(x=>/^\d{4}-\d{2}-\d{2}/.test(x.date||''))||{}).date?Math.max(0,dAgo(acc.find(x=>/^\d{4}-\d{2}-\d{2}/.test(x.date||'')).date)):(acc.length?0:null),jr:A.reduce((s,x)=>s+(+x.jr||0),0),ty}}
 function hcStats(){const c=[0,0,0,0,0];[...db.ec,...db.am,...incAll()].forEach(x=>{const i=HC.indexOf(x.hc);if(i>=0)c[i]++});return {c,n:c.reduce((a,b)=>a+b,0)}}
 function incForm(x,pre){
 const base=x||Object.assign({date:today(),heure:nowT(),st:'open'},pre||{}),cs=base.cs||[],v=Object.assign({},base);for(let i=0;i<5;i++)v['w'+(i+1)]=cs[i]||'';

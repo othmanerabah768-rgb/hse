@@ -38,9 +38,9 @@ function dshChallenges(m,R){
 const t=today(),cm=t.slice(0,7),day=+t.slice(8),dim=new Date(+cm.slice(0,4),+cm.slice(5),0).getDate(),
 dn=db.ec.filter(x=>x.st==='done'&&(x.dd||'').slice(0,7)===cm).length,tg=Math.max(1,Math.min(5,dn+R.ope)),
 acts=[...db.ec,...db.am].filter(x=>x.st!=='done'),ok=acts.length-acts.filter(late).length;
-const rows=[['🧯','Clôturer '+tg+' écart(s)',dn,tg,'ec'],['✅','Finir les '+CKN.length+' checklists',R.ckd,CKN.length,'ck'],['⏱️','Aucune action en retard',acts.length?ok:1,acts.length||1,'pl']];
+const rows=[['🧯','Clôturer '+tg+' écart(s)',dn,tg,'ec'],['📋','Finir les '+CKN.length+' checklists',R.ckd,CKN.length,'ck'],['⏱️','Aucune action en retard',acts.length?ok:1,acts.length||1,'pl']];
 const c=card('🎯 Défis du mois',null);const sk=tourStreak();c.querySelector('.hd').appendChild(el('span','tch ok','🔥 '+sk+' j'));
-let all=true;rows.forEach(([e,l,a,b,go])=>{const done=a>=b;if(!done)all=false;const r=el('div','dfr'+(done?' ok':'')),bar=el('span','dfb'),f=el('i');f.style.width=Math.min(100,pct(a,b))+'%';bar.appendChild(f);r.append(el('span','dfe',done?'✔':e),el('span','dfl',l),el('b',null,a+'/'+b),bar);r.onclick=()=>goto_(go);c.appendChild(r)});
+let all=true;rows.forEach(([e,l,a,b,go])=>{const done=a>=b;if(!done)all=false;const r=el('div','dfr'+(done?' ok':'')),bar=el('span','dfb'),f=el('i');f.style.width=Math.min(100,pct(a,b))+'%';bar.appendChild(f);r.append(el('span','dfe',done?'✔':e),el('span','dfl',l),el('b',null,a>b?a+' (objectif '+b+')':a+'/'+b),bar);r.onclick=()=>goto_(go);c.appendChild(r)});
 c.appendChild(el('div','meta',all?'🏆 Défi du mois réussi, bravo !':'Il reste '+(dim-day)+' jour(s) ce mois-ci.'));m.appendChild(c);
 if(all&&UI.get('dfc-'+cm)!=='1'){UI.set('dfc-'+cm,'1');setTimeout(()=>{confetti();cheer('🏆 Défi du mois réussi !')},900)}return all}
 function dshTrends(m){

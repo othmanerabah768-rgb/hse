@@ -13,7 +13,7 @@ const ex=el('div','gmex'+(good?' g':' b'));ex.append(el('b',null,good?LX('✔ ن
 const nx=el('button','btn pri gmnx',LX('🏭 رجع للموقع','🏭 Retour au site'));nx.type='button';nx.onclick=gmHub;card.appendChild(nx);try{nx.scrollIntoView({block:'nearest',behavior:'smooth'})}catch(_){}};ob.appendChild(b)});
 card.appendChild(ob);body.appendChild(card)}
 const gmSh=(h,a)=>{const n=parseInt(h.slice(1),16),f=x=>Math.max(0,Math.min(255,Math.round(a<0?x*(1+a):x+(255-x)*a)));return '#'+((1<<24)+(f(n>>16)<<16)+(f(n>>8&255)<<8)+f(n&255)).toString(16).slice(1)};
-const GMK={'M':'office','E':'clinic','K':'lab','P':'work','45':'office','14':'eco','9':'lab','A':'depot','R':'tower','T':'court','G':'fire','C':'ware','S':'clinic','N':'school','F':'site','_h':'work','_d':'board'};
+const GMK={'FF':'school','M':'office','E':'clinic','K':'lab','P':'work','45':'office','14':'eco','9':'lab','A':'depot','R':'tower','T':'court','G':'fire','C':'ware','S':'clinic','N':'school','F':'site','_h':'work','_d':'board'};
 function gmBld(o,night){
 const c=o.c,k=GMK[o.id]||'office',L=o.lvl,F=Math.max(1,Math.min(3,L)),dk=gmSh(c,-.35),lt=gmSh(c,.35),id='g'+o.id.replace(/\W/g,'');
 const win=night?'#fde68a':'#cfe8ff',wl=night?'#fbbf24':'#8ec5ff';

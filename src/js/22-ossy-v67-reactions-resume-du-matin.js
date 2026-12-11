@@ -13,7 +13,8 @@ n===CKN.length?(confetti(),ossyPop('cheer','🎉 كملتي 8/8 checklists دي�
 function ossyTk(){const n=(db.tk||[]).filter(x=>!x.f&&x.d<=today()).length;if(!n)ossyPop('cheer','🎉 كملتي كاع المهام ديال اليوم!')}
 /* écarts d'armoires : manques / mauvais état */
 function armShort(){let miss=0,bad=0;db.ec.filter(e=>e.st!=='done'&&e.ckk&&e.ckk.split('|').length===4&&e.ckk.split('|')[1]==='7').forEach(e=>{e.ckk.split('|')[3][0]==='a'?miss++:bad++});return {miss,bad}}
-const dAgo=s=>Math.floor((PD(today())-PD(s))/864e5);
+/* arrondi : un jour peut durer 23 h ou 25 h au changement d’heure (Ramadan au Maroc) */
+const dAgo=s=>Math.round((PD(today())-PD(s))/864e5);
 function ossyExtra(only){
 const t=today(),cm=t.slice(0,7),L=[],A=(k,tx,act,lb,md)=>{if(!only||only===k)L.push([tx,act,lb,md||'think'])};
 const as=armShort();if(as.miss)A('arm','كاين '+as.miss+' حاجة ناقصة فالـ armoires d’incendie (خاصها تشرى ولا تتحط).','mat','شوف','worried');if(as.bad)A('arm','كاين '+as.bad+' حاجة فالـ armoires فحالة خايبة وخاصها تبدل.','mat','شوف','worried');

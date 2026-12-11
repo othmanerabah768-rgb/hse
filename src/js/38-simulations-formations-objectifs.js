@@ -93,7 +93,7 @@ right:()=>{if(x.st==='plan'){x.st='done';x.heure=x.heure||nowT();save();render()
 left:()=>{const b=trashSnap(),i=simAll().indexOf(x);db.sim=simAll().filter(q=>q!==x);trashDiff(b);save();render();undoBar('Supprimé',()=>{simAll().splice(Math.min(i,simAll().length),0,x);db.trash=(db.trash||[]).filter(q=>q.x!==x)})}}))})}
 function fmStats(){const A=fmAll(),yr=today().slice(0,4),Y=A.filter(x=>(x.date||'').slice(0,4)===yr),u=new Set(),by={};
 A.forEach(x=>{const b=by[x.typ]=by[x.typ]||{n:0,pp:new Set(),last:''};if((x.date||'').slice(0,4)===yr){b.n++;(x.part||[]).forEach(p=>b.pp.add(p.m||p.n))}if((x.date||'')>b.last)b.last=x.date});
-Y.forEach(x=>(x.part||[]).forEach(p=>u.add(p.m||p.n)));return {n:Y.length,pp:u.size,tot:A.length,last:A.map(x=>x.date).sort().pop()||'',by}}
+let an=0;Y.forEach(x=>{const P=(x.part||[]).filter(p=>p&&(p.m||p.n));if(P.length)P.forEach(p=>u.add(p.m||p.n));else an+=+x.np||0});return {n:Y.length,pp:u.size+an,tot:A.length,last:A.map(x=>x.date).sort().pop()||'',by}}
 function fmForm(x,pre){
 const base=x||Object.assign({date:today(),org:ORG[0],role:'Animateur',mode:'Théorie + pratique'},pre||{}),v=Object.assign({},base,{ptx:pTxt(base.part)});
 openForm({title:x?'Modifier la formation '+x.id:'🎓 Nouvelle formation',req:'date',v,

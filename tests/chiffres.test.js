@@ -8,7 +8,7 @@ const assert=(c,m)=>{if(!c){console.log('FAIL',m);process.exitCode=1}else consol
  await p.goto('http://localhost:8765/index.html');
  await p.waitForFunction(()=>typeof drawRapportP==='function'&&typeof render==='function'&&typeof db!=='undefined'&&db&&db.mat,null,{timeout:20000});await p.waitForTimeout(500);
  const r=await p.evaluate(async()=>{
-  const keep={};['ec','am','pr','cd','ck','mat','hol'].forEach(k=>keep[k]=db[k]);const _save=save;save=()=>{};
+  const keep={};['ec','am','pr','cd','ck','mat','hol','inc','fm','sim','tw'].forEach(k=>keep[k]=db[k]);const _save=save;save=()=>{};
   const out={};
   try{
   // ---- période fixe : octobre 2026 ----
@@ -41,6 +41,14 @@ const assert=(c,m)=>{if(!c){console.log('FAIL',m);process.exitCode=1}else consol
   out.zbars=m.querySelectorAll('.zbar').length;out.zmax=Math.max(...[...m.querySelectorAll('.zbar span:last-child')].map(s=>parseInt(s.textContent)));
   out.parc=([...m.querySelectorAll('.meta')].find(d=>/Extincteurs en règle/.test(d.textContent))||{}).textContent||'';
   out.kpi=[...m.querySelectorAll('.kpi .n')].map(d=>d.textContent).join('|');
+  // ---- incidents, formations, travaux ----
+  db.inc=[{id:'I1',typ:'Accident sans arrêt',date:addD(t,-10),st:'done',jr:0},{id:'I2',typ:'Accident avec arrêt',date:addD(t,-40),st:'open',jr:3},{id:'I3',typ:'Quasi-accident',date:t,st:'open'}];
+  const I=incStats();out.inc=[I.n,I.op,I.acc,I.sans,I.jr,I.cm>=1].join(',');
+  out.dAgo=[dAgo(addD(t,-10)),dAgo('2026-03-20')===Math.round((PD(today())-PD('2026-03-20'))/864e5)].join(',');
+  const yr=t.slice(0,4);db.fm=[{date:yr+'-01-10',typ:'Incendie',part:[{n:'Ali'},{n:'Sara'}]},{date:yr+'-01-11',typ:'Incendie',part:[{n:'Ali'},{}]},{date:yr+'-01-12',typ:'SST',np:5},{date:(+yr-1)+'-12-01',typ:'SST',np:9}];
+  const F=fmStats();out.fm=[F.n,F.pp].join(',');
+  db.tw=[{id:'W1',date:addD(t,-5),st:'open',pm:[{k:'feu',st:'open',d:addD(t,-5)},{k:'feu',st:'open',d:t,ph:'x'}]},{id:'W2',date:addD(t,-9),st:'done',dd:t,pm:[{k:'feu',st:'open',d:addD(t,-9)}]}];
+  const W=twStats();out.tw=[W.op,W.pop,W.late,W.nc,W.dm].join(',');
   }finally{Object.assign(db,keep);save=_save}
   return out});
  assert(r.ecC==='E1,E2','écarts créés en octobre : 1er et dernier jour inclus, novembre exclu ('+r.ecC+')');
@@ -55,5 +63,9 @@ const assert=(c,m)=>{if(!c){console.log('FAIL',m);process.exitCode=1}else consol
  assert(r.st==='ok,soon,rempl','états des extincteurs ('+r.st+')');
  assert(/en règle : 2 \/ 3/.test(r.parc)&&/dont 1 à échéance/.test(r.parc),'parc : échéance < 6 mois compté en règle ('+r.parc+')');
  assert(r.kpi.split('|')[0]==='4','dashboard : écarts ouverts aujourd’hui ('+r.kpi+')');
+ assert(r.inc==='3,2,2,10,3,true','incidents : total, ouverts, accidents, jours sans accident, jours d’arrêt ('+r.inc+')');
+ assert(r.dAgo==='10,true','jours écoulés : arrondis (changement d’heure) ('+r.dAgo+')');
+ assert(r.fm==='3,7','formations de l’année et personnes formées uniques + effectifs sans liste ('+r.fm+')');
+ assert(r.tw==='1,2,1,1,1','travaux : en cours, permis ouverts, en retard, sans copie, terminés ce mois ('+r.tw+')');
  assert(errs.length===0,'no page errors'+(errs.length?': '+errs.join(' | '):''));
  await br.close()})().catch(e=>{console.log('ERR',e);process.exitCode=1});

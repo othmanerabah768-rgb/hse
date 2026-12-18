@@ -1311,3 +1311,9 @@ nav .ne .nb,nav button.on .ne .nb{right:-12px;top:-6px}
 #pv.pvplain .pvb.g{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)!important}
 #pv.pvplain .pvlg{width:72px;height:72px;border-radius:18px;filter:none!important}
 #pv.pvplain::before,#pv.pvplain::after{display:none!important}
+/* v223 : cartes d'action de l'assistant IA */
+.iagc{align-self:flex-start;max-width:92%;width:340px;padding:12px 14px;border-radius:16px;border:1.5px solid var(--acc,#2383e2);background:var(--card);box-shadow:0 2px 10px rgba(0,0,0,.06);font-size:14px}
+.iagc>b{display:block;margin-bottom:6px;font-size:15px}.iagc img{display:block;max-width:100%;max-height:140px;border-radius:10px;margin-top:8px}
+.iagr{display:flex;gap:10px;padding:4px 0;border-top:1px dashed var(--line)}.iagr span{flex:0 0 92px;color:var(--mute);font-size:12.5px}.iagr em{font-style:normal;flex:1;word-break:break-word}
+.iagc.ok{border-color:#16a34a}.iagc.no{opacity:.55;border-style:dashed}.iags{margin-top:8px;font-weight:600}.iagc.ok .iags{color:#16a34a}
+.iagw{font-style:italic;color:var(--mute)}

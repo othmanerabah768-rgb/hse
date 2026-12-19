@@ -118,7 +118,7 @@ const scr=()=>setTimeout(()=>{try{bar.scrollIntoView({block:'end',behavior:'smoo
 const card=(x)=>{const p=x.pr,A=IAG_ACT[p.n];if(!A)return null;const cd=el('div','iagc'+(p.st===1?' ok':p.st===2?' no':''));
  cd.appendChild(el('b',null,A.ic+' '+A.t));
  A.show(p.a).filter(r=>r[1]).forEach(([k,v])=>{const r=el('div','iagr');r.append(el('span',null,k),el('em',null,String(v)));r.lastChild.dir='auto';cd.appendChild(r)});
- if(p.n==='creer_ecart'&&x.img){const i=el('img');i.src=x.img;cd.appendChild(i)}
+ if(IAG_ACT[p.n].photo&&x.img){const i=el('img');i.src=x.img;cd.appendChild(i)}
  if(p.st===1)cd.appendChild(el('div','iags','✅ '+(p.res||'Fait')));else if(p.st===2)cd.appendChild(el('div','iags','Annulé'));
  else{const r=el('div','iaact'),ok=el('button','btn sm pri','✔ '+A.l),no=el('button','btn sm','Annuler');
   ok.onclick=()=>{const e=A.chk(p.a);if(e){info(e);return}try{p.res=A.run(p.a,{img:x.img});p.st=1;save();iagSave(msgs);toast('✅ '+p.res);draw()}catch(er){info('Impossible : '+(er&&er.message||er))}};
@@ -142,7 +142,7 @@ const send=()=>{if(s.wait)return;const q=ta.value.trim(),img=s.img;if(!q&&!img)r
   const step=t=>{s.step=t;draw()};
   try{let m=cc[p+'m'];if(!m){m=iaPick(p,await iaModels(p,iaKey(cc,p)));cc[p+'m']=m;iaSv(cc)}
    const out=iagClean(iagDeanon(p==='gem'?await iagGem(cc,hist,ctx,step):await iagGroq(cc,hist,ctx,step),cc));
-   if(out)msgs.push({r:'a',t:out});ctx.props.forEach(pr=>msgs.push({r:'a',pr,img:pr.n==='creer_ecart'?img:null}));
+   if(out)msgs.push({r:'a',t:out});ctx.props.forEach(pr=>msgs.push({r:'a',pr,img:IAG_ACT[pr.n]&&IAG_ACT[pr.n].photo?img:null}));
    if(!out&&!ctx.props.length)msgs.push({r:'a',t:'(réponse vide, réessayez)'});iagSave(msgs)}
   catch(e){msgs.push({r:'a',t:'⚠️ '+iaErr(e)});iagSave(msgs)}
   finally{s.wait=0;s.step='';sd.disabled=false;draw();scr()}};

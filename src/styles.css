@@ -1343,3 +1343,14 @@ nav .ne .nb,nav button.on .ne .nb{right:-12px;top:-6px}
 .hubg .tile .bdg{top:8px;left:38px}
 .hubg .tile.wide{flex-direction:row}
 .hubg .tile.wide .e:not(.hb2){margin:0}
+/* v228 : remplir l'écart avec l'IA (voix / photo) + rapport mensuel automatique */
+.vxb{margin:0 0 12px;padding:12px;border-radius:16px;background:linear-gradient(135deg,rgba(23,113,90,.10),rgba(14,116,144,.10));border:1px solid rgba(23,113,90,.25)}
+.vxh{display:flex;flex-direction:column;gap:2px;margin-bottom:8px}.vxh b{font-size:15px}
+.vxr{display:flex;gap:8px;flex-wrap:wrap}.vxr .btn{flex:1 1 140px;font-weight:600}
+.vxm.rec{background:#d6322b!important;color:#fff!important;border-color:#d6322b!important;animation:vxp 1.2s ease-in-out infinite}
+@keyframes vxp{0%,100%{box-shadow:0 0 0 0 rgba(214,50,43,.45)}50%{box-shadow:0 0 0 8px rgba(214,50,43,0)}}
+.vxs:not(:empty){margin-top:8px;white-space:pre-wrap}
+.rpa{margin:10px 0;padding:12px 14px;border-radius:16px;border:1px solid var(--line);background:var(--card,#fff)}
+.rpah{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
+.rpah .iasw{width:auto;padding:0;border:0}.rpa .btn{margin-top:8px}.rpa a{color:var(--acc)}
+.vxq{font-style:italic;margin-bottom:4px;color:var(--ink,inherit)}

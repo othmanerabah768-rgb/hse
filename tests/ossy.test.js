@@ -1,0 +1,43 @@
+// Ossy = assistant IA (v230) : bouton flottant avec la tête d'Ossy et son humeur, bulle de conseil par écran,
+// écran IA « Ossy » (accueil + priorités + idées selon l'écran), personnalité dans le prompt, ossyChat(q) → IA.
+const {chromium}=require('playwright');
+const assert=(c,m)=>{if(!c){console.log('FAIL',m);process.exitCode=1}else console.log('ok  ',m)};
+const b64u=o=>Buffer.from(JSON.stringify(o)).toString('base64').replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
+const TOK='eyJhbGciOiJIUzI1NiJ9.'+b64u({sub:'u1'})+'.sig';
+const B=[];
+(async()=>{const br=await chromium.launch();const c=await br.newContext({serviceWorkers:'block',viewport:{width:390,height:844}});
+ await c.route(/^https?:\/\/(?!localhost)/,r=>{const u=new URL(r.request().url());if(u.pathname!=='/functions/v1/ia')return r.fulfill({status:200,contentType:'application/json',body:'[]'});
+  const q=JSON.parse(r.request().postData());if(q.path==='/models')return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({data:[{id:'openai/gpt-oss-120b'}]})});
+  B.push(q);setTimeout(()=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({choices:[{message:{content:'Commence par ECA-901.'}}]})}),400)});
+ await c.addInitScript(t=>{localStorage.setItem('oss-sess',JSON.stringify({at:t,rt:'r',exp:Date.now()+1e9,em:'t@t'}));localStorage.setItem('oss-ia',JSON.stringify({p:'groq',srv:1,groqs:1,gems:1,groqm:'openai/gpt-oss-120b',conf:0,anon:1}))},TOK);
+ const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.goto('http://localhost:8765/index.html');
+ await p.waitForFunction(()=>typeof render==='function'&&db&&db.ec&&document.querySelector('#iafab'),null,{timeout:15000});
+ await p.evaluate(()=>{for(const d of document.querySelectorAll('dialog[open]'))d.close();localStorage.removeItem('oss-oztip');localStorage.removeItem('oss-ia-h');S.ia={};
+  db.ec.unshift({id:'ECA-901',date:addD(today(),-12),z:ZONES[0],desc:'Extincteur manquant',st:'open',g:'1 · Urgente',resp:'Karim',ech:addD(today(),-10)})});
+ await p.evaluate(()=>{view='ec';render()});await p.waitForTimeout(900);
+ assert(await p.evaluate(()=>document.querySelector('#iafab').classList.contains('oz')&&!!document.querySelector('#iafab svg.os')),'floating button shows Ossy');
+ assert(await p.evaluate(()=>!!document.querySelector('#iafab .os.wo')||!!document.querySelector('#iafab svg[data-m="worry"]')||!!document.querySelector('#iafab svg.wo')),'Ossy is worried with an open P1');
+ assert(/\d/.test(await p.textContent('#iafab i')),'badge counts priorities');
+ assert(!(await p.isVisible('#ofl')),'old floating Ossy hidden (one assistant only)');
+ assert(await p.evaluate(()=>document.querySelector('#oztip.on')&&/P1/.test(document.querySelector('#oztip').textContent)),'tip bubble for this screen');
+ await p.evaluate(()=>{view='pl';render();view='ec';render()});await p.waitForTimeout(800);
+ assert(await p.evaluate(()=>JSON.parse(localStorage.getItem('oss-oztip')).v.filter(v=>v==='ec').length===1),'tip shown only once per screen per day');
+ await p.click('#iafab');await p.waitForTimeout(400);
+ assert(await p.evaluate(()=>view==='ia'),'button opens Ossy');
+ assert(/Ossy/.test(await p.textContent('.iahd'))&&await p.isVisible('.ozav'),'assistant header is Ossy');
+ assert(await p.isVisible('.ozwel')&&await p.locator('.chip.ozp').count()>0,'welcome with today priorities');
+ assert(await p.locator('.chip.ozc').count()>0,'idea from the screen we came from (écarts)');
+ assert(await p.isVisible('.iabk'),'back button kept');
+ await p.evaluate(()=>{view='sst';render()});await p.evaluate(()=>ossyChat('شنو نبدا بيه؟'));await p.waitForTimeout(250);
+ assert(await p.evaluate(()=>view==='ia'),'ossyChat(q) opens the AI');
+ assert(await p.evaluate(()=>document.querySelector('.ozav svg[data-m="think"],.ozav svg.th')!==null),'Ossy thinks while waiting');
+ await p.waitForTimeout(900);
+ assert(/ECA-901/.test(await p.textContent('.iach')),'question sent and answered');
+ const sys=(B[0].body.messages||[]).find(m=>m.role==='system');
+ assert(sys&&/Ossy/.test(sys.content)&&/tutoies/.test(sys.content),'Ossy personality in the system prompt');
+ // mascotte désactivée : bouton « ✨ IA » classique
+ await p.evaluate(()=>{LS.s('oss-mc','off');view='ec';render()});
+ assert(await p.evaluate(()=>!document.querySelector('#iafab').classList.contains('oz')&&/IA/.test(document.querySelector('#iafab').textContent)),'mascot off → plain IA button');
+ assert(errs.length===0,'no page errors'+(errs.length?': '+errs.join(' | '):''));
+ await br.close()})().catch(e=>{console.log('ERR',e);process.exitCode=1});

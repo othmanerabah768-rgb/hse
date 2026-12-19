@@ -15,6 +15,7 @@ function gsAuto(){const c=gsCfg();if(c.auto&&c.url&&c.tok&&(c.last||'').slice(0,
 const GS_SCRIPT=`const TOKEN='CHOISISSEZ-UN-CODE-ICI';
 function doPost(e){try{const d=JSON.parse(e.postData.contents);if(d.token!==TOKEN)return o_({ok:false,err:'token'});
 if(d.action==='read')return o_({ok:true,v:2,data:read_(SpreadsheetApp.getActive())});
+if(d.action==='pdf'){const fn=d.folder||'OSS Rapports',it=DriveApp.getFoldersByName(fn),fd=it.hasNext()?it.next():DriveApp.createFolder(fn),old=fd.getFilesByName(d.name);while(old.hasNext())old.next().setTrashed(true);const fl=fd.createFile(Utilities.newBlob(Utilities.base64Decode(d.b64),'application/pdf',d.name));return o_({ok:true,url:fl.getUrl()})}
 const ss=SpreadsheetApp.getActive();let dash=ss.getSheetByName('Tableau de bord');if(!dash){dash=ss.insertSheet('Tableau de bord',0)}
 d.sheets.forEach(function(sh){let w=ss.getSheetByName(sh.name);if(!w)w=ss.insertSheet(sh.name);
 if(w.getFilter())w.getFilter().remove();w.clear();w.clearConditionalFormatRules();const nc=sh.cols.length,nr=sh.rows.length;

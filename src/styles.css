@@ -1354,3 +1354,10 @@ nav .ne .nb,nav button.on .ne .nb{right:-12px;top:-6px}
 .rpah{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
 .rpah .iasw{width:auto;padding:0;border:0}.rpa .btn{margin-top:8px}.rpa a{color:var(--acc)}
 .vxq{font-style:italic;margin-bottom:4px;color:var(--ink,inherit)}
+/* ===== v229 : bouton IA toujours visible ===== */
+#iafab{position:fixed;left:16px;bottom:calc(88px + env(safe-area-inset-bottom,0px));z-index:30;height:52px;padding:0 18px 0 14px;border:0;border-radius:26px;display:flex;align-items:center;gap:6px;color:#fff;font:700 16px/1 var(--ff,system-ui);background:linear-gradient(135deg,#7b5cff,#2f8cff);box-shadow:0 8px 22px rgba(91,84,255,.45);cursor:pointer}
+#iafab span{font-size:20px}
+#iafab[hidden]{display:none}
+#iafab:active{transform:scale(.95)}
+@media(min-width:900px){#iafab{left:auto;right:36px;bottom:104px}}
+.iahd .iabk{margin-right:auto}

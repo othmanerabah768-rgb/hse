@@ -1317,3 +1317,29 @@ nav .ne .nb,nav button.on .ne .nb{right:-12px;top:-6px}
 .iagr{display:flex;gap:10px;padding:4px 0;border-top:1px dashed var(--line)}.iagr span{flex:0 0 92px;color:var(--mute);font-size:12.5px}.iagr em{font-style:normal;flex:1;word-break:break-word}
 .iagc.ok{border-color:#16a34a}.iagc.no{opacity:.55;border-style:dashed}.iags{margin-top:8px;font-weight:600}.iagc.ok .iags{color:#16a34a}
 .iagw{font-style:italic;color:var(--mute)}
+/* v227 : rangement paramètres et application */
+.st-sr{position:sticky;top:-6px;z-index:2;background:var(--card);padding:8px 0 4px;margin:0 -2px}
+.st-sr input{width:100%;box-sizing:border-box;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--soft,var(--bg));color:var(--ink);font-size:15px}
+.st-pc{display:flex;align-items:center;gap:12px;width:100%;margin:10px 0 0;padding:12px;border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));border-radius:18px;background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,var(--card)),var(--card));color:var(--ink);text-align:left}
+.st-pc .st-av{width:52px;height:52px;background:#fff;border:1px solid var(--line)}
+.st-pc .st-tx b{font-size:16.5px}
+.st-pills{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 2px}
+.st-pills button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 11px;font-size:12.5px;font-weight:600;min-width:0}
+.st-pills button.ok{border-color:color-mix(in srgb,var(--ok) 50%,var(--line));color:var(--ok)}
+.st-pills button.w{border-color:var(--warn);color:var(--warn)}
+.st-b>div>.st-bk{margin:10px 0 0}
+.st-acs{display:flex;gap:14px;padding:14px 12px}
+.st-acs button{width:40px;height:40px;border-radius:50%;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line);padding:0;min-width:0}
+.st-acs button.on{box-shadow:0 0 0 3px var(--ink)}
+.hubg{row-gap:10px!important;column-gap:10px!important}
+.hubg .hgt{grid-column:1/-1;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:10px 4px -2px}
+.hubg>.hero+.hgt{margin-top:4px}
+.hubg .tile{min-height:0!important;padding:12px 12px 13px!important;border-radius:18px!important;gap:6px}
+.hubg .tile .e:not(.hb2){width:42px!important;height:42px!important;border-radius:13px;margin-bottom:4px}
+.hubg .tile .e .em{font-size:24px}
+.hubg .tile .gv{width:42px;height:42px;margin-bottom:4px}
+.hubg .tile .tx b{font-size:15px;line-height:1.2}
+.hubg .tile .tx span{font-size:12.5px}
+.hubg .tile .bdg{top:8px;left:38px}
+.hubg .tile.wide{flex-direction:row}
+.hubg .tile.wide .e:not(.hb2){margin:0}

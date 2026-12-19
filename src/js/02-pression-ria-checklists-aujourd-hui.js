@@ -150,7 +150,7 @@ const go=()=>{const v=qi.value.trim();if(!v)return;(db.tk=db.tk||[]).unshift({t:
 box.appendChild(el('div','tkg','📌 Mes tâches'));box.appendChild(qa);
 if(late.length){box.appendChild(el('div','tks w','En retard · '+late.length));add(late,true)}
 if(now.length)add(now,false);
-if(!late.length&&!now.length){const e=el('div','meta','Rien de prévu : écrivez une tâche ci-dessus ou touchez « + Tâche ».');e.style.padding='6px 4px';box.appendChild(e)}
+if(!late.length&&!now.length){const e=el('div','meta','Rien de prévu : écrivez une tâche ci-dessus.');e.style.padding='6px 4px';box.appendChild(e)}
 if(done.length){box.appendChild(el('div','tks','Terminées · '+done.length));add(done,false)}
 if(soon.length){box.appendChild(el('div','tkg','📅 À venir · '+soon.length));add(soon.slice(0,10),false,true)}}
 function viewMo(m){

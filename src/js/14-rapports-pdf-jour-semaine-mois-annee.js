@@ -122,6 +122,8 @@ const ms=prMonth(i,ref),mn=0,mx=Math.max(4,...ms.map(q=>q.v))+0.5,X=kk=>bx+20+(m
 x.setLineDash([6,6]);x.strokeStyle='#c0392b';x.beginPath();x.moveTo(bx,Y(2.5));x.lineTo(bx+cw2,Y(2.5));x.stroke();x.setLineDash([]);F(15);x.fillStyle='#c0392b';x.fillText('2,5',bx+cw2-30,Y(2.5)-4);
 if(!ms.length){x.fillStyle='#777';F(18);x.fillText('Aucune mesure',bx+20,by+70)}else{x.strokeStyle='#17715a';x.lineWidth=3;x.beginPath();ms.forEach((q,kk)=>kk?x.lineTo(X(kk),Y(q.v)):x.moveTo(X(kk),Y(q.v)));x.stroke();ms.forEach((q,kk)=>{x.fillStyle=q.v<2.5?'#c0392b':'#17715a';x.beginPath();x.arc(X(kk),Y(q.v),5,0,7);x.fill()})}
 x.lineWidth=1;x.fillStyle='#111';if(i%2===1||i===REF.length-1)y+=ch+20})}
+/* section ajoutée par un autre module (ex. conclusion IA, v231) */
+if(typeof rpHook==='function'){try{await rpHook(k,ref,{sec,txt})}catch(_){}}
 /* photos avant / après */
 {const isI=v=>typeof v==='string'&&v.startsWith('data:image/'),L=[...ecC,...ecD,...amC,...amD].filter((e,i,q)=>q.indexOf(e)===i&&(isI(e.p1)||isI(e.p2))).slice(0,30);
 if(L.length){sec('Photos · avant / après ('+L.length+')',420);const bw=(CW-30)/2,bh=330;

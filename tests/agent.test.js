@@ -12,7 +12,7 @@ const S={bodies:[],script:[]};
   if(q.path==='/models')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({data:[{id:'llama-3.3-70b-versatile'},{id:'openai/gpt-oss-120b'}]})});
   if(q.path==='/models?pageSize=200')return route.fulfill({status:200,contentType:'application/json',body:JSON.stringify({models:[{name:'models/gemini-flash-latest',supportedGenerationMethods:['generateContent']}]})});
   S.bodies.push(q);const next=S.script.shift();
-  route.fulfill({status:200,contentType:'application/json',body:JSON.stringify(next?next(q):{choices:[{message:{content:'fin'}}]})})});
+  {const o=next?next(q):{choices:[{message:{content:'fin'}}]};route.fulfill({status:o.__status||200,contentType:'application/json',body:JSON.stringify(o.__status?{error:{message:'overloaded'}}:o)})}});
  await c.addInitScript(t=>{localStorage.setItem('oss-sess',JSON.stringify({at:t,rt:'r',exp:Date.now()+1e9,em:'t@t'}));if(!localStorage.getItem('oss-ia'))localStorage.setItem('oss-ia',JSON.stringify({p:'groq',srv:1,groqs:1,gems:1,groqm:'llama-3.3-70b-versatile',gemm:'gemini-flash-latest',conf:0,anon:1}))},TOK);
  const p=await c.newPage();p.on('pageerror',e=>console.log('pageerror',e.message));
  await p.goto('http://localhost:8765/index.html');await p.waitForFunction(()=>typeof iagFind==='function'&&typeof db==='object'&&db&&db.ec);await p.waitForTimeout(800);
@@ -55,8 +55,8 @@ const S={bodies:[],script:[]};
  S.bodies=[];S.script.push(q=>({choices:[{message:{content:'suite'}}]}));
  await p.fill('.iatx','merci');await p.click('.iasd');await p.waitForTimeout(800);
  assert(S.bodies[0].body.messages.filter(m=>m.role==='user').length>=4,'history sent as real messages');
- // 5) photo -> Gemini avec outils, l'écart reçoit la photo
- S.bodies=[];
+ // 5) photo sans Groq -> Gemini avec outils, l'écart reçoit la photo
+ S.bodies=[];await p.evaluate(()=>{const c=iaCfg();c.groqs=0;iaSv(c)});
  S.script.push(q=>({candidates:[{content:{role:'model',parts:[{functionCall:{name:'creer_ecart',args:{description:'Palette instable',priorite:'2',cause:'Méthode'}}}]}}]}));
  S.script.push(q=>({candidates:[{content:{role:'model',parts:[{text:'Danger : palette instable.'}]}}]}));
  await p.evaluate(()=>{const cv=document.createElement('canvas');cv.width=cv.height=8;S.ia.img=cv.toDataURL('image/jpeg');render()});
@@ -67,4 +67,23 @@ const S={bodies:[],script:[]};
  await p.locator('.iagc').last().getByRole('button',{name:/Créer l’écart/}).click();await p.waitForTimeout(300);
  const e2=await p.evaluate(()=>({d:db.ec[0].desc,ph:!!db.ec[0].p1}));
  assert(e2.d==='Palette instable'&&e2.ph,'photo écart created with photo attached');
+ // 6) photo avec Groq (v234) : Gemini décrit seulement la photo, puis l'agent Groq agit
+ await p.evaluate(()=>{const c=iaCfg();c.groqs=1;iaSv(c)});S.bodies=[];
+ S.script.push(q=>({candidates:[{content:{role:'model',parts:[{text:'Une armoire électrique avec un système d’extinction CO2 installé.'}]}}]}));
+ S.script.push(q=>({choices:[{message:{content:'',tool_calls:[{id:'v1',type:'function',function:{name:'creer_amelioration',arguments:JSON.stringify({description:'Système CO2 installé dans l’armoire',deja_fait:true})}}]}}]}));
+ S.script.push(q=>({choices:[{message:{content:'Confirme la carte.'}}]}));
+ await p.evaluate(()=>{const cv=document.createElement('canvas');cv.width=cv.height=8;S.ia.img=cv.toDataURL('image/jpeg');render()});
+ await p.fill('.iatx','درنا amélioration ركبنا CO2');await p.click('.iasd');await p.waitForTimeout(1500);
+ const v0=S.bodies[0],v1=S.bodies[1];
+ assert(v0&&v0.p==='gem'&&!v0.body.tools&&v0.body.contents[0].parts.some(x=>x.inline_data),'photo first described by Gemini (small request, no tools)');
+ assert(v1&&v1.p==='groq'&&v1.body.tools&&/description : Une armoire/.test(v1.body.messages.at(-1).content),'then Groq agent gets the order + photo description');
+ await p.locator('.iagc').last().locator('.btn.pri').click();await p.waitForTimeout(300);
+ assert(await p.evaluate(()=>db.am[0].st==='done'&&!!db.am[0].p2),'amélioration created with the photo');
+ // 7) vision en panne : Groq continue quand même
+ S.bodies=[];S.script.push(q=>({__status:503}));S.script.push(q=>({__status:503}));S.script.push(q=>({__status:503}));S.script.push(q=>({__status:503}));S.script.push(q=>({__status:503}));
+ S.script.push(q=>({choices:[{message:{content:'Je n’ai pas pu voir la photo, mais je note l’amélioration.'}}]}));
+ await p.evaluate(()=>{const cv=document.createElement('canvas');cv.width=cv.height=8;S.ia.img=cv.toDataURL('image/jpeg');render()});
+ await p.fill('.iatx','زيد هادي');await p.click('.iasd');await p.waitForTimeout(9000);
+ const gq=S.bodies.find(b=>b.p==='groq');
+ assert(gq&&/pas été analysée/.test(gq.body.messages.at(-1).content)&&/pas pu voir/.test(await p.textContent('.iach')),'Gemini down → Groq still answers');
  await br.close()})().catch(e=>{console.log('ERR',e);process.exitCode=1});

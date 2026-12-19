@@ -1409,3 +1409,48 @@ html.noanim #iafab .ozs,html.noanim #iafab.ozh,html.noanim #iafab.ozb .ozf{anima
 .ozml{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}.ozmr{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:12px;background:var(--soft,rgba(127,127,127,.1))}.ozmr span{flex:1;unicode-bidi:plaintext}.ozmr .btn{flex:none;padding:4px 10px}
 .ozma{display:flex;gap:8px;align-items:center}.ozma input{flex:1}.ozma .btn{flex:none;width:auto;padding:10px 16px}
 .ozmn{font-size:13px}
+/* v235 : discussion Ossy plein écran */
+html.iafull header .ht,html.iafull header #hs{display:none}
+html.iafull #main{padding-bottom:0}
+html.iafull #iafab,html.iafull #add{display:none!important}
+.iaw.iachat{position:fixed;top:var(--iat,70px);bottom:var(--iab,90px);left:var(--ial,0px);right:var(--iar,0px);margin:0 auto;max-width:760px;width:auto;padding:0;border:0;border-radius:0;background:transparent;display:flex;flex-direction:column;z-index:20}
+@media(min-width:760px){.iaw.iachat{left:calc(var(--ial,0px) + 12px);right:calc(var(--iar,0px) + 12px);border:1px solid var(--line);border-radius:20px;background:var(--card);overflow:hidden}}
+.iaw.iachat .iahd{flex:none;display:flex;align-items:center;gap:8px;margin:0;padding:8px 10px;background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);border-radius:18px 18px 0 0}
+@media(max-width:759px){.iaw.iachat .iahd{margin:0 8px;border:1px solid var(--line);border-radius:18px}}
+.iaw.iachat .iahd .iabk{flex:none;width:38px;height:38px;padding:0;margin:0;border-radius:50%;font-size:20px;line-height:1;display:flex;align-items:center;justify-content:center}
+.iaw.iachat .ozhd{flex:1;min-width:0;gap:9px}.iaw.iachat .ozhd>div{min-width:0}
+.iaw.iachat .ozhd b{font-size:17px;display:block;line-height:1.2}.iaw.iachat .ozhd small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:12px}
+.iaw.iachat .ozav{width:40px;height:40px}.iaw.iachat .ozav svg{width:40px;height:38px}
+.iaw.iachat .iahd>b{flex:1;min-width:0}
+.iamn{position:relative;flex:none;margin-left:auto}.iadot{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:20px;line-height:1;cursor:pointer}
+.iapop{position:absolute;right:0;top:44px;min-width:210px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.25);padding:6px;z-index:40;display:flex;flex-direction:column}
+.iapop[hidden]{display:none}.iapop button{border:0;background:none;color:var(--ink);text-align:start;padding:11px 12px;border-radius:10px;font:500 15px/1.2 var(--ff,system-ui);cursor:pointer}.iapop button:hover,.iapop button:active{background:color-mix(in srgb,var(--acc) 12%,transparent)}
+.iaw.iachat .iach{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:12px 12px 14px;gap:8px;scroll-behavior:smooth}
+.iaw.iachat .iamsg{font-size:15px;line-height:1.55;padding:9px 13px;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.iaw.iachat .iamsg.a{background:var(--card);border:1px solid var(--line)}
+.iaw.iachat .iamsg .iaact{margin-top:4px;gap:2px;justify-content:flex-end}
+.iaw.iachat .iamsg .iaact .btn{min-height:0;height:28px;width:32px;padding:0;border:0;background:transparent;box-shadow:none;font-size:14px;opacity:.6}
+.iaw.iachat .iamsg .iaact .btn:active{opacity:1}
+.iaw.ozon.iachat .iamsg.a:not(.iagw)::before{width:26px;height:26px;left:-32px}
+.iaw.iachat .iamsg.a:not(.iagw){margin-left:32px}
+.iaw.iachat .iagc{margin-left:32px;width:auto;max-width:calc(100% - 40px)}
+.iaw.iachat .ozwel{margin-bottom:4px}
+.iaw.iachat .iabar{position:static;flex:none;margin:0 8px;padding:6px;border:1px solid var(--line);border-radius:26px;background:var(--card);box-shadow:0 4px 18px rgba(0,0,0,.15)}
+@media(min-width:760px){.iaw.iachat .iabar{margin:0 10px 10px}}
+.iaw.iachat .iarow{align-items:flex-end;gap:4px}
+.iaw.iachat .iatx{border:0;background:transparent;padding:10px 8px;outline:none;font-size:16px}
+.iaw.iachat .iacam{border:0;background:transparent;width:40px;height:40px;font-size:20px}
+.iaw.iachat .iasd{width:40px;height:40px;font-size:18px}
+.iaw.iachat .iapv{padding:0 4px}
+/* pression : dernières mesures modifiables */
+.prl{display:flex;flex-direction:column;gap:4px;margin:8px 0}
+.prr{display:flex;align-items:center;gap:10px;width:100%;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--acc) 5%,var(--card));color:var(--ink);font:inherit;font-size:14px;text-align:start;cursor:pointer}
+.prr span{flex:1;color:var(--mute)}.prr b{font-variant-numeric:tabular-nums}.prr i{font-style:normal;opacity:.7}
+.prr.low{border-color:color-mix(in srgb,var(--warn) 50%,transparent);background:color-mix(in srgb,var(--warn) 10%,var(--card))}.prr.low b{color:var(--warn)}
+#prub{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom,0px));z-index:60;max-width:520px;margin:0 auto;display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:16px;background:#1f2a30;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.3);font-size:14px;opacity:0;transform:translateY(12px);pointer-events:none;transition:.25s}
+#prub.on{opacity:1;transform:none;pointer-events:auto}#prub span{flex:1}#prub .btn{flex:none}
+html,body{overflow-x:clip}
+.hb{flex-wrap:nowrap;min-width:0}
+.hb #cs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto;font-size:12px}
+body.ozon .hb #oc{display:none}
+@media(max-width:380px){.hb .brand b{display:none}}

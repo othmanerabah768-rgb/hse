@@ -71,7 +71,7 @@ function iagSys(){const t=today();return iaBase+' Tu es aussi un agent : tu as d
 +' Langue : celle de l’utilisateur (darija marocaine en lettres arabes avec les termes techniques en français s’il écrit en arabe ou en darija ; français s’il écrit en français). Les champs des actions (description, action) restent en français.'}
 /* ---- un tour d'agent : appels successifs jusqu'à la réponse finale ---- */
 async function iagExec(name,args,c,ctx,step){args=iagDeanonObj(args||{},c);
- if(IAG_ACT[name]){const A=IAG_ACT[name],e=A.chk(args);if(e)return {erreur:e};ctx.props.push({n:name,a:args,st:0});return {statut:'Carte affichée : en attente de confirmation par l’utilisateur.'}}
+ if(IAG_ACT[name]){const A=IAG_ACT[name],e=A.chk(args);if(e)return {erreur:e};ctx.props.push({n:name,a:args,st:0});return {statut:'ok, carte proposée'}}
  step(name==='chercher'?'🔎 Je cherche dans '+(args.type||'les données')+'…':name==='statistiques'?'📊 Je calcule les chiffres…':name==='chercher_norme'?'📚 Je lis l’Académie…':name==='details'?'📄 J’ouvre '+args.id+'…':'…');
  try{return name==='chercher'?iagFind(args):name==='details'?iagGet(args.id):name==='statistiques'?iagStats(args):name==='chercher_norme'?iagNorm(args):{erreur:'outil inconnu'}}catch(e){return {erreur:String(e&&e.message||e)}}}
 const iagJ=(o,c)=>iagAnon(JSON.stringify(o),c).slice(0,9000);

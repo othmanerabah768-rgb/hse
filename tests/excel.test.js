@@ -1,0 +1,30 @@
+// Export Excel / Google Sheet bien rangé : retards en rouge, priorités en couleur, colonnes vides masquées,
+// liens vers chaque feuille dans le tableau de bord, en-tête répété à l'impression ; le Sheet reçoit les mêmes indications.
+const {chromium}=require('playwright');
+const assert=(c,m)=>{if(!c){console.log('FAIL',m);process.exitCode=1}else console.log('ok  ',m)};
+(async()=>{const br=await chromium.launch();const c=await br.newContext({serviceWorkers:'block'});
+ await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+ const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.goto('http://localhost:8765/index.html');
+ await p.waitForFunction(()=>typeof xlBuild==='function'&&typeof gsPayload==='function'&&db&&db.mat,null,{timeout:20000});await p.waitForTimeout(500);
+ const r=await p.evaluate(async()=>{const keep={ec:db.ec,am:db.am};const _s=save;save=()=>{};const t=today();
+  try{db.ec=[{id:'E-1',date:addD(t,-9),z:'Atelier',desc:'Fuite',g:'1 · Urgente',resp:'Ali',ech:addD(t,-2),st:'open'},{id:'E-2',date:addD(t,-3),z:'Quai',desc:'Allée',g:'3 · Faible',st:'done',dd:t}];db.am=[];
+  const txt=new TextDecoder().decode(new Uint8Array(await xlBuild().arrayBuffer()));
+  const S=xlSheets(),ec=S.find(s=>s.name==='Écarts'),P=gsPayload('k'),pe=P.sheets.find(s=>s.name==='Écarts');
+  return {txt,late:xlLate(ec),cols:ec.cols.map(c=>c.h),pe,links:P.dash.links,n:S.length,script:GS_SCRIPT}}finally{db.ec=keep.ec;db.am=keep.am;save=_s}});
+ const sh=r.txt.split('<?xml').find(x=>x.includes('E-1')&&x.includes('<worksheet'))||'';
+ const L=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+ assert(!!r.late&&/Ouvert/.test(r.late.f)&&/TODAY\(\)/.test(r.late.f),'règle « en retard » : statut Ouvert et échéance dépassée');
+ assert(/dxfId="5"/.test(sh)&&/dxfId="6"/.test(sh),'Excel : ligne en retard surlignée, échéance en rouge');
+ assert(/text="3 ·"/.test(sh)&&/text="2 ·"/.test(sh),'Excel : priorités P2 / P3 en couleur (P1 déjà rouge)');
+ const tn=r.cols.indexOf('Typologie NC');assert(tn>0&&new RegExp('<col min="'+(tn+1)+'" max="'+(tn+1)+'" width="[0-9.]+" hidden="1"').test(sh),'Excel : colonne entièrement vide masquée');
+ const di=r.cols.indexOf('Description');assert(!new RegExp('<col min="'+(di+1)+'" max="'+(di+1)+'" width="[0-9.]+" hidden').test(sh),'Excel : colonne remplie visible');
+ assert(/xSplit="1"/.test(sh),'Excel : 1re colonne (N°) figée');
+ assert(new RegExp('<c r="'+L(r.cols.indexOf('Date'))+'2" s="12">').test(sh),'Excel : date centrée au format jj/mm/aaaa');
+ assert(/_xlnm\.Print_Titles/.test(r.txt)&&/oddFooter/.test(sh),'impression : en-tête répété + pied de page');
+ assert((r.txt.match(/<hyperlink ref=/g)||[]).length===r.n,'tableau de bord : un lien par feuille ('+r.n+')');
+ assert(r.pe.late===r.late.f&&r.pe.fz===true&&r.pe.cols.some(c=>c.c===true),'Google Sheet : reçoit retards, colonne figée, centrage');
+ assert(r.links.length===r.n&&r.links[0].name==='Écarts','Google Sheet : reçoit les liens du tableau de bord');
+ assert(/setFrozenColumns/.test(r.script)&&/HYPERLINK/.test(r.script)&&/sh\.late/.test(r.script),'le script Apps Script applique la nouvelle mise en forme');
+ assert(!errs.length,'aucune erreur JS ('+errs.join(' | ')+')');
+ await br.close()})().catch(e=>{console.log('ERR',e);process.exit(1)});

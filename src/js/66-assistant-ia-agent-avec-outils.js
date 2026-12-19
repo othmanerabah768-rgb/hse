@@ -119,7 +119,7 @@ const card=(x)=>{const p=x.pr,A=IAG_ACT[p.n];if(!A)return null;const cd=el('div'
  cd.appendChild(el('b',null,A.ic+' '+A.t));
  A.show(p.a).filter(r=>r[1]).forEach(([k,v])=>{const r=el('div','iagr');r.append(el('span',null,k),el('em',null,String(v)));r.lastChild.dir='auto';cd.appendChild(r)});
  if(IAG_ACT[p.n].photo&&x.img){const i=el('img');i.src=x.img;cd.appendChild(i)}
- if(p.st===1)cd.appendChild(el('div','iags','✅ '+(p.res||'Fait')));else if(p.st===2)cd.appendChild(el('div','iags','Annulé'));
+ if(p.st===1){cd.appendChild(el('div','iags','✅ '+(p.res||'Fait')));const id=String(p.res||'').match(/^(ECA|AME|INC|FOR)-\d+/);if(id&&typeof iagOpen==='function'){const vb=el('button','btn sm','👁 Voir');vb.onclick=()=>iagOpen(id[0]);cd.appendChild(vb)}}else if(p.st===2)cd.appendChild(el('div','iags','Annulé'));
  else{const r=el('div','iaact'),ok=el('button','btn sm pri','✔ '+A.l),no=el('button','btn sm','Annuler');
   ok.onclick=()=>{const e=A.chk(p.a);if(e){info(e);return}try{p.res=A.run(p.a,{img:x.img});p.st=1;save();iagSave(msgs);toast('✅ '+p.res);draw()}catch(er){info('Impossible : '+(er&&er.message||er))}};
   no.onclick=()=>{p.st=2;iagSave(msgs);draw()};
@@ -134,7 +134,7 @@ const draw=()=>{list.innerHTML='';
   list.appendChild(d)});
  if(s.wait)list.appendChild(el('div','iamsg a iagw',s.step||'⏳ …'))};
 const send=()=>{if(s.wait)return;const q=ta.value.trim(),img=s.img;if(!q&&!img)return;
- const cc=iaCfg(),p=img?(iaKey(cc,'gem')?'gem':null):(iaKey(cc,cc.p)?cc.p:iaKey(cc,'groq')?'groq':'gem');
+ const cc=iaCfg(),p=img?(iaKey(cc,'groq')?'groq':iaKey(cc,'gem')?'gem':null):(iaKey(cc,cc.p)?cc.p:iaKey(cc,'groq')?'groq':'gem');
  if(!p){info('Pour les photos, il faut Gemini. Activez-le dans ⚙️.');return}
  const go=async()=>{s.okd=1;msgs.push({r:'u',t:q||'📷 Analyse cette photo.',img});s.img=null;ta.value='';ta.style.height='';pvw.innerHTML='';
   const hist=msgs.filter(x=>!x.pr&&x.t).slice(-12).map(x=>({role:x.r==='u'?'user':'assistant',content:iagAnon(x.t,cc).slice(0,1500)}));

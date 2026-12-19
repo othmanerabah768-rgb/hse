@@ -201,7 +201,7 @@ const fc=el('div','chips q qf');[['','Tous'],...(k==='ec'?[['p1','🔴 P1'],['re
 const box=el('div','list');m.append(tabs,bar,fc,box);
 const draw=()=>{
 const w=s.q.toLowerCase(),fl_=s.f||'',rows=(s.tab==='open'?op:dn).filter(x=>(!w||[x.id,x.z,x.m,x.mo,x.desc,x.act].join(' ').toLowerCase().includes(w))&&(!fl_||(fl_==='p1'?gr(x)===1:fl_==='rec'?recN(x)>0:fl_==='ef'?efDue(x):fl_==='late'?late(x):fl_==='env'?x.dm==='Environnement':!x.resp)));
-rows.sort((a,b)=>(gr(a)||4)-(gr(b)||4));box.innerHTML='';
+rows.sort((a,b)=>s.tab==='done'?String(b.dd||'').localeCompare(String(a.dd||''))||String(b.date||'').localeCompare(String(a.date||'')):(gr(a)||4)-(gr(b)||4)||String(b.date||'').localeCompare(String(a.date||'')));box.innerHTML='';
 if(!rows.length){box.appendChild(s.tab==='open'?emptyBox('Rien en cours pour le moment.','＋ Ajouter',()=>trForm(k)):emptyBox('Aucun élément réalisé pour le moment.'));return}
 rows.forEach(x=>{const c=el('div','item'+(x.st==='done'?' done':'')+(gr(x)?' p'+gr(x):''));
 if(x.p1||x.p2){const th=el('img','ct');thumbOf(x.p1||x.p2,th,160);th.alt='';c.appendChild(th);{const nx=(x.p1x||[]).length+(x.p2x||[]).length;if(nx)c.appendChild(el('div','meta','📷 +'+nx))}}

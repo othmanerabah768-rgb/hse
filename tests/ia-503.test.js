@@ -15,17 +15,19 @@ const S={calls:[],down:new Set(['gemini-flash-latest'])};
  const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto('http://localhost:8765/index.html');await p.waitForFunction(()=>typeof iaAlts==='function'&&db&&db.ec);
  await p.evaluate(()=>{for(const d of document.querySelectorAll('dialog[open]'))d.close();localStorage.removeItem('oss-ia-h');S.ia={};view='ia';render()});await p.waitForTimeout(200);
- // photo → Gemini 503 → autre modèle
+ // photo → Gemini 503 → autre modèle (sans Groq : Gemini fait tout)
+ await p.evaluate(()=>{const c=iaCfg();c.groqs=0;iaSv(c)});
  await p.evaluate(()=>{S.ia.img='data:image/jpeg;base64,'+btoa('x'.repeat(30))});
  await p.fill('.iatx','درنا واحد amélioration فـ armoire');await p.click('.iasd');await p.waitForTimeout(4500);
  const t=await p.textContent('.iach');
  assert(/Photo analysée par gemini-2\.5-flash/.test(t),'photo answered by another Gemini model after 503: '+t.slice(-80));
  assert(S.calls.filter(x=>/gemini-flash-latest/.test(x)).length===2,'retried the busy model once');
  // Groq 429 sur le modèle agent → autre modèle
+ await p.evaluate(()=>{const c=iaCfg();c.groqs=1;iaSv(c)});
  S.calls=[];await p.fill('.iatx','شحال من écart؟');await p.click('.iasd');await p.waitForTimeout(1500);
  assert(/Réponse de (llama-3\.3-70b-versatile|openai\/gpt-oss-20b)/.test(await p.textContent('.iach')),'Groq 429 → other model');
  // tout est surchargé → message clair
- S.down.add('*');await p.evaluate(()=>{S.ia.img='data:image/jpeg;base64,'+btoa('y'.repeat(30))});
+ await p.evaluate(()=>{const c=iaCfg();c.groqs=0;iaSv(c)});S.down.add('*');await p.evaluate(()=>{S.ia.img='data:image/jpeg;base64,'+btoa('y'.repeat(30))});
  await p.fill('.iatx','photo');await p.click('.iasd');await p.waitForTimeout(5000);
  assert(/surchargé/.test(await p.textContent('.iach')),'clear message when everything is busy');
  assert(errs.length===0,'no page errors'+(errs.length?': '+errs.join(' | '):''));

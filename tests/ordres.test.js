@@ -17,16 +17,24 @@ const S={b:[],script:[]};const call=(n,a,id)=>({id:id||n,type:'function',functio
  const confirm=async i=>{await p.locator('.iagc:not(.ok):not(.no)').first().locator('.btn.pri').click();await p.waitForTimeout(200)};
  const Z=await p.evaluate(()=>ZONES[0]),jeudi=await p.evaluate(()=>iagCal().match(/jeudi dernier = (\S+)/)[1]);
  // 1) l'exemple d'Othman : amélioration déjà faite + photo (Gemini)
- S.script.push(()=>({candidates:[{content:{parts:[{functionCall:{name:'creer_amelioration',args:{description:'Installation d’un système d’extinction automatique au CO2 dans les armoires électriques de la machine CU3',zone:Z,emplacement:'Armoires électriques machine CU3',action:'Système CO2 installé',responsable:'Clean Fire',date:jeudi,deja_fait:true}}}]}}]}));
- S.script.push(()=>({candidates:[{content:{parts:[{text:'Confirme la carte 👍'}]}}]}));
+ S.script.push(()=>({candidates:[{content:{parts:[{text:'Armoire électrique avec buses et bouteille CO2 d’extinction automatique.'}]}}]}));
+ S.script.push(()=>({choices:[{message:{content:'',tool_calls:[call('creer_amelioration',{description:'Installation d’un système d’extinction automatique au CO2 dans les armoires électriques de la machine CU3',zone:Z,emplacement:'Armoires électriques machine CU3',action:'Système CO2 installé',responsable:'Clean Fire',date:jeudi,deja_fait:true})]}}]}));
+ S.script.push(()=>({choices:[{message:{content:'Confirme la carte 👍'}}]}));
  await say('درنا واحد amélioration فـ les armoires électriques ديال machine CU3 فـ métallurgie ركبنا système ديال إطفاء الأوتوماتيكي بـ CO2 درناها نهار الخميس لي فات ولي كان مسؤول عليها هم clean fire',1);
- await p.waitForTimeout(1500);if(process.env.DBG)console.log('chat',await p.textContent('.iach'),S.b.length);const sys=S.b[0].body.systemInstruction.parts[0].text;
+ await p.waitForTimeout(1500);if(process.env.DBG)console.log('chat',await p.textContent('.iach'),S.b.length);const gq=S.b.find(b=>b.p==='groq'),sys=gq.body.messages[0].content;assert(/description : Armoire/.test(gq.body.messages.at(-1).content),'photo described then sent to the Groq agent');
  assert(/LEXIQUE DARIJA/.test(sys)&&/jeudi dernier = \d{4}/.test(sys)&&/deja_fait=true/.test(sys),'prompt has darija lexicon, calendar and the example');
  assert(await p.locator('.iagc img').count()===1,'photo shown on the amélioration card');
  assert(/Déjà réalisé/.test(await p.textContent('.iagc')),'card says already done');
  await confirm();
  const am=await p.evaluate(()=>db.am[0]);
  assert(am.st==='done'&&am.date===jeudi&&am.dd===jeudi&&/CU3/.test(am.loc)&&am.resp==='Clean Fire'&&/^data:image/.test(am.p2||''),'amélioration saved as done, dated last Thursday, with photo "après"');
+ // « 👁 Voir » ouvre l'amélioration, et elle est en tête des réalisées (même s'il y a des P3 plus anciennes)
+ await p.evaluate(()=>{db.am.push({id:'AME-777',date:'2025-10-17',dd:'2025-10-17',st:'done',g:'3 · Faible',desc:'Ancienne amélioration P3'})});
+ await p.locator('.iagc.ok').last().getByRole('button',{name:/Voir/}).click();await p.waitForTimeout(500);
+ assert(await p.evaluate(()=>view==='am'&&document.querySelector('#dlg[open]')&&[...document.querySelectorAll('#dlg textarea')].some(t=>/CU3/.test(t.value))),'« Voir » opens the saved amélioration');
+ await p.evaluate(()=>$('#dlg').close());
+ assert(/CU3/.test(await p.locator('.list .item').first().textContent()),'newest done amélioration listed first');
+ await p.evaluate(()=>{S.ia=S.ia||{};view='ia';render()});await p.waitForTimeout(200);
  // 2) incident
  S.script.push(()=>({choices:[{message:{content:'',tool_calls:[call('creer_incident',{type:'Quasi-accident',description:'Un chariot a failli heurter un piéton à l’entrée du magasin',zone:Z,heure:'10:30'})]}}]}));S.script.push(()=>({choices:[{message:{content:'Confirme.'}}]}));
  await say('اليوم 10:30 كان واحد الشاريو غادي يضرب واحد الخدام فالباب ديال المكازة');await confirm();

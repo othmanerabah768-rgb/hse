@@ -14,7 +14,7 @@ const xlCol=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(6
 function xlSheet(name,tab,cols,items,opt){opt=opt||{};const used=new Set(cols.filter(c=>typeof c[0]==='string').map(c=>c[0]));
 const skip=new Set(opt.skip||[]);if(opt.auto!==false){const ex=[];items.forEach(it=>Object.keys(it||{}).forEach(k=>{if(XL_L[k]&&!used.has(k)&&!skip.has(k)&&!ex.includes(k)&&it[k]!=null&&it[k]!==''&&!(Array.isArray(it[k])&&!it[k].length))ex.push(k)}));ex.forEach(k=>cols.push([k,xlLab(k),18]))}
 const rows=items.map(it=>cols.map(c=>typeof c[0]==='function'?xlV(c[0](it)):xlV(it[c[0]])));
-return {name,tab,cols:cols.map(c=>({h:c[1],w:c[2]||16,k:typeof c[0]==='string'?c[0]:null})),rows,cf:opt.cf||[]}}
+return {name,tab,cols:cols.map(c=>({h:c[1],w:c[2]||16,k:typeof c[0]==='string'?c[0]:null})),rows,cf:opt.cf||[],_it:items,_cs:cols}}
 const XL_ST=(s)=>s==='done'?'Clôturé':'Ouvert';
 function xlSheets(){
 const S=[],Q='FF17715A',O='FFD9480F',zn=i=>(REF[i]||{}).n||String(i),ckn=i=>CKN[i]||('Checklist '+(+i+1));

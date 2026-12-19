@@ -1361,3 +1361,35 @@ nav .ne .nb,nav button.on .ne .nb{right:-12px;top:-6px}
 #iafab:active{transform:scale(.95)}
 @media(min-width:900px){#iafab{left:auto;right:36px;bottom:104px}}
 .iahd .iabk{margin-right:auto}
+/* v230 : Ossy = assistant IA */
+body.ozon #ofl{display:none!important}
+#iafab.oz{padding:0 16px 0 5px;gap:7px;overflow:visible}
+#iafab .ozf{width:44px;height:44px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+#iafab .ozf svg{width:44px;height:42px}
+#iafab .ozs{font-size:14px;margin-left:-4px;animation:ozsp 2.4s ease-in-out infinite}
+#iafab i{position:absolute;top:-4px;left:34px;min-width:19px;height:19px;border-radius:10px;background:#e03b3b;color:#fff;font:700 11px/19px system-ui;font-style:normal;text-align:center;padding:0 4px;box-shadow:0 0 0 2px #fff}
+#iafab.ozh{animation:ozhop .9s ease}
+#iafab.ozb .ozf{animation:ozpop .5s ease}
+@keyframes ozhop{0%,100%{transform:translateY(0)}30%{transform:translateY(-9px) rotate(-3deg)}55%{transform:translateY(0)}75%{transform:translateY(-3px)}}
+@keyframes ozpop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes ozsp{0%,100%{opacity:.6;transform:scale(.85) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}
+html.noanim #iafab .ozs,html.noanim #iafab.ozh,html.noanim #iafab.ozb .ozf{animation:none}
+#oztip{position:fixed;left:16px;bottom:calc(150px + env(safe-area-inset-bottom,0px));z-index:31;max-width:min(300px,calc(100vw - 32px));background:var(--card);color:var(--ink);border-radius:16px 16px 16px 4px;padding:12px 14px 10px;box-shadow:0 10px 30px rgba(0,0,0,.22);font-size:13.5px;line-height:1.5;display:flex;flex-direction:column;gap:8px;opacity:0;transform:translateY(10px) scale(.96);transform-origin:left bottom;pointer-events:none;transition:opacity .25s,transform .25s}
+#oztip.on{opacity:1;transform:none;pointer-events:auto}
+#oztip>span{padding-right:18px;unicode-bidi:plaintext}#oztip .btn{align-self:flex-start}
+#oztip .ozx{position:absolute;top:4px;right:6px;border:0;background:none;color:var(--mute);font-size:14px;cursor:pointer;padding:4px}
+@media(min-width:900px){#oztip{left:auto;right:36px;bottom:166px;border-radius:16px 16px 4px 16px}}
+.ozhd{display:flex;align-items:center;gap:10px}.ozhd b{font-size:18px}.ozhd small{display:block;color:var(--mute);font-size:12px;margin-top:1px}
+.ozav{width:46px;height:46px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none;box-shadow:0 0 0 2px var(--acc)}
+.ozav svg{width:46px;height:44px}
+.ozwel{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 14%,transparent),color-mix(in srgb,#7b5cff 12%,transparent));border-radius:18px;padding:12px;font-size:14px;line-height:1.6}
+.ozwel b{display:block;font-size:16px;margin-bottom:2px}
+.ozbig{width:76px;height:76px;border-radius:50%;background:#fff;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden}.ozbig svg{width:76px;height:72px}
+.iasg .chip.ozp{background:color-mix(in srgb,var(--warn) 12%,var(--card));border-color:color-mix(in srgb,var(--warn) 35%,transparent);text-align:start;unicode-bidi:plaintext}
+.iasg .chip.ozc{background:color-mix(in srgb,var(--acc) 14%,var(--card))}
+.iaw.ozon .iamsg.a:not(.iagw){position:relative;margin-left:34px}
+.iaw.ozon .iamsg.a:not(.iagw)::before{content:'';position:absolute;left:-34px;bottom:0;width:28px;height:28px;border-radius:50%;background:#fff url(base.webp) no-repeat 46% 4%/250% auto;box-shadow:0 1px 4px rgba(0,0,0,.18)}
+.ozdots{display:inline-flex;gap:4px;margin-left:8px;vertical-align:middle}.ozdots i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:ozdt 1s infinite}.ozdots i:nth-child(2){animation-delay:.15s}.ozdots i:nth-child(3){animation-delay:.3s}
+@keyframes ozdt{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.iaw.ozon .iahd .iabk{padding:6px 10px;font-size:13px}.iaw.ozon .iahd{gap:8px}.iaw.ozon .iahd>div:last-child{margin-left:auto}
+.iaw.ozon .iasg .chip{font-size:13px;padding:6px 11px}

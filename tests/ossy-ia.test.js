@@ -70,7 +70,7 @@ const B=[];const J=o=>({choices:[{message:{content:JSON.stringify(o)}}]});
  await p.locator('.iagc').getByRole('button',{name:/Retenir/}).click();await p.waitForTimeout(200);
  assert(await p.evaluate(()=>db.mem.length===1&&/soudure/.test(db.mem[0].t)),'fact saved in site memory');
  const lastSys=B[B.length-1].body.messages[0].content;assert(/Mémoire du site/.test(lastSys)&&/retenir/.test(lastSys),'agent prompt has memory + retenir rule');
- await p.click('.iahd button[title="Mémoire d’Ossy"]');await p.waitForTimeout(200);
+ await p.click('.iahd .iadot');await p.click('.iapop button:has-text("Mémoire")');await p.waitForTimeout(200);
  assert(/soudure/.test(await p.textContent('#dlg .ozml')),'memory dialog lists the fact');
  await p.fill('#dlg .ozma input','Karim = chef maintenance');await p.click('#dlg .ozma button');
  assert(await p.evaluate(()=>db.mem.length===2),'fact added by hand');

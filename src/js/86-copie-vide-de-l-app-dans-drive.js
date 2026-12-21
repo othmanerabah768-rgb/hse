@@ -1,4 +1,4 @@
-/* ===== v242 : Copie vide de l'app dans Drive ===== */
+/* ===== v243 : Copie vide de l'app dans Drive ===== */
 /* Othman veut garder dans Drive (dossier OSS, comme Photos / Rapports / sauvegarde) une copie de l'application
    sans aucune donnée, « au cas où ». On met dans OSS/Application un fichier ZIP avec tous les fichiers de l'app
    (index.html, sw.js, manifest, icônes, images d'Ossy) + LISEZ-MOI.txt. Les données ne sont jamais dans ces

@@ -77,6 +77,9 @@ const GEM=t=>({candidates:[{content:{parts:[{text:t}]},groundingMetadata:{webSea
  // 5) sans recherche web : repli sur le modèle normal, marqué « peut être ancien »
  await p.evaluate(()=>{const c=iaCfg();delete c.gems;iaSv(c);PV.gv={k:pvgAdd('Elden Ring').k};PV.rr()});await p.waitForTimeout(800);
  assert(/قديمة/.test(await p.locator('#pv .pvgsrc').innerText()),'fallback answer marked as maybe dated');
+ // un nouveau rendu pendant le chargement ne relance pas un 2e appel
+ const n2=await p.evaluate(()=>new Promise(ok=>{const n=0;PV.gv={k:pvgAdd('Hades').k};PV.rr();PV.rr();ok(1)}));await p.waitForTimeout(800);
+ assert(B.filter(q=>/Hades/.test(JSON.stringify(q.body))).length===1,'one AI call even if the screen re-renders while loading');
  // chiffré
  const r=await p.evaluate(async()=>{await pvSave();const x=await pvGet();return {enc:x.enc,js:!!x.js}});assert(r.enc===1&&!r.js,'room still stored encrypted');
  assert(!errs.length,'no page errors '+errs.join(' | '));

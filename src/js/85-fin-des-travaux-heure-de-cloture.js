@@ -1,4 +1,4 @@
-/* ===== v242 : Fin des travaux = heure de clôture ===== */
+/* ===== v243 : Fin des travaux = heure de clôture ===== */
 /* Permis sans « Heure fin » : à la clôture (✔ Clôturer le permis ou Terminer le travail), l'heure de fin
    prend l'heure de clôture (p.fin). p.h2a garde la valeur mise automatiquement :
    - permis rouvert → l'heure automatique est retirée ;

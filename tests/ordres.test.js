@@ -4,7 +4,7 @@ const {chromium}=require('playwright');
 const assert=(c,m)=>{if(!c){console.log('FAIL',m);process.exitCode=1}else console.log('ok  ',m)};
 const b64u=o=>Buffer.from(JSON.stringify(o)).toString('base64').replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
 const TOK='eyJhbGciOiJIUzI1NiJ9.'+b64u({sub:'u1'})+'.sig';
-const S={b:[],script:[]};const call=(n,a,id)=>({id:id||n,type:'function',function:{name:n,arguments:JSON.stringify(a)}});
+const S={b:[],script:[]};const call=(n,a,id)=>({id:id||n,type:'function',function:{name:n,arguments:JSON.stringify(/^creer_/.test(n)?Object.assign({sans_infos:true},a):a)}}); // v240 : l'utilisateur a tout dit, sinon Ossy demande
 (async()=>{const br=await chromium.launch();const c=await br.newContext({serviceWorkers:'block'});
  await c.route(/^https?:\/\/(?!localhost)/,r=>{const u=new URL(r.request().url());if(u.pathname!=='/functions/v1/ia')return r.fulfill({status:200,contentType:'application/json',body:'[]'});
   const q=JSON.parse(r.request().postData());if(/^\/models(\?|$)/.test(q.path))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({data:[{id:'openai/gpt-oss-120b'}],models:[{name:'models/gemini-flash-latest',supportedGenerationMethods:['generateContent']}]})});

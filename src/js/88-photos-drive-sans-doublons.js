@@ -1,4 +1,4 @@
-/* ===== v244 : Photos Drive sans doublons ===== */
+/* ===== v245 : Photos Drive sans doublons ===== */
 /* Pourquoi OSS/Photos se remplissait de doublons : l'envoi se souvenait des photos déjà envoyées
    seulement dans une liste sur le téléphone (une par espace de travail, 3 000 au plus), et chaque fichier
    recevait un nom au hasard. Nouveau téléphone, autre espace, données du navigateur effacées, ou deux

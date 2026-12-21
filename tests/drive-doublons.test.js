@@ -1,4 +1,4 @@
-// v244 : photos Drive sans doublons. Drive simulé : l'envoi compare le contenu (MD5) avec ce qui est déjà dans OSS/Photos,
+// v245 : photos Drive sans doublons. Drive simulé : l'envoi compare le contenu (MD5) avec ce qui est déjà dans OSS/Photos,
 // et « Nettoyer les doublons » met les copies en trop à la corbeille (après confirmation) en gardant une copie de chaque photo.
 const {chromium}=require('playwright');
 const crypto=require('crypto');

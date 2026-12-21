@@ -30,7 +30,7 @@ const S={bodies:[],script:[]};
  assert(/ECA-901/.test(txt)&&/Karim Alaoui/.test(txt),'answer shown with real name restored');
  // 2) action : proposer un écart, rien n'est créé avant Confirmer
  S.bodies=[];
- S.script.push(q=>({choices:[{message:{content:'',tool_calls:[{id:'t2',type:'function',function:{name:'creer_ecart',arguments:JSON.stringify({description:'Câble dénudé près de la presse',zone:ZONES0,priorite:'1',cause:'Machine',action:'Remplacer le câble',responsable:'Personne 1'})}},{id:'t3',type:'function',function:{name:'creer_tache',arguments:JSON.stringify({texte:'Vérifier RIA zone A',heure:'09:00'})}}]}}]}));
+ S.script.push(q=>({choices:[{message:{content:'',tool_calls:[{id:'t2',type:'function',function:{name:'creer_ecart',arguments:JSON.stringify({description:'Câble dénudé près de la presse',zone:ZONES0,priorite:'1',cause:'Machine',action:'Remplacer le câble',responsable:'Personne 1'})}},{id:'t3',type:'function',function:{name:'creer_tache',arguments:JSON.stringify({texte:'Vérifier RIA zone A',heure:'09:00',sans_infos:true})}}]}}]}));
  S.script.push(q=>({choices:[{message:{content:'Confirmez les deux cartes.'}}]}));
  const ZONES0=await p.evaluate(()=>ZONES[0]);
  const n0=await p.evaluate(()=>db.ec.length),k0=await p.evaluate(()=>(db.tk||[]).length);
@@ -57,7 +57,7 @@ const S={bodies:[],script:[]};
  assert(S.bodies[0].body.messages.filter(m=>m.role==='user').length>=4,'history sent as real messages');
  // 5) photo sans Groq -> Gemini avec outils, l'écart reçoit la photo
  S.bodies=[];await p.evaluate(()=>{const c=iaCfg();c.groqs=0;iaSv(c)});
- S.script.push(q=>({candidates:[{content:{role:'model',parts:[{functionCall:{name:'creer_ecart',args:{description:'Palette instable',priorite:'2',cause:'Méthode'}}}]}}]}));
+ S.script.push(q=>({candidates:[{content:{role:'model',parts:[{functionCall:{name:'creer_ecart',args:{description:'Palette instable',priorite:'2',cause:'Méthode',sans_infos:true}}}]}}]}));
  S.script.push(q=>({candidates:[{content:{role:'model',parts:[{text:'Danger : palette instable.'}]}}]}));
  await p.evaluate(()=>{const cv=document.createElement('canvas');cv.width=cv.height=8;S.ia.img=cv.toDataURL('image/jpeg');render()});
  await p.fill('.iatx','شوف هاد الصورة');await p.click('.iasd');await p.waitForTimeout(1200);
@@ -70,7 +70,7 @@ const S={bodies:[],script:[]};
  // 6) photo avec Groq (v234) : Gemini décrit seulement la photo, puis l'agent Groq agit
  await p.evaluate(()=>{const c=iaCfg();c.groqs=1;iaSv(c)});S.bodies=[];
  S.script.push(q=>({candidates:[{content:{role:'model',parts:[{text:'Une armoire électrique avec un système d’extinction CO2 installé.'}]}}]}));
- S.script.push(q=>({choices:[{message:{content:'',tool_calls:[{id:'v1',type:'function',function:{name:'creer_amelioration',arguments:JSON.stringify({description:'Système CO2 installé dans l’armoire',deja_fait:true})}}]}}]}));
+ S.script.push(q=>({choices:[{message:{content:'',tool_calls:[{id:'v1',type:'function',function:{name:'creer_amelioration',arguments:JSON.stringify({description:'Système CO2 installé dans l’armoire',deja_fait:true,sans_infos:true})}}]}}]}));
  S.script.push(q=>({choices:[{message:{content:'Confirme la carte.'}}]}));
  await p.evaluate(()=>{const cv=document.createElement('canvas');cv.width=cv.height=8;S.ia.img=cv.toDataURL('image/jpeg');render()});
  await p.fill('.iatx','درنا amélioration ركبنا CO2');await p.click('.iasd');await p.waitForTimeout(1500);

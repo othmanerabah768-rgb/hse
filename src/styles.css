@@ -1509,3 +1509,11 @@ body.ozon .hb #oc{display:none}
 .pvggal img{width:100%;height:110px;object-fit:cover;display:block}
 .pvggal figcaption{font-size:12px;padding:5px 8px;color:#e8eef2;text-align:center}
 .pvgwk{flex:0 0 100%;font-size:11px}
+/* v248 : Ossy dans la barre du haut ; arabe + latin */
+.pvt{position:relative}
+.pvtr{display:flex;align-items:center;gap:10px}
+.pvoz.top{position:static;width:44px;height:44px;flex:0 0 44px;border-width:1.5px}
+.pvt .pvoa{position:absolute;top:calc(100% + 6px);right:12px;left:auto;height:auto;z-index:4}
+.pvt .pvotip{position:relative;left:auto;bottom:auto;border-radius:16px 4px 16px 16px}
+#pv bdi{unicode-bidi:isolate}
+.pvomd .pvol[dir=rtl],.pvomd .pvoh[dir=rtl]{text-align:right}

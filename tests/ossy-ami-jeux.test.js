@@ -11,9 +11,9 @@ const GEM=t=>({candidates:[{content:{parts:[{text:t}]},groundingMetadata:{webSea
    if(/champion\.json/.test(u.pathname))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({data:{Ahri:{id:'Ahri',name:'Ahri',tags:['Mage','Assassin']},Yasuo:{id:'Yasuo',name:'Yasuo',tags:['Fighter','Assassin']},LeeSin:{id:'LeeSin',name:'Lee Sin',tags:['Fighter','Assassin']},Thresh:{id:'Thresh',name:'Thresh',tags:['Support','Tank']},Azir:{id:'Azir',name:'Azir',tags:['Mage']},Akshan:{id:'Akshan',name:'Akshan',tags:['Marksman']}}})});
    return r.fulfill({status:404,body:''})}
   if((u.host==='wiki.leagueoflegends.com'||u.host==='ghostoftsushima.fandom.com')&&u.searchParams.get('prop')==='pageimages'){const T=u.searchParams.get('titles').split('|');W.q.push(u.host+' '+T.join('|'));
-   const IMG={'Electrocute':1,"Luden's Companion":1,'WR:Electrocute':1,'WR:Infinity Edge':1,'Ryuzo':1,'Golden Temple':1};
-   const pages=T.map(t=>IMG[t]?{title:t,thumbnail:{source:'https://img.test/'+encodeURIComponent(t)+'.png'}}:{title:t,missing:true});
-   return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({query:{pages}})})}
+   const IMG={'Electrocute':'Electrocute_rune.png',"Luden's Companion":"Luden's_Companion_item.png",'WR:Electrocute':'Electrocute_WR_rune.png','WR:Infinity Edge':'Infinity_Edge_WR_item.png','WR:Stasis Enchant':'Stasis_Enchant_WR_item.png','Invulnerability':'Invulnerability_example.png','Ryuzo':'Ryuzo.jpeg','Golden Temple':'Golden_Temple_Art.jpg'};
+   const red=[];const pages=T.map(t0=>{let t=t0;if(t==='Stasis'){t='Invulnerability';red.push({from:'Stasis',to:t})}return IMG[t]?{title:t,pageimage:IMG[t],thumbnail:{source:'https://img.test/'+encodeURIComponent(t)+'.png'}}:{title:t,missing:true}});
+   return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({query:{pages,redirects:red}})})}
   if(u.host==='img.test')return r.fulfill({status:200,contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#c9a24d"/></svg>'});
   if(u.host==='wiki.leagueoflegends.com'){W.n++;const L=['Ahri','Akshan','Yasuo','Thresh','Norra',...W.extra,...Array.from({length:60},(_,i)=>'Filler'+i)].map(t=>({ns:3000,exists:true,title:'WR:'+t}));L.push({ns:0,title:'Champion'});return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({parse:{title:'Template:Champion roster/WR',links:L,text:''}})})}
   if(u.pathname!=='/functions/v1/ia')return r.fulfill({status:200,contentType:'application/json',body:'[]'});
@@ -22,7 +22,7 @@ const GEM=t=>({candidates:[{content:{parts:[{text:t}]},groundingMetadata:{webSea
    if(/عيان/.test(l))out='الله يعاونك أ صاحبي، شنو وقع؟ 💛\n[[عقل: كيخدم بزاف وكيعيا فآخر السيمانة]]';if(/^cv$/i.test(l))out='لاباس الحمد لله، ونتا كيف داير؟';
    return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({candidates:[{content:{parts:[{text:out}]}}]})})}
   if(q.p==='gem'){const t=JSON.stringify(q.body.contents);let out='## Patch\n- Patch 25.24 · Mid\n## Runes\n- **Electrocute** + Sudden Impact\n## Build\n- Luden\'s Companion → Shadowflame → Rabadon\'s\n[[icons: Electrocute | Luden\'s Companion | Shadowflame]]';
-   if(/Wild Rift/.test(t))out='## Build\n- Infinity Edge\n## Runes\n- Electrocute\n[[icons: Infinity Edge | Electrocute | Flash]]';
+   if(/Wild Rift/.test(t))out='## Build\n- Starting item: Infinity Edge (كيعطي ضرر فالبداية ضد الـ poke).\n- Boots: Plated Steelcaps مع Stasis\n## Runes\n- Electrocute\n[[icons: Infinity Edge | Electrocute | Flash | Stasis]]';
    if(/Ghost of Tsushima/.test(t))out='## البداية\n- طلع Standing Stance فالأول\n- تبع الطيور الذهبية باش تلقى الأسرار\n[[wiki: ghostoftsushima.fandom.com]]\n[[icons: Ryuzo | Golden Temple | Nothing Here]]';
    if(/السؤال/.test(t))out='دير Stone Stance ودير parry فالوقت.';return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(GEM(out))})}
   const ms=q.body.messages||[],sys=(ms[0]||{}).content||'',last=(ms[ms.length-1]||{}).content||'';
@@ -79,7 +79,7 @@ const GEM=t=>({candidates:[{content:{parts:[{text:t}]},groundingMetadata:{webSea
  await p.evaluate(()=>{PV.gv=null;PV.rr()});await p.click('#pv .pvch button:has-text("League of Legends")');await p.waitForTimeout(600);
  assert(await p.locator('#pv .pvgc').count()===6,'champion list from Data Dragon');
  assert(await p.locator('#pv .pvgc:has-text("Azir")').count()===1,'Azir in LoL PC');
- assert(await p.evaluate(()=>{const f=document.querySelector('#pv .pvoz').getBoundingClientRect(),n=document.querySelector('#pv .pvn').getBoundingClientRect();return f.bottom<=n.top}),'Ossy sits above the tab bar');
+ assert(await p.evaluate(()=>!!document.querySelector('#pv .pvt .pvoz')),'Ossy sits in the top bar (never over the text)');
  if(SHOT)await p.screenshot({path:SHOT+'/5-lol-champions.png'});
  await p.fill('#pv .pvcard input >> nth=0','ahr');await p.waitForTimeout(100);assert(await p.locator('#pv .pvgc').count()===1,'champion search');
  await p.click('#pv .pvgc');await p.waitForTimeout(800);
@@ -100,7 +100,10 @@ const GEM=t=>({candidates:[{content:{parts:[{text:t}]},groundingMetadata:{webSea
  await p.click('#pv .pvch button:has-text("🆕")');assert(await p.locator('#pv .pvgc').count()===1,'🆕 filter');await p.click('#pv .pvch button:has-text("الكل")');
  await p.click('#pv .pvgc:has-text("Yasuo")');await p.waitForTimeout(800);
  await p.waitForTimeout(300);
- assert(W.q.some(x=>/WR:Infinity Edge/.test(x))&&await p.locator('#pv .pvgr img.pvoic').count()===2,'Wild Rift icons come from the WR pages');
+ assert(W.q.some(x=>/WR:Infinity Edge/.test(x))&&await p.locator('#pv .pvgr img.pvoic').count()===3,'Wild Rift icons come from the WR pages (+ Stasis Enchant)');
+ assert(await p.evaluate(()=>[...document.querySelectorAll('#pv .pvgr img.pvoic')].every(i=>!/Invulnerability/.test(i.src))),'no wrong icon from a redirect (Stasis → Invulnerability)');
+ const bl=await p.evaluate(()=>{const l=[...document.querySelectorAll('#pv .pvgr .pvol')].find(x=>/Starting item/.test(x.textContent));return {dir:l.dir,bdi:[...l.querySelectorAll('bdi')].map(b=>b.textContent),ic:!!l.querySelector('bdi img.pvoic')}});
+ assert(bl.dir==='rtl'&&bl.bdi.includes('Starting item: Infinity Edge')&&bl.bdi.includes('poke')&&bl.ic,'Arabic + Latin line: rtl with isolated Latin runs (icon inside): '+JSON.stringify(bl));
  if(SHOT)await p.screenshot({path:SHOT+'/8-wr-icons.png'});
  const wq=B.filter(q=>q.p==='gem').pop();assert(/Yasuo/.test(JSON.stringify(wq.body))&&/Wild Rift/.test(JSON.stringify(wq.body)),'Wild Rift build request');
  // 5) sans recherche web : repli sur le modèle normal, marqué « peut être ancien »

@@ -24,11 +24,16 @@ async function pvoAI(sys,user,o){o=o||{};const c=iaCfg();
  const t=pvoClean(await iaCall(p,iaKey(c,p),m,sys,user,null,false));if(!t)throw {status:0,msg:'réponse vide'};return {t,web:false,src:[]}}
 const pvoErr=e=>(e&&e.msg&&!e.status)?e.msg:(typeof iaErr==='function'?iaErr(e):'Erreur');
 /* texte simple (titres, **gras**, listes) -> éléments, sans HTML de l'IA */
+/* v248 : arabe + noms latins sur la même ligne : la ligne prend le sens arabe (rtl) et chaque morceau latin
+   (avec son icône) est isolé dans <bdi> ; sinon les phrases se mélangent (« Doran's Shield (كيعطي… ») */
+const PVO_AR=/[\u0600-\u06FF]/,PVO_LAT=/[A-Za-zÀ-ÿŒœ0-9](?:[A-Za-zÀ-ÿŒœ0-9]|[ '’\-\/.,:%+&]+(?=[A-Za-zÀ-ÿŒœ0-9]))*/g;
+function pvoBidi(d,t,put){put=put||((n,x)=>n.appendChild(document.createTextNode(x)));if(!PVO_AR.test(t)){put(d,t);return}let i=0;t.replace(PVO_LAT,(m,o)=>{if(o>i)d.appendChild(document.createTextNode(t.slice(i,o)));const b=document.createElement('bdi');b.dir='ltr';put(b,m);d.appendChild(b);i=o+m.length;return m});if(i<t.length)d.appendChild(document.createTextNode(t.slice(i)))}
+function pvoDir(d,t){d.dir=PVO_AR.test(t)?'rtl':'ltr'}
 function pvoMd(t,im){const w=el('div','pvomd');const IK=im?Object.keys(im).filter(k=>k.length>2).sort((a,b)=>b.length-a.length):[],IR=IK.length?new RegExp('('+IK.map(k=>k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi'):null;
  const txt=(d,p)=>{if(!IR){d.appendChild(document.createTextNode(p));return}let i=0;p.replace(IR,(m,_,o)=>{if(o>i)d.appendChild(document.createTextNode(p.slice(i,o)));const k=IK.find(x=>x.toLowerCase()===m.toLowerCase()),g=el('img','pvoic');g.alt='';g.src=im[k];g.onerror=()=>g.remove();d.append(g,document.createTextNode(m));i=o+m.length;return m});if(i<p.length)d.appendChild(document.createTextNode(p.slice(i)))};
  String(t||'').split('\n').forEach(l=>{const s=l.trim();if(!s){w.appendChild(el('div','pvosp'));return}
  let cls='pvol',x=s;if(/^#{1,4}\s/.test(s)){cls='pvoh';x=s.replace(/^#+\s*/,'')}else if(/^\*\*[^*]+\*\*:?$/.test(s)){cls='pvoh';x=s.replace(/\*\*/g,'')}else if(/^([-*•]|\d+[.)])\s+/.test(s)){cls='pvol pvob';x=s.replace(/^[-*•]\s+/,'• ')}
- const d=el('div',cls);d.dir='auto';x.split(/(\*\*[^*]+\*\*)/).forEach(p=>{if(/^\*\*[^*]+\*\*$/.test(p))d.appendChild(el('b',null,p.slice(2,-2)));else if(p)txt(d,p.replace(/\*/g,''))});w.appendChild(d)});return w}
+ const d=el('div',cls);pvoDir(d,x);x.split(/(\*\*[^*]+\*\*)/).forEach(p=>{if(/^\*\*[^*]+\*\*$/.test(p)){const b=el('b');pvoBidi(b,p.slice(2,-2),txt);d.appendChild(b)}else if(p)pvoBidi(d,p.replace(/\*/g,''),txt)});w.appendChild(d)});return w}
 /* ---------- Ossy ami ---------- */
 const pvoOz=()=>{const D=PV.d;D.oz=D.oz||{};D.oz.h=D.oz.h||[];D.oz.mem=D.oz.mem||[];return D.oz};
 function pvoSys(){const O=pvoOz(),me=pvoMe(),D=PV.d,h=new Date().getHours();
@@ -53,7 +58,7 @@ function pvoChat(){const o=document.getElementById('pv');if(!o||!PV.d||o.querySe
  const draw=()=>{list.innerHTML='';if(!O.h.length){const h=new Date().getHours(),g=h<12?'صباح الخير':h<18?'السلام':'مساء الخير';
    list.appendChild(el('div','pvom a',g+' أ '+pvoMe()+' 👋 أنا Ossy، صاحبك هنا فالغرفة. هضر معايا على أي حاجة: النهار ديالك، شي حاجة مقلقاك، ولا الألعاب 🎮'));
    const sg=el('div','pvch');['كيف دايز النهار؟ 😅','عطيني فكرة نديرها الليلة','شنو نلعب اليوم؟ 🎮','عاوني نخطط للسيمانة'].forEach(x=>{const b=el('button',null,x);b.type='button';b.onclick=()=>{ta.value=x;send()};sg.appendChild(b)});list.appendChild(sg)}
-  O.h.forEach(x=>{const d=el('div','pvom '+x.r+(x.err?' er':''));d.dir='auto';d.textContent=x.t;if(x.m)d.appendChild(el('div','pvmeta','🧠 Ossy عقل على شي حاجة جديدة'));list.appendChild(d)});
+  O.h.forEach(x=>{const d=el('div','pvom '+x.r+(x.err?' er':''));x.t.split('\n').forEach((l,k)=>{if(k)d.appendChild(document.createTextNode('\n'));pvoBidi(d,l)});d.dir=PVO_AR.test(x.t)?'rtl':'auto';if(x.m)d.appendChild(el('div','pvmeta','🧠 Ossy عقل على شي حاجة جديدة'));list.appendChild(d)});
   if(busy)list.appendChild(el('div','pvom a pvow','Ossy كيكتب…'));list.scrollTop=list.scrollHeight};
  const send=async()=>{const q=ta.value.trim();if(!q||busy)return;if(!navigator.onLine){info('ماكاينش الإنترنت دابا.');return}ta.value='';busy=1;go.disabled=true;O.h.push({r:'u',t:q,d:Date.now(),tmp:1});draw();O.h.pop();
   try{await pvoSend(q)}finally{busy=0;go.disabled=false;if(w.isConnected)draw()}};
@@ -81,9 +86,8 @@ async function pvoTalk(sys,H){const c=iaCfg(),last=H[H.length-1];
 /* bouton Ossy flottant + bonjour une fois par jour */
 const PVO_HI=[['صباح الخير أ {n} ☀️ كيف فقتي اليوم؟','نهار زوين أ {n}! شنو البرنامج اليوم؟ 💪'],['السلام أ {n} 👋 كيف داير مع النهار؟','أهلا صاحبي! شي جديد اليوم؟ 😄'],['مساء الخير أ {n} 🌙 كيف دوزتي النهار؟','تعشيتي؟ 😄 حكي ليا شنو وقع اليوم']];
 function pvoFab(o){if(!o||o.querySelector('.pvoz'))return;const b=el('button','pvoz');b.setAttribute('aria-label','Ossy');b.innerHTML=ossySvg('happy','pvz'+Date.now()%1e4,false);b.onclick=()=>{const t=o.querySelector('.pvotip');if(t)t.remove();pvoChat()};
- /* v247 : posé juste au-dessus de la barre d'onglets (quelle que soit sa hauteur sur le téléphone) et s'efface pendant le défilement */
- const nav=o.querySelector('.pvn'),an=el('div','pvoa');an.appendChild(b);if(nav)o.insertBefore(an,nav);else o.appendChild(an);
- const bd=o.querySelector('.pvc');if(bd){bd.classList.add('pvozp');let t=0;bd.addEventListener('scroll',()=>{b.classList.add('q');clearTimeout(t);t=setTimeout(()=>b.classList.remove('q'),900)},{passive:true})}
+ /* v248 : Ossy est dans la barre du haut (à côté de 🔒) : toujours visible, ne cache plus jamais le texte */
+ const top=o.querySelector('.pvt'),lk=top&&top.lastElementChild,an=el('div','pvoa');b.classList.add('top');if(top){const w=el('div','pvtr');top.insertBefore(w,lk);w.append(b,lk)}else o.appendChild(b);if(top)top.appendChild(an);else o.appendChild(an);
  const O=pvoOz();if(O.hi===today())return;O.hi=today();pvSv();const h=new Date().getHours(),L=PVO_HI[h<12?0:h<18?1:2],tx=L[Math.floor(Math.random()*L.length)].replace('{n}',pvoMe());
  const t=el('div','pvotip',tx);t.dir='auto';t.onclick=()=>{t.remove();pvoChat()};an.appendChild(t);setTimeout(()=>{if(t.isConnected)t.classList.add('out');setTimeout(()=>t.remove(),400)},7000)}
 pvMain=(function(old){return function(o){old.apply(this,arguments);try{pvoFab(o)}catch(_){}}})(pvMain);
@@ -106,15 +110,19 @@ function pvgCachePut(key,v){const G=pvgD();G.c[key]=Object.assign({d:today()},v)
    autres jeux = wiki Fandom du jeu. Rien trouvé -> pas d'image (jamais une image au hasard). */
 const pvgTagAsk=k=>k?'\nفآخر الجواب زيد سطر بوحدو بهاد الشكل: [[icons: Name 1 | Name 2 | …]] فيه الأسماء الإنجليزية الدقيقة (بحال فاللعبة) ديال كل rune و item و summoner spell اللي ذكرتي.':
  '\nفآخر الجواب زيد جوج سطور بوحدهم: [[wiki: الدومين ديال Fandom wiki ديال هاد اللعبة، مثلا ghostoftsushima.fandom.com]] و [[icons: Name 1 | Name 2 | …]] فيه حتى 6 ديال الأسماء الإنجليزية الدقيقة ديال pages فـ wiki (boss، شخصيات، بلايص، عتاد، skills) اللي ذكرتي.';
-async function pvgWikiImg(base,titles,sz){const out={};titles=[...new Set(titles.map(t=>t.trim()).filter(t=>t&&t.length<70))].slice(0,45);if(!titles.length)return out;
- try{const r=await fetch(base+'api.php?action=query&prop=pageimages&piprop=thumbnail&pithumbsize='+sz+'&redirects=1&format=json&formatversion=2&origin=*&titles='+encodeURIComponent(titles.join('|')));const q=(await r.json()).query||{};
+async function pvgWikiImg(base,titles,sz,icon){const out={};titles=[...new Set(titles.map(t=>t.trim()).filter(t=>t&&t.length<70))].slice(0,45);if(!titles.length)return out;
+ try{const r=await fetch(base+'api.php?action=query&prop=pageimages&piprop=thumbnail|name&pithumbsize='+sz+'&redirects=1&format=json&formatversion=2&origin=*&titles='+encodeURIComponent(titles.join('|')));const q=(await r.json()).query||{};
   const back={};(q.normalized||[]).concat(q.redirects||[]).forEach(x=>{back[x.to]=back[x.from]||x.from});
-  (q.pages||[]).forEach(p=>{const u=p.thumbnail&&p.thumbnail.source;if(u)out[back[p.title]||p.title]=u})}catch(_){}return out}
+  (q.pages||[]).forEach(p=>{const u=p.thumbnail&&p.thumbnail.source,from=back[p.title]||p.title;if(!u)return;
+   /* v248 : icônes LoL/WR : seulement une vraie icône d'objet/rune et la bonne page (« Stasis » redirigeait vers « Invulnerability ») */
+   if(icon){if(!/_(WR_)?(item|rune)\.(png|jpe?g|webp)$/i.test(p.pageimage||''))return;const k=t=>pvgCk(String(t).replace(/^WR:/,'').replace(/ Enchant(ment)?$/i,''));if(k(p.title)!==k(from))return}
+   out[from]=u})}catch(_){}return out}
 async function pvgPics(x,ctx){if(!ctx)return x;const t=String(x.t||'');let icons=[],wk='';
  const t2=t.replace(/\[\[\s*icons?\s*:\s*([^\]]*)\]\]/gi,(_,a)=>{icons=icons.concat(a.split('|'));return ''}).replace(/\[\[\s*wiki\s*:\s*([^\]]*)\]\]/gi,(_,a)=>{wk=a.trim();return ''}).trim();
  const y=Object.assign({},x,{t:t2});icons=icons.map(s=>s.trim().replace(/^["'“”]|["'“”]$/g,'')).filter(Boolean);if(!icons.length||!navigator.onLine)return y;
- if(ctx.kind){const pre=ctx.kind==='wr'?'WR:':'';let m=await pvgWikiImg(PVG_WIKI,icons.map(n=>pre+n),64);const im={};icons.forEach(n=>{if(m[pre+n])im[n]=m[pre+n]});
-  if(pre){const miss=icons.filter(n=>!im[n]);if(miss.length){m=await pvgWikiImg(PVG_WIKI,miss,64);miss.forEach(n=>{if(m[n])im[n]=m[n]})}}
+ if(ctx.kind){const pre=ctx.kind==='wr'?'WR:':'';let m=await pvgWikiImg(PVG_WIKI,icons.map(n=>pre+n),64,1);const im={};icons.forEach(n=>{if(m[pre+n])im[n]=m[pre+n]});
+  if(pre){const miss=icons.filter(n=>!im[n]&&!/enchant/i.test(n));if(miss.length){m=await pvgWikiImg(PVG_WIKI,miss.map(n=>pre+n+' Enchant'),64,1);miss.forEach(n=>{if(m[pre+n+' Enchant'])im[n]=m[pre+n+' Enchant']})}}
+  else{const miss=icons.filter(n=>!im[n]);if(miss.length){m=await pvgWikiImg(PVG_WIKI,miss,64,1);miss.forEach(n=>{if(m[n])im[n]=m[n]})}}
   {const miss=icons.filter(n=>!im[n]);if(miss.length){const D=await pvgDdIcons();miss.forEach(n=>{const u=D[pvgCk(n)];if(u)im[n]=u})}}
   if(Object.keys(im).length)y.im=im;return y}
  const doms=[];const d0=(wk.match(/[a-z0-9-]+\.fandom\.com/i)||[])[0];if(d0)doms.push(d0.toLowerCase());const sl=nrm(ctx.n).replace(/\(.*?\)/g,'').replace(/[^a-z0-9]/g,'');if(sl)doms.push(sl+'.fandom.com');

@@ -1454,3 +1454,44 @@ html,body{overflow-x:clip}
 .hb #cs{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1 1 auto;font-size:12px}
 body.ozon .hb #oc{display:none}
 @media(max-width:380px){.hb .brand b{display:none}}
+/* v246 : Ossy ami + jeux dans la salle privée */
+.pvoz{position:absolute;left:14px;bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:2;width:58px;height:58px;border-radius:50%;border:2px solid #c9a24d;background:radial-gradient(circle at 50% 35%,#2a3d52,#0d1621);box-shadow:0 6px 18px rgba(0,0,0,.55),0 0 14px #c9a24d44;padding:2px;overflow:hidden;cursor:pointer}
+.pvoz svg{width:100%;height:100%}
+.pvoz:active{transform:scale(.94)}
+.pvotip{position:absolute;left:80px;bottom:calc(122px + env(safe-area-inset-bottom,0px));z-index:2;max-width:min(260px,64vw);background:#f6efe0;color:#1a1205;border-radius:16px 16px 16px 4px;padding:10px 13px;font-size:14px;line-height:1.45;box-shadow:0 8px 22px rgba(0,0,0,.45);animation:pvoIn .35s ease-out;cursor:pointer;transition:opacity .35s,transform .35s}
+.pvotip.out{opacity:0;transform:translateY(6px)}
+@keyframes pvoIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
+.pvoc .pvsp{height:88%;display:flex;flex-direction:column;padding:12px}
+.pvoch{display:flex;align-items:center;gap:10px;padding-bottom:8px;border-bottom:1px solid #c9a24d33}
+.pvoch>div{flex:1;min-width:0}.pvoch b{color:var(--g1);font-size:17px}
+.pvoav{width:46px;height:46px;border-radius:50%;background:#1d2f45;border:1.5px solid #c9a24d88;overflow:hidden;flex:0 0 auto}.pvoav svg{width:100%;height:100%}
+.pvol2{flex:1;overflow:auto;padding:10px 2px;display:flex;flex-direction:column;gap:8px}
+.pvom{max-width:84%;padding:9px 13px;border-radius:16px;font-size:15px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.pvom.u{align-self:flex-end;background:#c9a24d;color:#1a1205;border-bottom-right-radius:4px}
+.pvom.a{align-self:flex-start;background:#1b2a39;border:1px solid #c9a24d33;border-bottom-left-radius:4px}
+.pvom.er{border-color:#d6453a88}
+.pvow{opacity:.75;animation:pvoBl 1.2s infinite}@keyframes pvoBl{50%{opacity:.4}}
+.pvoin{display:flex;gap:8px;align-items:flex-end}
+#pv .pvoin textarea,#pv .pvoin input{flex:1;resize:none;margin:0}
+#pv .pvoin .pvb{width:56px;min-width:0;flex:0 0 56px;padding:12px 0;margin:0}
+.pvoch .pvi,.pvgtop .pvi,.pvgr .pvi,.pvgqa .pvi{width:auto;min-width:40px;font-size:15px}
+.pvgtop{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0}
+.pvgtop .pvi.on{background:#c9a24d;color:#1a1205}
+.pvgh{color:var(--g1);font-size:21px;margin:8px 0 4px}
+.pvgl{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pvgi{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;color:#e8eef2;margin:0;cursor:pointer;font:inherit}
+.pvgie{font-size:26px}
+.pvgch{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px;max-height:52vh;overflow:auto;margin-top:8px;padding:2px}
+.pvgc{display:flex;flex-direction:column;align-items:center;gap:4px;background:#0b121a;border:1px solid #c9a24d33;border-radius:12px;padding:6px 2px;color:#e8eef2;font-size:11px;cursor:pointer}
+.pvgc img{width:48px;height:48px;border-radius:10px}
+.pvgc.fav{border-color:#c9a24d;box-shadow:0 0 8px #c9a24d55}
+.pvgc span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pvghero{display:flex;align-items:center;gap:14px}.pvghero img{width:72px;height:72px;border-radius:16px;border:2px solid #c9a24d}.pvghero h2{margin:0;color:var(--g1)}
+.pvgtb{margin:6px 0}
+.pvomd{font-size:15px;line-height:1.55}
+#pv .pvoh{color:var(--g1);font-weight:800;margin:12px 0 4px;font-size:15.5px}
+.pvol{margin:2px 0}.pvob{padding-inline-start:6px}
+.pvosp{height:4px}
+.pvgsrc{margin-top:10px;font-size:12px}
+.pvgqa{border-top:1px solid #c9a24d22;padding-top:8px;margin-top:8px}
+.pvgq{font-weight:700;color:var(--g1)}

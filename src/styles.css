@@ -1455,10 +1455,13 @@ html,body{overflow-x:clip}
 body.ozon .hb #oc{display:none}
 @media(max-width:380px){.hb .brand b{display:none}}
 /* v246 : Ossy ami + jeux dans la salle privée */
-.pvoz{position:absolute;left:14px;bottom:calc(112px + env(safe-area-inset-bottom,0px));z-index:2;width:58px;height:58px;border-radius:50%;border:2px solid #c9a24d;background:radial-gradient(circle at 50% 35%,#2a3d52,#0d1621);box-shadow:0 6px 18px rgba(0,0,0,.55),0 0 14px #c9a24d44;padding:2px;overflow:hidden;cursor:pointer}
+.pvoa{position:relative;height:0;z-index:2;flex:0 0 0}
+.pvoz{position:absolute;left:14px;bottom:12px;width:56px;height:56px;border-radius:50%;border:2px solid #c9a24d;background:radial-gradient(circle at 50% 35%,#2a3d52,#0d1621);box-shadow:0 6px 18px rgba(0,0,0,.55),0 0 14px #c9a24d44;padding:2px;overflow:hidden;cursor:pointer;transition:opacity .3s,transform .3s}
+.pvoz.q{opacity:.15;pointer-events:none;transform:scale(.85)}
+.pvc.pvozp{padding-bottom:84px}
 .pvoz svg{width:100%;height:100%}
 .pvoz:active{transform:scale(.94)}
-.pvotip{position:absolute;left:80px;bottom:calc(122px + env(safe-area-inset-bottom,0px));z-index:2;max-width:min(260px,64vw);background:#f6efe0;color:#1a1205;border-radius:16px 16px 16px 4px;padding:10px 13px;font-size:14px;line-height:1.45;box-shadow:0 8px 22px rgba(0,0,0,.45);animation:pvoIn .35s ease-out;cursor:pointer;transition:opacity .35s,transform .35s}
+.pvotip{position:absolute;left:78px;bottom:26px;z-index:2;max-width:min(260px,64vw);background:#f6efe0;color:#1a1205;border-radius:16px 16px 16px 4px;padding:10px 13px;font-size:14px;line-height:1.45;box-shadow:0 8px 22px rgba(0,0,0,.45);animation:pvoIn .35s ease-out;cursor:pointer;transition:opacity .35s,transform .35s}
 .pvotip.out{opacity:0;transform:translateY(6px)}
 @keyframes pvoIn{from{opacity:0;transform:translateY(8px) scale(.96)}to{opacity:1;transform:none}}
 .pvoc .pvsp{height:88%;display:flex;flex-direction:column;padding:12px}
@@ -1495,3 +1498,14 @@ body.ozon .hb #oc{display:none}
 .pvgsrc{margin-top:10px;font-size:12px}
 .pvgqa{border-top:1px solid #c9a24d22;padding-top:8px;margin-top:8px}
 .pvgq{font-weight:700;color:var(--g1)}
+
+/* v247 : champions 🆕 */
+.pvgc{position:relative}.pvgc.nw{border-color:#2fbf8f;box-shadow:0 0 8px #2fbf8f66}
+.pvgnw{position:absolute;top:2px;right:4px;font-style:normal;font-size:13px}
+.pvgct{grid-column:1/-1;text-align:center;margin-top:4px}
+.pvoic{width:22px;height:22px;border-radius:5px;vertical-align:-5px;margin-inline-end:4px;border:1px solid #c9a24d55;object-fit:cover}
+.pvggal{display:flex;gap:10px;overflow-x:auto;margin-top:10px;padding-bottom:4px;flex-wrap:wrap}
+.pvggal figure{margin:0;flex:0 0 calc(50% - 5px);background:#0b121a;border:1px solid #c9a24d33;border-radius:12px;overflow:hidden}
+.pvggal img{width:100%;height:110px;object-fit:cover;display:block}
+.pvggal figcaption{font-size:12px;padding:5px 8px;color:#e8eef2;text-align:center}
+.pvgwk{flex:0 0 100%;font-size:11px}

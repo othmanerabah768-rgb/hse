@@ -28,7 +28,9 @@ const S={gem:[],gs:[],reply:null};
  assert(r1.L4.some(x=>/à échéance/.test(x))&&!r1.L0.some(x=>/à échéance sous 2/.test(x)&&/^📅 1 /.test(x)&&false),'due-soon shows up on the right future day');
  assert(r1.L5.some(x=>/action\(s\) en retard/.test(x)&&/^⏰ 2 /.test(x)),'on day +5 the amélioration is late too: '+r1.L5.join(' | '));
  assert(r1.plan&&r1.plan.on===true&&Object.keys(r1.plan.days).length>=1&&Object.keys(r1.plan.days).length<=7,'plan for the service worker saved in IndexedDB ('+Object.keys(r1.plan.days||{}).length+' days)');
- assert(r1.sent.length===1&&r1.sent[0][2]==='oss-brief'&&r1.shown===r1.t,'brief shown once today (not twice): '+JSON.stringify(r1.sent.map(s=>s[0])));
+ // aujourd'hui peut être un jour de repos (dimanche, équipe R) : alors aucun brief n'est attendu
+ if(r1.plan.days[r1.t])assert(r1.sent.length===1&&r1.sent[0][2]==='oss-brief'&&r1.shown===r1.t,'brief shown once today (not twice): '+JSON.stringify(r1.sent.map(s=>s[0])));
+ else assert(r1.sent.length===0,'rest day today: no brief sent');
  assert(!r1.rl.some(k=>['tour','pr','ck','ret','soon'].includes(k)),'separate reminders replaced by the brief');
  await p.evaluate(()=>{backupDlg('rem')});await p.waitForTimeout(500);
  assert(/Brief du matin/i.test(await p.evaluate(()=>$('#dlg').innerText)),'brief switch shown in Rappels settings');

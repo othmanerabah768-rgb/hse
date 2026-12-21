@@ -1,0 +1,36 @@
+// Listes déroulantes dans l'Excel et le Google Sheet : Priorité, Statut, Zone, Responsable, Cause… se choisissent
+// dans une liste comme dans l'app ; les valeurs déjà présentes ne sont jamais refusées.
+const {chromium}=require('playwright');
+const assert=(c,m)=>{if(!c){console.log('FAIL',m);process.exitCode=1}else console.log('ok  ',m)};
+(async()=>{const br=await chromium.launch();const c=await br.newContext({serviceWorkers:'block'});
+ await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+ const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.goto('http://localhost:8765/index.html');
+ await p.waitForFunction(()=>typeof xlBuild==='function'&&typeof gsPayload==='function'&&typeof xlDvOf==='function'&&db&&db.mat,null,{timeout:20000});await p.waitForTimeout(500);
+ const r=await p.evaluate(async()=>{const keep={ec:db.ec,am:db.am,resp:db.resp};const _s=save;save=()=>{};const t=today();
+  try{db.resp=undefined;const noResp=xlDvOf(xlSheets().find(s=>s.name==='Écarts')).length;db.resp=['Ali','Sara'];db.ec=[{id:'E-1',date:t,z:'Atelier',desc:'Fuite',g:'2 · Importante',cause:'Machine',resp:'Ali',st:'open'},{id:'E-2',date:t,z:'Quai',desc:'Allée',g:'3 · Faible',typ:'Curative',resp:'Karim',st:'done',dd:t}];db.am=[];
+  const txt=new TextDecoder().decode(new Uint8Array(await xlBuild().arrayBuffer()));
+  const S=xlSheets(),ec=S.find(s=>s.name==='Écarts'),P=gsPayload('k'),pe=P.sheets.find(s=>s.name==='Écarts'),pp=P.sheets.find(s=>s.name==='Permis');
+  return {noResp,txt,cols:ec.cols.map(c=>c.h),dv:ec.dv,pe:pe.dv,pp:pp?pp.dv:[],script:GS_SCRIPT}}finally{db.ec=keep.ec;db.am=keep.am;db.resp=keep.resp;save=_s}});
+ assert(r.noResp>=5,'listes présentes même sans aucun responsable enregistré ('+r.noResp+')');
+ const by=h=>r.dv.find(d=>d.c===h)||{o:[]};
+ assert(by('Priorité').s===1&&by('Priorité').o.join('|')==='1 · Urgente|2 · Importante|3 · Faible','Priorité : liste P1/P2/P3 stricte');
+ assert(by('Statut').o.join('|')==='Ouvert|Clôturé','Statut : Ouvert / Clôturé');
+ assert(by('Cause (5M)').o.includes('Machine')&&by('Hiérarchie').o.length>=5,'Cause 5M et Hiérarchie en liste');
+ assert(by('Zone').s===0&&by('Zone').o.includes('Atelier')&&by('Zone').o.includes('Quai'),'Zone : liste ouverte avec les zones existantes');
+ assert(by('Responsable').s===0&&['Ali','Sara','Karim'].every(n=>by('Responsable').o.includes(n)),'Responsable : noms connus + noms déjà dans la colonne');
+ assert(by('Type d’action').o.includes('Curative'),'valeur existante hors liste ajoutée (jamais refusée)');
+ assert(!r.dv.some(d=>d.c==='Description'),'texte libre (Description) sans liste');
+ assert(!r.pp.length,'Permis (lecture seule) : pas de liste');
+ const wb=(r.txt.match(/<workbook[\s\S]*?<\/workbook>/)||[''])[0];
+ assert(/<sheet name="Listes" sheetId="\d+" state="hidden"/.test(wb),'Excel : feuille « Listes » masquée');
+ const sh=r.txt.split('<?xml').find(x=>x.includes('E-1')&&x.includes('<worksheet'))||'';
+ const pi=r.cols.indexOf('Priorité'),L=i=>{let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s};
+ assert(new RegExp('<dataValidation type="list"[^>]*showErrorMessage="1"[^>]*sqref="'+L(pi)+'2:'+L(pi)+'300"><formula1>Listes!\\$[A-Z]+\\$2:\\$[A-Z]+\\$4</formula1>').test(sh),'Excel : Priorité en liste déroulante (3 choix)');
+ const ls=r.txt.split('<?xml').find(x=>x.includes('<worksheet')&&x.includes('2 · Importante')&&!x.includes('E-1'))||'';
+ assert(/1 · Urgente/.test(ls),'Excel : la feuille Listes contient les choix');
+ assert(/<\/conditionalFormatting><dataValidations/.test(sh)&&/<\/dataValidations><pageMargins/.test(sh),'Excel : ordre XML valide');
+ assert(r.pe.length===r.dv.length&&r.pe[0].o&&'s' in r.pe[0],'Google Sheet : reçoit les listes');
+ assert(/requireValueInList/.test(r.script)&&/clearDataValidations/.test(r.script)&&/setAllowInvalid/.test(r.script),'script Apps Script : pose les menus déroulants');
+ assert(!errs.length,'aucune erreur JS ('+errs.join(' | ')+')');
+ await br.close()})().catch(e=>{console.log('ERR',e);process.exit(1)});

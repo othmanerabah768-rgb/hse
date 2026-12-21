@@ -2,7 +2,7 @@
 const GS_K='oss-gs';
 function gsCfg(){try{return JSON.parse(localStorage.getItem(GS_K)||'{}')}catch(_){return{}}}
 function gsSave(o){try{localStorage.setItem(GS_K,JSON.stringify(o))}catch(_){}}
-function gsPayload(tok){const S=xlSheets(),D=xlDash(S);return {token:tok,date:today(),sheets:S.map(s=>({name:s.name,tab:s.tab,cols:s.cols.map(c=>({h:c.h,w:c.w,c:c.c,f:c.f})),rows:s.rows,cf:s.cf,refs:gsRefs(s),late:(xlLate(s)||{}).f||'',fz:xlFz(s)})),dash:{kpis:D.kpis,tables:D.tables,r1:D.r1,links:D.links}}}
+function gsPayload(tok){const S=xlSheets(),D=xlDash(S);return {token:tok,date:today(),sheets:S.map(s=>({name:s.name,tab:s.tab,cols:s.cols.map(c=>({h:c.h,w:c.w,c:c.c,f:c.f})),rows:s.rows,cf:s.cf,refs:gsRefs(s),late:(xlLate(s)||{}).f||'',fz:xlFz(s),dv:(s.dv||[]).map(d=>({c:d.c,o:d.o,s:d.s}))})),dash:{kpis:D.kpis,tables:D.tables,r1:D.r1,links:D.links}}}
 async function gsSync(silent,noPull){if(!noPull&&gsCfg().v2!==false){try{await gsPull(true,1)}catch(_){}}
 const c=gsCfg();if(!c.url||!c.tok){if(!silent)info('Configurez d’abord le lien et le code.');return false}
 gsNewRef=0;const body=JSON.stringify(gsPayload(c.tok));if(gsNewRef)save();
@@ -18,7 +18,7 @@ if(d.action==='read')return o_({ok:true,v:2,data:read_(SpreadsheetApp.getActive(
 if(d.action==='pdf'){const fn=d.folder||'OSS Rapports',it=DriveApp.getFoldersByName(fn),fd=it.hasNext()?it.next():DriveApp.createFolder(fn),old=fd.getFilesByName(d.name);while(old.hasNext())old.next().setTrashed(true);const fl=fd.createFile(Utilities.newBlob(Utilities.base64Decode(d.b64),'application/pdf',d.name));return o_({ok:true,url:fl.getUrl()})}
 const ss=SpreadsheetApp.getActive();let dash=ss.getSheetByName('Tableau de bord');if(!dash){dash=ss.insertSheet('Tableau de bord',0)}
 d.sheets.forEach(function(sh){let w=ss.getSheetByName(sh.name);if(!w)w=ss.insertSheet(sh.name);
-if(w.getFilter())w.getFilter().remove();w.clear();w.clearConditionalFormatRules();const nc=sh.cols.length,nr=sh.rows.length;
+if(w.getFilter())w.getFilter().remove();w.clear();w.clearConditionalFormatRules();w.getRange(1,1,w.getMaxRows(),w.getMaxColumns()).clearDataValidations();const nc=sh.cols.length,nr=sh.rows.length;
 w.getRange(1,1,1,nc).setValues([sh.cols.map(function(c){return c.h})]).setBackground('#17715A').setFontColor('#ffffff').setFontWeight('bold').setHorizontalAlignment('center').setVerticalAlignment('middle').setWrap(true);
 w.setRowHeight(1,36);w.setFrozenRows(1);w.setFrozenColumns(sh.fz?1:0);w.setHiddenGridlines(true);w.setTabColor('#'+sh.tab.slice(2));
 sh.cols.forEach(function(c,i){w.setColumnWidth(i+1,Math.round(c.w*7.5))});
@@ -29,7 +29,7 @@ w.getRange(1,1,nr+1,nc).createFilter();
 const rules=[];(sh.cf||[]).forEach(function(cf){const ci=sh.cols.findIndex(function(c){return c.h===cf.c});if(ci<0)return;const rr=w.getRange(2,ci+1,Math.max(nr,1),1);
 cf.r.forEach(function(r){const col=[['#FDE0DC','#9C1C1C'],['#DDF3E4','#17603F'],null,['#FFEFD5','#8A4B00'],['#EEF1F5','#475467']][r.d];if(!col)return;rules.push(SpreadsheetApp.newConditionalFormatRule().whenTextContains(r.t).setBackground(col[0]).setFontColor(col[1]).setRanges([rr]).build())})});
 if(sh.late){const ei=sh.cols.findIndex(function(c){return c.h==='Échéance'});if(ei>=0)rules.push(SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('='+sh.late).setBackground('#FDE0DC').setFontColor('#B42318').setBold(true).setRanges([w.getRange(2,ei+1,nr,1)]).build());rules.push(SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('='+sh.late).setBackground('#FFF4F2').setRanges([w.getRange(2,1,nr,nc)]).build())}
-rules.push(SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=MOD(ROW(),2)=0').setBackground('#F4F7F6').setRanges([w.getRange(2,1,nr,nc)]).build());w.setConditionalFormatRules(rules)}ref_(w,sh,nc,nr)});
+rules.push(SpreadsheetApp.newConditionalFormatRule().whenFormulaSatisfied('=MOD(ROW(),2)=0').setBackground('#F4F7F6').setRanges([w.getRange(2,1,nr,nc)]).build());w.setConditionalFormatRules(rules)}dv_(w,sh,nr);ref_(w,sh,nc,nr)});
 dash.clear();dash.clearConditionalFormatRules();dash.getCharts().forEach(function(c){dash.removeChart(c)});dash.setHiddenGridlines(true);dash.setTabColor('#0B4F3F');
 for(let i=1;i<=12;i++)dash.setColumnWidth(i,i%3===1?150:90);
 dash.getRange('A1').setValue('OSS · Tableau de bord QHSE / MLCI').setFontSize(20).setFontWeight('bold').setFontColor('#17715A');
@@ -47,6 +47,8 @@ function ch(t,type,cols,col,x,y,w,h,title){const b=dash.newChart().setChartType(
 b.addRange(dash.getRange(t.r+1,t.c+1,t.rows.length+1,1));for(let k=1;k<=cols;k++)b.addRange(dash.getRange(t.r+1,t.c+1+k,t.rows.length+1,1));dash.insertChart(b.build())}
 ch(T[1],Charts.ChartType.BAR,1,['#2383E3'],cr,1,520,320,'Écarts ouverts par zone');ch(T[2],Charts.ChartType.BAR,1,['#E03B3B'],cr,7,520,320,'Incidents par type');ch(T[3],Charts.ChartType.COLUMN,2,['#17715A','#B0B8B5'],cr+17,1,1040,320,'Écarts créés et clôturés par mois');
 dash.activate();return o_({ok:true,v:2,data:read_(ss)})}catch(err){return o_({ok:false,err:String(err)})}}
+function dv_(w,sh,nr){(sh.dv||[]).forEach(function(v){const ci=sh.cols.findIndex(function(c){return c.h===v.c});if(ci<0||!v.o||!v.o.length)return;const n=Math.max(nr,300);if(w.getMaxRows()<n+1)w.insertRowsAfter(w.getMaxRows(),n+1-w.getMaxRows());
+w.getRange(2,ci+1,n,1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(v.o,true).setAllowInvalid(!v.s).setHelpText(v.s?'Choisissez une valeur de la liste.':'Choisissez dans la liste ou tapez une nouvelle valeur.').build())})}
 function ref_(w,sh,nc,nr){if(!sh.refs)return;w.getRange(1,nc+1).setValue('_oss');if(nr)w.getRange(2,nc+1,nr,1).setNumberFormat('@').setValues(sh.refs.map(function(r){return [r||'']}));w.hideColumns(nc+1)}
 function read_(ss){const tz=ss.getSpreadsheetTimeZone(),o={};ss.getSheets().forEach(function(w){const v=w.getDataRange().getValues();if(!v.length)return;const h=v[0].map(String);if(h.indexOf('_oss')<0)return;
 o[w.getName()]={h:h,rows:v.slice(1).map(function(r){return r.map(function(c){return c instanceof Date?Utilities.formatDate(c,tz,c.getFullYear()<1900?'HH:mm':'yyyy-MM-dd'):c})})}});return o}

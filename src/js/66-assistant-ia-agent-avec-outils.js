@@ -24,7 +24,7 @@ let R=src().filter(x=>{const d=String(x.date||x.d||'');if(a.depuis&&d&&d<a.depui
  if(st==='ouvert'&&(x.st==='done'||x.f))return false;if(st==='clos'&&!(x.st==='done'||x.f))return false;if(st==='en_retard'&&!(typeof late==='function'&&late(x)))return false;
  if(z&&!nrm([x.z,x.e,x.loc].join(' ')).includes(z))return false;
  if(W.length){const h=nrm(Object.values(iagRow(x)).join(' '));if(!W.every(w=>h.includes(w)))return false}return true});
-const n=R.length;R=R.slice().sort((p,q)=>String(q.date||q.d||'').localeCompare(String(p.date||p.d||''))).slice(0,lim);
+if(a._all)return R;const n=R.length;R=(typeof iagSort==='function'?iagSort(R,a):R.slice().sort((p,q)=>String(q.date||q.d||'').localeCompare(String(p.date||p.d||'')))).slice(0,lim);
 return {total:n,affiches:R.length,resultats:R.map(iagRow)}}
 function iagGet(id){id=String(id||'').trim().toUpperCase();const x=[...db.ec,...db.am].find(e=>String(e.id).toUpperCase()===id);if(!x)return {erreur:'aucun élément '+id};const o=iagRow(x);o.photos=!!(x.p1||x.p2);o.en_retard=late(x);return o}
 function iagStats(a){const j=Math.max(1,Math.min(365,+a.jours||7));return {chiffres:iaFacts(j),tendances_180j:a.tendances?iaFacts2():undefined}}

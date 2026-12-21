@@ -1,4 +1,4 @@
-/* ===== v243 : Ossy trouve tous mes écarts ===== */
+/* ===== v244 : Ossy trouve tous mes écarts ===== */
 /* « جبد غي 3 وهوما كاين اكتر » : le filtre responsable comparait les noms au caractère près
    (« Othman » ≠ « Othmane », « O. Rabah », « Rabah »…), et les écarts sans responsable étaient ignorés sans le dire.
    - comparaison tolérante (Othman/Othmane, majuscules, accents, initiale, nom seul, ordre inversé) ;

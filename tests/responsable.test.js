@@ -27,6 +27,20 @@ const B=[];
  assert(await p.evaluate(()=>iagFind({type:'ecarts',responsable:'Clean Fire'}).resultats.every(x=>x.responsable==='Clean Fire')),'filter by another name');
  assert(await p.evaluate(()=>{const t=IAG_TOOLS.find(x=>x[0]==='chercher');return !!t[2].responsable}),'chercher tool has responsable');
  assert(await p.evaluate(()=>iagFind({type:'ecarts'}).total>=4),'no filter = unchanged');
+ // v243 : variantes de nom + éléments sans responsable signalés
+ await p.evaluate(()=>{const t=today(),Z=ZONES[0];db.ec.unshift(
+  {id:'ECA-981',date:t,z:Z,desc:'a',st:'open',g:'2 · Importante',resp:'Othman'},
+  {id:'ECA-982',date:t,z:Z,desc:'b',st:'open',g:'2 · Importante',resp:'RABAH Othmane'},
+  {id:'ECA-983',date:t,z:Z,desc:'c',st:'open',g:'2 · Importante',resp:'O. Rabah'},
+  {id:'ECA-984',date:t,z:Z,desc:'d',st:'open',g:'2 · Importante',resp:'Mr Othmane (HSE)'},
+  {id:'ECA-985',date:t,z:Z,desc:'e',st:'open',g:'2 · Importante',resp:'Othmane Benali'},
+  {id:'ECA-986',date:t,z:Z,desc:'f',st:'open',g:'2 · Importante',resp:''})});
+ const v=await p.evaluate(()=>iagFind({type:'ecarts',statut:'ouvert',responsable:'moi',limite:40}));
+ const vi=v.resultats.map(x=>x.id);
+ assert(['ECA-981','ECA-982','ECA-983','ECA-984'].every(i=>vi.includes(i)),'name variants found (Othman, RABAH Othmane, O. Rabah, Mr Othmane): '+vi.join(','));
+ assert(!vi.includes('ECA-985'),'another Othmane (different last name) excluded');
+ assert(v.sans_responsable>=1&&/aucun responsable/.test(v.note_sans_responsable),'unassigned items counted: '+v.sans_responsable);
+ assert(await p.evaluate(()=>iagFind({type:'ecarts',statut:'ouvert',responsable:'Othman'}).resultats.some(x=>x.id==='ECA-982')),'name typed by the user (Othman) also matches');
  await p.evaluate(()=>{localStorage.removeItem('oss-ia-h');S.ia={};view='ia';render()});await p.waitForTimeout(400);
  await p.fill('.iatx','عطيني غاع les écarts لي انا هو responsable عليهن');await p.click('.iasd');await p.waitForTimeout(1500);
  const sys=JSON.stringify(B[0].body.messages[0]);

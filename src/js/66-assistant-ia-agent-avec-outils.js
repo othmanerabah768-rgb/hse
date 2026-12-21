@@ -24,7 +24,7 @@ let R=src().filter(x=>{const d=String(x.date||x.d||'');if(a.depuis&&d&&d<a.depui
  if(st==='ouvert'&&(x.st==='done'||x.f))return false;if(st==='clos'&&!(x.st==='done'||x.f))return false;if(st==='en_retard'&&!(typeof late==='function'&&late(x)))return false;
  if(z&&!nrm([x.z,x.e,x.loc].join(' ')).includes(z))return false;
  if(W.length){const h=nrm(Object.values(iagRow(x)).join(' '));if(!W.every(w=>h.includes(w)))return false}return true});
-const n=R.length;R=R.slice().sort((p,q)=>String(q.date||q.d||'').localeCompare(String(p.date||p.d||''))).slice(0,lim);
+if(a._all)return R;const n=R.length;R=(typeof iagSort==='function'?iagSort(R,a):R.slice().sort((p,q)=>String(q.date||q.d||'').localeCompare(String(p.date||p.d||'')))).slice(0,lim);
 return {total:n,affiches:R.length,resultats:R.map(iagRow)}}
 function iagGet(id){id=String(id||'').trim().toUpperCase();const x=[...db.ec,...db.am].find(e=>String(e.id).toUpperCase()===id);if(!x)return {erreur:'aucun élément '+id};const o=iagRow(x);o.photos=!!(x.p1||x.p2);o.en_retard=late(x);return o}
 function iagStats(a){const j=Math.max(1,Math.min(365,+a.jours||7));return {chiffres:iaFacts(j),tendances_180j:a.tendances?iaFacts2():undefined}}
@@ -119,7 +119,7 @@ const card=(x)=>{const p=x.pr,A=IAG_ACT[p.n];if(!A)return null;const cd=el('div'
  cd.appendChild(el('b',null,A.ic+' '+A.t));
  A.show(p.a).filter(r=>r[1]).forEach(([k,v])=>{const r=el('div','iagr');r.append(el('span',null,k),el('em',null,String(v)));r.lastChild.dir='auto';cd.appendChild(r)});
  if(IAG_ACT[p.n].photo&&x.img){const i=el('img');i.src=x.img;cd.appendChild(i)}
- if(p.st===1){cd.appendChild(el('div','iags','✅ '+(p.res||'Fait')));const id=String(p.res||'').match(/^(ECA|AME|INC|FOR)-\d+/);if(id&&typeof iagOpen==='function'){const vb=el('button','btn sm','👁 Voir');vb.onclick=()=>iagOpen(id[0]);cd.appendChild(vb)}}else if(p.st===2)cd.appendChild(el('div','iags','Annulé'));
+ if(p.st===1){cd.appendChild(el('div','iags','✅ '+(p.res||'Fait')));const id=String(p.res||'').match(/^(ECA|AME|INC|FOR)-\d+|^EQ-[A-Z0-9]+/);if(id&&typeof iagOpen==='function'){const vb=el('button','btn sm','👁 Voir');vb.onclick=()=>iagOpen(id[0]);cd.appendChild(vb)}}else if(p.st===2)cd.appendChild(el('div','iags','Annulé'));
  else{const r=el('div','iaact'),ok=el('button','btn sm pri','✔ '+A.l),no=el('button','btn sm','Annuler');
   ok.onclick=()=>{const e=A.chk(p.a);if(e){info(e);return}try{p.res=A.run(p.a,{img:x.img});p.st=1;save();iagSave(msgs);toast('✅ '+p.res);draw()}catch(er){info('Impossible : '+(er&&er.message||er))}};
   no.onclick=()=>{p.st=2;iagSave(msgs);draw()};

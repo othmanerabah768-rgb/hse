@@ -1375,3 +1375,17 @@ html,body{overflow-x:clip}
 body.ozon .hb #oc{display:none}
 @media(max-width:380px){.hb .brand b{display:none}}
 
+
+/* v255 : permis guidé sans IA */
+.iach.pgon .iawel,.iach.pgon .ozwel,.iach.pgon .iasg{display:none}
+.pgw{display:flex;flex-direction:column;gap:10px}
+.iaw.iachat .pgc{width:auto;max-width:none;margin-left:0;align-self:stretch}
+.pgc .iagr{width:100%;border:0;border-top:1px dashed var(--line);background:none;color:inherit;font:inherit;text-align:start;align-items:center;min-height:36px;padding:5px 0}
+.pgc .iagr em{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pgc.fin .iagr em{display:block}
+.pgc .iagr>i{font-style:normal;font-size:12px;opacity:.55}.pgc .iagr.on{background:color-mix(in srgb,var(--acc) 14%,transparent);border-radius:8px}
+.pgb{height:5px;border-radius:9px;background:var(--line);overflow:hidden;margin-bottom:6px}.pgb i{display:block;height:100%;border-radius:9px;background:#16a34a;transition:width .3s}
+.pgm{margin-top:8px;padding:8px 10px;border-radius:10px;font-size:13px;line-height:1.6;background:color-mix(in srgb,var(--warn) 14%,var(--card))}
+.pgq{margin:0}.pgq button{text-align:start;font-size:14px;unicode-bidi:plaintext}.pgq .pgl{border-style:dashed;border-color:var(--acc)}
+.pgn{position:sticky;bottom:0;z-index:2;padding:6px;margin:0 -6px;border-radius:16px;background:color-mix(in srgb,var(--card) 92%,transparent);display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pgn .btn{margin:0;min-height:44px}.pgn .pgok{flex:1 1 140px;font-weight:700}
+.pgno,.pgtw{width:100%;margin:0 0 10px;padding:13px;border-radius:14px;font-weight:700}
+html.iafull #oztip{display:none}

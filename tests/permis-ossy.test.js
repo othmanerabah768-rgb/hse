@@ -17,9 +17,10 @@ const B=[];const S={script:[]};
  const call=(n,a)=>()=>({choices:[{message:{content:'',tool_calls:[{id:'t'+Math.random(),type:'function',function:{name:n,arguments:JSON.stringify(a)}}]}}]});
  const say=t=>()=>({choices:[{message:{content:t}}]});
  const send=async t=>{await p.fill('.iatx',t);await p.click('.iasd');await p.waitForTimeout(1500)};
+ // (v255 : une demande courte passe par les questions sans IA, voir permis-guide ; plusieurs lignes = IA)
  // 1) infos manquantes → question, pas de carte
  S.script.push(call('creer_travaux',{service:'Euromel',description:'Tirage de câble',permis:['hau']}),q=>{const tm=q.body.messages.filter(m=>m.role==='tool').pop();S.lastTool=tm&&tm.content;return say('فين غادي تكون الخدمة، شكون فالفرقة، شنو المعدات و فوقاش غادي تبدا؟')()});
- await send('حل ليا permis travail en hauteur ل Euromel، tirage du câble');
+ await send('حل ليا permis travail en hauteur\nل Euromel\ntirage du câble');
  const t1=await p.evaluate(()=>0);
  assert(/question_requise/.test(JSON.stringify(B[B.length-1].body.messages)),'tool asks for missing info (question_requise)');
  assert(await p.locator('.iagc').count()===0,'no card while info is missing');

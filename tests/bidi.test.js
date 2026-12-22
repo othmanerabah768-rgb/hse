@@ -21,5 +21,15 @@ const assert=(c,m)=>{if(!c){console.log('FAIL',m);process.exitCode=1}else consol
  const o=await p.evaluate(async()=>{document.querySelector('#dlg').close();const x=document.createElement('div');x.textContent='مساء الخير Othmane! عندك 2 حاجات اليوم.';document.querySelector('#main').appendChild(x);
   await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)));return getComputedStyle(x).direction});
  assert(o==='rtl','Arabic Ossy line in a French page reads right to left ('+o+')');
+ // v250 : une ligne darija qui commence par un mot français / anglais reste rtl ; une ligne surtout française reste auto
+ const m=await p.evaluate(async()=>{const mk=(t,d)=>{const x=document.createElement('div');if(d)x.dir=d;x.textContent=t;document.querySelector('#main').appendChild(x);return x};
+  const a=mk("Starting item: Doran's Shield (كيعطي صمود فالبداية ضد الـ poke)."),b=mk('Extincteur manquant près du quai de chargement (طفاية).'),c=mk('Zone B فيها 3 ديال les extincteurs ناقصين','auto'),f=mk('هاد السطر ثابت','ltr');
+  await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)));const r1={a:getComputedStyle(a).direction,b:b.dir,c:getComputedStyle(c).direction,f:f.dir};
+  c.textContent='Hello everyone, this is all English now ok';await new Promise(ok=>setTimeout(ok,60));await new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)));r1.c2=c.dir;return r1});
+ assert(m.a==='rtl','Darija line starting with English reads right to left ('+m.a+')');
+ assert(m.b==='auto','mostly French line with one Arabic word stays auto ('+m.b+')');
+ assert(m.c==='rtl','chat bubble with dir=auto, mostly Darija, becomes rtl ('+m.c+')');
+ assert(m.f==='ltr','a direction fixed by the app is not touched');
+ assert(m.c2==='auto','direction re-checked when the text changes ('+m.c2+')');
  assert(errs.length===0,'no page errors'+(errs.length?': '+errs.join(' | '):''));
  await br.close()})().catch(e=>{console.log('ERR',e);process.exitCode=1});

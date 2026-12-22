@@ -1521,3 +1521,4 @@ body.ozon .hb #oc{display:none}
 .pvgst{margin:4px 0 8px}
 .pvgdone{border-color:#2fbf8f88;background:linear-gradient(160deg,#143026,#111b26)}
 .pvgi.dn{border-color:#2fbf8f55}
+.pvgbad{margin-top:10px;padding:8px 10px;border-radius:10px;background:#3a2a10;border:1px solid #c9a24d66;color:#f6e2b0;font-size:13px;line-height:1.5}

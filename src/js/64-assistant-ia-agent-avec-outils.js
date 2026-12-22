@@ -103,7 +103,7 @@ async function iagGem(c,hist,ctx,step){const key=iaKey(c,'gem'),m=c.gemm||'gemin
  return 'J’ai fait plusieurs recherches sans conclure. Reformulez la question, svp.'}
 /* ---- écran ---- */
 const iagClean=x=>String(x||'').replace(/^\s*\*\s+/gm,'- ').replace(/\*\*|__/g,'').replace(/^#+\s*/gm,'').replace(/\*/g,'').trim();
-viewIa=(function(old){return function(m){const s=S.ia=S.ia||{},c=iaCfg(),has=!!(iaKey(c,'groq')||iaKey(c,'gem'));if(!has||s.cfg){s.cfg=1;s.msgs=s.msgs||[];return old(m)}
+viewIa=(function(old){return function(m){const s=S.ia=S.ia||{},c=iaCfg(),has=!!(iaKey(c,'groq')||iaKey(c,'gem'))||pgKeep();if(!has||s.cfg){s.cfg=1;s.msgs=s.msgs||[];return old(m)}
 if(!s.ag){s.ag=1;s.msgs=iagLoad()}const msgs=s.msgs;
 const box=el('div','iaw');m.appendChild(box);
 const hd=el('div','iahd');hd.appendChild(el('b',null,'🤖 Assistant'));const hb=el('div');
@@ -119,7 +119,7 @@ const card=(x)=>{const p=x.pr,A=IAG_ACT[p.n];if(!A)return null;const cd=el('div'
  cd.appendChild(el('b',null,A.ic+' '+A.t));
  A.show(p.a).filter(r=>r[1]).forEach(([k,v])=>{const r=el('div','iagr');r.append(el('span',null,k),el('em',null,String(v)));r.lastChild.dir='auto';cd.appendChild(r)});
  if(IAG_ACT[p.n].photo&&x.img){const i=el('img');i.src=x.img;cd.appendChild(i)}
- if(p.st===1){cd.appendChild(el('div','iags','✅ '+(p.res||'Fait')));const id=String(p.res||'').match(/^(ECA|AME|INC|FOR)-\d+|^EQ-[A-Z0-9]+/);if(id&&typeof iagOpen==='function'){const vb=el('button','btn sm','👁 Voir');vb.onclick=()=>iagOpen(id[0]);cd.appendChild(vb)}}else if(p.st===2)cd.appendChild(el('div','iags','Annulé'));
+ if(p.st===1){cd.appendChild(el('div','iags','✅ '+(p.res||'Fait')));const id=String(p.res||'').match(/^(ECA|AME|INC|FOR)-\d+|^EQ-[A-Z0-9]+/);if(id&&typeof iagOpen==='function'){const vb=el('button','btn sm','👁 Voir');vb.onclick=()=>iagOpen(id[0]);cd.appendChild(vb)}if(A.voir){const vb=el('button','btn sm','👁 Voir');vb.onclick=()=>A.voir(p.a);cd.appendChild(vb)}}else if(p.st===2)cd.appendChild(el('div','iags','Annulé'));
  else{const r=el('div','iaact'),ok=el('button','btn sm pri','✔ '+A.l),no=el('button','btn sm','Annuler');
   ok.onclick=()=>{const e=A.chk(p.a);if(e){info(e);return}try{p.res=A.run(p.a,{img:x.img});p.st=1;save();iagSave(msgs);toast('✅ '+p.res);draw()}catch(er){info('Impossible : '+(er&&er.message||er))}};
   no.onclick=()=>{p.st=2;iagSave(msgs);draw()};

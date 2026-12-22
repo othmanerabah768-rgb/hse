@@ -1,6 +1,8 @@
 /* ===== v175 : Assistant IA (Groq / Gemini, offres gratuites) — clé saisie sur le téléphone, jamais exportée ===== */
 const IA_P={groq:{n:'Groq',u:'https://console.groq.com/keys',e:'https://api.groq.com/openai/v1'},gem:{n:'Gemini',u:'https://aistudio.google.com/apikey',e:'https://generativelanguage.googleapis.com/v1beta'}};
-const iaCfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem('oss-ia')||'{}')}catch(_){}return Object.assign({p:'groq',anon:1,conf:1},c)};
+/* v256 : un modèle enregistré puis arrêté par Groq ou Google est remplacé tout seul */
+const IA_OLD={groqm:/llama|kimi|compound|mixtral|gemma|deepseek|qwen3\.6/i,groqam:/llama|kimi|compound|mixtral|gemma|deepseek|qwen3\.6/i,gemm:/^gemini-(1|2)\.|latest$/},IA_NEW={groqm:'openai/gpt-oss-120b',groqam:'openai/gpt-oss-120b',gemm:'gemini-3.8-flash'};
+const iaCfg=()=>{let c={};try{c=JSON.parse(localStorage.getItem('oss-ia')||'{}')}catch(_){}for(const k in IA_OLD)if(c[k]&&IA_OLD[k].test(c[k]))c[k]=IA_NEW[k];return Object.assign({p:'groq',anon:1,conf:1},c)};
 const iaSv=c=>{try{localStorage.setItem('oss-ia',JSON.stringify(c))}catch(_){}};
 /* v205 : clés sur le serveur (fonction Supabase « ia ») : rien de secret sur le téléphone */
 const iaKey=(c,p)=>c.srv&&c[p+'s']?'@srv':(c[p+'k']||'');
@@ -13,14 +15,14 @@ async function iaFetch(u,init){const ac=new AbortController(),t=setTimeout(()=>a
 function iaErr(e){const s=e&&e.status;if(s==='oss')return ({auth:'Session cloud expirée : reconnectez-vous dans Paramètres → Cloud.',forbidden:'Ce compte n’a pas accès à l’IA du serveur (ALLOWED_EMAILS).',nokey:'Clé absente sur le serveur : ajoutez le secret dans Supabase.',nofn:'La fonction « ia » n’est pas encore installée sur Supabase.',path:'Requête refusée par le serveur.'})[e.oss]||'Erreur du serveur.';if(e&&e.name==='AbortError')return 'Trop long : réessayez.';if(s===401||s===403)return 'Clé refusée : vérifiez-la dans ⚙️.';if(s===429)return 'Quota gratuit atteint pour le moment. Réessayez plus tard, ou utilisez « Copier pour Claude ».';if(s===400)return 'Requête refusée par le service ('+(e.msg||'400')+').';if(s)return 'Erreur du service ('+s+').';return 'Pas de connexion au service. Vérifiez Internet.'}
 async function iaModels(p,key){const g=p==='groq',r=await iaUp(p,g?'/models':'/models?pageSize=200',{headers:g?{Authorization:'Bearer '+key}:{'x-goog-api-key':key}},key);if(!r.ok)throw {status:r.status};const j=await r.json();
 return g?(j.data||[]).map(x=>x.id):(j.models||[]).filter(x=>(x.supportedGenerationMethods||[]).includes('generateContent')).map(x=>x.name.replace(/^models\//,''))}
-function iaPick(p,ids){if(p==='groq'){for(const m of ['llama-3.3-70b-versatile','openai/gpt-oss-120b','openai/gpt-oss-20b','llama-3.1-8b-instant'])if(ids.includes(m))return m;return ids.find(i=>!/whisper|tts|guard|distil|playai|embed|orpheus/i.test(i))||ids[0]}
-if(ids.includes('gemini-flash-latest'))return 'gemini-flash-latest';const f=ids.filter(i=>/flash/.test(i)&&!/image|tts|audio|live|embed|lite|thinking|preview|exp/.test(i)).sort().reverse();return f[0]||ids.find(i=>/flash/.test(i))||ids[0]}
+function iaPick(p,ids){if(p==='groq'){for(const m of ['openai/gpt-oss-120b','openai/gpt-oss-20b','qwen/qwen3.8-27b'])if(ids.includes(m))return m;return ids.find(i=>!/whisper|tts|guard|distil|playai|embed|orpheus/i.test(i))||ids[0]}
+for(const m of ['gemini-3.8-flash','gemini-3.6-flash','gemini-3.5-flash-lite'])if(ids.includes(m))return m;const f=ids.filter(i=>/flash/.test(i)&&!/image|tts|audio|live|embed|lite|thinking|preview|exp/.test(i)).sort().reverse();return f[0]||ids.find(i=>/flash/.test(i))||ids[0]}
 async function iaCall(p,key,model,sys,user,img,json){
 if(p==='groq'){const b={model,temperature:.3,max_tokens:1800,messages:[{role:'system',content:sys},{role:'user',content:user}]};if(json)b.response_format={type:'json_object'};
 const r=await iaUp('groq','/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify(b)},key);if(!r.ok){let m='';try{m=((await r.json()).error||{}).message||''}catch(_){}throw {status:r.status,msg:m.slice(0,120)}}
 const j=await r.json();return ((j.choices||[])[0]||{}).message?.content||''}
 const parts=[{text:user}];if(img)parts.push({inline_data:{mime_type:'image/jpeg',data:img.split(',')[1]}});
-const b={systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts}],generationConfig:Object.assign({temperature:.3,maxOutputTokens:2048},json?{responseMimeType:'application/json'}:{})};
+const b={systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts}],generationConfig:Object.assign({temperature:.3,maxOutputTokens:4096},json?{responseMimeType:'application/json'}:{})};
 const r=await iaUp('gem','/models/'+model+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(b)},key);if(!r.ok){let m='';try{m=((await r.json()).error||{}).message||''}catch(_){}throw {status:r.status,msg:m.slice(0,120)}}
 const j=await r.json(),c=(j.candidates||[])[0];if(!c)throw {status:0,msg:'réponse bloquée'};return (c.content&&c.content.parts||[]).map(x=>x.text||'').join('')}
 function iaNames(){const s=new Set(),add=v=>{if(typeof v==='string')v.split(/[,;/]/).forEach(n=>{n=n.trim();if(n.length>=3&&!/^\d+$/.test(n))s.add(n)})};

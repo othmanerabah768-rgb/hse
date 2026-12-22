@@ -9,7 +9,7 @@ const vxSys=()=>iaBase+' Tu remplis une fiche d’écart (non-conformité HSE) �
 +' Priorité : 1 = danger immédiat (blessure, incendie, issue bloquée), 2 = à traiter cette semaine, 3 = amélioration. Si rien n’est dit sur l’échéance : P1 → aujourd’hui ou demain, P2 → 7 jours, P3 → 30 jours. N’invente ni nom ni zone.';
 function vxParse(t){t=String(t||'').replace(/```(json)?/g,'').trim();try{return JSON.parse(t)}catch(_){}const m=t.match(/\{[\s\S]*\}/);if(m){try{return JSON.parse(m[0])}catch(_){}}throw {status:0,msg:'réponse illisible'}}
 async function vxGem(parts){const c=iaCfg(),key=iaKey(c,'gem');let m=c.gemm;if(!m){m=iaPick('gem',await iaModels('gem',key));c.gemm=m;iaSv(c)}
-const b={systemInstruction:{parts:[{text:vxSys()}]},contents:[{role:'user',parts}],generationConfig:{temperature:.2,maxOutputTokens:1500,responseMimeType:'application/json'}};
+const b={systemInstruction:{parts:[{text:vxSys()}]},contents:[{role:'user',parts}],generationConfig:{temperature:.2,maxOutputTokens:4096,responseMimeType:'application/json'}};
 const r=await iaUp('gem','/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(b)},key);
 if(!r.ok){let s='';try{s=((await r.json()).error||{}).message||''}catch(_){}throw {status:r.status,msg:s.slice(0,120)}}
 const j=await r.json(),cd=(j.candidates||[])[0];if(!cd)throw {status:0,msg:'réponse bloquée'};return vxParse((cd.content&&cd.content.parts||[]).map(x=>x.text||'').join(''))}

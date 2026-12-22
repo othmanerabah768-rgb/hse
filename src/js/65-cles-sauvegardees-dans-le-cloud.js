@@ -1,6 +1,6 @@
 /* ===== v224 : clés sauvegardées dans le cloud ===== */
 /* Les clés (Groq, Gemini, Google Sheets, Google Drive) étaient seulement dans le téléphone : téléphone perdu = tout ressaisir.
-   Ici elles sont gardées dans le cloud, CHIFFRÉES avec un « code des clés » que seul l'utilisateur connaît (PBKDF2 + AES-GCM, comme la salle privée).
+   Ici elles sont gardées dans le cloud, CHIFFRÉES avec un « code des clés » que seul l'utilisateur connaît (PBKDF2 + AES-GCM, comme Alfred).
    Ligne ws_state ws='__keys' (meta vide : wsPull l'ignore). Sur un nouveau téléphone, après connexion au cloud, l'app propose de les remettre.
    La clé de chiffrement (non exportable) reste dans IndexedDB de ce téléphone : ensuite toute clé modifiée est renvoyée toute seule. */
 const KVW='__keys',KV={rec:undefined,ld:null,busy:null,asked:0,last:0};
@@ -70,7 +70,7 @@ async function kvTick(){if(!sess()||!(window.crypto&&crypto.subtle))return;const
 if(r&&r.key){if(Date.now()-KV.last>25000||kvSig(kvBundle())!==r.sig){KV.last=Date.now();await kvSync()}return}
 if(KV.asked)return;KV.asked=1;let no=0;try{no=localStorage.getItem('oss-kvno')==='1'}catch(_){}if(no)return;
 let c=null;try{c=await kvRow()}catch(_){KV.asked=0;return}if(!c)return;
-const show=()=>{if(document.querySelector('dialog[open]')||document.getElementById('pv')){setTimeout(show,3000);return}kvRestoreDlg()};show()}
+const show=()=>{if(document.querySelector('dialog[open]')){setTimeout(show,3000);return}kvRestoreDlg()};show()}
 setTimeout(()=>{kvTick().catch(()=>{});setInterval(()=>kvTick().catch(()=>{}),30000)},2500);
 /* Paramètres → Cloud : carte « Clés » */
 const _kvCloudBox=cloudBox;

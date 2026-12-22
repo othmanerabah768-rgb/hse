@@ -1517,3 +1517,7 @@ body.ozon .hb #oc{display:none}
 .pvt .pvotip{position:relative;left:auto;bottom:auto;border-radius:16px 4px 16px 16px}
 #pv bdi{unicode-bidi:isolate}
 .pvomd .pvol[dir=rtl],.pvomd .pvoh[dir=rtl]{text-align:right}
+/* v249 : statut des jeux */
+.pvgst{margin:4px 0 8px}
+.pvgdone{border-color:#2fbf8f88;background:linear-gradient(160deg,#143026,#111b26)}
+.pvgi.dn{border-color:#2fbf8f55}

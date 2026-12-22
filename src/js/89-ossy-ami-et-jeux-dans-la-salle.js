@@ -13,12 +13,12 @@ const pvoClean=t=>{t=String(t||'').replace(/<think>[\s\S]*?<\/think>/g,'').trim(
 async function pvoAI(sys,user,o){o=o||{};const c=iaCfg();
  if(!iaProv())throw {status:0,msg:'زيد مفتاح IA فـ Paramètres → Assistant IA باش Ossy يقدر يجاوب.'};
  if(o.search&&iaKey(c,'gem')){const k=iaKey(c,'gem');try{
-  const b={systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text:user}]}],tools:[{google_search:{}}],generationConfig:{temperature:.4,maxOutputTokens:8192}};
+  const b={systemInstruction:{parts:[{text:sys}]},contents:[{role:'user',parts:[{text:user}]}],tools:[{google_search:{}}],generationConfig:{temperature:.2,maxOutputTokens:8192}};
   const r=await iaUp('gem','/models/'+PVO_GM+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':k},body:JSON.stringify(b)},k);
   if(r.ok){const j=await r.json(),cd=(j.candidates||[])[0]||{},g=cd.groundingMetadata||{};const t=pvoClean((cd.content&&cd.content.parts||[]).map(x=>x.text||'').join(''));
    if(t)return {t,web:!!((g.webSearchQueries||[]).length||(g.groundingChunks||[]).length),src:(g.groundingChunks||[]).map(x=>x.web&&x.web.title).filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i).slice(0,4)}}}catch(e){if(e&&e.status==='oss')throw e}}
  if(o.search&&iaKey(c,'groq')){const k=iaKey(c,'groq');try{
-  const r=await iaUp('groq','/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+k},body:JSON.stringify({model:'groq/compound-mini',messages:[{role:'system',content:sys},{role:'user',content:user}]})},k);
+  const r=await iaUp('groq','/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+k},body:JSON.stringify({model:'groq/compound-mini',temperature:.2,messages:[{role:'system',content:sys},{role:'user',content:user}]})},k);
   if(r.ok){const j=await r.json(),m=((j.choices||[])[0]||{}).message||{},t=pvoClean(m.content);if(t)return {t,web:/compound/.test(j.model||'')&&!!(m.executed_tools||[]).length,src:[]}}}catch(e){if(e&&e.status==='oss')throw e}}
  const p=iaProv();let m=c[p+'m'];if(!m){m=iaPick(p,await iaModels(p,iaKey(c,p)));c[p+'m']=m;iaSv(c)}
  const t=pvoClean(await iaCall(p,iaKey(c,p),m,sys,user,null,false));if(!t)throw {status:0,msg:'réponse vide'};return {t,web:false,src:[]}}
@@ -105,7 +105,9 @@ function pvgFinish(g,re){let r=g.rate||0;pvSheet('✅ ختمتي '+g.n+' ؟',p=>
   const n=pvIn(p,'كلمة على اللعبة (اختياري)',g.note||'','مثلا: القصة واعرة، النهاية…');n.dir='auto';return ()=>({fin:d.value||today(),rate:r,note:n.value.trim()})},
  v=>{Object.assign(g,v,{st:'done'});pvSv();try{confetti()}catch(_){}toast('🏆 مبروك! '+g.n+' تختمات');re()})}
 function pvgAdd(n){n=String(n||'').trim();if(!n)return null;const G=pvgD(),k=pvgKey(n);let g=G.L.find(x=>x.k===k);if(!g){g={k,n,kind:pvgKind(n),d:today()};G.L.unshift(g);pvSv()}return g}
-const pvgSys=()=>'نتا Ossy، صاحب '+pvoMe()+' وgamer محترف. جاوب بالدارجة المغربية بحروف عربية، وخلي الأسماء ديال اللعبة (items، runes، skills، بلايص، boss، quests) بالإنجليزية بحال فاللعبة. نظم الجواب بعناوين قصيرة (##) ونقط (-). كون عملي ومباشر. ماتخترعش: إلا ماكنتيش متأكد من شي معلومة قول «ماشي متأكد». ماتحطش روابط.';
+/* v250 : précision : réponses basées sur la recherche web du jour, aucun nom inventé, doute marqué (؟) */
+const PVG_EXACT='قواعد الدقة (مهمة بزاف): اعتمد غير على نتائج البحث ديال دابا والمصادر الرسمية ولا المعروفة (wiki، patch notes، مواقع ديال builds). ماتذكر حتى item ولا rune ولا skill ولا boss ولا بلاصة إلا كنتي متأكد بلي كاين فهاد اللعبة بالضبط (Wild Rift ماشي بحال PC). ماتخترعش أرقام. إلا كانت شي معلومة ماشي مؤكدة حط حداها (؟). ديما قول شمن patch ولا version. ';
+const pvgSys=()=>PVG_EXACT+'نتا Ossy، صاحب '+pvoMe()+' وgamer محترف. جاوب بالدارجة المغربية بحروف عربية، وخلي الأسماء ديال اللعبة (items، runes، skills، بلايص، boss، quests) بالإنجليزية بحال فاللعبة. نظم الجواب بعناوين قصيرة (##) ونقط (-). كون عملي ومباشر. ماتخترعش: إلا ماكنتيش متأكد من شي معلومة قول «ماشي متأكد». ماتحطش روابط.';
 const PVG_T={
  gen:[['🚀','بداية','أهم النصائح للبداية: شنو خاصني نعرف فالساعات الأولى، الأخطاء اللي كيديرو المبتدئين، والإعدادات المزيانة.'],['⚔️','القتال','كيفاش نتحسن فالقتال: الميكانيك الأساسية، combos، كيفاش نتعامل مع الأعداء الصعاب و les boss.'],['⬆️','التطوير','شنو نطور ونجمع بالأولوية (skills، عتاد، upgrades) وفين نلقاه.'],['🗺️','أسرار','الأسرار و collectibles و side quests اللي ماخاصنيش نفوتهم، وفين كاينين تقريبا.'],['🏆','Trophées','نصائح على les trophées / achievements الصعاب واللي كيتفاتو (missable).']],
  lol:[['📈','Meta','شنو هي الـ meta دابا (patch الحالي): أقوى champions فكل role، وشنو تبدل فآخر patch.'],['🌲','Jungle','نصائح jungle: clear، ganks، objectives (dragon، herald، baron، grubs)، tracking ديال jungler العدو.'],['🧠','Macro','نصائح macro باش نطلع فالرانك: wave management، rotations، vision، شنو ندير مور ما نربح lane.']],
@@ -118,20 +120,23 @@ function pvgCachePut(key,v){const G=pvgD();G.c[key]=Object.assign({d:today()},v)
    autres jeux = wiki Fandom du jeu. Rien trouvé -> pas d'image (jamais une image au hasard). */
 const pvgTagAsk=k=>k?'\nفآخر الجواب زيد سطر بوحدو بهاد الشكل: [[icons: Name 1 | Name 2 | …]] فيه الأسماء الإنجليزية الدقيقة (بحال فاللعبة) ديال كل rune و item و summoner spell اللي ذكرتي.':
  '\nفآخر الجواب زيد جوج سطور بوحدهم: [[wiki: الدومين ديال Fandom wiki ديال هاد اللعبة، مثلا ghostoftsushima.fandom.com]] و [[icons: Name 1 | Name 2 | …]] فيه حتى 6 ديال الأسماء الإنجليزية الدقيقة ديال pages فـ wiki (boss، شخصيات، بلايص، عتاد، skills) اللي ذكرتي.';
-async function pvgWikiImg(base,titles,sz,icon){const out={};titles=[...new Set(titles.map(t=>t.trim()).filter(t=>t&&t.length<70))].slice(0,45);if(!titles.length)return out;
+async function pvgWikiImg(base,titles,sz,icon){const out={},ex=new Set();Object.defineProperty(out,'_ex',{value:ex});Object.defineProperty(out,'_ok',{value:false,writable:true});titles=[...new Set(titles.map(t=>t.trim()).filter(t=>t&&t.length<70))].slice(0,45);if(!titles.length)return out;
  try{const r=await fetch(base+'api.php?action=query&prop=pageimages&piprop=thumbnail|name&pithumbsize='+sz+'&redirects=1&format=json&formatversion=2&origin=*&titles='+encodeURIComponent(titles.join('|')));const q=(await r.json()).query||{};
   const back={};(q.normalized||[]).concat(q.redirects||[]).forEach(x=>{back[x.to]=back[x.from]||x.from});
-  (q.pages||[]).forEach(p=>{const u=p.thumbnail&&p.thumbnail.source,from=back[p.title]||p.title;if(!u)return;
+  out._ok=!!(q.pages||[]).length;(q.pages||[]).forEach(p=>{const u=p.thumbnail&&p.thumbnail.source,from=back[p.title]||p.title;const k0=t=>pvgCk(String(t).replace(/^WR:/,'').replace(/ Enchant(ment)?$/i,''));if(!p.missing&&!p.invalid&&k0(p.title)===k0(from))ex.add(from);if(!u)return;
    /* v248 : icônes LoL/WR : seulement une vraie icône d'objet/rune et la bonne page (« Stasis » redirigeait vers « Invulnerability ») */
    if(icon){if(!/_(WR_)?(item|rune)\.(png|jpe?g|webp)$/i.test(p.pageimage||''))return;const k=t=>pvgCk(String(t).replace(/^WR:/,'').replace(/ Enchant(ment)?$/i,''));if(k(p.title)!==k(from))return}
    out[from]=u})}catch(_){}return out}
 async function pvgPics(x,ctx){if(!ctx)return x;const t=String(x.t||'');let icons=[],wk='';
  const t2=t.replace(/\[\[\s*icons?\s*:\s*([^\]]*)\]\]/gi,(_,a)=>{icons=icons.concat(a.split('|'));return ''}).replace(/\[\[\s*wiki\s*:\s*([^\]]*)\]\]/gi,(_,a)=>{wk=a.trim();return ''}).trim();
  const y=Object.assign({},x,{t:t2});icons=icons.map(s=>s.trim().replace(/^["'“”]|["'“”]$/g,'')).filter(Boolean);if(!icons.length||!navigator.onLine)return y;
- if(ctx.kind){const pre=ctx.kind==='wr'?'WR:':'';let m=await pvgWikiImg(PVG_WIKI,icons.map(n=>pre+n),64,1);const im={};icons.forEach(n=>{if(m[pre+n])im[n]=m[pre+n]});
-  if(pre){const miss=icons.filter(n=>!im[n]&&!/enchant/i.test(n));if(miss.length){m=await pvgWikiImg(PVG_WIKI,miss.map(n=>pre+n+' Enchant'),64,1);miss.forEach(n=>{if(m[pre+n+' Enchant'])im[n]=m[pre+n+' Enchant']})}}
-  else{const miss=icons.filter(n=>!im[n]);if(miss.length){m=await pvgWikiImg(PVG_WIKI,miss,64,1);miss.forEach(n=>{if(m[n])im[n]=m[n]})}}
-  {const miss=icons.filter(n=>!im[n]);if(miss.length){const D=await pvgDdIcons();miss.forEach(n=>{const u=D[pvgCk(n)];if(u)im[n]=u})}}
+ if(ctx.kind){const pre=ctx.kind==='wr'?'WR:':'';let m=await pvgWikiImg(PVG_WIKI,icons.map(n=>pre+n),64,1);const im={},seen=new Set(),wok=m._ok;icons.forEach(n=>{if(m[pre+n])im[n]=m[pre+n];if(m._ex.has(pre+n))seen.add(n)});
+  if(pre){const miss=icons.filter(n=>!im[n]&&!/enchant/i.test(n));if(miss.length){m=await pvgWikiImg(PVG_WIKI,miss.map(n=>pre+n+' Enchant'),64,1);miss.forEach(n=>{if(m[pre+n+' Enchant'])im[n]=m[pre+n+' Enchant'];if(m._ex.has(pre+n+' Enchant'))seen.add(n)})}}
+  else{const miss=icons.filter(n=>!im[n]);if(miss.length){m=await pvgWikiImg(PVG_WIKI,miss,64,1);miss.forEach(n=>{if(m[n])im[n]=m[n];if(m._ex.has(n))seen.add(n)})}}
+  const D=await pvgDdIcons();{const miss=icons.filter(n=>!im[n]);miss.forEach(n=>{const u=D[pvgCk(n)];if(u)im[n]=u})}
+  /* v250 : contrôle des noms. LoL PC : chaque objet / rune / sort doit exister dans les données officielles Riot (patch actuel)
+     ou sur le wiki ; Wild Rift : doit avoir sa page « WR: » (sinon c'est souvent un objet du PC). Seulement si la source a répondu. */
+  const hasD=Object.keys(D).length>50;const bad=icons.filter(n=>!/adaptive|attack speed|ability haste|scaling|health|armor|magic res|tenacity|move(ment)? speed|shard/i.test(n)).filter(n=>pre?(wok&&!seen.has(n)):(hasD&&!D[pvgCk(n)]&&!(wok&&seen.has(n))));if(bad.length)y.bad=bad;
   if(Object.keys(im).length)y.im=im;return y}
  const doms=[];const d0=(wk.match(/[a-z0-9-]+\.fandom\.com/i)||[])[0];if(d0)doms.push(d0.toLowerCase());const sl=nrm(ctx.n).replace(/\(.*?\)/g,'').replace(/[^a-z0-9]/g,'');if(sl)doms.push(sl+'.fandom.com');
  for(const d of [...new Set(doms)]){const m=await pvgWikiImg('https://'+d+'/',icons.slice(0,8),320);const gal=icons.filter(n=>m[n]).map(n=>[n,m[n]]);if(gal.length){y.gal=gal;y.wk=d;break}}
@@ -146,19 +151,19 @@ async function pvgDdIcons(){if(PV.ddi)return PV.ddi;const L=await pvgLol();if(!L
 function pvgGal(x){const w=el('div','pvggal');(x.gal||[]).forEach(([n,u])=>{const f=el('figure'),i=el('img');i.loading='lazy';i.alt=n;i.src=u;i.onerror=()=>f.remove();f.append(i,el('figcaption',null,n));w.appendChild(f)});
  if(x.wk){const s=el('div','pvmeta pvgwk','🖼 الصور من '+x.wk);w.appendChild(s)}return w}
 /* bloc réponse (cache + 🔄) */
-function pvgBlock(bd,key,title,ask,re,ctx){key+='|2';/* v247 : réponses avec images */const G=pvgD(),c=G.c[key],card=el('div','pvcard pvgr');
+function pvgBlock(bd,key,title,ask,re,ctx){key+='|3';/* v247 : réponses avec images ; v250 : noms contrôlés */const G=pvgD(),c=G.c[key],card=el('div','pvcard pvgr');
  const hd=el('div','pvcrh');hd.append(el('b',null,title));const rf=el('button','pvi',c?'🔄':'⏳');rf.title='Mettre à jour';hd.appendChild(rf);card.appendChild(hd);
  const body=el('div');card.appendChild(body);bd.appendChild(card);
- const show=x=>{body.innerHTML='';body.appendChild(pvoMd(x.t,x.im));if(x.gal&&x.gal.length)body.appendChild(pvgGal(x));body.appendChild(el('div','pvmeta pvgsrc',(x.web?'🌐 من الأنترنت':'🤖 من الذاكرة ديال IA (ممكن تكون قديمة)')+' · '+x.d.split('-').reverse().join('/')+(x.src&&x.src.length?' · '+x.src.join(', '):'')))};
+ const show=x=>{body.innerHTML='';body.appendChild(pvoMd(x.t,x.im));if(x.bad&&x.bad.length){const w=el('div','pvgbad');w.dir='rtl';w.append('⚠️ هاد الأسماء ماتلقاوش فالمصادر الرسمية ديال '+(ctx&&ctx.kind==='wr'?'Wild Rift':'LoL')+' دابا، ممكن يكونو غالطين: ');x.bad.forEach((n,i)=>{if(i)w.append('، ');const b=document.createElement('bdi');b.dir='ltr';b.textContent=n;w.appendChild(b)});body.appendChild(w)}if(x.gal&&x.gal.length)body.appendChild(pvgGal(x));body.appendChild(el('div','pvmeta pvgsrc',(x.web?'🌐 من الأنترنت':'🤖 من الذاكرة ديال IA (ممكن تكون قديمة)')+' · '+x.d.split('-').reverse().join('/')+(x.src&&x.src.length?' · '+x.src.join(', '):'')))};
  const load=async()=>{if(!navigator.onLine){body.innerHTML='';body.appendChild(el('div','pvmeta','ماكاينش الإنترنت دابا.'));return}rf.disabled=true;rf.textContent='⏳';body.innerHTML='';body.appendChild(el('div','pvmeta pvow','Ossy كيقلب ليك…'));
   try{const W=PV.gl=PV.gl||{};if(!W[key])W[key]=pvoAI(pvgSys(),ask+(ctx?pvgTagAsk(ctx.kind):''),{search:true}).then(x=>pvgPics(x,ctx)).then(x=>{pvgCachePut(key,x);return x}).finally(()=>{delete W[key]});await W[key];if(card.isConnected&&PV.d)show(pvgD().c[key])}catch(e){body.innerHTML='';body.appendChild(el('div','pvmeta pvc_out','⚠️ '+pvoErr(e)))}finally{rf.disabled=false;rf.textContent='🔄'}};
  rf.onclick=load;if(c)show(c);else load();return card}
 /* questions libres sur un jeu */
 function pvgAsk(bd,qk,ctx,gx){const G=pvgD(),L=G.qa[qk]=G.qa[qk]||[];const card=el('div','pvcard');card.appendChild(el('div','pvl','💬 سول Ossy على هاد اللعبة'));
  const f=el('div','pvoin'),i=el('textarea'),go=el('button','pvb','➤');i.rows=1;i.dir='auto';i.placeholder='مثلا: كيفاش نغلب هاد boss؟';f.append(i,go);card.appendChild(f);const ls=el('div');card.appendChild(ls);bd.appendChild(card);
- const dr=()=>{ls.innerHTML='';L.slice().reverse().forEach(x=>{const r=el('div','pvgqa');const q=el('div','pvgq',x.q);q.dir='auto';const del=el('button','pvi','✕');del.onclick=()=>{L.splice(L.indexOf(x),1);pvSv();dr()};const h=el('div','pvcrh');h.append(q,del);r.append(h,pvoMd(x.a,x.im));if(x.gal&&x.gal.length)r.appendChild(pvgGal(x));ls.appendChild(r)})};dr();
+ const dr=()=>{ls.innerHTML='';L.slice().reverse().forEach(x=>{const r=el('div','pvgqa');const q=el('div','pvgq',x.q);q.dir='auto';const del=el('button','pvi','✕');del.onclick=()=>{L.splice(L.indexOf(x),1);pvSv();dr()};const h=el('div','pvcrh');h.append(q,del);r.append(h,pvoMd(x.a,x.im));if(x.bad&&x.bad.length){const w=el('div','pvgbad','⚠️ ماتلقاوش فالمصادر الرسمية: '+x.bad.join('، '));w.dir='rtl';r.appendChild(w)}if(x.gal&&x.gal.length)r.appendChild(pvgGal(x));ls.appendChild(r)})};dr();
  const send=async()=>{const q=i.value.trim();if(!q)return;if(!navigator.onLine){info('ماكاينش الإنترنت دابا.');return}go.disabled=true;go.textContent='⏳';
-  try{const x=await pvgPics(await pvoAI(pvgSys(),'اللعبة: '+ctx+'\nالسؤال: '+q+(gx?pvgTagAsk(gx.kind):''),{search:true}),gx);L.push({q,a:x.t,d:today(),web:x.web,im:x.im,gal:x.gal,wk:x.wk});if(L.length>30)L.shift();pvSv();i.value='';dr()}catch(e){info(pvoErr(e))}finally{go.disabled=false;go.textContent='➤'}};
+  try{const x=await pvgPics(await pvoAI(pvgSys(),'اللعبة: '+ctx+'\nالسؤال: '+q+(gx?pvgTagAsk(gx.kind):''),{search:true}),gx);L.push({q,a:x.t,d:today(),web:x.web,im:x.im,gal:x.gal,wk:x.wk,bad:x.bad});if(L.length>30)L.shift();pvSv();i.value='';dr()}catch(e){info(pvoErr(e))}finally{go.disabled=false;go.textContent='➤'}};
  go.onclick=send;i.onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send()}}}
 /* v247 : deux listes séparées, mises à jour toutes seules (tous les 3 jours) :
    LoL PC = Riot Data Dragon ; Wild Rift = roster officiel WR du wiki League of Legends (Template:Champion roster/WR),

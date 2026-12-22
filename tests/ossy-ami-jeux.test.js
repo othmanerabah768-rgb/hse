@@ -11,7 +11,7 @@ const GEM=t=>({candidates:[{content:{parts:[{text:t}]},groundingMetadata:{webSea
    if(/champion\.json/.test(u.pathname))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({data:{Ahri:{id:'Ahri',name:'Ahri',tags:['Mage','Assassin']},Yasuo:{id:'Yasuo',name:'Yasuo',tags:['Fighter','Assassin']},LeeSin:{id:'LeeSin',name:'Lee Sin',tags:['Fighter','Assassin']},Thresh:{id:'Thresh',name:'Thresh',tags:['Support','Tank']},Azir:{id:'Azir',name:'Azir',tags:['Mage']},Akshan:{id:'Akshan',name:'Akshan',tags:['Marksman']}}})});
    return r.fulfill({status:404,body:''})}
   if((u.host==='wiki.leagueoflegends.com'||u.host==='ghostoftsushima.fandom.com')&&u.searchParams.get('prop')==='pageimages'){const T=u.searchParams.get('titles').split('|');W.q.push(u.host+' '+T.join('|'));
-   const IMG={'Electrocute':'Electrocute_rune.png',"Luden's Companion":"Luden's_Companion_item.png",'WR:Electrocute':'Electrocute_WR_rune.png','WR:Infinity Edge':'Infinity_Edge_WR_item.png','WR:Stasis Enchant':'Stasis_Enchant_WR_item.png','Invulnerability':'Invulnerability_example.png','Ryuzo':'Ryuzo.jpeg','Golden Temple':'Golden_Temple_Art.jpg'};
+   const IMG={'Electrocute':'Electrocute_rune.png',"Luden's Companion":"Luden's_Companion_item.png",'WR:Electrocute':'Electrocute_WR_rune.png','WR:Infinity Edge':'Infinity_Edge_WR_item.png','WR:Stasis Enchant':'Stasis_Enchant_WR_item.png','WR:Flash':'Flash_screenshot.png','Invulnerability':'Invulnerability_example.png','Ryuzo':'Ryuzo.jpeg','Golden Temple':'Golden_Temple_Art.jpg'};
    const red=[];const pages=T.map(t0=>{let t=t0;if(t==='Stasis'){t='Invulnerability';red.push({from:'Stasis',to:t})}return IMG[t]?{title:t,pageimage:IMG[t],thumbnail:{source:'https://img.test/'+encodeURIComponent(t)+'.png'}}:{title:t,missing:true}});
    return r.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*'},body:JSON.stringify({query:{pages,redirects:red}})})}
   if(u.host==='img.test')return r.fulfill({status:200,contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64"><rect width="64" height="64" fill="#c9a24d"/></svg>'});
@@ -22,7 +22,7 @@ const GEM=t=>({candidates:[{content:{parts:[{text:t}]},groundingMetadata:{webSea
    if(/عيان/.test(l))out='الله يعاونك أ صاحبي، شنو وقع؟ 💛\n[[عقل: كيخدم بزاف وكيعيا فآخر السيمانة]]';if(/^cv$/i.test(l))out='لاباس الحمد لله، ونتا كيف داير؟';
    return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({candidates:[{content:{parts:[{text:out}]}}]})})}
   if(q.p==='gem'){const t=JSON.stringify(q.body.contents);let out='## Patch\n- Patch 25.24 · Mid\n## Runes\n- **Electrocute** + Sudden Impact\n## Build\n- Luden\'s Companion → Shadowflame → Rabadon\'s\n[[icons: Electrocute | Luden\'s Companion | Shadowflame]]';
-   if(/Wild Rift/.test(t))out='## Build\n- Starting item: Infinity Edge (كيعطي ضرر فالبداية ضد الـ poke).\n- Boots: Plated Steelcaps مع Stasis\n## Runes\n- Electrocute\n[[icons: Infinity Edge | Electrocute | Flash | Stasis]]';
+   if(/Wild Rift/.test(t))out='## Build\n- Starting item: Infinity Edge (كيعطي ضرر فالبداية ضد الـ poke).\n- Boots: Plated Steelcaps مع Stasis\n## Runes\n- Electrocute\n[[icons: Infinity Edge | Electrocute | Flash | Stasis | Fake Blade]]';
    if(/Ghost of Tsushima/.test(t))out='## البداية\n- طلع Standing Stance فالأول\n- تبع الطيور الذهبية باش تلقى الأسرار\n[[wiki: ghostoftsushima.fandom.com]]\n[[icons: Ryuzo | Golden Temple | Nothing Here]]';
    if(/السؤال/.test(t))out='دير Stone Stance ودير parry فالوقت.';return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(GEM(out))})}
   const ms=q.body.messages||[],sys=(ms[0]||{}).content||'',last=(ms[ms.length-1]||{}).content||'';
@@ -101,6 +101,7 @@ const GEM=t=>({candidates:[{content:{parts:[{text:t}]},groundingMetadata:{webSea
  await p.click('#pv .pvgc:has-text("Yasuo")');await p.waitForTimeout(800);
  await p.waitForTimeout(300);
  assert(W.q.some(x=>/WR:Infinity Edge/.test(x))&&await p.locator('#pv .pvgr img.pvoic').count()===3,'Wild Rift icons come from the WR pages (+ Stasis Enchant)');
+ const bad=await p.locator('#pv .pvgr .pvgbad').innerText();assert(/Fake Blade/.test(bad)&&!/Flash|Stasis|Infinity/.test(bad),'unknown Wild Rift name flagged (and only it): '+bad);
  assert(await p.evaluate(()=>[...document.querySelectorAll('#pv .pvgr img.pvoic')].every(i=>!/Invulnerability/.test(i.src))),'no wrong icon from a redirect (Stasis → Invulnerability)');
  const bl=await p.evaluate(()=>{const l=[...document.querySelectorAll('#pv .pvgr .pvol')].find(x=>/Starting item/.test(x.textContent));return {dir:l.dir,bdi:[...l.querySelectorAll('bdi')].map(b=>b.textContent),ic:!!l.querySelector('bdi img.pvoic')}});
  assert(bl.dir==='rtl'&&bl.bdi.includes('Starting item: Infinity Edge')&&bl.bdi.includes('poke')&&bl.ic,'Arabic + Latin line: rtl with isolated Latin runs (icon inside): '+JSON.stringify(bl));

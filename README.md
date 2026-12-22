@@ -12,6 +12,7 @@
 | `src/loader.html` | الصفحة الصغيرة اللي كتفك الضغط وكتحل التطبيق (`{{BLOB}}` = الكود مضغوط) |
 | `index.html` | **مبني أوتوماتيكيا** من `src/` (gzip + base64). ماشي خاصك تبدلو بيديك |
 | `sw.js` | الـ service worker. رقم `hse-cache-vNNN` كيطلع بوحدو ملي كيتبنى `index.html` جديد، ومعاه `BUILD` ديال التطبيق (نفس الرقم) |
+| `chess/` | الشطرنج: محرك Stockfish (stockfish.js 10.0.2، رخصة GPL v3، [الكود](https://github.com/niklasf/stockfish.js)) و3500 تمرين من [قاعدة Lichess](https://database.lichess.org/) (رخصة CC0) |
 | `tests/` | التجارب (`node tests/run.mjs`) |
 | `tools/` | `build.mjs` (src → index.html)، `split.mjs` (index.html → src)، `sync.mjs` (للـ GitHub Action) |
 

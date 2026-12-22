@@ -88,17 +88,17 @@ async function iagGroq(c,hist,ctx,step){const key=iaKey(c,'groq');let m=c.groqam
   msgs.push({role:'assistant',content:mm.content||'',tool_calls:tc});
   for(const t of tc){let a={};try{a=JSON.parse(t.function.arguments||'{}')}catch(_){}msgs.push({role:'tool',tool_call_id:t.id,content:iagJ(await iagExec(t.function.name,a,c,ctx,step),c)})}}
  return 'J’ai fait plusieurs recherches sans conclure. Reformulez la question, svp.'}
-async function iagGem(c,hist,ctx,step){const key=iaKey(c,'gem'),m=c.gemm||'gemini-flash-latest';
+async function iagGem(c,hist,ctx,step){const key=iaKey(c,'gem'),m=c.gemm||'gemini-3.8-flash';
  const C=hist.map(h=>({role:h.role==='assistant'?'model':'user',parts:[{text:h.content}]}));
  if(ctx.img&&C.length){const last=C[C.length-1];last.parts.push({inline_data:{mime_type:'image/jpeg',data:ctx.img.split(',')[1]}})}
- for(let r=0;r<IAG_ROUNDS;r++){const b={systemInstruction:{parts:[{text:iagSys()}]},contents:C,tools:iagToolsGem(),generationConfig:{temperature:.3,maxOutputTokens:2048}};
+ for(let r=0;r<IAG_ROUNDS;r++){const b={systemInstruction:{parts:[{text:iagSys()}]},contents:C,tools:iagToolsGem(),generationConfig:{temperature:.3,maxOutputTokens:4096}};
   const res=await iaUp('gem','/models/'+m+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(b)},key);
   if(!res.ok){let msg='';try{msg=((await res.json()).error||{}).message||''}catch(_){}throw {status:res.status,msg:msg.slice(0,120)}}
   const j=await res.json(),cd=(j.candidates||[])[0];if(!cd||!cd.content)throw {status:0,msg:'réponse bloquée'};
   const parts=cd.content.parts||[],fc=parts.filter(p=>p.functionCall);
   if(!fc.length)return parts.map(p=>p.thought?'':(p.text||'')).join('');
   C.push({role:'model',parts});const rp=[];
-  for(const p of fc)rp.push({functionResponse:{name:p.functionCall.name,response:{r:iagJ(await iagExec(p.functionCall.name,p.functionCall.args,c,ctx,step),c)}}});
+  for(const p of fc)rp.push({functionResponse:{...(p.functionCall.id?{id:p.functionCall.id}:{}),name:p.functionCall.name,response:{r:iagJ(await iagExec(p.functionCall.name,p.functionCall.args,c,ctx,step),c)}}});
   C.push({role:'user',parts:rp})}
  return 'J’ai fait plusieurs recherches sans conclure. Reformulez la question, svp.'}
 /* ---- écran ---- */

@@ -19,13 +19,13 @@ iaErr=(function(old){return function(e){if(e&&e.status===429){const ex=iaEx(),ks
 iagSys=(function(old){return function(){return old.apply(this,arguments)+' DATES : si l’utilisateur ne dit pas de date, ou dit « اليوم / aujourd’hui / dabba », c’est aujourd’hui ('+today()+') : ne demande JAMAIS la date dans ce cas. « غدا » = demain, « البارح » = hier.'}})(iagSys);
 /* ---- photo : Groq prend le relais et la lecture reste dans la conversation ---- */
 /* Othman : « بغيت دبا groq يكمل ليا لخدمة ». Si Gemini ne peut pas lire la photo (quota, surcharge), Groq la lit
-   avec son modèle vision (Llama 4 Scout). Ce qui a été lu est gardé : les messages suivants (« magasin C, اليوم »)
+   avec son modèle vision (Qwen 3.8). Ce qui a été lu est gardé : les messages suivants (« magasin C, اليوم »)
    le renvoient à l'agent, qui peut donc terminer le permis sans relire la photo. Un document (bon de travaux,
    permis…) est recopié champ par champ. */
 const IAV_DOC=' Si c’est un DOCUMENT (bon de travaux, permis, fiche, étiquette), recopie TOUS les champs lisibles sous forme « champ : valeur » (n°, date, demandeur, service, entreprise, nature des travaux, lieu/zone, noms, heures, signatures présentes ou non).';
-const IAV_GROQ='meta-llama/llama-4-scout-17b-16e-instruct';
+const IAV_GROQ='qwen/qwen3.8-27b';
 async function iavGroq(c,img,q){const key=iaKey(c,'groq');if(!key||!img)return null;
- const b={model:IAV_GROQ,temperature:.2,max_tokens:900,messages:[{role:'system',content:IAV_SYS+IAV_DOC},{role:'user',content:[{type:'text',text:'Contexte donné par l’utilisateur : '+String(q||'').slice(0,400)},{type:'image_url',image_url:{url:img}}]}]};
+ const b={model:IAV_GROQ,reasoning_effort:'none',temperature:.2,max_tokens:900,messages:[{role:'system',content:IAV_SYS+IAV_DOC},{role:'user',content:[{type:'text',text:'Contexte donné par l’utilisateur : '+String(q||'').slice(0,400)},{type:'image_url',image_url:{url:img}}]}]};
  try{const r=await iaUp('groq','/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify(b)},key);if(!r.ok)return null;
   const j=await r.json();return String((((j.choices||[])[0]||{}).message||{}).content||'').trim()||null}catch(_){return null}}
 iavDescribe=(function(old){return async function(c,img,q){let d=null;

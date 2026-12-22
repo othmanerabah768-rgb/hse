@@ -80,10 +80,10 @@ const S={bodies:[],script:[]};
  await p.locator('.iagc').last().locator('.btn.pri').click();await p.waitForTimeout(300);
  assert(await p.evaluate(()=>db.am[0].st==='done'&&!!db.am[0].p2),'amélioration created with the photo');
  // 7) vision en panne : Groq continue quand même
- S.bodies=[];S.script.push(q=>({__status:503}));S.script.push(q=>({__status:503}));S.script.push(q=>({__status:503}));S.script.push(q=>({__status:503}));S.script.push(q=>({__status:503}));S.script.push(q=>({__status:503}));S.script.push(q=>({__status:503}));S.script.push(q=>({__status:503})); // v241 : 1 autre modèle Gemini de plus + Groq vision (1 + 1 réessai)
+ S.bodies=[];S.script.push(q=>({__status:503}));S.script.push(q=>({__status:503}));S.script.push(q=>({__status:503}));S.script.push(q=>({__status:503}));S.script.push(q=>({__status:503}));S.script.push(q=>({__status:503}));S.script.push(q=>({__status:503})); // v256 : Gemini 1 + 1 réessai + 3 autres modèles, puis Groq vision 1 + 1 réessai
  S.script.push(q=>({choices:[{message:{content:'Je n’ai pas pu voir la photo, mais je note l’amélioration.'}}]}));
  await p.evaluate(()=>{const cv=document.createElement('canvas');cv.width=cv.height=8;S.ia.img=cv.toDataURL('image/jpeg');render()});
  await p.fill('.iatx','زيد هادي');await p.click('.iasd');await p.waitForTimeout(14000);
- const gq=S.bodies.find(b=>b.p==='groq'&&!/scout/.test(b.body.model)); // l'agent (pas la vision Groq)
+ const gq=S.bodies.find(b=>b.p==='groq'&&!/qwen/.test(b.body.model)); // l'agent (pas la vision Groq)
  assert(gq&&/pas été analysée/.test(gq.body.messages.at(-1).content)&&/pas pu voir/.test(await p.textContent('.iach')),'Gemini down → Groq still answers');
  await br.close()})().catch(e=>{console.log('ERR',e);process.exitCode=1});

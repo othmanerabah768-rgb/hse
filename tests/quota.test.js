@@ -10,7 +10,7 @@ const day=m=>({status:429,contentType:'application/json',body:JSON.stringify({er
  await c.route(/^https?:\/\/(?!localhost)/,r=>{const u=new URL(r.request().url());if(u.pathname!=='/functions/v1/ia')return r.fulfill({status:200,contentType:'application/json',body:'[]'});
   const q=JSON.parse(r.request().postData());if(/^\/models(\?|$)/.test(q.path))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({data:[{id:'openai/gpt-oss-120b'}]})});
   const m=q.p==='gem'?(q.path.match(/models\/([^:]+):/)||[])[1]:q.body.model;S.calls.push(q.p+':'+m);if(q.p==='groq')S.lastBody=q.body;
-  if(q.p==='groq'&&m==='meta-llama/llama-4-scout-17b-16e-instruct'&&/image_url/.test(JSON.stringify(q.body.messages)))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({choices:[{message:{content:'Bon de travaux N° 4521 — Euromel — soudure charpente'}}]})});
+  if(q.p==='groq'&&m==='qwen/qwen3.8-27b'&&/image_url/.test(JSON.stringify(q.body.messages)))return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({choices:[{message:{content:'Bon de travaux N° 4521 — Euromel — soudure charpente'}}]})});
   if(q.p==='gem'){if(S.gem429)return r.fulfill(day(m));return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify({candidates:[{content:{parts:[{text:'Gemini répond'}]}}]})})}
   if(S.dayOut.has(m)||S.dayOut.has('*'))return r.fulfill(day(m));
   if(S.minOnce.has(m)){S.minOnce.delete(m);return r.fulfill({status:429,contentType:'application/json',body:JSON.stringify({error:{message:'Rate limit reached on tokens per minute (TPM): Limit 8000. Please try again in 1.2s.'}})})}
@@ -27,10 +27,10 @@ const day=m=>({status:429,contentType:'application/json',body:JSON.stringify({er
  // 2) quota du jour épuisé → autre modèle + mémorisé
  S.dayOut.add('openai/gpt-oss-120b');
  t=await ask('شحال من écart؟');
- assert(/Réponse de llama-3\.3-70b-versatile/.test(t),'daily quota: another Groq model answers ('+t.slice(0,60)+')');
+ assert(/Réponse de openai\/gpt-oss-20b/.test(t),'daily quota: another Groq model answers ('+t.slice(0,60)+')');
  assert(await p.evaluate(()=>!!iaEx()['openai/gpt-oss-120b']),'exhausted model remembered');
  t=await ask('و améliorations؟');
- assert(!S.calls.includes('groq:openai/gpt-oss-120b')&&/llama/.test(t),'next question skips the exhausted model directly: '+S.calls.join(','));
+ assert(!S.calls.includes('groq:openai/gpt-oss-120b')&&/gpt-oss-20b/.test(t),'next question skips the exhausted model directly: '+S.calls.join(','));
  // 3) tout Groq épuisé → Gemini
  S.dayOut.add('*');
  t=await ask('عطيني الـ P1');
@@ -43,7 +43,7 @@ const day=m=>({status:429,contentType:'application/json',body:JSON.stringify({er
  S.dayOut.clear();S.gem429=true;await p.evaluate(()=>{localStorage.removeItem('oss-ia-ex');localStorage.removeItem('oss-ia-vis')});
  S.vision=1;await p.evaluate(()=>{S.ia.img='data:image/jpeg;base64,'+btoa('z'.repeat(40))});
  t=await ask('صاوب ليا permis de feu، هاهو lbon de travaux');
- assert(S.calls.includes('groq:meta-llama/llama-4-scout-17b-16e-instruct'),'Gemini out → Groq vision reads the photo');
+ assert(S.calls.includes('groq:qwen/qwen3.8-27b'),'Gemini out → Groq vision reads the photo');
  S.calls=[];S.lastBody=null;t=await ask('magasin C، اليوم');
  assert(S.lastBody&&/N° 4521/.test(JSON.stringify(S.lastBody.messages)),'next message still carries what was read on the photo');
  // 5) date par défaut

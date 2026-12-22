@@ -7,7 +7,7 @@
 var IA_TO=0;
 const IAV_SYS='Tu décris une photo prise sur un site industriel au Maroc pour un animateur HSE. En français, 3 à 5 phrases factuelles : ce qu’on voit (matériel, installation, état), les dangers ou non-conformités visibles, les améliorations visibles, et tout texte lisible (étiquettes, références). N’invente rien.';
 async function iavDescribe(c,img,q){const key=iaKey(c,'gem');if(!key)return null;let m=c.gemm;
- try{if(!m){m=iaPick('gem',await iaModels('gem',key));c.gemm=m;iaSv(c)}}catch(_){m='gemini-flash-latest'}
+ try{if(!m){m=iaPick('gem',await iaModels('gem',key));c.gemm=m;iaSv(c)}}catch(_){m='gemini-3.8-flash'}
  IA_TO=20000;try{const t=await Promise.race([iaCall('gem',key,m,IAV_SYS,'Contexte donné par l’utilisateur : '+String(q||'').slice(0,400),img,false),new Promise(r=>setTimeout(()=>r(null),40000))]);return t&&String(t).trim()||null}
  catch(_){return null}finally{IA_TO=0}}
 iagGroq=(function(old){return async function(c,hist,ctx,step){

@@ -1517,6 +1517,13 @@ body.ozon .hb #oc{display:none}
 .pvt .pvotip{position:relative;left:auto;bottom:auto;border-radius:16px 4px 16px 16px}
 #pv bdi{unicode-bidi:isolate}
 .pvomd .pvol[dir=rtl],.pvomd .pvoh[dir=rtl]{text-align:right}
+/* v250 : échecs, entraînement */
+#pv .pvch[class*="th-"]{display:block}#pv .pvch .chlr{border-radius:16px;padding:14px 16px;font-size:14.5px}#pv .chb{direction:ltr}#pv .cxt{text-align:start}#pv .cxt .pvb{width:100%;margin:6px 0}#pv .cxt .chr .pvb{margin:0}
+#pv .cxst{display:flex;gap:6px;text-align:center}#pv .cxst>div{flex:1;min-width:0}#pv .cxst b{display:block;font-size:25px;line-height:1.3;color:#f0cf85}#pv .cxst span{font-size:12.5px;opacity:.8}
+#pv .cxsp{margin-top:10px;direction:ltr}#pv .cxsp svg{width:100%;display:block}#pv .cxt .cxgo{font-size:17px;padding:15px}#pv .pvch .pvb.cxgo{background:linear-gradient(135deg,#f0cf85,#c9a24d);color:#1a1205;border-color:transparent;font-weight:800}#pv .cxt .chst.al{justify-content:center}
+#pv .cxhd{display:flex;align-items:center;justify-content:space-between;gap:10px}#pv .cxhd .pvb{width:auto;margin:0;padding:8px 14px}#pv .cxhd b{color:#f0cf85;font-size:14px}
+#pv .cxctl{justify-content:center;direction:rtl}#pv .cxok{color:#5fd9a8}#pv .cxsub:empty{display:none}#pv .cxc{text-align:center}#pv .cxt .chlr em{font-style:normal;opacity:.75;font-size:13px}
+#pv .cxev{margin-top:8px;cursor:pointer;border-radius:8px;overflow:hidden}#pv .cxev svg{width:100%;height:56px;display:block}
 /* v249 : statut des jeux */
 .pvgst{margin:4px 0 8px}
 .pvgdone{border-color:#2fbf8f88;background:linear-gradient(160deg,#143026,#111b26)}

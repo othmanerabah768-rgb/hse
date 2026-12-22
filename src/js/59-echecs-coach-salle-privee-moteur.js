@@ -27,7 +27,7 @@ const cxIn=s=>cxAtt(s,s.b.indexOf(6*s.t),-s.t);
 function cxLegal(s){return cxGen(s).filter(m=>{const n=cxMake(s,m);return !cxAtt(n,n.b.indexOf(6*s.t),-s.t)})}
 function cxEval(s){let v=0;for(let i=0;i<64;i++){const p=s.b[i];if(!p)continue;const a=Math.abs(p),r=i>>3,c=i&7,cen=(3.5-Math.abs(c-3.5))+(3.5-Math.abs(r-3.5));let w=CXV[a];
 if(a===1)w+=(p>0?6-r:r-1)*8+cen*2;else if(a===2||a===3)w+=cen*5;else if(a===5)w+=cen;v+=p>0?w:-w}return v*s.t}
-function cxFen(f){const b=new Array(64).fill(0),[p,tt,c]=f.split(' ');let i=0;for(const ch of p){if(ch==='/')continue;if(/\d/.test(ch)){i+=+ch;continue}const k={p:1,n:2,b:3,r:4,q:5,k:6}[ch.toLowerCase()];b[i++]=ch===ch.toLowerCase()?-k:k}return {b,t:tt==='b'?-1:1,c:[(c||'').includes('K')?1:0,(c||'').includes('Q')?1:0,(c||'').includes('k')?1:0,(c||'').includes('q')?1:0],ep:-1,hm:0}}
+function cxFen(f){const b=new Array(64).fill(0),[p,tt,c,ep,hm]=f.split(' ');let i=0;for(const ch of p){if(ch==='/')continue;if(/\d/.test(ch)){i+=+ch;continue}const k={p:1,n:2,b:3,r:4,q:5,k:6}[ch.toLowerCase()];b[i++]=ch===ch.toLowerCase()?-k:k}return {b,t:tt==='b'?-1:1,c:[(c||'').includes('K')?1:0,(c||'').includes('Q')?1:0,(c||'').includes('k')?1:0,(c||'').includes('q')?1:0],ep:/^[a-h][36]$/.test(ep||'')?ep.charCodeAt(0)-97+(8-+ep[1])*8:-1,hm:+hm||0}}
 function cxSearcher(end){let nodes=0;
 const ord=(s,ms)=>ms.map(m=>({m,k:(s.b[m.t]?10*Math.abs(s.b[m.t])-Math.abs(s.b[m.f]):0)+(m.p?8:0)})).sort((a,b)=>b.k-a.k).map(x=>x.m);
 const tick=()=>{if(++nodes%512===0&&Date.now()>end)throw 0};
@@ -70,10 +70,6 @@ if(w)out.push('بعد حركتك الخصم يقدر ياخد '+CXP[Math.abs(n.b
 if(cap)out.push('كان تقدر تاخد '+CXP[cap]+' فـ '+cxSq(b.t)+'.');else if(cxIn(nb))out.push('كان كاين شاه قوي.');else if(bp===6&&Math.abs(b.t-b.f)===2)out.push('التبييت كيحمي الملك وكيخرج الطور.');
 else if(ply<20&&(bp===2||bp===3))out.push('الأحسن هو تطوير قطعة وتقوية المركز.');else out.push('هاد الحركة كتعطيك موقع أحسن.');
 out.push('الأحسن: '+cxSan(s,b));return out.join('\n')}
-function cxRate(s,pm,r,ply){const same=r.bm.f===pm.f&&r.bm.t===pm.t&&(r.bm.p||0)===(pm.p||0);let loss=0;
-if(!same&&r.ps!==null){loss=r.bs-r.ps;if(r.bs>80000&&r.ps>80000)loss=0;loss=Math.max(0,Math.min(1000,loss))}
-const cls=same||loss<=15?'best':loss<=40?'good':loss<=90?'inac':loss<=250?'err':'blu';
-return {bm:r.bm,loss,cls,txt:cxWhy(s,pm,r,same,ply)}}
 const CXCL={best:['★ ممتاز','#2fbf8f'],good:['✓ مزيان','#8fd18f'],inac:['?! عدم دقة','#f0cf85'],err:['? غلطة','#f0a050'],blu:['?? غلطة كبيرة','#ff6b5a']};
 function cxLessons(){return [
 {id:'fork',lv:1,t:'الفورشيت (Fourchette)',p:["الفورشيت هي حركة وحدة كتهاجم بيها جوج قطع فنفس الوقت (ولا الملك وقطعة). الخصم ما يقدرش يحمي الجوج، وكتربح وحدة منهم.","الحصان هو الملك ديال الفورشيت حيت كيهاجم مربعات مفرقة وما كيتحبسش بالقطع الأخرى. لكن الملكة والبيون والفيل كيديرو فورشيت حتى هوما.","قبل ما تلعب فورشيت دير 3 تحقيقات: 1) المربع لي غادي نمشي ليه واش الخصم يقدر ياخد القطعة هناك؟ 2) واش الجوج قطع كيحميو بعضهوم؟ 3) واش الخصم عندو شاه ولا حركة قوية فالرد؟","كيف تلقى الفورشيت: دير لائحة المربعات لي يقدر الحصان يمشي ليها، وشوف شكون كيتهاجم من هناك. دير هاد التمرين كل مرة قبل ما تلعب."],
@@ -111,81 +107,59 @@ const sv=el('button','pvb g','👁 الحل');sv.onclick=()=>{if(over)return;ove
 bh.className='chbw';host.append(msg,bh,ctl);draw()}
 function pvCxLearn(box,re,D){const L=cxLessons(),X=D.cxl=D.cxl||{done:{},sv:0};
 const open=PV.cxl;
-if(open==='ex'){const Z=[];L.forEach(l=>(l.z||[]).forEach(z=>Z.push(z)));Z.sort(()=>Math.random()-.5);let i=0;const w=el('div','pvch th-'+((D.chess||{}).th||'vert')),hd=el('div','chr'),bk=el('button','pvb g','← الرجوع');bk.onclick=()=>{PV.cxl=null;re()};hd.appendChild(bk);const host=el('div'),nx=el('button','pvb','التمرين الموالي ▶');
-const go=()=>{nx.hidden=true;hd.querySelector('.chl')&&hd.querySelector('.chl').remove();const z=Z[i%Z.length];hd.appendChild(el('span','chl','تمرين '+(i+1)+' · حلات: '+X.sv));cxPuzzle(host,z,f=>{if(f){X.sv++;pvSv()}nx.hidden=false})};nx.onclick=()=>{i++;go()};w.append(hd,host,nx);box.appendChild(w);go();return}
 if(open){const l=L.find(x=>x.id===open);if(l){const w=el('div','pvch th-'+((D.chess||{}).th||'vert')),bk=el('button','pvb g','← الدروس');bk.onclick=()=>{PV.cxl=null;re()};w.append(bk,el('h3','chh',l.t));l.p.forEach(t=>w.appendChild(el('p','chp',t)));
 (l.l||[]).forEach(ln=>{const h=el('div','pvcard');cxLine(h,ln);w.appendChild(h)});
+const thm={fork:'f',pin:'p',disc:'d',attack:'k',calc:'h',pawns:'q',end1:'e',rooks:'e'}[l.id];if(thm){const b=el('button','pvb','🎯 تمرن على: '+CXTH[thm][0]);b.onclick=()=>{PV.cxl=null;PV.cxs='train';PV.cxm={m:'free',th:thm};re()};w.appendChild(b)}
 if(l.z){w.appendChild(el('h4','chh','🧩 تمارين'));l.z.forEach((z,i)=>{const h=el('div','pvcard');cxPuzzle(h,z,f=>{if(f){X.sv++;pvSv()}});w.appendChild(h)})}
 const dn=el('button','pvb',X.done[l.id]?'✅ كملتو (ضغط باش تحيد العلامة)':'✓ كملت هاد الدرس');dn.onclick=()=>{X.done[l.id]=X.done[l.id]?0:1;pvSv();PV.cxl=null;re()};w.appendChild(dn);box.appendChild(w);return}}
 const w=el('div','pvch');box.appendChild(w);
-const pl=el('div','pvcard');pl.appendChild(el('b',null,'🎯 برنامج التدريب المقترح'));['كل نهار: 10 دقائق تمارين تكتيكية.','3 مرات فالسيمانة: لعبة ضد الحاسوب مستوى Moyen ولا Fort.','بعد كل لعبة: تحليل الأخطاء فتبويب Analyse (خاص تفهم كل غلطة).','درس واحد كل 3 أيام، ومن بعد جربو فلعبة.'].forEach(t=>pl.appendChild(el('div','chp','• '+t)));w.appendChild(pl);
-const ex=el('button','pvb','🧩 تمارين تكتيكية ('+X.sv+' حلات)');ex.onclick=()=>{PV.cxl='ex';re()};w.appendChild(ex);
 [[1,'🟡 متوسط'],[2,'🔴 متقدم']].forEach(([lv,lab])=>{w.appendChild(el('label','pvl',lab));L.filter(l=>l.lv===lv).forEach(l=>{const b=el('button','pvcard chlr');b.type='button';b.append(el('span',null,(X.done[l.id]?'✅ ':'📖 ')+l.t),el('em',null,'›'));b.onclick=()=>{PV.cxl=l.id;re()};w.appendChild(b)})})}
-function cxReview(box,g,back){box.innerHTML='';const th=(PV.d.chess||{}).th||'vert',w=el('div','pvch th-'+th);box.appendChild(w);
-const hist=[cxNew()];g.mv.forEach(m=>hist.push(cxMake(hist[hist.length-1],m)));const mine=i=>g.mode==='ai'?((i%2===0?1:-1)===g.me):true;
-const bk=el('button','pvb g','← الرجوع');bk.onclick=back;w.appendChild(bk);
-if(!g.an||g.an.n!==g.mv.length){const pg=el('div','chst','⏳ الأستاذ كيحلل اللعبة… 0%');w.appendChild(pg);w.appendChild(el('div','chml','هادشي كيدوز على التليفون فقط، بلا إنترنت.'));const idx=[];g.mv.forEach((m,i)=>{if(mine(i))idx.push(i)});const rows={};let k=0;
-const step=()=>{if(!w.isConnected)return;if(k>=idx.length){g.an={n:g.mv.length,rows};pvSv();cxReview(box,g,back);return}const i=idx[k++];rows[i]=cxRate(hist[i],g.mv[i],cxAnalyse(hist[i],g.mv[i],900),i);pg.textContent='⏳ الأستاذ كيحلل اللعبة… '+Math.round(k/idx.length*100)+'%';setTimeout(step,12)};setTimeout(step,60);return}
-const R=g.an.rows,ids=Object.keys(R).map(Number).sort((a,b)=>a-b),C={best:0,good:0,inac:0,err:0,blu:0},ph=[0,0,0];let tl=0;
-ids.forEach(i=>{const r=R[i];C[r.cls]++;tl+=Math.min(300,r.loss);ph[i<24?0:i<70?1:2]+=r.loss});
-const avg=ids.length?tl/ids.length:0,acc=Math.round(100*Math.max(0,1-avg/200));
-const sm=el('div','pvcard');sm.appendChild(el('div','chacc',acc+'%'));sm.appendChild(el('div','chml','الدقة ديالك فهاد اللعبة · '+ids.length+' حركة تحللات'));
-const cr=el('div','chr');Object.keys(C).forEach(k=>{const s=el('span','chtag',CXCL[k][0]+' '+C[k]);s.style.borderColor=CXCL[k][1];cr.appendChild(s)});sm.appendChild(cr);
-const adv=[];if(C.blu>=1)adv.push(['🔴 عندك '+C.blu+' غلطة كبيرة. قبل كل حركة دير فحص: واش القطع ديالي محمية؟ شنو الخصم يقدر ياخد؟','calc']);
-const mx=ph.indexOf(Math.max(...ph));if(Math.max(...ph)>150){adv.push([mx===0?'🟠 كتخسر فالأفتتاح: راجع مبادئ الأفتتاح وبيّت بكري.':mx===1?'🟠 كتخسر فوسط اللعبة: تمرن على التكتيك (فورشيت، كلوباج، هجوم مكشوف).':'🟠 كتخسر فالفينال: راجع المعارضة وفينال الأطوار.',mx===0?'open':mx===1?'fork':'end1'])}
-if(!adv.length)adv.push(['🟢 لعب مزيان! جرب مستوى أعلى.',null]);
-adv.forEach(([t,id])=>{const d=el('div','chp',t);if(id){const b=el('button','chc',' درس ›');b.onclick=()=>{PV.cxs='learn';PV.cxl=id;PV.cxre&&PV.cxre()};d.appendChild(b)}sm.appendChild(d)});w.appendChild(sm);
-let k=g.mv.length;const flip=g.mode==='ai'&&g.me===-1,bh=el('div'),tx=el('div','chrv'),ctl=el('div','chr');
-const dr=()=>{bh.innerHTML='';const lm=k?g.mv[k-1]:null,r=k?R[k-1]:null;bh.className='chbw';bh.appendChild(cxBoard(hist[k],{flip,lm,bm:r&&['inac','err','blu'].includes(r.cls)?r.bm:null,ck:cxIn(hist[k])?hist[k].b.indexOf(6*hist[k].t):-1}));
-tx.innerHTML='';if(k){const s=hist[k-1],t=el('div','chst',((k-1)%2?'… ':'')+((k+1)/2|0)+'. '+cxSan(s,g.mv[k-1]));tx.appendChild(t);if(r){const l=el('div','chtag',CXCL[r.cls][0]);l.style.borderColor=CXCL[r.cls][1];tx.appendChild(l);tx.appendChild(el('div','chp',r.txt))}}else tx.appendChild(el('div','chml','بداية اللعبة'))};
-[['⏮',()=>k=0],['◀',()=>k=Math.max(0,k-1)],['▶',()=>k=Math.min(g.mv.length,k+1)],['⏭',()=>k=g.mv.length]].forEach(([l,f])=>{const b=el('button','chc big',l);b.onclick=()=>{f();dr()};ctl.appendChild(b)});
-w.append(bh,ctl,tx);const bad=ids.filter(i=>['err','blu'].includes(R[i].cls)).sort((a,b)=>R[b].loss-R[a].loss).slice(0,5);
-if(bad.length){w.appendChild(el('label','pvl','اللحظات الحاسمة'));bad.forEach(i=>{const b=el('button','pvcard chlr');b.type='button';b.append(el('span',null,'الحركة '+((i/2|0)+1)+' · '+CXCL[R[i].cls][0]),el('em',null,'›'));b.onclick=()=>{k=i+1;dr();bh.scrollIntoView({block:'center'})};w.appendChild(b)})}
-dr()}
 function pvCxRev(box,re,D){const G=D.chess,A=D.cxg=D.cxg||[];const w=el('div','pvch');box.appendChild(w);const list=[];if(G&&G.mv&&G.mv.length>=4)list.push({lab:'🎮 اللعبة الحالية',g:G});A.forEach(g=>list.push({lab:'📁 '+g.d,g}));
 const open=PV.cxv;if(open){PV.cxre=re;cxReview(box,open,()=>{PV.cxv=null;re()});return}
 w.appendChild(el('div','chml','الأستاذ كيحلل كل حركة ديالك، وكيوريك الأخطاء والحركة الأحسن. كلشي محلي.'));
 if(!list.length){w.appendChild(el('div','chp','ما كاينة حتى لعبة للتحليل. لعب لعبة (4 حركات على الأقل) وجي هنا.'));return}
 const rs={win:'ربحتي',loss:'خسرتي',draw:'تعادل',abd:'ما كملتيهاش',w:'الأبيض ربح',b:'الأسود ربح'};
-list.forEach(({lab,g})=>{const b=el('button','pvcard chlr');b.type='button';b.append(el('span',null,lab+' · '+(g.mode==='ai'?'🤖 '+['','سهل','متوسط','قوي'][g.lvl||2]:'👥')+' · '+Math.ceil(g.mv.length/2)+' حركة'+(g.res?' · '+(rs[g.res]||''):'')),el('em',null,'›'));b.onclick=()=>{PV.cxv=g;PV.cxre=re;re()};w.appendChild(b)})}
-function pvChess(bd,re){const D=PV.d,s=PV.cxs||'play',T=[['play','♟ لعب'],['learn','🎓 دروس'],['rev','📊 Analyse']];
-const tb=el('div','chr');T.forEach(([k,l])=>{const b=el('button','chc'+(s===k?' on':''),l);b.type='button';b.onclick=()=>{if(s!==k){PV.cxs=k;PV.cxv=null;PV.cxl=null;re()}};tb.appendChild(b)});bd.appendChild(tb);
+list.forEach(({lab,g})=>{const b=el('button','pvcard chlr');b.type='button';b.append(el('span',null,lab+' · '+(g.mode==='ai'?'🤖 '+(g.elo?'Elo '+g.elo:['','سهل','متوسط','قوي'][g.lvl||2]):'👥')+' · '+Math.ceil(g.mv.length/2)+' حركة'+(g.res?' · '+(rs[g.res]||''):'')),el('em',null,'›'));b.onclick=()=>{PV.cxv=g;PV.cxre=re;re()};w.appendChild(b)})}
+function pvChess(bd,re){const D=PV.d,s=PV.cxs||'train',T=[['train','🎯 تدريب'],['play','♟ لعب'],['learn','🎓 دروس'],['rev','📊 Analyse']];
+const tb=el('div','chr');T.forEach(([k,l])=>{const b=el('button','chc'+(s===k?' on':''),l);b.type='button';b.onclick=()=>{if(s!==k){PV.cxs=k;PV.cxv=null;PV.cxl=null;PV.cxm=null;re()}};tb.appendChild(b)});bd.appendChild(tb);
 PV.cxre=re;const box=el('div');bd.appendChild(box);
-if(s==='learn')pvCxLearn(box,re,D);else if(s==='rev')pvCxRev(box,re,D);else pvCxPlay(box,re,D)}
-function pvCxPlay(bd,re,D){let G=D.chess;if(!G||!G.mv)G=D.chess={mode:'ai',lvl:2,me:1,mv:[],st:{w:0,l:0,d:0},th:'vert'};G.st=G.st||{w:0,l:0,d:0};G.th=G.th||'vert';
+if(s==='train')pvCxTrain(box,re);else if(s==='learn')pvCxLearn(box,re,D);else if(s==='rev')pvCxRev(box,re,D);else pvCxPlay(box,re,D)}
+function pvCxPlay(bd,re,D){let G=D.chess;if(!G||!G.mv)G=D.chess={mode:'ai',lvl:0,me:1,mv:[],st:{w:0,l:0,d:0},th:'vert'};G.st=G.st||{w:0,l:0,d:0};G.th=G.th||'vert';
 let hist,legal,sel=-1,flip=false,busy=0,promo=null,opt=0;
-const top=()=>hist[hist.length-1],sync=()=>{hist=[cxNew()];G.mv.forEach(m=>hist.push(cxMake(top(),m)));legal=cxLegal(top())};
-const arch=res=>{if(G.arch||G.mv.length<4)return;G.arch=1;const A=D.cxg=D.cxg||[];A.unshift({d:today(),mode:G.mode,lvl:G.lvl,me:G.me,mv:G.mv.slice(),res});A.length=Math.min(A.length,12);pvSv()};
-const fin=()=>{const st=cxStatus(top(),legal);if(!st)return;let res='draw';if(st==='mate'){const win=-top().t;res=G.mode==='ai'?(win===G.me?'win':'loss'):(win===1?'w':'b')}
-if(G.mode==='ai'){if(res==='win')G.st.w++;else if(res==='loss')G.st.l++;else G.st.d++}arch(res)};
+const top=()=>hist[hist.length-1],sync=()=>{hist=[cxNew()];G.mv.forEach(m=>hist.push(cxMake(top(),m)));legal=cxLegal(top())},stat=()=>cxStatus(top(),legal)||(cxRep3(hist)?'rep':'');
+const X=cxTr();if(!X.mig){X.mig=1;G.lvl=0}/* v250 : une fois, passage au niveau adapté */
+const lvElo=()=>CXLV[G.lvl]||Math.max(500,Math.round(X.gr/50)*50);if(!G.elo||!G.mv.length)G.elo=lvElo();
+const arch=res=>{if(G.arch||G.mv.length<4)return;G.arch=1;const A=D.cxg=D.cxg||[];A.unshift({d:today(),mode:G.mode,lvl:G.lvl,elo:G.elo,an:G.an,me:G.me,mv:G.mv.slice(),res});A.length=Math.min(A.length,12);pvSv()};
+const fin=()=>{const st=stat();if(!st)return;let res='draw';if(st==='mate'){const win=-top().t;res=G.mode==='ai'?(win===G.me?'win':'loss'):(win===1?'w':'b')}
+if(G.mode==='ai'){if(res==='win')G.st.w++;else if(res==='loss')G.st.l++;else G.st.d++;if(!G.und&&!G.rtd){G.rtd=1;G.dl=cxRateGame(G.elo,res)}}arch(res)};
 const play=m=>{G.mv.push({f:m.f,t:m.t,p:m.p});G.an=null;hist.push(cxMake(top(),m));legal=cxLegal(top());sel=-1;promo=null;pvSv();fin();draw();maybeAI()};
-const maybeAI=()=>{const s=top();if(G.mode!=='ai'||s.t===G.me||!legal.length||cxStatus(s,legal))return;busy=1;draw();setTimeout(()=>{const m=cxBest(s,G.lvl);busy=0;if(m)play(m);else draw()},60)};
+const maybeAI=()=>{const s=top();if(G.mode!=='ai'||s.t===G.me||!legal.length||stat())return;busy=1;draw();const n=G.mv.length,t0=Date.now();cxReply(s,G.elo).then(m=>setTimeout(()=>{if(!bd.isConnected||PV.d!==D||G.mv.length!==n)return;busy=0;if(m)play(m);else draw()},Math.max(0,450-(Date.now()-t0))))};
 const start=()=>{sync();sel=-1;promo=null;flip=G.mode==='ai'&&G.me===-1;draw();maybeAI()};
-const newg=()=>{if(G.mv.length>=8&&!cxStatus(top(),legal))arch('abd');G.mv=[];G.arch=0;G.an=null;pvSv();start()};
-const chg=(k,v)=>{if(G[k]===v||busy)return;const ap=()=>{if(G.mv.length>=8&&!cxStatus(top(),legal))arch('abd');G[k]=v;G.mv=[];G.arch=0;G.an=null;pvSv();start()};G.mv.length?ask('Changer cela relance une nouvelle partie. Continuer ?',ap,'Continuer'):ap()};
+const newg=()=>{if(G.mv.length>=8&&!stat())arch('abd');G.mv=[];G.arch=0;G.an=null;G.und=G.rtd=0;G.dl=null;G.elo=lvElo();pvSv();start()};
+const chg=(k,v)=>{if(G[k]===v||busy)return;const ap=()=>{if(G.mv.length>=8&&!stat())arch('abd');G[k]=v;G.mv=[];G.arch=0;G.an=null;G.und=G.rtd=0;G.dl=null;G.elo=lvElo();pvSv();start()};G.mv.length?ask('Changer cela relance une nouvelle partie. Continuer ?',ap,'Continuer'):ap()};
 const chip=(l,on,fn)=>{const b=el('button','chc'+(on?' on':''),l);b.type='button';b.onclick=fn;return b};
-const tap=sq=>{if(busy||promo)return;const s=top();if(cxStatus(s,legal))return;if(G.mode==='ai'&&s.t!==G.me)return;
+const tap=sq=>{if(busy||promo)return;const s=top();if(stat())return;if(G.mode==='ai'&&s.t!==G.me)return;
 if(sel>=0){const c=legal.filter(m=>m.f===sel&&m.t===sq);if(c.length>1){promo=c;draw();return}if(c.length===1){play(c[0]);return}}
 if(s.b[sq]*s.t>0){sel=sq===sel?-1:sq}else sel=-1;draw()};
-function draw(){bd.innerHTML='';const w=el('div','pvch th-'+G.th);bd.appendChild(w);const s=top(),st=cxStatus(s,legal),ai=G.mode==='ai';
+function draw(){bd.innerHTML='';const w=el('div','pvch th-'+G.th);bd.appendChild(w);const s=top(),st=stat(),ai=G.mode==='ai';
 const chk=!st&&cxIn(s);let msg;
 if(st==='mate'){const win=-s.t;msg=ai?(win===G.me?'Échec et mat — vous avez gagné 🎉':'Échec et mat — l’ordinateur gagne'):'Échec et mat — '+(win===1?'les Blancs':'les Noirs')+' gagnent'}
-else if(st)msg='Match nul ('+({stale:'pat',fifty:'règle des 50 coups',insuf:'matériel insuffisant'}[st])+')';
+else if(st)msg='Match nul ('+({stale:'pat',rep:'position répétée 3 fois',fifty:'règle des 50 coups',insuf:'matériel insuffisant'}[st])+')';
 else if(busy)msg='⏳ L’ordinateur réfléchit…';else msg=(ai?(s.t===G.me?'À vous de jouer':'Tour de l’ordinateur'):'Tour des '+(s.t===1?'Blancs':'Noirs'))+(chk?' · Échec !':'');
-w.appendChild(el('div','chst'+(st||chk?' al':''),msg));
+w.appendChild(el('div','chst'+(st||chk?' al':''),msg));if(st&&ai&&G.dl!=null&&G.rtd)w.appendChild(el('div','chml','Elo '+X.gr+' ('+(G.dl>=0?'+':'')+G.dl+')'));
 const lm=G.mv.length?G.mv[G.mv.length-1]:null,tg={};if(sel>=0)legal.forEach(m=>{if(m.f===sel)tg[m.t]=1});
 w.appendChild(cxBoard(s,{flip,sel,tg,lm,ck:chk?s.b.indexOf(6*s.t):-1,onTap:tap}));
 if(promo){const pr=el('div','chr');pr.appendChild(el('span','chl','Promotion :'));[5,4,3,2].forEach(k=>{const b=el('button','chc big',CXG[k]+'︎');b.onclick=()=>play(promo.find(m=>m.p===k));pr.appendChild(b)});w.appendChild(pr)}
 const ml=G.mv.slice(-6).map((m,j,a)=>{const i=G.mv.length-a.length+j;return (i%2?'':(i/2+1|0)+'. ')+cxSan(hist[i],m)}).join('  ');if(ml)w.appendChild(el('div','chml',ml));
 const r3=el('div','chr'),un=el('button','pvb g','↩ Annuler'),nw=el('button','pvb g','🔄 Nouvelle'),fl=el('button','pvb g','↕ Tourner'),op=el('button','pvb g','⚙️');
-un.onclick=()=>{if(busy||!G.mv.length)return;G.mv.pop();G.an=null;G.arch=0;sync();while(G.mode==='ai'&&top().t!==G.me&&G.mv.length){G.mv.pop();sync()}sel=-1;promo=null;pvSv();draw();maybeAI()};
-nw.onclick=()=>{if(busy)return;G.mv.length&&!cxStatus(top(),legal)?ask('Abandonner la partie en cours ?',newg,'Nouvelle partie'):newg()};
+un.onclick=()=>{if(busy||!G.mv.length)return;G.und=1;G.mv.pop();G.an=null;G.arch=0;sync();while(G.mode==='ai'&&top().t!==G.me&&G.mv.length){G.mv.pop();sync()}sel=-1;promo=null;pvSv();draw();maybeAI()};
+nw.onclick=()=>{if(busy)return;G.mv.length&&!stat()?ask('Abandonner la partie en cours ?',newg,'Nouvelle partie'):newg()};
 fl.onclick=()=>{flip=!flip;draw()};op.onclick=()=>{opt=!opt;draw()};r3.append(un,nw,fl,op);w.appendChild(r3);
 if(G.mv.length>=4){const an=el('button','pvb','🎓 حلل هاد اللعبة مع الأستاذ');an.onclick=()=>{PV.cxs='rev';PV.cxv=G;re()};w.appendChild(an)}
 if(opt){const o=el('div','pvcard'),r1=el('div','chr');r1.append(chip('🤖 Contre l’ordi',ai,()=>chg('mode','ai')),chip('👥 À deux',!ai,()=>chg('mode','two')));o.appendChild(r1);
-if(ai){const r2=el('div','chr');r2.append(chip('Facile',G.lvl===1,()=>{G.lvl=1;pvSv();draw()}),chip('Moyen',G.lvl===2,()=>{G.lvl=2;pvSv();draw()}),chip('Fort',G.lvl===3,()=>{G.lvl=3;pvSv();draw()}),chip('⚪ Blancs',G.me===1,()=>chg('me',1)),chip('⚫ Noirs',G.me===-1,()=>chg('me',-1)));o.appendChild(r2)}
+if(ai){const r2=el('div','chr');r2.append(chip('🎯 Mon niveau',!G.lvl,()=>chg('lvl',0)),chip('Facile 800',G.lvl===1,()=>chg('lvl',1)),chip('Moyen 1300',G.lvl===2,()=>chg('lvl',2)),chip('Fort 1900',G.lvl===3,()=>chg('lvl',3)),chip('⚪ Blancs',G.me===1,()=>chg('me',1)),chip('⚫ Noirs',G.me===-1,()=>chg('me',-1)));o.appendChild(r2)}
 const r4=el('div','chr');r4.appendChild(el('span','chl','Plateau :'));[['vert','Vert'],['bois','Bois'],['bleu','Bleu'],['or','Or']].forEach(([k,l])=>r4.appendChild(chip(l,G.th===k,()=>{G.th=k;pvSv();draw()})));o.appendChild(r4);w.appendChild(o)}
-if(ai)w.appendChild(el('div','chml','Contre l’ordi — '+G.st.w+' victoire'+(G.st.w>1?'s':'')+' · '+G.st.d+' nul'+(G.st.d>1?'s':'')+' · '+G.st.l+' défaite'+(G.st.l>1?'s':'')))}
+if(ai)w.appendChild(el('div','chml','Ordinateur : Elo '+G.elo+' environ'+(G.lvl?'':' (suit votre niveau)')+(G.und?' · coup annulé : partie hors Elo':'')+' · '+G.st.w+' victoire'+(G.st.w>1?'s':'')+' · '+G.st.d+' nul'+(G.st.d>1?'s':'')+' · '+G.st.l+' défaite'+(G.st.l>1?'s':'')))}
 start()}
 function pvRemCount(D){const t=today(),k=new Date();k.setDate(k.getDate()+3);const l=k.getFullYear()+'-'+pvPad(k.getMonth()+1)+'-'+pvPad(k.getDate());return (D.rem||[]).filter(r=>!r.done&&r.d<=t).length+(D.debts||[]).filter(d=>d.due&&d.due<=l&&d.a-pvPaid(d)>0).length}
 function pvRemForm(r,re){const D=PV.d;pvSheet(r?'Modifier':'🔔 Nouveau rappel',p=>{const n=pvIn(p,'Quoi ?',r&&r.n,'ex. Payer la facture');const d=pvIn(p,'Date',r?r.d:today(),'','date');const h=pvIn(p,'Heure (facultatif)',r&&r.h,'','time');const no=pvIn(p,'Note',r&&r.no);return ()=>({n:n.value.trim(),d:d.value,h:h.value,no:no.value.trim()})},

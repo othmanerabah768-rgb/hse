@@ -188,3 +188,39 @@ tx.innerHTML='';if(k){tx.appendChild(el('div','chst',((k-1)%2?'… ':'')+((k+1)/
 w.append(bh);if(ev)w.appendChild(gr);w.append(ctl,tx);const bad=ids.filter(i=>['err','blu'].includes(R[i].cls)).sort((a,b)=>R[b].dw-R[a].dw).slice(0,5);
 if(bad.length){w.appendChild(el('label','pvl','اللحظات الحاسمة'));bad.forEach(i=>{const b=el('button','pvcard chlr');b.type='button';b.append(el('span',null,'الحركة '+((i/2|0)+1)+' · '+CXCL[R[i].cls][0]),el('em',null,'›'));b.onclick=()=>{k=i+1;dr();bh.scrollIntoView({block:'center'})};w.appendChild(b)})}
 dr()}
+/* ---- parties Chess.com (API publique, lecture seule) : D.cxc={u,at,r,g:[parties]} ---- */
+/* le pseudo n'est jamais écrit dans le code (dépôt public) : Othman le tape une fois, il reste dans la salle chiffrée */
+function cxSanIn(s,t){const lg=cxLegal(s);t=t.replace(/[+#!?]+$/,'');if(/^[O0]-[O0]/.test(t)){const d=/^[O0]-[O0]-[O0]$/.test(t)?-2:2;return lg.find(m=>Math.abs(s.b[m.f])===6&&m.t-m.f===d)}
+const x=/^([KQRBN])?([a-h])?([1-8])?x?([a-h][1-8])(?:=?([QRBN]))?$/.exec(t);if(!x)return null;const P={K:6,Q:5,R:4,B:3,N:2},a=x[1]?P[x[1]]:1;
+return lg.find(m=>Math.abs(s.b[m.f])===a&&cxSq(m.t)===x[4]&&(!x[2]||cxSq(m.f)[0]===x[2])&&(!x[3]||cxSq(m.f)[1]===x[3])&&(m.p||0)===(x[5]?P[x[5]]:0))}
+function cxPgn(p){let t=p.replace(/^\s*\[[^\n]*\]\s*$/gm,'').replace(/\{[^}]*\}/g,' ').replace(/;[^\n]*/g,' ');while(/\([^()]*\)/.test(t))t=t.replace(/\([^()]*\)/g,' ');
+let s=cxNew();const mv=[];for(const w of t.replace(/\$\d+/g,' ').replace(/\d+\.+/g,' ').split(/\s+/)){if(!w||/^(1-0|0-1|1\/2-1\/2|\*)$/.test(w))continue;const m=cxSanIn(s,w);if(!m)return null;mv.push({f:m.f,t:m.t,p:m.p});s=cxMake(s,m)}return mv}
+async function cxCcGet(u){const r=await fetch(u);if(r.status===404)throw new Error('ما لقيتش هاد السمية فـ Chess.com.');if(r.status===403||r.status===429)throw new Error('Chess.com حبس الطلبات مؤقتا. عاود من بعد شي ساعة.');if(!r.ok)throw new Error('Chess.com ما جاوبش ('+r.status+'). عاود من بعد شوية.');return r.json()}
+const CXCR={win:'win',agreed:'draw',repetition:'draw',stalemate:'draw',insufficient:'draw','50move':'draw',timevsinsufficient:'draw'};
+/* Chess.com refuse les lectures lourdes (403) : une requête à la fois, seulement le dernier mois joué (le précédent si moins de 10 parties, et jamais relu ensuite), 5 min entre deux mises à jour */
+async function cxCcSync(u){const D=PV.d,lo=u.trim().toLowerCase(),A=(await cxCcGet('https://api.chess.com/pub/player/'+encodeURIComponent(lo)+'/games/archives')).archives||[];let L=[];
+for(const a of A.slice(-2).reverse()){L=L.concat((await cxCcGet(a)).games||[]);if(L.length>=10||(D.cxc&&D.cxc.at&&D.cxc.u.toLowerCase()===lo))break}if(PV.d!==D)return 0;
+const C=D.cxc&&D.cxc.u.toLowerCase()===lo?D.cxc:(D.cxc={u:u.trim(),g:[]}),have=new Set(C.g.map(g=>g.id));let n=0;
+L=L.filter(g=>g.rules==='chess'&&g.pgn&&!/\[SetUp "1"\]/.test(g.pgn)).sort((a,b)=>a.end_time-b.end_time);
+for(const g of L.slice(-20)){const id=g.uuid||g.url;if(have.has(id))continue;const w=g.white.username.toLowerCase()===lo,me=w?g.white:g.black,op=w?g.black:g.white,mv=cxPgn(g.pgn);if(!mv||mv.length<8)continue;const d=new Date(g.end_time*1000);
+C.g.unshift({id,e:g.end_time,d:d.getFullYear()+'-'+pvPad(d.getMonth()+1)+'-'+pvPad(d.getDate()),mode:'ai',src:'cc',me:w?1:-1,mv,res:CXCR[me.result]||'loss',op:op.username,or:op.rating,tc:g.time_class});n++}
+C.g=C.g.sort((a,b)=>b.e-a.e).slice(0,20);
+/* niveau de départ : le classement Chess.com, tant que l'app n'a presque rien mesuré */
+const rt=['rapid','blitz','bullet','daily'].map(k=>{const g=L.filter(x=>x.time_class===k&&x.rated).pop();return g&&(g.white.username.toLowerCase()===lo?g.white:g.black).rating}).find(Boolean),X=cxTr();
+if(rt){C.r=rt;if(X.gn<3)X.gr=Math.max(500,Math.min(2400,rt));if(X.pn<5)X.pr=Math.max(600,Math.min(2300,rt+150));cxHist(X)}
+C.at=Date.now();pvSv();return n}
+/* analyse à la suite ; on garde le détail des 8 dernières parties (taille de la salle), les exercices restent */
+async function cxCcBatch(L,say,alive){let n=0;for(let i=0;i<L.length;i++){pvIdleReset();const g=L[i],h=[cxNew()];g.mv.forEach(m=>h.push(cxMake(h[h.length-1],m)));const a=await cxAnaGame(g,k=>(k%2===0?1:-1)===g.me,p=>say(i+1,p),alive);if(!a||!alive())return n;g.an=a;n+=cxMine(g,h);PV.d.cxc.g.filter(x=>x.an).slice(8).forEach(x=>{x.dn=1;delete x.an});pvSv()}return n}
+function cxCcCard(box,re){const D=PV.d,C=D.cxc,c=el('div','pvcard cxt');c.dir='rtl';box.appendChild(c);const st=el('div','chml'),on=()=>c.isConnected&&PV.d===D;
+c.appendChild(el('div','chst','♟ اللعبات ديالك من Chess.com'));
+const get=async(u,b)=>{b.disabled=true;st.textContent='⏳ كنجيب اللعبات…';try{const n=await cxCcSync(u);if(on()){re();toast(n?n+' لعبات جداد ♟':'ما كاين والو جديد')}}catch(e){b.disabled=false;st.textContent=e instanceof TypeError?'ما كاينش الإنترنت. عاود من بعد.':e.message}};
+if(!C||PV.cxu){const i=el('input');i.placeholder='السمية ديالك فـ Chess.com';i.value=C?C.u:'';i.autocapitalize='off';i.autocomplete='off';i.dir='ltr';const b=el('button','pvb cxgo','جيب اللعبات ديالي');b.onclick=()=>{if(i.value.trim()){PV.cxu=0;get(i.value,b)}};c.append(i,b,st);return}
+const td=C.g.filter(g=>!g.an&&!g.dn).slice(0,3),r=el('div','chr'),nw=el('button','pvb g','🔄 جيب الجداد'),ch=el('button','pvb g','✏️ '+cxI(C.u));nw.onclick=()=>{if(Date.now()-(C.at||0)<3e5){toast('يالاه جبناهم. عاود من بعد 5 دقايق.');return}get(C.u,nw)};ch.onclick=()=>{PV.cxu=1;re()};r.append(nw,ch);
+if(td.length){const b=el('button','pvb cxgo','🎯 حلل '+(td.length>1?'آخر '+td.length+' لعبات':'اللعبة الأخيرة'));b.onclick=async()=>{b.disabled=nw.disabled=ch.disabled=true;const n=await cxCcBatch(td,(i,p)=>{b.textContent='⏳ لعبة '+i+'/'+td.length+' · '+p+'%'},on);if(on()){re();toast(n?n+' أغلاط ولاو تمارين 🎯':'مزيان، ما كاينش أغلاط كبار جداد')}};c.appendChild(b)}
+/* bilan : dans quelle phase il perd le plus, sur les parties analysées */
+const an=C.g.filter(g=>g.an);if(an.length>1){const ph=[0,0,0];let bl=0;an.forEach(g=>Object.keys(g.an.rows).forEach(i=>{const x=g.an.rows[i];ph[i<24?0:i<70?1:2]+=x.dw;if(x.cls==='blu')bl++}));const k=ph.indexOf(Math.max(...ph));
+c.appendChild(el('div','chp','📌 فـ '+an.length+' لعبات محللين: '+bl+' غلطات كبار، وأكثر حاجة كتخسر فيها هي '+['الافتتاح','وسط اللعبة','الفينال'][k]+'.'))}
+c.append(r,st);if(!C.g.length)c.appendChild(el('div','chml','ما كاينة حتى لعبة فآخر شهرين لعبتي فيهم.'));
+C.g.slice(0,PV.cxall?20:5).forEach(g=>{const b=el('button','pvcard chlr');b.type='button';b.append(el('span',null,({win:'🟢 ربحتي',loss:'🔴 خسرتي',draw:'⚪ تعادل'})[g.res]+' · '+cxI(g.op+' ('+g.or+')')),el('em',null,(g.an||g.dn?'✓ ':'')+g.d.slice(8)+'/'+g.d.slice(5,7)));b.onclick=()=>{PV.cxv=g;PV.cxre=re;re()};const w=el('div','pvch');w.style.display='block';w.appendChild(b);c.appendChild(w)});
+if(C.g.length>5&&!PV.cxall){const b=el('button','pvb g','كاع اللعبات ('+C.g.length+')');b.onclick=()=>{PV.cxall=1;re()};c.appendChild(b)}}
+{const _v=pvCxRev;pvCxRev=function(box,re,D){if(!PV.cxv)cxCcCard(box,re);return _v.apply(this,arguments)}}

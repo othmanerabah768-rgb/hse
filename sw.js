@@ -1,7 +1,7 @@
-const C='hse-cache-v249';
+const C='hse-cache-v250';
 const F=['./','index.html','manifest.webmanifest','eagle-192.png','eagle-512.png','eagle-maskable-512.png','base.webp','eyes_closed.webp','mouth_closed.webp','mouth_open.webp','wave_up.webp','wave_down.webp','think.webp','worry.webp','cheer.webp','wink.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(F.map(u=>new Request(u,{cache:'reload'})))).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C&&!x.startsWith('oss-chess')).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 /* réseau d'abord, mais si le réseau traîne plus de 3 s (signal faible) on ouvre la copie du téléphone ; la nouvelle version continue de se télécharger pour la prochaine ouverture. Les adresses avec « ? » (vérification de mise à jour) ne sont pas gardées en cache */
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==self.location.origin)return;
 const u=new URL(e.request.url);

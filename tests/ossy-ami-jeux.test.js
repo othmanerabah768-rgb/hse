@@ -112,6 +112,21 @@ const GEM=t=>({candidates:[{content:{parts:[{text:t}]},groundingMetadata:{webSea
  // un nouveau rendu pendant le chargement ne relance pas un 2e appel
  const n2=await p.evaluate(()=>new Promise(ok=>{const n=0;PV.gv={k:pvgAdd('Hades').k};PV.rr();PV.rr();ok(1)}));await p.waitForTimeout(800);
  assert(B.filter(q=>/Hades/.test(JSON.stringify(q.body))).length===1,'one AI call even if the screen re-renders while loading');
+ // 6) statut : en cours / terminé / sans fin
+ await p.evaluate(()=>{PV.gv=null;PV.rr()});await p.waitForTimeout(200);
+ const grp=await p.evaluate(()=>[...document.querySelectorAll('#pv .pvc label.pvl')].map(x=>x.textContent).join(' | '));
+ assert(/كنلعب دابا/.test(grp)&&/ألعاب ديما/.test(grp)&&!/اللي ختمت/.test(grp),'games grouped: playing / endless: '+grp);
+ assert(await p.evaluate(()=>pvgSt(PV.d.gm.L.find(g=>g.kind==='lol'))==='inf'),'LoL is endless by default');
+ await p.click('#pv .pvgi:has-text("Ghost")');await p.waitForTimeout(300);
+ await p.click('#pv .pvgst button:has-text("ختمتها")');await p.waitForTimeout(200);
+ await p.click('#pv .pvs .pvgst button >> nth=4');await p.click('#pv .pvs .pvb:has-text("Enregistrer")');await p.waitForTimeout(300);
+ const gh=await p.evaluate(()=>{const g=PV.d.gm.L.find(x=>/ghost/.test(x.k));return {st:g.st,rate:g.rate,fin:g.fin===today()}});
+ assert(gh.st==='done'&&gh.rate===5&&gh.fin,'Ghost of Tsushima marked finished with date and ⭐5');
+ assert(/ختمتيها نهار/.test(await p.locator('#pv .pvgdone').innerText()),'finished card on the game page');
+ await p.evaluate(()=>{PV.gv=null;PV.rr()});await p.waitForTimeout(200);
+ assert(/⭐⭐⭐⭐⭐/.test(await p.locator('#pv .pvgi.dn').innerText()),'finished list shows date and stars');
+ if(SHOT)await p.screenshot({path:SHOT+'/11-jeux-termines.png'});
+ assert(/ألعاب ختمها: Ghost of Tsushima/.test(await p.evaluate(()=>pvoSys())),'friend Ossy knows the finished games');
  // chiffré
  const r=await p.evaluate(async()=>{await pvSave();const x=await pvGet();return {enc:x.enc,js:!!x.js}});assert(r.enc===1&&!r.js,'room still stored encrypted');
  assert(!errs.length,'no page errors '+errs.join(' | '));

@@ -37,10 +37,10 @@ function pvoMd(t,im){const w=el('div','pvomd');const IK=im?Object.keys(im).filte
 /* ---------- Ossy ami ---------- */
 const pvoOz=()=>{const D=PV.d;D.oz=D.oz||{};D.oz.h=D.oz.h||[];D.oz.mem=D.oz.mem||[];return D.oz};
 function pvoSys(){const O=pvoOz(),me=pvoMe(),D=PV.d,h=new Date().getHours();
- const jr=(D.jr||[]).find(x=>x.d===today()),gm=((D.gm||{}).L||[]).map(g=>g.n);
+ const jr=(D.jr||[]).find(x=>x.d===today()),gm=((D.gm||{}).L||[]).filter(g=>pvgSt(g)!=='done').map(g=>g.n),gd=((D.gm||{}).L||[]).filter(g=>pvgSt(g)==='done').map(g=>g.n);
  return 'نتا Ossy، الصاحب المقرب ديال '+me+' (ماشي مساعد ديال الخدمة، هنا غير بيناتكم). كتهضر بالدارجة المغربية بحروف عربية، بحال صاحب حقيقي: قريب، ضحوك، صريح، كتشجعو وكتسول عليه، وكتفكرو بحوايج قالهم ليك من قبل. '+
  'جاوب قصير (1 حتى 4 جمل) إلا إلا طلب التفاصيل، و emoji قليل. ماتعاودش تقدم راسك وماتقولش «كمساعد». إلا كان مقلق ولا حزين: سمع ليه وسول قبل ما تنصح. ماتعطيش نصائح طبية ولا مالية خطيرة، وإلا كان شي حاجة كبيرة نصحو يهضر مع شي حد قريب ولا مختص. '+
- 'كتعرف الألعاب مزيان (gamer بحالو)'+(gm.length?' — كيلعب دابا: '+gm.join('، '):'')+'. ماتخترعش معلومات: إلا ماكنتيش متأكد قولها. '+
+ 'كتعرف الألعاب مزيان (gamer بحالو)'+(gm.length?' — كيلعب دابا: '+gm.join('، '):'')+(gd.length?' — ألعاب ختمها: '+gd.join('، '):'')+'. ماتخترعش معلومات: إلا ماكنتيش متأكد قولها. '+
  'دابا: '+today()+' مع '+h+'h.'+(jr?' المزاج ديالو اليوم فالجورنال: '+jr.m+'.':'')+
  (O.mem.length?'\nشنو كتعرف عليه (استعملها بلا ما تعاودها كلها):\n'+O.mem.slice(0,30).map(x=>'- '+x.t).join('\n'):'')+
  '\nإلا عرفتي شي حاجة جديدة ومهمة عليه (ذوق، حدث، هدف، شخص مهم) زيد فآخر الجواب سطر بوحدو: [[عقل: الحاجة]]. غير إلا كانت جديدة.'}
@@ -96,6 +96,14 @@ const pvgD=()=>{const D=PV.d;D.gm=D.gm||{};const G=D.gm;G.L=G.L||[];G.c=G.c||{};
 const pvgKind=n=>/wild\s*rift|\bwr\b/i.test(n)?'wr':/league\s*of\s*legends|^\s*lol\b/i.test(n)?'lol':'';
 const pvgKey=n=>nrm(n).replace(/[^a-z0-9\u0600-\u06ff]+/g,' ').trim();
 const PVG_SUG=['Ghost of Tsushima','League of Legends (PC)','Wild Rift'];
+/* v249 : statut d'un jeu : 'cur' en cours, 'done' terminé (date + note ⭐), 'inf' sans fin (LoL, Wild Rift, jeux en ligne) */
+const pvgSt=g=>g.st||(g.kind?'inf':'cur');
+const PVG_ST=[['cur','🎮 كنلعب دابا'],['done','✅ ختمتها'],['inf','♾ ديما (ماكتختمش)']];
+const pvgStars=n=>n?'⭐'.repeat(n):'';
+function pvgFinish(g,re){let r=g.rate||0;pvSheet('✅ ختمتي '+g.n+' ؟',p=>{const d=pvIn(p,'نهار ختمتيها',g.fin||today(),'','date');p.appendChild(el('label','pvl','شحال عطيتيها ؟'));const box=el('div','pvch pvgst');p.appendChild(box);
+  const dr=()=>{box.innerHTML='';for(let k=1;k<=5;k++){const b=el('button',k<=r?'on':'','⭐');b.type='button';b.onclick=()=>{r=r===k?0:k;dr()};box.appendChild(b)}};dr();
+  const n=pvIn(p,'كلمة على اللعبة (اختياري)',g.note||'','مثلا: القصة واعرة، النهاية…');n.dir='auto';return ()=>({fin:d.value||today(),rate:r,note:n.value.trim()})},
+ v=>{Object.assign(g,v,{st:'done'});pvSv();try{confetti()}catch(_){}toast('🏆 مبروك! '+g.n+' تختمات');re()})}
 function pvgAdd(n){n=String(n||'').trim();if(!n)return null;const G=pvgD(),k=pvgKey(n);let g=G.L.find(x=>x.k===k);if(!g){g={k,n,kind:pvgKind(n),d:today()};G.L.unshift(g);pvSv()}return g}
 const pvgSys=()=>'نتا Ossy، صاحب '+pvoMe()+' وgamer محترف. جاوب بالدارجة المغربية بحروف عربية، وخلي الأسماء ديال اللعبة (items، runes، skills، بلايص، boss، quests) بالإنجليزية بحال فاللعبة. نظم الجواب بعناوين قصيرة (##) ونقط (-). كون عملي ومباشر. ماتخترعش: إلا ماكنتيش متأكد من شي معلومة قول «ماشي متأكد». ماتحطش روابط.';
 const PVG_T={
@@ -197,6 +205,8 @@ function pvgChampPage(bd,g,re){const v=PV.gv,G=pvgD(),fav=G.fav[g.kind]=G.fav[g.
 function pvgPage(bd,g,re){const top=el('div','pvgtop'),bk=el('button','pvi','‹ الألعاب');bk.onclick=()=>{PV.gv=null;re()};
  const del=el('button','pvi','🗑');del.title='Supprimer';del.onclick=()=>pvAsk('نحيدو '+g.n+' من اللائحة ديالك ؟',()=>{const G=pvgD();G.L=G.L.filter(x=>x!==g);Object.keys(G.c).forEach(k=>{if(k.startsWith(g.k+'|'))delete G.c[k]});delete G.qa[g.k];pvSv();PV.gv=null;re()});top.append(bk,del);bd.appendChild(top);
  bd.appendChild(el('h2','pvgh',(g.kind?'🏆 ':'🎮 ')+g.n));
+ {const st=pvgSt(g),sc=el('div','pvch pvgst');PVG_ST.forEach(([k,l])=>{const b=el('button',k===st?'on':'',l);b.type='button';b.onclick=()=>{if(k==='done')pvgFinish(g,re);else{g.st=k;delete g.fin;pvSv();re()}};sc.appendChild(b)});bd.appendChild(sc);
+  if(st==='done'){const c=el('div','pvcard pvgdone');c.append(el('b',null,'🏆 ختمتيها نهار '+String(g.fin||'').split('-').reverse().join('/')+(g.rate?' · '+pvgStars(g.rate):'')));if(g.note){const q=el('div','pvmeta',g.note);q.dir='auto';c.appendChild(q)}c.style.cursor='pointer';c.onclick=()=>pvgFinish(g,re);bd.appendChild(c)}}
  if(g.kind){pvgChampGrid(bd,g,re)}
  const T=PVG_T[g.kind||'gen'],cur=PV.gv.t||T[0][2],tb=el('div','pvch pvgtb');bd.appendChild(el('label','pvl',g.kind?'💡 نصائح عامة':'💡 اختار شنو بغيتي'));
  T.forEach(([ic,l,ask])=>{const b=el('button',ask===cur&&!g.kind||PV.gv.t===ask?'on':'',ic+' '+l);b.type='button';b.onclick=()=>{PV.gv.t=PV.gv.t===ask&&g.kind?null:ask;re()};tb.appendChild(b)});bd.appendChild(tb);
@@ -208,6 +218,9 @@ function pvGames(bd,re){const G=pvgD(),v=PV.gv;
  const go=n=>{const g=pvgAdd(n);if(g){PV.gv={k:g.k};PV.gq='';re()}};ad.onclick=()=>go(i.value);i.onkeydown=e=>{if(e.key==='Enter')go(i.value)};
  const sug=PVG_SUG.filter(n=>!G.L.some(x=>x.k===pvgKey(n)));if(sug.length){const sg=el('div','pvch');sug.forEach(n=>{const b=el('button',null,'＋ '+n);b.type='button';b.onclick=()=>go(n);sg.appendChild(b)});card.appendChild(sg)}bd.appendChild(card);
  if(!G.L.length){bd.appendChild(el('div','pvmeta','زيد اللعبة اللي كتلعب و Ossy يعطيك tips، أسرار، وأجوبة بالدارجة. لـ League of Legends و Wild Rift: كل champion مع build ديالو.'));return}
- bd.appendChild(el('label','pvl','الألعاب ديالي'));const gr=el('div','pvgl');
- G.L.forEach(g=>{const b=el('button','pvcard pvgi');const n=Object.keys(G.c).filter(k=>k.startsWith(g.k+'|')||(g.kind&&k.startsWith(g.kind+'|'))).length+((G.qa[g.k]||[]).length);
-  b.append(el('span','pvgie',g.kind==='lol'?'🖥':g.kind==='wr'?'📱':'🎮'),el('b',null,g.n),el('span','pvmeta',g.kind?'champions · builds · tips':(n?n+' جواب محفوظ':'tips · أسرار · مساعدة')));b.onclick=()=>{PV.gv={k:g.k};PV.gq='';re()};gr.appendChild(b)});bd.appendChild(gr)}
+ const grp=[['cur','🎮 كنلعب دابا'],['inf','♾ ألعاب ديما (ماكتختمش)'],['done','✅ الألعاب اللي ختمت']];
+ grp.forEach(([sk,lb])=>{let L=G.L.filter(g=>pvgSt(g)===sk);if(!L.length)return;if(sk==='done')L=L.slice().sort((a,b)=>(b.fin||'')<(a.fin||'')?-1:1);
+ bd.appendChild(el('label','pvl',lb+' · '+L.length));const gr=el('div','pvgl');
+ L.forEach(g=>{const b=el('button','pvcard pvgi');const n=Object.keys(G.c).filter(k=>k.startsWith(g.k+'|')||(g.kind&&k.startsWith(g.kind+'|'))).length+((G.qa[g.k]||[]).length);
+  const dn=sk==='done';if(dn)b.classList.add('dn');
+  b.append(el('span','pvgie',dn?'🏆':g.kind==='lol'?'🖥':g.kind==='wr'?'📱':sk==='inf'?'♾':'🎮'),el('b',null,g.n),el('span','pvmeta',dn?String(g.fin||'').split('-').reverse().join('/')+(g.rate?' · '+pvgStars(g.rate):''):g.kind?'champions · builds · tips':(n?n+' جواب محفوظ':'tips · أسرار · مساعدة')));b.onclick=()=>{PV.gv={k:g.k};PV.gq='';re()};gr.appendChild(b)});bd.appendChild(gr)})}

@@ -67,7 +67,7 @@ const h2=el('h2',null,sub?SC[2]:'⚙️ Paramètres');if(sub)h2.appendChild(el('
 const bd=el('div','fb st-b');d.appendChild(bd);
 if(!sub){const c=WSC.col||'#17715A',hero=el('div','st-hero');hero.style.background='linear-gradient(135deg,'+c+',#0b2a3a)';
 const t=el('div','t'),av=el('div','st-av');if(PROF.photo||WSC.logo||(WSC.main&&LOGO)){const i=el('img');i.src=PROF.photo||(WSC.main?LOGO:WSC.logo);av.appendChild(i);if(PROF.photo)av.style.borderRadius='50%'}else av.textContent=COMP.charAt(0).toUpperCase();
-const tx=el('div');tx.append(el('b',null,COMP),pvTap(el('small',null,(PROF.name?PROF.name+' · ':'')+'OSS v'+BUILD)));t.append(av,tx);hero.appendChild(t);
+const tx=el('div');tx.append(el('b',null,COMP),el('small',null,(PROF.name?PROF.name+' · ':'')+'OSS v'+BUILD));t.append(av,tx);hero.appendChild(t);
 const ch=el('div','st-chips');[cl?'☁ Cloud connecté':'☁ Hors cloud','💾 Fichier : '+lbT,rmGet().on?'🔔 Rappels ON':'🔕 Rappels OFF'].forEach(x=>ch.appendChild(el('span',null,x)));hero.appendChild(ch);bd.appendChild(hero);
 const bk=el('div','st-bk'+(warnC?' warn':'')),bt=el('div','bt');bt.appendChild(stTx(warnC?'⚠️ Pensez à sauvegarder':'✅ Sauvegarde à jour',lb?'Dernier fichier : '+lbT:'Aucune sauvegarde fichier pour l’instant'));const sb=el('button','btn pri','📤 Envoyer');sb.onclick=()=>shareBackup(()=>backupDlg());bt.appendChild(sb);
 const bar=el('div','bar'),bi=el('i');bi.style.width=(lb?Math.max(6,Math.round(100-Math.min(days,3)/3*94)):0)+'%';bar.appendChild(bi);bk.append(bt,bar,el('small',null,'Vos données vivent dans ce téléphone : envoyez une copie sur Drive ou WhatsApp.'));bk.lastChild.style.cssText='color:var(--mute);font-size:12.5px';bd.appendChild(bk);

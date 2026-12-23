@@ -16,7 +16,7 @@ const B=[];
  await p.waitForFunction(()=>typeof iagRespMatch==='function'&&db&&db.ec,null,{timeout:15000});await p.waitForTimeout(1500);
  await p.evaluate(()=>{for(const d of document.querySelectorAll('dialog[open]'))d.close();const me=PROF.name;
   db.ec.unshift({id:'ECA-991',date:today(),z:ZONES[0],desc:'Moi seul',st:'open',g:'2 · Importante',resp:me},
-   {id:'ECA-992',date:today(),z:ZONES[0],desc:'Partagé',st:'open',g:'2 · Importante',resp:me.toLowerCase()+' · Tarik Hadad'},
+   {id:'ECA-992',date:today(),z:ZONES[0],desc:'Partagé',st:'open',g:'2 · Importante',resp:me.toLowerCase()+' · Karim Exemple'},
    {id:'ECA-993',date:today(),z:ZONES[0],desc:'Autre',st:'open',g:'2 · Importante',resp:'Clean Fire'},
    {id:'ECA-994',date:today(),z:ZONES[0],desc:'Clos',st:'done',g:'2 · Importante',resp:me})});
  const r=await p.evaluate(()=>iagFind({type:'ecarts',statut:'ouvert',responsable:'moi',limite:40}));

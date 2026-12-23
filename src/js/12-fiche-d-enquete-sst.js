@@ -1,5 +1,15 @@
 /* ===== Fiche d’enquête SST ===== */
-const FIC={ref:'PS-01/FO-02',ver:'07',maj:'01/06/2021',emit:'Othmane Rabah',resp:['Marouane Rhazi','Responsable SST'],anim:['Othmane Rabah','Animateur SST']};
+const FIC={ref:'PS-01/FO-02',ver:'07',maj:'01/06/2021',emit:'Othmane Rabah',resp:['','Responsable SST'],anim:['Othmane Rabah','Animateur SST']};
+/* responsable et numéros d'urgence : saisis dans l'app (db.ctc, synchronisé), jamais dans le code public */
+const ctcGet=()=>{const c=(db&&db.ctc)||{};return {resp:String(c.resp||''),urg:Array.isArray(c.urg)?c.urg.filter(Boolean):[]}};
+if(WSC.main)Object.defineProperty(FIC,'resp',{get:()=>[ctcGet().resp,'Responsable SST']});
+function ctcDlg(after){const c=ctcGet(),d=el('dialog');d.className='ctcd';d.append(el('b',null,'☎️ Contacts SST'),el('div','meta','Ils apparaissent dans la fiche d’enquête et le plan de prévention.'));
+const fld=(l,v,ph)=>{const i=el('input');i.value=v;i.placeholder=ph;d.append(el('label',null,l),i);return i};
+const n=fld('Responsable SST',c.resp,'Prénom Nom'),t=el('textarea');t.rows=3;t.value=c.urg.join('\n');t.placeholder='Responsable sécurité : poste, téléphone';d.append(el('label',null,'Numéros d’urgence (un par ligne)'),t);
+const f=el('div','row'),x=el('button','btn','Annuler'),ok=el('button','btn pri','Enregistrer');x.type=ok.type='button';f.append(x,ok);d.appendChild(f);
+const end=()=>{d.close();d.remove()};x.onclick=end;d.oncancel=e=>{e.preventDefault();end()};
+ok.onclick=()=>{db.ctc={resp:n.value.trim(),urg:t.value.split('\n').map(s=>s.trim()).filter(Boolean)};save();end();if(after)after()};
+document.body.appendChild(d);d.showModal()}
 if(!WSC.main){LOGO=WSC.logo||'';FIC.ref='';FIC.ver='';FIC.maj='';FIC.emit=(WSC.anim&&WSC.anim[0])||'';FIC.resp=[(WSC.resp&&WSC.resp[0])||'',(WSC.resp&&WSC.resp[1])||'Responsable SST'];FIC.anim=[FIC.emit,(WSC.anim&&WSC.anim[1])||'Animateur SST'];
 const zz=(WSC.zones&&WSC.zones.length)?WSC.zones:['Zone principale'];ZONES.length=0;zz.forEach(z=>ZONES.push(z));ZONES.push('Non classé');CKN.length=0;zz.slice(0,12).forEach(z=>CKN.push(z));REF.length=0;((WSC.ria&&WSC.ria.length)?WSC.ria:['Point de mesure 1']).forEach((n,i)=>REF.push({n,t:'RIA',k:String(i+1)}));ARD.length=0;C8NAMES.length=0}
 function profApply(){UNM=(PROF.name||'').trim().split(' ')[0];if(PROF.name){FIC.emit=PROF.name;FIC.anim[0]=PROF.name}}profApply();

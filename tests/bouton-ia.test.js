@@ -7,7 +7,7 @@ const assert=(c,m)=>{if(!c){console.log('FAIL',m);process.exitCode=1}else consol
  await p.goto('http://localhost:8765/index.html');
  await p.waitForFunction(()=>typeof render==='function'&&document.querySelector('#main .empty')?.textContent!=='Chargement…',null,{timeout:15000});
  await p.evaluate(()=>{for(const d of document.querySelectorAll('dialog[open]'))d.close()});
- for(const v of ['dh','mh','sst','dsh','iso','ec']){await p.evaluate(v=>{view=v;render()},v);
+ for(const v of ['dh','mh','sst','dsh','ec']){await p.evaluate(v=>{view=v;render()},v);
   assert(await p.isVisible('#iafab'),'IA button visible on '+v)}
  const r=await p.$eval('#iafab',b=>{const a=b.getBoundingClientRect(),n=document.querySelector('#add').getBoundingClientRect();return a.right<=n.left||a.bottom<=n.top});
  assert(r,'IA button does not overlap +');

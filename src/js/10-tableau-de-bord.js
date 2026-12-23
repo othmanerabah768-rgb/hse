@@ -32,7 +32,7 @@ const lv=vals[vals.length-1];s.appendChild(sv('circle',{cx:x(vals.length-1),cy:y
 function stack(parts){const T=parts.reduce((a,p)=>a+p.v,0)||1,b=el('div','stk');parts.forEach(p=>{if(!p.v)return;const d=el('div',null,p.v);d.style.cssText='width:'+(100*p.v/T)+'%;background:'+p.c+';color:'+(p.t||'#fff');b.appendChild(d)});return b}
 const legend=a=>{const d=el('div','lg');a.forEach(([c,t])=>{const s=el('span');const i=el('i');i.style.background=c;s.append(i,t);d.appendChild(s)});return d};
 const card=(title,right)=>{const c=el('div','card'),h=el('div','hd');h.appendChild(el('h3',null,title));if(right)h.appendChild(right);c.appendChild(h);return c};
-const goto_=v=>{view=v;render();scrollTo(0,0)};
+const goto_=v=>{if(v==='iso')return acAlf();view=v;render();scrollTo(0,0)};
 function viewDh(m){
 const s=S.dh,t=today(),cm=t.slice(0,7),day=+t.slice(8);
 const all=[...db.ec,...db.am],ope=db.ec.filter(x=>x.st!=='done');

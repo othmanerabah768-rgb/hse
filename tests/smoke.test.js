@@ -10,7 +10,7 @@ const assert=(c,m)=>{if(!c){console.log('FAIL',m);process.exitCode=1}else consol
  await p.waitForTimeout(500);
  assert(await p.$('header #t')!==null,'header is shown');
  const tabs=await p.$$eval('nav button[data-v]',b=>b.map(x=>x.dataset.v));
- assert(tabs.length===5,'5 bottom tabs: '+tabs.join(','));
+ assert(tabs.length===4,'4 bottom tabs: '+tabs.join(','));
  for(const v of tabs){await p.evaluate(()=>{for(const d of document.querySelectorAll('dialog[open]'))d.close()});
   await p.click(`nav button[data-v="${v}"]`);await p.waitForTimeout(400);
   const n=await p.$eval('#main',m=>m.innerText.trim().length);assert(n>20,`tab ${v} shows content (${n} chars)`)}

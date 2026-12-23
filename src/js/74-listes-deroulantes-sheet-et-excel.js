@@ -16,6 +16,7 @@ function xlDvLists(name){const T=(f,d)=>{try{return f()||d||[]}catch(_){return d
   L['Source']=[T(()=>['Tournée SST',...CKN,'Pression RIA','Inspection / audit','Autre']),1]}
  if(ea||inc){L['Hiérarchie']=[T(()=>HC),1];L['Domaine']=[['SST','Environnement'],1]}
  if(ea||inc||name==='Travaux'||name==='Permis')L['Statut']=[['Ouvert','Clôturé'],1];
+ if((ea||inc||name==='Travaux')&&mchAll().length)L['Machine']=[mchAll().map(mchLbl),0];
  if(name==='Contrôles équip.')L['Résultat']=[['Conforme','Non conforme'],1];
  if(name==='Conformité DGPC')L['Résultat']=[['Conforme','Non conforme','Sans objet'],1];
  if(name==='Pression RIA'){L['Zone']=[T(()=>REF.map(r=>r.n)),1];L['Moment']=[['matin','après-midi'],0]}

@@ -23,7 +23,7 @@ if(x)Object.assign(x,v);else{db.s.inc=(db.s.inc||0)+1;v.id='INC-'+String(db.s.in
 extra:base.st==='done'?{l:'Rouvrir',f:v=>{v.st='open';v.dd=''}}:{l:'✔ Clôturer',f:v=>{v.st='done';v.dd=today();setTimeout(ossyWin,400)}},
 del:x?()=>{db.inc=incAll().filter(i=>i!==x)}:null})}
 function incTxt(x){const L=['*Incident '+x.id+' — '+x.typ+'*','Date : '+dq(x.date)+(x.heure?' à '+x.heure:'')];
-if(x.z)L.push('Lieu : '+x.z);if(x.vic)L.push('Personne concernée : '+x.vic);
+if(x.z||x.mch)L.push('Lieu : '+[x.z,x.mch].filter(Boolean).join(' · '));if(x.vic)L.push('Personne concernée : '+x.vic);
 if(x.dm==='Environnement')L.push('Impact environnemental : '+[x.prod,x.qte,x.mil].filter(Boolean).join(' · '));
 L.push('Description : '+(x.desc||''));
 if((x.cs||[]).length)L.push('Analyse (5 pourquoi) : '+x.cs.join(' → '));if(x.rc)L.push('Cause racine : '+x.rc);
@@ -38,11 +38,11 @@ const tabs=el('div','tabs');[['open','En cours ('+op.length+')'],['done','Clôtu
 const bar=el('div','bar'),q=el('input');q.type='search';q.placeholder='Rechercher…';q.value=s.q;bar.appendChild(q);
 const fc=el('div','chips q qf');[['','Tous'],['env','🌿 Environnement'],...INCT.map(t=>[t[0],t[1]+' '+t[0]])].forEach(([v,l])=>{const b=el('button',(s.f||'')===v?'on':'',l);b.type='button';b.onclick=()=>{s.f=v;render()};fc.appendChild(b)});
 const box=el('div','list');m.append(tabs,bar,fc,box);
-const draw=()=>{const w=s.q.toLowerCase(),rows=(s.tab==='open'?op:dn).filter(x=>(!w||[x.id,x.z,x.vic,x.desc,x.typ,x.act].join(' ').toLowerCase().includes(w))&&(!s.f||(s.f==='env'?(x.dm==='Environnement'||x.typ==='Déversement / pollution'):x.typ===s.f)));box.innerHTML='';
+const draw=()=>{const w=s.q.toLowerCase(),rows=(s.tab==='open'?op:dn).filter(x=>(!w||[x.id,x.z,mchOf(x),x.vic,x.desc,x.typ,x.act].join(' ').toLowerCase().includes(w))&&(!s.f||(s.f==='env'?(x.dm==='Environnement'||x.typ==='Déversement / pollution'):x.typ===s.f)));box.innerHTML='';
 if(!rows.length){box.appendChild(s.tab==='open'?emptyBox('Aucun incident en cours. Si tu vois un quasi-accident, déclare-le ici.','＋ Déclarer',()=>incForm()):emptyBox('Aucun incident clôturé pour le moment.'));return}
 rows.forEach(x=>{const T=incT(x.typ),c=el('div','item'+(x.st==='done'?' done':''));c.style.borderLeft='5px solid '+T[2];
 const h=el('div');h.append(el('b',null,x.id+' '));const tb=el('span','badge',T[1]+' '+x.typ);tb.style.cssText='background:'+T[2]+';color:#fff';h.appendChild(tb);if(x.st==='done')h.appendChild(el('span','badge sok','Clôturé le '+frs(x.dd)));c.appendChild(h);
-c.appendChild(cps([x.date&&'📅 '+frs(x.date)+(x.heure?' · '+x.heure:''),x.z&&'🏭 '+x.z,x.vic&&'👤 '+x.vic+(x.fn?' ('+x.fn+')':''),+x.jr&&'🛌 '+x.jr+' j d’arrêt']));
+c.appendChild(cps([x.date&&'📅 '+frs(x.date)+(x.heure?' · '+x.heure:''),x.z&&'🏭 '+x.z,x.mch&&'⚙️ '+x.mch,x.vic&&'👤 '+x.vic+(x.fn?' ('+x.fn+')':''),+x.jr&&'🛌 '+x.jr+' j d’arrêt']));
 if(x.dm==='Environnement'){const ev=[x.prod,x.qte,x.mil].filter(Boolean).join(' · ');c.appendChild(cps(['🌿 Environnement'+(ev?' · '+ev:'')]))}
 c.appendChild(el('div','desc',x.desc));
 if((x.cs||[]).length)c.appendChild(el('div','note','🔎 5 pourquoi : '+x.cs.join(' → ')));

@@ -6,7 +6,7 @@
    - Google Sheet : le script Apps Script pose requireValueInList sur la colonne (menu déroulant).
    Listes fixes (Priorité, Statut, Cause 5M, Hiérarchie…) : strictes. Zone et Responsable : on peut aussi taper
    un nouveau nom. Les valeurs déjà présentes dans la colonne sont toujours ajoutées à la liste (rien n'est refusé).
-   Feuilles en lecture seule (Permis, Contrôles équip., Conformité DGPC) : pas de liste. */
+   v258 : Permis, Contrôles équip., Conformité DGPC, Pression RIA et Détection ont aussi leurs listes. */
 const XL_DV_ROWS=300;
 function xlDvLists(name){const T=(f,d)=>{try{return f()||d||[]}catch(_){return d||[]}};
  const ea=name==='Écarts'||name==='Améliorations',inc=name==='Incidents';
@@ -15,7 +15,12 @@ function xlDvLists(name){const T=(f,d)=>{try{return f()||d||[]}catch(_){return d
   L['Typologie NC']=[T(()=>RJ_TN),1];L['Cause (5M)']=[T(()=>CAUSES),1];L['Type d’action']=[['Corrective','Préventive'],1];
   L['Source']=[T(()=>['Tournée SST',...CKN,'Pression RIA','Inspection / audit','Autre']),1]}
  if(ea||inc){L['Hiérarchie']=[T(()=>HC),1];L['Domaine']=[['SST','Environnement'],1]}
- if(ea||inc||name==='Travaux')L['Statut']=[['Ouvert','Clôturé'],1];
+ if(ea||inc||name==='Travaux'||name==='Permis')L['Statut']=[['Ouvert','Clôturé'],1];
+ if(name==='Contrôles équip.')L['Résultat']=[['Conforme','Non conforme'],1];
+ if(name==='Conformité DGPC')L['Résultat']=[['Conforme','Non conforme','Sans objet'],1];
+ if(name==='Pression RIA'){L['Zone']=[T(()=>REF.map(r=>r.n)),1];L['Moment']=[['matin','après-midi'],0]}
+ if(name==='Détection équip.')L['Type']=[T(()=>DET_T.map(t=>t[1])),1];
+ if(name==='Détection événements')L['Type']=[T(()=>DET_EV.map(t=>t[2])),1];
  if(inc)L['Type']=[T(()=>INCT.map(t=>t[0])),1];
  if(name==='Simulations'){L['Statut']=[['Réalisée','Planifiée'],1];L['Type']=[T(()=>simTypes()),0]}
  if(name==='Formations')L['Type']=[T(()=>fmTypes()),0];

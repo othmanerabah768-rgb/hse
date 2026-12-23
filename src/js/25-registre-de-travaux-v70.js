@@ -73,6 +73,7 @@ const sv=twField(bd,'Service / sous-traitant','text',v.svc,'Choisir ou écrire�
 bd.appendChild(twChips(twSvcs().slice(0,8),sl,0,()=>{sv.value=sl[0]||''}));
 bd.appendChild(el('div','fs','2 · Où ?'));
 const z=twField(bd,'Zone d’intervention','text',v.z,'Choisir ou écrire…');const zs=[];bd.appendChild(twChips(zl().filter(a=>a!=='Non classé').slice(0,12),zs,0,()=>{z.value=zs[0]||''}));
+let mc=null;if(mchAll().length||v.mch){mc=twField(bd,'Machine — facultatif','text',v.mch);bd.appendChild(mchField(mc,()=>z.value,a=>{if(a.z)z.value=a.z}))}
 bd.appendChild(el('div','fs','3 · Quoi ?'));
 const ds=twField(bd,'Nature des travaux','area',v.desc,'Décrire en quelques mots…');{const mb=micBox(ds);if(mb)bd.appendChild(mb)}
 const ty=[];if(nw){bd.appendChild(el('div','fs','4 · Quels permis ?'));bd.appendChild(twChips(Object.keys(TWT),ty,1,null,k=>TWT[k].i+' '+TWT[k].n));bd.appendChild(el('div','meta','Touchez ceux dont les travaux ont besoin. Aucun, si pas de permis.'))}
@@ -88,7 +89,7 @@ const b=bon.value.trim();
 if(b&&twAll().some(a=>a!==x&&String(a.bon).trim()===b)){info('Ce numéro de bon existe déjà dans le registre.');return}
 if(!sv.value.trim()){info('Indiquez le service ou le sous-traitant.');return}
 const o=nw?{id:uid(),st:'open',pm:[],ph:[]}:x;
-Object.assign(o,{bon:b,date:dt.value||today(),heure:hr.value,svc:sv.value.trim(),dem:dm.value.trim(),fn:fn.value.trim(),z:z.value.trim(),desc:ds.value.trim()});
+Object.assign(o,{bon:b,date:dt.value||today(),heure:hr.value,svc:sv.value.trim(),dem:dm.value.trim(),fn:fn.value.trim(),z:z.value.trim(),desc:ds.value.trim()});if(mc)o.mch=mchCanon(mc.value);
 if(nw){Object.keys(TWT).filter(k=>ty.includes(k)).forEach(k=>o.pm.push(twNewPm(k,o)));twAll().unshift(o);logAdd('Travaux · '+twBn(o))}
 save();d.close();S.twId=o.id;goto_('twd')})}
 function twNewPm(k,x){return {u:uid(),k,num:'',d:today(),h1:'',h2:'',svc2:x.svc,eq:[],chg:'',rep:'',g:{},go:{},x:{},ok:[],ph:'',st:'open',fn:[],pro:[]}}
@@ -146,7 +147,7 @@ function twView(src,del){
 const d=$('#dlg');d.innerHTML='';d.className='';d.className='';const i=el('img');i.src=src;i.style.cssText='width:100%;border-radius:12px';d.appendChild(i);const r=el('div','row'),c=el('button','btn pri','Fermer');c.onclick=()=>d.close();r.appendChild(c);
 if(del){const b=el('button','btn bad2','🗑 Supprimer');b.onclick=()=>ask('Supprimer cette photo ?',()=>{del();d.close()},'Supprimer');r.appendChild(b)}d.appendChild(r);if(!d.open)d.showModal()}
 function twShare(x){
-const L=['*Travaux — '+twBn(x)+'*','Date : '+dq(x.date||x.dd||today()),'Service : '+x.svc,'Demandeur : '+x.dem+(x.fn?' ('+x.fn+')':''),x.z&&'Zone : '+x.z,x.desc&&'Travaux : '+x.desc,'Statut : '+(x.st==='done'?'Terminé':'En cours')].filter(Boolean);
+const L=['*Travaux — '+twBn(x)+'*','Date : '+dq(x.date||x.dd||today()),'Service : '+x.svc,'Demandeur : '+x.dem+(x.fn?' ('+x.fn+')':''),x.z&&'Zone : '+x.z,x.mch&&'Machine : '+x.mch,x.desc&&'Travaux : '+x.desc,'Statut : '+(x.st==='done'?'Terminé':'En cours')].filter(Boolean);
 const im=[];x.pm.forEach(p=>{const T=TWT[p.k]||TWT.aut,c=twCond(p);L.push('• '+T.n+(p.num?' n° '+p.num:'')+' — '+(p.st==='done'?'clôturé':c.all?'autorisé':'conditions '+c.ok+'/'+c.n));if(p.ph)im.push([p.ph,'permis-'+(p.num||p.k)])});
 (x.ph||[]).forEach((o,i)=>im.push([o.i,'travaux-'+(i+1)]));shareIt(L.join('\n'),im)}
 function twClose(x){
@@ -241,7 +242,7 @@ const nw=el('button','btn pri','🛠 Nouveau travail');nw.style.cssText='width:1
 const sr=el('input');sr.type='search';sr.placeholder='🔎 N° de bon, service, demandeur, zone…';sr.value=f.q;m.appendChild(sr);
 const tabs=el('div','tabs');[['open','En cours ('+op.length+')'],['done','Terminés ('+dn.length+')']].forEach(([k,l])=>{const b=el('button','chip'+(f.tab===k?' on':''),l);b.onclick=()=>{f.tab=k;render()};tabs.appendChild(b)});m.appendChild(tabs);
 const box=el('div','list');m.appendChild(box);
-const draw=()=>{box.innerHTML='';const q=nrm(f.q||''),L=(f.tab==='open'?op:dn).filter(x=>!q||nrm([x.bon,x.svc,x.dem,x.fn,x.z,x.desc,...x.pm.map(p=>p.num)].join(' ')).includes(q)).sort((a,b)=>(b.pm.some(p=>twLate(p,b))-a.pm.some(p=>twLate(p,a)))||(b.date||'').localeCompare(a.date||''));
+const draw=()=>{box.innerHTML='';const q=nrm(f.q||''),L=(f.tab==='open'?op:dn).filter(x=>!q||nrm([x.bon,x.svc,x.dem,x.fn,x.z,x.mch,x.desc,...x.pm.map(p=>p.num)].join(' ')).includes(q)).sort((a,b)=>(b.pm.some(p=>twLate(p,b))-a.pm.some(p=>twLate(p,a)))||(b.date||'').localeCompare(a.date||''));
 if(!L.length){box.appendChild(emptyBox(q?'Aucun résultat.':f.tab==='open'?'Aucun travail en cours.':'Aucun travail terminé.',f.tab==='open'&&!q?'＋ Nouveau travail':null,()=>twForm()));return}
 L.forEach(x=>{const c=el('div','item'),h=el('div');h.append(el('b',null,twBn(x)));if(x.pm.some(p=>twLate(p,x)))h.appendChild(el('span','badge twbad','⏱ retard'));c.appendChild(h);
 c.appendChild(el('div',null,x.svc+(x.z?' · '+x.z:'')));if(x.desc)c.appendChild(el('div','desc',x.desc.slice(0,90)));c.appendChild(el('div','meta',(x.dem?x.dem+' · ':'')+frs(x.date)));

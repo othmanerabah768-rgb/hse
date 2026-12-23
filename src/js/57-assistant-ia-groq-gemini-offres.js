@@ -198,9 +198,9 @@ q.oninput=go;ls[0].parentNode.insertBefore(bar,ls[0]);bar.after(cnt);go()}
 function render(){
 if(view==='td')view='dh';if(view==='mo')view='mh';try{useBump()}catch(_){}
 $('#t').textContent=NAMES[view];{const ti=$('#ti');if(IC[view]&&view!=='ai'){ti.innerHTML=icoSvg(view)}else ti.textContent=ICON[view]||'📄'}{const h=fr(today());$('#hs').textContent=h[0].toUpperCase()+h.slice(1)}refR();
-document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(['mat','cv','ins','det','pr','ck','cz','hz','ph','rq'].includes(view)?'mh':['ec','am','pl','fi','fl','rp','tw','twd','pdp','inc','asp','sim','fm','ob'].includes(view)?'sst':view==='nt'?'dh':view)));
+document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===(['mat','cv','ins','det','pr','ck','cz','hz','ph','rq'].includes(view)?'mh':['ec','am','pl','fi','fl','rp','tw','twd','pdp','inc','mch','asp','sim','fm','ob'].includes(view)?'sst':view==='nt'?'dh':view)));
 {const D=document.documentElement;D.dataset.view=view;D.style.setProperty('--wm','"'+(EMO[view]||ICON[view]||'📄')+'"');try{const hs=heroStat(view);if(hs){const sp=el('span','hst',hs);$('#hs').appendChild(sp)}}catch(_){}}
-navBadges();document.documentElement.dataset.sec=['mat','cv','ins','det','pr','ck','cz','hz','ph','mh','rq'].includes(view)?'mh':['ec','am','pl','fi','fl','rp','sst','tw','twd','pdp','inc','asp','sim','fm','ob'].includes(view)?'sst':'dh';$('#mem').hidden=!mem;const m=$('#main');m.innerHTML='';m.classList.remove('in','rv');void m.offsetWidth;{const lv=LVL[view]==null?1:LVL[view];m.classList.add('in');if(lv<_pl)m.classList.add('rv');_pl=lv}lists();
+navBadges();document.documentElement.dataset.sec=['mat','cv','ins','det','pr','ck','cz','hz','ph','mh','rq'].includes(view)?'mh':['ec','am','pl','fi','fl','rp','sst','tw','twd','pdp','inc','mch','asp','sim','fm','ob'].includes(view)?'sst':'dh';$('#mem').hidden=!mem;const m=$('#main');m.innerHTML='';m.classList.remove('in','rv');void m.offsetWidth;{const lv=LVL[view]==null?1:LVL[view];m.classList.add('in');if(lv<_pl)m.classList.add('rv');_pl=lv}lists();
 $('#add').hidden=['fi','cz','rp','rq','ob','us','ia'].includes(view);
 if(['mat','cv','ins','det','pr','ck'].includes(view)){const tb=el('div','tabs'),bb=el('button','chip','← MLCI');bb.onclick=()=>goto_('mh');tb.appendChild(bb);m.appendChild(tb)}
 if(['ec','am','pl'].includes(view)){const tb=el('div','tabs'),bb=el('button','chip','← QHSE');bb.onclick=()=>goto_('sst');tb.appendChild(bb);m.appendChild(tb)}
@@ -208,9 +208,9 @@ if(!['dh','dsh','cz','fi','td','mh','sst','twd','pdp','us'].includes(view))masco
 if(['cz','fi','twd'].includes(view)&&mcOn()){const tp=ossyDetailTip(view);if(tp)m.appendChild(otipEl(tp[0],tp[1],1))}
 ossyFloat();
 {const sp=['ec','am','pl','mat','cv','pr','ck','nt','fl'].includes(view)?stripFor(view):null;if(sp)m.appendChild(sp)}
-({ins:viewIns,sim:viewSim,fm:viewFm,ob:viewOb,asp:viewAsp,inc:viewInc,dsh:viewDsh,dh:viewHome,mh:viewMh,sst:viewSst,rp:viewRp,ph:viewPh,nt:viewNt,fl:viewFl,pr:viewPr,ck:viewCk,mat:viewMat,cv:viewCv,det:viewDet,pl:viewPl,cz:viewCz,hz:viewHz,fi:viewFi,ec:viewTr,am:viewTr,rq:viewRq,tw:viewTw,twd:viewTwd,pdp:viewPdp,us:viewUs,ia:viewIa})[view](m);try{autoSearch(m)}catch(_){}if(view==='dh')countUp(m);ringAnim(m);badgeCheck()}
+({ins:viewIns,sim:viewSim,fm:viewFm,ob:viewOb,asp:viewAsp,mch:viewMch,inc:viewInc,dsh:viewDsh,dh:viewHome,mh:viewMh,sst:viewSst,rp:viewRp,ph:viewPh,nt:viewNt,fl:viewFl,pr:viewPr,ck:viewCk,mat:viewMat,cv:viewCv,det:viewDet,pl:viewPl,cz:viewCz,hz:viewHz,fi:viewFi,ec:viewTr,am:viewTr,rq:viewRq,tw:viewTw,twd:viewTwd,pdp:viewPdp,us:viewUs,ia:viewIa})[view](m);try{autoSearch(m)}catch(_){}if(view==='dh')countUp(m);ringAnim(m);badgeCheck()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{view=b.dataset.v;render();scrollTo(0,0)});
-$('#add').onclick=()=>view==='pdp'?pdpForm():view==='ins'?insDlg():view==='det'?detAdd():view==='inc'?incForm():view==='asp'?aspForm():view==='sim'?simForm():view==='fm'?fmForm():['tw','twd'].includes(view)?twForm():['mat','ec','am'].includes(view)?(view==='mat'?matForm():trForm(view)):quickAdd();$('#sr').onclick=searchDlg;$('#oc').onclick=()=>ossyChat();
+$('#add').onclick=()=>view==='pdp'?pdpForm():view==='ins'?insDlg():view==='det'?detAdd():view==='inc'?incForm():view==='mch'?mchForm():view==='asp'?aspForm():view==='sim'?simForm():view==='fm'?fmForm():['tw','twd'].includes(view)?twForm():['mat','ec','am'].includes(view)?(view==='mat'?matForm():trForm(view)):quickAdd();$('#sr').onclick=searchDlg;$('#oc').onclick=()=>ossyChat();
 $('#bk').onclick=()=>backupDlg();
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 (async()=>{

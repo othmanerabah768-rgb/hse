@@ -43,17 +43,18 @@ const PG_G={mat:'بشنو غادي يخدمو؟',tx:'شنو نوع الخدمة�
 const PG_END=['fn'];
 const pgTop=(L,n)=>{const c={};L.filter(Boolean).forEach(x=>{c[x]=(c[x]||0)+1});return Object.keys(c).sort((a,b)=>c[b]-c[a]).slice(0,n)};
 const pgPms=k=>{const R=[];twAll().forEach(x=>(x.pm||[]).forEach(p=>{if(!k||p.k===k)R.push([p,x])}));return R};
-function pgSteps(st){const a=st.a,L=['desc','z','svc','eq','dem'];if(a.dem&&(a.fn!==undefined||!twNames()[a.dem]))L.push('fn');L.push('h1','h2');
+function pgSteps(st){const a=st.a,L=['desc',...(mchAll().length?['mch']:[]),'z','svc','eq','dem'];if(a.dem&&(a.fn!==undefined||!twNames()[a.dem]))L.push('fn');L.push('h1','h2');
  st.k.forEach(k=>{const T=TWT[k];T.X.forEach(([x])=>L.push('x:'+k+':'+x));T.G.forEach(g=>{if(!PG_END.includes(g.k))L.push('g:'+k+':'+g.k)})});return L}
 const pgCur=st=>st.e||(!st.k.length?'k':pgSteps(st).find(x=>st.a[x]===undefined)||'fin');
 function pgDef(st,key){const a=st.a,[t,k,f]=key.split(':'),mk=st.k.length>1&&k?TWT[k].i+' ':'';
  if(t==='g'){const g=TWT[k].G.find(x=>x.k===f),txt=!(g.o&&g.o.length);const last=pgPms(k).map(r=>r[0]).find(p=>txt?(p.go||{})[f]:((p.g||{})[f]||[]).length);
   return {l:mk+g.l,q:PG_G[f]||g.l,ty:txt?'gt':'multi',o:g.o||[],free:!!g.t,last,sug:txt?pgTop(pgPms(k).map(([p])=>(p.go||{})[f]),4):[],ph:g.t||''}}
- if(t==='x'){const l=(TWT[k].X.find(x=>x[0]===f)||[])[1]||f;return {l:mk+l,q:l+'؟',ty:'text',sug:[...new Set([...(f==='lu'||f==='mz'?[a.z]:f==='ut'?[(a.eq||[]).join(', ')]:[]),...pgTop(pgPms(k).map(([p])=>(p.x||{})[f]),4)].filter(Boolean))]}}
+ if(t==='x'){const l=(TWT[k].X.find(x=>x[0]===f)||[])[1]||f;return {l:mk+l,q:l+'؟',ty:'text',sug:[...new Set([...(f==='lu'||f==='mz'?[a.mch,a.z]:f==='mc'?[a.mch]:f==='ut'?[(a.eq||[]).join(', ')]:[]),...pgTop(pgPms(k).map(([p])=>(p.x||{})[f]),4)].filter(Boolean))]}}
  if(t==='num')return {l:mk+'N° du permis',q:'شنو هو رقم الـpermis؟',ty:'text'};
  const W=twAll();return {
  k:()=>({l:'Permis',q:st.k.length?'شنو هما الـpermis اللي محتاج؟':'شنو نوع الـpermis؟',ty:st.k.length?'kinds':'kind',must:1}),
  desc:()=>({l:'Travaux',q:'شنو هي الخدمة اللي غادي تدار؟',ty:'text',ph:'Ex. entretien du palan',sug:pgTop(W.filter(x=>(x.pm||[]).some(p=>st.k.includes(p.k))).map(x=>x.desc&&x.desc.length<=60?x.desc:''),4)}),
+ mch:()=>({l:'Machine',q:'على شمن ماكينة؟ كتب السمية ولا اختار. الـzone كتعمر بوحدها.',ty:'pick',ph:'Ex. nom de la machine',sug:[...new Set([...pgTop(W.map(x=>x.mch),4),...mchStats().map(x=>x.n)])].slice(0,8)}),
  z:()=>({l:'Zone',q:'فين غادي تكون الخدمة؟',ty:'pick',sug:zl().filter(x=>x&&x!=='Non classé').slice(0,12)}),
  svc:()=>({l:'Service / société',q:'شكون غادي يدير الخدمة: الشركة ولا الـservice؟',ty:'pick',sug:twSvcs().slice(0,8),must:1}),
  eq:()=>{const m=pgPms(),own=m.filter(([p,x])=>(p.svc2||x.svc)===a.svc);return {l:'Équipe',q:'شكون هما الناس اللي غادي يخدمو؟',ty:'names',ph:'Ex. Jawad, Mohamed',o:[...new Set([...pgTop(own.flatMap(([p])=>p.eq||[]),12),...pgTop(m.flatMap(([p])=>p.eq||[]),12)])].slice(0,12)}},
@@ -70,7 +71,7 @@ const pgVal=(key,v)=>v===null||v===undefined?'':key[0]==='g'&&key[1]===':'?[...(
 /* ---- créer dans le registre ---- */
 function pgSave(st){const a=st.a,b=String(a.bon||'').trim();if(!st.k.length||!a.svc)return {err:'خاص نوع الـpermis والشركة ولا الـservice.'};
  if(b&&twAll().some(x=>String(x.bon||'').trim()===b))return {err:'رقم الـbon '+b+' كاين ديجا فالـregistre. بدلو ولا حيدو.'};
- const o={id:uid(),st:'open',pm:[],ph:[],bon:b,date:a.d||today(),heure:a.h1||nowT(),svc:a.svc,dem:a.dem||'',fn:a.dem?(a.fn||twNames()[a.dem]||''):'',z:a.z||'',desc:a.desc||''};
+ const o={id:uid(),st:'open',pm:[],ph:[],bon:b,date:a.d||today(),heure:a.h1||nowT(),svc:a.svc,dem:a.dem||'',fn:a.dem?(a.fn||twNames()[a.dem]||''):'',z:a.z||'',mch:a.mch||'',desc:a.desc||''};
  Object.keys(TWT).filter(k=>st.k.includes(k)).forEach(k=>{const p=twNewPm(k,o);Object.assign(p,{num:a['num:'+k]||'',d:a.d||today(),h1:a.h1||'',h2:a.h2||'',eq:(a.eq||[]).slice(0,PG_EQ),chg:a.chg||'',rep:a.rep||''});
   TWT[k].X.forEach(([x])=>{if(a['x:'+k+':'+x])p.x[x]=a['x:'+k+':'+x]});
   TWT[k].G.forEach(g=>{const v=a['g:'+k+':'+g.k];if(!v)return;if((v.s||[]).length)p.g[g.k]=v.s.slice();if(v.t)p.go[g.k]=v.t});o.pm.push(p)});
@@ -80,7 +81,7 @@ IAG_ACT.permis_guide={l:'Enregistrer',t:'Permis enregistré',ic:'🪪',chk:a=>''
  voir:a=>{const x=twFind(a.id);if(!x){info(bdx('هاد الخدمة ما بقاتش فالـregistre.'));return}S.twId=x.id;iaFrom='ia';goto_('twd')}};
 /* ---- déroulé ---- */
 function pgStart(q){const T=pgNorm(q||''),st={k:q?pgKinds(T):[],a:{}};
- if(q){const a=st.a,z=zl().find(x=>x&&x!=='Non classé'&&pgHas(T,x)),sv=twSvcs().find(x=>pgHas(T,x));if(z)a.z=z;if(sv)a.svc=sv;
+ if(q){const a=st.a,z=zl().find(x=>x&&x!=='Non classé'&&pgHas(T,x)),sv=twSvcs().find(x=>pgHas(T,x));const mc=mchAll().length?mchIn(q):'',mo=mc&&mchFind(mc);if(mc)a.mch=mc;if(z||mo&&mo.z)a.z=z||mo.z;if(sv)a.svc=sv;
   /* « permis hauteur ل Euromel، tirage du câble » : le morceau en français après la virgule = la nature des travaux */
   const ds=q.split(/[,،\n]/).slice(1).map(x=>x.trim()).find(x=>/\S\s+\S/.test(x)&&!/[\u0600-\u06ff\d]/.test(x)&&!PG_WORD.test(pgNorm(x))&&!zl().concat(twSvcs()).some(y=>y&&pgHas(pgNorm(x),y)));if(ds)a.desc=ds;
   const h=(pgDig(q).match(/\d{1,2}\s*[:hH]\s*\d{0,2}/g)||[]).flatMap(pgTimes);if(h[0])a.h1=h[0];if(h[1])a.h2=h[1];
@@ -88,7 +89,7 @@ function pgStart(q){const T=pgNorm(q||''),st={k:q?pgKinds(T):[],a:{}};
  pgPut(st)}
 /* ouvrir depuis n'importe quel écran */
 function pgOpen(q){try{const d=$('#dlg');if(d&&d.open)d.close()}catch(_){}const s=S.ia=S.ia||{msgs:[]};if(!pgGet())pgStart(q||'');s.pgk=1;iaGo()}
-function pgSet(key,v){const st=pgGet();if(!st)return;if(key==='k')st.k=v;else{st.a[key]=v;if(key==='dem')delete st.a.fn}delete st.e;delete st.big;pgPut(st);pgPaint(1)}
+function pgSet(key,v){const st=pgGet();if(!st)return;if(key==='k')st.k=v;else{st.a[key]=v;if(key==='mch'&&v){const m=mchFind(v);if(m&&m.z)st.a.z=m.z}if(key==='dem')delete st.a.fn}delete st.e;delete st.big;pgPut(st);pgPaint(1)}
 function pgBack(){const st=pgGet();if(!st)return;const c=pgCur(st),L=pgSteps(st);if(st.e&&L.every(x=>st.a[x]!==undefined)){delete st.e}else{const i=c==='fin'?L.length:L.indexOf(c),P=L.slice(0,Math.max(0,i)).filter(x=>st.a[x]!==undefined);st.e=P.length?P[P.length-1]:'k'}pgPut(st);pgPaint(1)}
 function pgStop(){const st=pgGet();if(!st)return;const go=()=>{pgPut(null);render()};if(Object.keys(st.a).length)ask(bdx('نحبسو هاد الـpermis؟ الأجوبة غادي يتمسحو.'),go,'حبس');else go()}
 function pgDone(){const st=pgGet();if(!st)return;const rows=pgRows(st).filter(r=>r[2]).map(r=>[r[1],r[2]]),r=pgSave(st);if(r.err){info(bdx(r.err));return}
@@ -105,7 +106,7 @@ function pgAnswer(t){const st=pgGet(),key=pgCur(st);t=String(t).trim();if(!t)ret
  if(D.ty==='names'){pgNamesSet(key,[...(D.sel||st.sel||[]),...pgNames(t)]);return}
  if(D.ty==='multi'){const o=pgMulti(D.o,t),c=st.sel||st.a[key]&&st.a[key].s||[];if(o.r.length&&!D.free){toast(bdx('اختار من اللائحة'));return}const old=st.a[key]&&st.a[key].t;delete st.sel;pgSet(key,{s:[...new Set([...c,...o.s])],t:[old,...o.r].filter(Boolean).join('\n')});return}
  if(D.ty==='gt'){pgSet(key,{s:[],t});return}
- t=t.replace(/\s*\n\s*/g,' ');pgSet(key,D.ty==='pick'?pgPick(D.sug||[],t)||t:t)}
+ t=t.replace(/\s*\n\s*/g,' ');pgSet(key,key==='mch'?mchCanon(t):D.ty==='pick'?pgPick(D.sug||[],t)||t:t)}
 function pgNamesSet(key,L){L=[...new Set(L)];if(L.length>PG_EQ)toast(bdx('الـformulaire فيه غير '+PG_EQ+' ديال السميات: خديت '+PG_EQ+' اللولين'));const st=pgGet();delete st.sel;pgSet(key,L.length?L.slice(0,PG_EQ):null)}
 function pgSkip(key){const st=pgGet();delete st.sel;pgSet(key,null)}
 /* ---- affichage ---- */

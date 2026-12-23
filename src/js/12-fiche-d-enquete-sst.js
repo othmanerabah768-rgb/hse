@@ -89,7 +89,7 @@ S('trailer\n<</Size '+N+'/Root 1 0 R>>\nstartxref\n'+xr+'\n%%EOF');
 return new Blob(parts,{type:'application/pdf'})}
 function viewFi(m){
 const e=db.ec.find(a=>a.id===(S.fi||{}).id);if(!e){view='ec';return viewTr(m)}
-const fi=e.fi=e.fi||{};if(fi.svc==null)fi.svc=[e.z,e.m||e.mo].filter(Boolean).join(' · ');fi.causes=fi.causes||'';fi.part=fi.part||[{n:'',q:''},{n:'',q:''},{n:'',q:''},{n:'',q:''}];
+const fi=e.fi=e.fi||{};if(fi.svc==null)fi.svc=[e.z,e.mch,e.m||e.mo].filter(Boolean).join(' · ');fi.causes=fi.causes||'';fi.part=fi.part||[{n:'',q:''},{n:'',q:''},{n:'',q:''},{n:'',q:''}];
 const tb=el('div','tabs'),bk=el('button','chip','← Écarts');bk.onclick=()=>{view='ec';render();scrollTo(0,0)};tb.appendChild(bk);m.append(tb,el('div','sub',e.id+' · '+(e.desc||'')));
 const prev=el('div','fprev');let cur=null,tmr;
 const redraw=()=>{clearTimeout(tmr);tmr=setTimeout(async()=>{cur=await drawFiche(e);prev.innerHTML='';cur.forEach(c=>{c.className='fpg';prev.appendChild(c)})},250)};

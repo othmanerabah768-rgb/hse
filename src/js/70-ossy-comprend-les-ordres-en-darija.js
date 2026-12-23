@@ -9,7 +9,7 @@
 const iagD=s=>{s=String(s||'').slice(0,10);return /^\d{4}-\d\d-\d\d$/.test(s)?s:''};
 const iagT=n=>IAG_TOOLS.find(t=>t[0]===n);
 const iagAny=id=>{id=String(id||'').trim().toUpperCase();return [...db.ec,...db.am,...incAll()].find(e=>String(e.id).toUpperCase()===id)};
-const IAG_INCT=INCT.map(t=>t[0]),IAG_PM=Object.keys(TWT),IAG_VIEWS={ec:'Écarts',am:'Améliorations',pl:'Plan d’action',inc:'Incidents',tw:'Travaux et permis',fm:'Formations',sim:'Simulations',pr:'Pression RIA',ck:'Checklists',mat:'Matériel',dsh:'Dashboard',rp:'Rapports',dh:'Accueil',rq:'Remarques'};
+const IAG_INCT=INCT.map(t=>t[0]),IAG_PM=Object.keys(TWT),IAG_VIEWS={ec:'Écarts',am:'Améliorations',pl:'Plan d’action',inc:'Incidents',mch:'Machines',tw:'Travaux et permis',fm:'Formations',sim:'Simulations',pr:'Pression RIA',ck:'Checklists',mat:'Matériel',dsh:'Dashboard',rp:'Rapports',dh:'Accueil',rq:'Remarques'};
 /* ---- écart / amélioration enrichis ---- */
 const IAG_XTRA={date:S_('Date du constat ou de la réalisation, AAAA-MM-JJ (convertis « hier », « jeudi dernier » avec le calendrier). Défaut : aujourd’hui'),emplacement:S_('Emplacement précis (machine, poste, porte…)'),domaine:S_('Domaine',['SST','Environnement']),deja_fait:{type:'boolean',description:'true si l’utilisateur dit que c’est déjà fait / corrigé (درنا، صلحنا، تدار، ركبنا, c’est fait)'}};
 ['creer_ecart','creer_amelioration'].forEach(n=>Object.assign(iagT(n)[2],IAG_XTRA));

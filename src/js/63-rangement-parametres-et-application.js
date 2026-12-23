@@ -30,6 +30,7 @@ function stIndex(){const g=(s)=>()=>backupDlg(s);return [
 ['🌐','Portfolio','Mon lien','portfolio lien cv',pfLink,'data'],
 ['☁️','Google Drive & Sheets','Sauvegarde Drive, Sheet lié','google drive sheets feuille',gDlg,'data'],
 ['📥','Importer l’historique','Plan d’action + pression RIA','import excel historique',impDlg,'data'],
+['☎️','Contacts SST','Responsable, numéros d’urgence','contacts responsable urgence telephone numero',()=>ctcDlg(),'data'],
 ['🗑️','Corbeille','Récupérer un élément supprimé','corbeille supprime recuperer',trashDlg,'data'],
 ['📜','Journal des modifications','Dernières actions','journal historique log modifications',logDlg,'data'],
 ['🩺','Diagnostic','Vérifier que tout fonctionne','diagnostic probleme bug stockage',diagDlg,'aide'],

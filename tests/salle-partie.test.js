@@ -1,0 +1,24 @@
+// La salle privée est partie dans l'application Alfred : plus aucune entrée dans OSS, et ses données chiffrées (téléphone et cloud) restent intactes.
+const {chromium}=require('playwright');
+const assert=(c,m)=>{if(!c){console.log('FAIL',m);process.exitCode=1}else console.log('ok  ',m)};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const b64u=o=>Buffer.from(JSON.stringify(o)).toString('base64').replace(/=+$/,'').replace(/\+/g,'-').replace(/\//g,'_');
+const TOK='eyJhbGciOiJIUzI1NiJ9.'+b64u({sub:'u1'})+'.sig',W=[];
+(async()=>{const br=await chromium.launch(),c=await br.newContext({serviceWorkers:'block'}),errs=[];
+ await c.route(/^https?:\/\/(?!localhost)/,r=>{const q=r.request();if(q.method()!=='GET')W.push(q.method()+' '+q.url()+' '+(q.postData()||''));
+  const u=new URL(q.url());return r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(u.pathname.endsWith('/ws_state')?[{ws:'__pv',meta:null,updated_at:'2026-01-01'}]:[])})});
+ await c.addInitScript(t=>{if(!localStorage.getItem('oss-sess'))localStorage.setItem('oss-sess',JSON.stringify({at:t,rt:'r',exp:Date.now()+1e9,em:'t@t'}))},TOK);
+ const p=await c.newPage();p.on('pageerror',e=>errs.push(e.message));
+ const open=async()=>{await p.goto('http://localhost:8765/index.html');await p.waitForFunction(()=>typeof db!=='undefined'&&db&&typeof searchDlg==='function');await wait(1500)};
+ await open();
+ const io=put=>p.evaluate(put=>new Promise((ok,ko)=>{const q=indexedDB.open('hse-priv',1);q.onupgradeneeded=()=>q.result.createObjectStore('k');q.onerror=()=>ko(q.error);q.onsuccess=()=>{const d=q.result,t=d.transaction('k','readwrite'),s=t.objectStore('k');if(put)s.put({enc:1,ct:'x'},'r');const g=s.get('r');t.oncomplete=()=>{d.close();ok(JSON.stringify(g.result))}}}),put);
+ const a=await io(1);await open();
+ await p.evaluate(()=>{const d=document.getElementById('dlg');if(d.open)d.close();searchDlg();const i=d.querySelector('input');i.value='code-123456';i.dispatchEvent(new Event('input'));i.dispatchEvent(new KeyboardEvent('keydown',{key:'Enter'}))});await wait(1500);
+ assert(!(await p.$('#pv')),'le code dans la recherche n’ouvre plus rien');
+ await p.evaluate(()=>document.getElementById('dlg').close());
+ await p.evaluate(()=>document.querySelector('.brand').dispatchEvent(new PointerEvent('pointerdown',{bubbles:true})));await wait(1100);assert(!(await p.$('#pv')),'appui long sur le logo : rien');
+ assert(await p.evaluate(()=>typeof pvOpen+typeof pvGames+typeof pvChess==='undefinedundefinedundefined'),'code de la salle retiré');
+ assert(await p.evaluate(()=>pvB64(pvUnB('AQID'))==='AQID'),'outils base64 du PIN et des clés toujours là');
+ await p.evaluate(()=>wsPull());assert(await p.evaluate(()=>WSR.list.every(w=>w.id!=='__pv')),'la ligne cloud n’apparaît pas comme espace');
+ assert(await io(0)===a&&!W.some(x=>/__pv|\/pv\//.test(x)),'données chiffrées intactes, sur le téléphone et dans le cloud');
+ assert(!errs.length,'aucune erreur de page '+errs.join(' | '));await br.close()})().catch(e=>{console.log('ERR',e);process.exit(1)});

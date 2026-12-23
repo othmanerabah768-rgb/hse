@@ -1,0 +1,30 @@
+// Les données de l'entreprise (écarts, noms, téléphone) ne sont pas dans le code : elles viennent d'un fichier choisi dans l'app.
+const {chromium}=require('playwright');const fs=require('fs'),path=require('path');
+const assert=(c,m)=>{if(!c){console.log('FAIL',m);process.exitCode=1}else console.log('ok  ',m)};
+const src=fs.readdirSync(path.join(__dirname,'../src/js')).map(f=>[f,fs.readFileSync(path.join(__dirname,'../src/js',f),'utf8')]);
+/* mobiles marocains 06/07 : aucun numéro personnel dans le code */
+const tel=src.filter(([,s])=>/(?<![\d.])0[67](?:[-. ]?\d\d){4}(?!\d)/.test(s.replace(/data:[^'"]+/g,''))).map(x=>x[0]);
+assert(!tel.length,'pas de numéro de mobile dans src/js '+tel.join(','));
+assert(!/IMPD=\{"ec"/.test(src.map(x=>x[1]).join('')),'pas d’historique dans src/js');
+const F={oss:'historique',v:1,contacts:{resp:'Jean Exemple',urg:['Responsable sécurité : 100','Infirmier : 200']},ec:[{date:'2025-01-02',z:'ADV',desc:'Test un',resp:'X',st:'done'},{date:'2025-01-03',z:'ADV',desc:'Test deux',st:'open'}],am:[{date:'2025-01-04',z:'ADV',desc:'Mieux',st:'open'}],pr:[{s:0,d:'2025-01-05',p:'matin',v:3,t0:'09:00'}]};
+(async()=>{const br=await chromium.launch();const c=await br.newContext({serviceWorkers:'block',viewport:{width:390,height:844}});
+ await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+ const p=await c.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));
+ await p.goto('http://localhost:8765/index.html');
+ await p.waitForFunction(()=>typeof ctcDlg==='function'&&typeof impDlg==='function'&&db&&db.ec,null,{timeout:20000});await p.waitForTimeout(500);
+ const close=()=>p.evaluate(()=>{for(const d of document.querySelectorAll('dialog[open]'))d.close()});await close();
+ assert(await p.evaluate(()=>FIC.resp[0]===''&&FIC.resp[1]==='Responsable SST'&&pdpUrg().length===0),'vide avant import');
+ const pick=async b=>{await p.evaluate(()=>impDlg());await p.setInputFiles('#dlg input[type=file]',{name:'h.json',mimeType:'application/json',buffer:Buffer.from(b)});await p.waitForTimeout(300)};
+ await pick('{"a":1}');assert(await p.evaluate(()=>!impLoaded()),'fichier étranger refusé');await close();
+ const n0=await p.evaluate(()=>[db.ec.length,db.am.length,(db.pr||[]).length]);
+ await pick(JSON.stringify(F));await p.click('#dlg button:has-text("Importer maintenant (5)")');await p.waitForTimeout(300);
+ const n1=await p.evaluate(()=>[db.ec.length,db.am.length,db.pr.length]);
+ assert(n1.map((x,i)=>x-n0[i]).join()==='2,1,1','import : '+n1);
+ assert(await p.evaluate(()=>FIC.resp[0]==='Jean Exemple'&&pdpResp()==='EXEMPLE Jean'&&pdpUrg()[1]==='Infirmier : 200'),'contacts repris');
+ assert(await p.evaluate(()=>pdpNew().val[3].n==='EXEMPLE Jean'),'nom dans le plan de prévention');
+ await pick(JSON.stringify(F));assert(await p.evaluate(()=>/Tout est déjà importé/.test($('#dlg').textContent)),'deuxième import : rien en double');await close();
+ await p.evaluate(()=>ctcDlg());await p.fill('.ctcd input','Marie Test');await p.fill('.ctcd textarea','Poste 1\n\nPoste 2');await p.click('.ctcd .pri');
+ assert(await p.evaluate(()=>FIC.resp[0]==='Marie Test'&&pdpUrg().join('|')==='Poste 1|Poste 2'),'contacts modifiables');
+ await pick(JSON.stringify(F));assert(await p.evaluate(()=>FIC.resp[0]==='Marie Test'),'un import ne remplace pas les contacts saisis');
+ assert(errs.length===0,'no page errors'+(errs.length?': '+errs.join(' | '):''));
+ await br.close()})().catch(e=>{console.log('ERR',e);process.exitCode=1});

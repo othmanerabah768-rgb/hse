@@ -1,10 +1,10 @@
 /* ===== v207 : finitions design ===== */
 /* texte arabe mêlé au français : chaque paragraphe prend le sens de sa première lettre.
-   Jamais dans une zone déjà en arabe (dir=rtl, ex. leçons de l'Académie) : elle garde son sens. */
+   Jamais dans une zone déjà en arabe (dir=rtl, ex. calculateurs) : elle garde son sens. */
 (function(){const AR=/[؀-ۿ]/;
 /* v250 : « auto » prend le sens de la 1re lettre : une phrase darija qui commence par un mot français s'affichait à l'envers.
    Maintenant un paragraphe surtout en arabe passe en rtl (les mots latins restent groupés), sinon auto ; recalculé si le texte change.
-   Les zones déjà en arabe (dir=rtl posé par l'app, ex. Académie) et les sens fixés à la main (rtl/ltr) ne sont pas touchés. */
+   Les zones déjà en arabe (dir=rtl posé par l'app, ex. calculateurs) et les sens fixés à la main (rtl/ltr) ne sont pas touchés. */
 const ARG=/[\u0600-\u06FF]/g,LTG=/[A-Za-z\u00C0-\u024F]/g,arMost=x=>{const a=(x.match(ARG)||[]).length,l=(x.match(LTG)||[]).length;return a>=3&&a>=l*.5};
 const fix=root=>{if(!root||root.nodeType!==1)return;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let t;while((t=w.nextNode())){const p=t.parentElement;if(!AR.test(t.data)&&!(p&&p.hasAttribute('data-bdr')))continue;if(!p||p.classList.contains('bdx')||p.closest('svg,textarea,script,style,input,select'))continue;
  const dv=p.getAttribute('dir'),mine=p.hasAttribute('data-bdr');if(dv&&dv!=='auto'&&!mine)continue;if(p.parentElement&&p.parentElement.closest('[dir="rtl"]:not([data-bdr])'))continue;

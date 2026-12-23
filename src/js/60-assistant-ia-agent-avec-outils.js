@@ -28,7 +28,7 @@ if(a._all)return R;const n=R.length;R=(typeof iagSort==='function'?iagSort(R,a):
 return {total:n,affiches:R.length,resultats:R.map(iagRow)}}
 function iagGet(id){id=String(id||'').trim().toUpperCase();const x=[...db.ec,...db.am].find(e=>String(e.id).toUpperCase()===id);if(!x)return {erreur:'aucun élément '+id};const o=iagRow(x);o.photos=!!(x.p1||x.p2);o.en_retard=late(x);return o}
 function iagStats(a){const j=Math.max(1,Math.min(365,+a.jours||7));return {chiffres:iaFacts(j),tendances_180j:a.tendances?iaFacts2():undefined}}
-function iagNorm(a){const L=iaLessons(a.question||'');return L.length?{extraits:L}:{extraits:[],note:'Rien dans l’Académie : dis-le et conseille de vérifier la norme.'}}
+function iagNorm(a){const L=iaLessons(a.question||'');return L.length?{extraits:L}:{extraits:[],note:'Rien dans les leçons : dis-le et conseille de vérifier la norme.'}}
 /* ---- actions (proposées, exécutées seulement après « Confirmer ») ---- */
 const IAG_G={'1':'1 · Urgente','2':'2 · Importante','3':'3 · Faible'};
 const iagZone=z=>{if(!z)return '';const n=nrm(z),f=ZONES.find(q=>nrm(q)===n)||ZONES.find(q=>nrm(q).includes(n)||n.includes(nrm(q)));return f||z};
@@ -55,7 +55,7 @@ const IAG_TOOLS=[
  ['chercher','Cherche dans les données de l’application (écarts, améliorations, incidents, tâches, formations, simulations, travaux, mesures de pression RIA, équipements). Utilise-le avant de répondre à toute question sur les données.',{type:S_('Quoi chercher',Object.keys(IAG_SRC)),texte:S_('Mots à chercher (facultatif)'),statut:S_('Filtre statut',['tous','ouvert','clos','en_retard']),zone:S_('Zone (facultatif)'),depuis:S_('Date min AAAA-MM-JJ'),jusqua:S_('Date max AAAA-MM-JJ'),limite:{type:'integer',description:'Nombre max (défaut 15, max 40)'}},['type']],
  ['details','Fiche complète d’un écart (ECA-…) ou d’une amélioration (AME-…).',{id:S_('Identifiant, ex. ECA-012')},['id']],
  ['statistiques','Chiffres agrégés de l’application sur une période, et tendances sur 180 jours si demandé (pourquoi, causes, évolution).',{jours:{type:'integer',description:'Nombre de jours (7 = semaine, 30 = mois)'},tendances:{type:'boolean',description:'Ajouter les tendances 180 jours'}},['jours']],
- ['chercher_norme','Cherche dans l’Académie (ISO 45001, APSAD R4/R7, DGPC, EPI, chimie…) les extraits utiles pour une question de norme ou de règle.',{question:S_('La question')},['question']],
+ ['chercher_norme','Cherche dans les leçons QHSE (ISO 45001, APSAD R4/R7, DGPC, EPI, chimie…) les extraits utiles pour une question de norme ou de règle.',{question:S_('La question')},['question']],
  ['creer_ecart','PROPOSE la création d’un écart (non-conformité). L’utilisateur doit confirmer avec un bouton.',{description:S_('Description factuelle en français'),zone:S_('Zone, parmi : '+ZONES.join(', ')),priorite:S_('1 urgent, 2 important, 3 faible',['1','2','3']),cause:S_('Cause 5M',CAUSES),action:S_('Action corrective proposée'),responsable:S_('Responsable'),echeance:S_('Échéance AAAA-MM-JJ')},['description']],
  ['creer_amelioration','PROPOSE la création d’une amélioration. L’utilisateur confirme.',{description:S_('Amélioration proposée'),zone:S_('Zone'),action:S_('Action'),responsable:S_('Responsable'),echeance:S_('AAAA-MM-JJ')},['description']],
  ['creer_tache','PROPOSE l’ajout d’une tâche ou d’un rappel. L’utilisateur confirme.',{texte:S_('La tâche'),date:S_('AAAA-MM-JJ (défaut aujourd’hui)'),heure:S_('HH:MM'),prioritaire:{type:'boolean'}},['texte']],
@@ -72,7 +72,7 @@ function iagSys(){const t=today();return iaBase+' Tu es aussi un agent : tu as d
 /* ---- un tour d'agent : appels successifs jusqu'à la réponse finale ---- */
 async function iagExec(name,args,c,ctx,step){args=iagDeanonObj(args||{},c);
  if(IAG_ACT[name]){const A=IAG_ACT[name],e=A.chk(args);if(e)return {erreur:e};ctx.props.push({n:name,a:args,st:0});return {statut:'ok, carte proposée'}}
- step(name==='chercher'?'🔎 Je cherche dans '+(args.type||'les données')+'…':name==='statistiques'?'📊 Je calcule les chiffres…':name==='chercher_norme'?'📚 Je lis l’Académie…':name==='details'?'📄 J’ouvre '+args.id+'…':'…');
+ step(name==='chercher'?'🔎 Je cherche dans '+(args.type||'les données')+'…':name==='statistiques'?'📊 Je calcule les chiffres…':name==='chercher_norme'?'📚 Je lis les leçons…':name==='details'?'📄 J’ouvre '+args.id+'…':'…');
  try{return name==='chercher'?iagFind(args):name==='details'?iagGet(args.id):name==='statistiques'?iagStats(args):name==='chercher_norme'?iagNorm(args):{erreur:'outil inconnu'}}catch(e){return {erreur:String(e&&e.message||e)}}}
 const iagJ=(o,c)=>iagAnon(JSON.stringify(o),c).slice(0,9000);
 async function iagGroq(c,hist,ctx,step){const key=iaKey(c,'groq');let m=c.groqam||'openai/gpt-oss-120b';

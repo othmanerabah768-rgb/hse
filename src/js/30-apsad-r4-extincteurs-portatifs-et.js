@@ -65,18 +65,6 @@ s:["APSAD R4 قاعدة فرنسية (juin 2009) اختيارية: ماشي قا
 ex:"استعملها باش تبرر الاختيار، ولكن شاور مسؤول QHSE والتأمين قبل القرار النهائي.",app:["📘 الدروس","iso"]}
 ];
 APS.forEach(e=>e.std='A');
-const ISOQA=[
-["شحال كل مدة خاص تدير inspection ديال les extincteurs حسب APSAD R4؟",["كل 3 أشهر على الأقل","كل 5 سنوات","مرة فالعمر"],0,"4.1: الinspection على الأقل كل 3 أشهر وكتسجل فـ registre de sécurité."],
-["الـ vérification périodique كتدار…",["كل 3 أشهر","كل عام بتسامح ± شهرين","كل 10 سنوات"],1,"4.2: سنوية مع tolérance ±2 mois."],
-["maintenance approfondie كل…",["سنة","5 سنوات","20 سنة"],1,"4.4: quinquennale (5 سنوات ±2 mois)."],
-["extincteur عمرو أكثر من 20 سنة (ماشي CO2)…",["ما كيتحسبش فمطابقة التركيب","يبقى عادي","كيتبدل كل سنة"],0,"4.6: > 20 سنة ما كيتحسبش، ما عدا appareils à CO2."],
-["classe de feu B هي…",["مواد صلبة","سوائل أو صلبة كتذوب","غازات"],1,"A صلبة، B سوائل، C غازات، D معادن، F زيوت الطبخ."],
-["unité de base ديال نشاط industriel هي على الأقل…",["extincteur 9 l eau","extincteur 2 كغ CO2","extincteur 1 كغ poudre"],0,"2.2.1.4: 9 l eau (ولا avec additif)."],
-["dotation de base: unité واحدة لكل…",["50 م²","200 م² (ولا جزء منها)","1000 م²"],1,"2.2.1.5: unité de base لكل 200 م² أو fraction (150 م² فحالة 6 l/6 كغ فالصناعي)."],
-["أقصى مسافة من أي نقطة للوصول لـ unité de base؟",["5 م","15 م","30 م"],1,"2.3: ما تفوتش 15 م."],
-["ارتفاع أقصى ديال la poignée فوق الأرض…",["0,50 م","1,20 م","2 م"],1,"2.3: ما تكونش فوق 1,20 م (إلا مبرر)."],
-["جهاز خطير ولا ما تصلحش بسرعة كيتكتب عليه…",["Appareil inutilisable en l'état","Conforme","Rechargé"],0,"4.2/4.3: marquage clair «Appareil inutilisable en l'état» وكتقترح بدالو."]
-];
 const FR={};
 Object.assign(FR,{
 base:{t:"ISO 45001 : de quoi s’agit-il ?",s:["L’ISO 45001 (version 2018) est la norme internationale relative aux systèmes de management de la santé et de la sécurité au travail (SST).","Son objectif : prévenir les blessures et les maladies professionnelles et offrir un environnement de travail sûr.","Elle ne dit pas « quoi faire techniquement » mais « comment organiser » le travail : identifier les dangers, évaluer les risques, gérer les actions, surveiller et améliorer.","Elle remplace l’OHSAS 18001. Elle est volontaire et peut faire l’objet d’une certification par un organisme accrédité."],ex:"C’est comme le règlement intérieur d’une maison : il ne dit pas quoi cuisiner, mais comment organiser la cuisine pour éviter un incendie."},
@@ -188,50 +176,3 @@ a_ex:{t:"Exemple résolu : menuiserie",s:["Menuiserie : atelier + stockages cart
 a_vocab:{t:"Terminologie",s:["Extincteur portatif : porté à la main, masse ≤ 20 kg. Extincteur mobile : > 20 kg, généralement sur roues.","Capacité : quantité pour laquelle l’appareil est certifié. Charge : quantité réellement contenue (litres ou kg).","Charge calorifique : énergie libérée lors de la combustion complète d’un matériau.","Vidange : décharge de l’appareil dans des conditions normales de fonctionnement.","La conformité à la série NF EN 3 est attestée par la marque NF. Le marquage CE est obligatoire pour les appareils fabriqués depuis le 29 mai 2002."],ex:"Un extincteur de 50 kg sur roues = mobile, pas portatif."},
 a_maroc:{t:"APSAD et Maroc : limites d’usage",s:["L’APSAD R4 est une règle française (juin 2009), volontaire : ce n’est pas une loi marocaine.","On l’utilise comme référence technique pour le calcul et la maintenance, mais la priorité va à la réglementation marocaine, aux instructions de la protection civile, aux exigences de l’assureur et à la politique de l’entreprise.","Dans certains cas, la règle elle-même demande de consulter un spécialiste ou de se référer à une réglementation particulière (comme les installations classées).","Il est préférable de vérifier la dernière édition de la règle avant de s’appuyer sur un chiffre précis."],ex:"Utilisez-la pour justifier un choix, mais consultez le responsable QHSE et l’assureur avant la décision finale."}
 });
-const FRQ={
-isoq:[
-["L’ISO 45001 concerne quel type de management ?",["La qualité","L’environnement","La santé et la sécurité au travail"],"45001 = SST. 9001 = qualité et 14001 = environnement."],
-["Quel chapitre traite de la Planification (dangers et objectifs) ?",["Chapitre 4","Chapitre 6","Chapitre 9"],"Chapitre 6 : identification des dangers, évaluation des risques et objectifs."],
-["Le premier niveau de la hiérarchie des mesures est…",["EPI","Substitution","Élimination"],"Élimination : supprimer définitivement le danger."],
-["Où se place l’EPI dans la hiérarchie ?",["En premier","Au milieu","En dernier"],"L’EPI est le dernier recours car il ne protège que celui qui le porte."],
-["Un quasi-accident est…",["Un accident avec blessure","Un événement sans blessure mais qui aurait pu en causer une","Une maladie professionnelle"],"Near miss : aucune blessure, mais c’était proche."],
-["Qui est responsable en dernier ressort du système ?",["Le responsable HSE seul","La direction","Le travailleur"],"La norme confie la responsabilité à la direction (5.1)."],
-["L’audit interne se situe à quel chapitre ?",["Chapitre 7","Chapitre 9","Chapitre 10"],"9.2, dans le chapitre 9 (Évaluation des performances)."],
-["Le TF se calcule par…",["accidents × 1 000 000 ÷ heures","jours perdus ÷ accidents","heures ÷ travailleurs"],"TF = accidents avec arrêt × 1 000 000 ÷ heures travaillées."],
-["Quel est l’objectif d’une action corrective ?",["Seulement réparer le résultat","Supprimer la cause pour éviter la récurrence","Sanctionner le responsable"],"Elle supprime la cause profonde et empêche le retour du problème."],
-["Les travailleurs de sous-traitants sont-ils inclus dans les « travailleurs » ?",["Non, seulement les salariés","Oui, s’ils travaillent sous le contrôle de l’organisme","Seulement les temporaires"],"La norme protège toute personne travaillant sous le contrôle de l’organisme."]],
-isoq14:[
-["L’ISO 14001 concerne quel type de management ?",["La qualité","L’environnement","La santé et la sécurité au travail"],"14001 = environnement. 9001 = qualité et 45001 = SST."],
-["L’aspect environnemental est…",["La conséquence sur l’environnement","Un élément de votre activité qui interagit avec l’environnement","Une amende légale"],"Aspect = la cause. Impact = la conséquence."],
-["Une fuite d’huile qui atteint le sol est…",["Un aspect","Un impact","Un objectif"],"La fuite = cause (aspect) ; la pollution du sol = conséquence (impact)."],
-["Quel engagement est obligatoire dans la politique environnementale ?",["Zéro déchet","La prévention de la pollution, l’amélioration continue et le respect des obligations","L’achat de nouveaux équipements"],"5.2 : protection de l’environnement et prévention de la pollution + conformité + amélioration continue."],
-["Dans la perspective du cycle de vie, on considère…",["Seulement la production","Les étapes depuis les matières premières jusqu’à l’élimination finale","Seulement l’utilisation"],"Des matières premières, de la conception, de la production, du transport, de l’utilisation jusqu’à la fin de vie."],
-["La préparation aux urgences environnementales figure au…",["6.2","8.2","10.3"],"8.2 Préparation et réponse aux situations d’urgence."],
-["L’évaluation de la conformité légale figure au…",["9.1.2","7.4","4.3"],"9.1.2 Évaluation de la conformité."],
-["Les objectifs environnementaux doivent être…",["Confidentiels","Cohérents avec la politique et mesurables si possible","Fixés uniquement par la direction"],"6.2.1 : cohérents, mesurables (si réalisable), surveillés, communiqués."],
-["Que faut-il faire lors d’une action corrective ?",["Seulement nettoyer","Rechercher la cause et empêcher la récurrence","Sanctionner le travailleur"],"10.2 : analyse des causes et vérification de l’efficacité."],
-["Peut-on déclarer une « conformité à l’ISO 14001 » sans satisfaire certaines exigences ?",["Oui","Non, toutes les exigences sans exception","Seulement les chapitres 4 et 5"],"Chapitre 1 : la déclaration de conformité n’est pas acceptable si toutes les exigences ne sont pas satisfaites."]],
-isoq9:[
-["L’ISO 9001 concerne quel type de management ?",["La qualité","L’environnement","La santé et la sécurité au travail"],"9001 = qualité. 14001 = environnement et 45001 = SST."],
-["Quel est l’objectif principal d’un SMQ ?",["Réduire les impôts","Fournir en permanence des produits conformes et accroître la satisfaction du client","Augmenter l’effectif"],"1.1 : fournir de façon constante des produits conformes aux exigences des clients et légales, et accroître la satisfaction du client."],
-["Si un équipement de mesure s’avère non valide (étalonnage expiré), que faut-il faire ?",["Ignorer","Vérifier si les résultats antérieurs ont été affectés et agir","Changer la couleur de l’appareil"],"7.1.5.2 : on examine la validité des résultats antérieurs et l’on mène l’action appropriée."],
-["Les risques et opportunités figurent à quel chapitre ?",["Chapitre 6","Chapitre 8","Chapitre 10"],"6.1 : Actions face aux risques et opportunités."],
-["La satisfaction du client est surveillée au…",["9.1.2","7.5","8.7"],"9.1.2 Satisfaction du client."],
-["Les modes de traitement d’un produit non conforme (8.7) comprennent…",["Seulement la mise au rebut","La correction, l’isolement ou le retour, l’information du client ou la dérogation","Ignorer le problème"],"8.7.1 : correction, isolement, information du client, dérogation."],
-["Lors d’une non-conformité issue d’une réclamation, la norme demande…",["Seulement la correction","Réagir, corriger et évaluer le besoin d’une action corrective","Sanctionner le travailleur"],"10.2.1 : réagir, rechercher les causes si nécessaire."],
-["Les prestataires externes sont traités au…",["8.4","6.2","9.3"],"8.4 : Maîtrise des processus, produits et services fournis par des prestataires externes."],
-["Quel chapitre traite de la revue de direction ?",["9.3","7.4","4.3"],"9.3 Revue de direction."],
-["L’ISO 9001 exige-t-elle les mêmes documents et la même terminologie de tous les organismes ?",["Oui","Non, elle n’impose ni la même structure ni la même terminologie","Seulement pour les petites entreprises"],"1.1 : elle n’impose pas d’uniformité de structure ni de terminologie."]],
-isoqa:[
-["À quelle fréquence minimale faut-il inspecter les extincteurs selon l’APSAD R4 ?",["Au moins tous les 3 mois","Tous les 5 ans","Une fois dans la vie"],"4.1 : inspection au moins tous les 3 mois, consignée au registre de sécurité."],
-["La vérification périodique a lieu…",["Tous les 3 mois","Chaque année, avec une tolérance de ± 2 mois","Tous les 10 ans"],"4.2 : annuelle, avec une tolérance de ± 2 mois."],
-["La maintenance approfondie a lieu tous les…",["An","5 ans","20 ans"],"4.4 : quinquennale (5 ans ± 2 mois)."],
-["Un extincteur de plus de 20 ans (hors CO2)…",["N’est plus pris en compte dans la conformité de l’installation","Reste normal","Est remplacé chaque année"],"4.6 : au-delà de 20 ans il n’est plus pris en compte, sauf les appareils à CO2."],
-["La classe de feu B correspond à…",["Des matériaux solides","Des liquides ou solides liquéfiables","Des gaz"],"A solides, B liquides, C gaz, D métaux, F huiles de cuisson."],
-["L’unité de base en activité industrielle est au minimum…",["Un extincteur 9 l eau","Un extincteur CO2 2 kg","Un extincteur poudre 1 kg"],"2.2.1.4 : 9 l eau (ou avec additif)."],
-["Dotation de base : une unité par…",["50 m²","200 m² (ou fraction)","1 000 m²"],"2.2.1.5 : une unité de base par 200 m² ou fraction (150 m² avec 6 l / 6 kg en industriel)."],
-["Distance maximale de tout point à l’unité de base la plus proche ?",["5 m","15 m","30 m"],"2.3 : elle ne doit pas excéder 15 m."],
-["Hauteur maximale de la poignée par rapport au sol ?",["0,50 m","1,20 m","2 m"],"2.3 : pas plus de 1,20 m (sauf dérogation justifiée)."],
-["Un appareil dangereux ou impossible à réparer rapidement porte la mention…",["Appareil inutilisable en l’état","Conforme","Rechargé"],"4.2/4.3 : marquage clair « Appareil inutilisable en l’état » et proposition de remplacement."]]
-};
-const FRG={b:'Commencer ici',c:'Chapitres et exigences',m:'Notions clés'};

@@ -52,7 +52,7 @@ if(P.length>3)d.appendChild(el('div','meta','+ '+(P.length-3)+' حاجة أخر�
 const r=el('div','row'),c=el('button','btn','💬 سول Ossy'),x=el('button','btn pri','Bonne journée');c.onclick=()=>ossyChat();x.onclick=()=>d.close();r.append(c,x);d.appendChild(r);if(!d.open)d.showModal()}
 function ossyBriefAuto(){
 try{if(!db||!mcOn()||!onU('brief'))return;const t=today();if(LS.g('oss-mb')===t)return;const d=$('#dlg');if(d.open||view!=='dh')return;LS.s('oss-mb',t);ossyBrief()}catch(e){}}
-/* badges */
+/* badges (null = badge de l’ancienne Académie, partie dans Alfred : visible seulement s’il est déjà gagné) */
 const BADGES=[
 ['first','🎯','Premier écart clôturé','سدّيتي أول écart',()=>db.ec.some(x=>x.st==='done')],
 ['streak7','🔥','Série de 7','7 د أيام متتالية فالـ Tournée SST',()=>tourStreak()>=7],
@@ -63,27 +63,28 @@ const BADGES=[
 ['p1','🛡️','30 jours sans P1','30 يوم بلا écart P1',()=>{const t=today(),lim=addD(t,-30);return db.ec.some(x=>x.date&&x.date<=lim)&&!db.ec.some(x=>gr(x)===1&&(x.st!=='done'||(x.date||'')>=lim))}],
 ['defi','🏆','Défi du mois','حققتي défis ديال الشهر كاملين',()=>{const R=dshScore(),cm=today().slice(0,7),dn=db.ec.filter(x=>x.st==='done'&&(x.dd||'').slice(0,7)===cm).length,a=[...db.ec,...db.am].filter(x=>x.st!=='done');return dn>=1&&dn>=Math.max(1,Math.min(5,dn+R.ope))&&R.ckd>=CKN.length&&!a.some(late)}],
 ['qa','👀','Vigilant','صرحتي بأول quasi-accident',()=>incAll().some(x=>x.typ==='Quasi-accident')],
-['iso','🎓','Étudiant ISO','ربح 8 مراحل فعالم ISO 45001 (ولا 8/10 فالـ quiz)',()=>(+UI.get('isoq')||0)>=8||gmDone('45')>=8],
-['aps','🧯','Maître extincteurs','ربح 8 مراحل فعالم APSAD R4 (ولا 8/10 فالـ quiz)',()=>(+UI.get('isoqa')||0)>=8||gmDone('A')>=8],
-['r7','🔔','Maître détection','ربح 8 مراحل فعالم APSAD R7 (ولا 8/10 فالـ quiz)',()=>(+UI.get('isoqr')||0)>=8||gmDone('R')>=8],
-['dg','🚒','Maître Règlement incendie','ربح 8 مراحل فعالم DGPC (ولا 8/10 فالـ quiz)',()=>(+UI.get('isoqg')||0)>=8||gmDone('G')>=8],
-['nb','🎓','Étudiant NEBOSH','ربح 8 مراحل فعالم NEBOSH IGC (ولا 10/13 فالـ quiz)',()=>(+UI.get('isoqn')||0)>=10||gmDone('N')>=8],
-['dc7','🔥','Série de 7','7 أيام متتالية فتحدي اليوم',()=>(((db.gm||{})._dc||{}).b||0)>=7],
-['hz','🔍','Œil de lynx','لقيتي كل الأخطار فجميع المشاهد',()=>gmHazDone()>=HZ.length],
-['ct','⚖️','Maître Code du travail','ربح 8 مراحل فعالم Code du travail (ولا 8/10 فالـ quiz)',()=>(+UI.get('isoqt')||0)>=8||gmDone('T')>=8],
-['epiw','🧤','Maître EPI','ربح 8 مراحل فعالم EPI',()=>gmDone('E')>=8],
-['chmw','⚗️','Maître chimique','ربح 8 مراحل فعالم الخطر الكيماوي',()=>gmDone('K')>=8],
-['otw','🧰','Maître outils HSE','ربح 8 مراحل فعالم Outils HSE',()=>gmDone('P')>=8],
+['iso','🎓','Étudiant ISO','ربح 8 مراحل فعالم ISO 45001 (ولا 8/10 فالـ quiz)',null],
+['aps','🧯','Maître extincteurs','ربح 8 مراحل فعالم APSAD R4 (ولا 8/10 فالـ quiz)',null],
+['r7','🔔','Maître détection','ربح 8 مراحل فعالم APSAD R7 (ولا 8/10 فالـ quiz)',null],
+['dg','🚒','Maître Règlement incendie','ربح 8 مراحل فعالم DGPC (ولا 8/10 فالـ quiz)',null],
+['nb','🎓','Étudiant NEBOSH','ربح 8 مراحل فعالم NEBOSH IGC (ولا 10/13 فالـ quiz)',null],
+['dc7','🔥','Série de 7','7 أيام متتالية فتحدي اليوم',null],
+['hz','🔍','Œil de lynx','لقيتي كل الأخطار فجميع المشاهد',null],
+['ct','⚖️','Maître Code du travail','ربح 8 مراحل فعالم Code du travail (ولا 8/10 فالـ quiz)',null],
+['epiw','🧤','Maître EPI','ربح 8 مراحل فعالم EPI',null],
+['chmw','⚗️','Maître chimique','ربح 8 مراحل فعالم الخطر الكيماوي',null],
+['otw','🧰','Maître outils HSE','ربح 8 مراحل فعالم Outils HSE',null],
 ['tk10','📝','10 tâches','سالّيتي 10 مهام',()=>(db.tk||[]).filter(x=>x.f).length>=10]];
+const badgeVus=()=>BADGES.filter(b=>b[4]||(db.bd||{})[b[0]]),badgeN=()=>BADGES.filter(b=>(db.bd||{})[b[0]]).length;
 function badgeCheck(){
 if(!db||!db.ec)return;const first=!db.bd,bd=db.bd=db.bd||{},nw=[];
-BADGES.forEach(b=>{if(!bd[b[0]]){let ok=false;try{ok=b[4]()}catch(e){}if(ok){bd[b[0]]=today();if(!first)nw.push(b)}}});
+BADGES.forEach(b=>{if(b[4]&&!bd[b[0]]){let ok=false;try{ok=b[4]()}catch(e){}if(ok){bd[b[0]]=today();if(!first)nw.push(b)}}});
 if(first||nw.length)save();
 if(nw.length)setTimeout(()=>ossyPop('cheer','🏅 شارة جديدة: '+nw[0][2]+(nw.length>1?' (+'+(nw.length-1)+')':''),()=>badgeDlg(),'🏅 Badges'),700)}
 function badgeDlg(){
-const d=$('#dlg');d.innerHTML='';d.className='';d.className='';badgeCheck();const bd=db.bd||{},n=BADGES.filter(b=>bd[b[0]]).length;
-d.appendChild(el('h2',null,'🏅 Mes badges'));d.appendChild(el('div','meta','🔥 Série Tournée : '+tourStreak()+' jour(s) · '+n+'/'+BADGES.length+' badges'));
-const g=el('div','bgs');BADGES.forEach(b=>{const on=!!bd[b[0]],c=el('div','bgc'+(on?' on':''));c.append(el('div','bi',on?b[1]:'🔒'),el('b',null,b[2]),el('small',null,b[3]),el('small','bd2',on?'Obtenu le '+frs(bd[b[0]]):'À débloquer'));g.appendChild(c)});d.appendChild(g);
+const d=$('#dlg');d.innerHTML='';d.className='';d.className='';badgeCheck();const bd=db.bd||{},n=badgeN();
+d.appendChild(el('h2',null,'🏅 Mes badges'));d.appendChild(el('div','meta','🔥 Série Tournée : '+tourStreak()+' jour(s) · '+n+'/'+badgeVus().length+' badges'));
+const g=el('div','bgs');badgeVus().forEach(b=>{const on=!!bd[b[0]],c=el('div','bgc'+(on?' on':''));c.append(el('div','bi',on?b[1]:'🔒'),el('b',null,b[2]),el('small',null,b[3]),el('small','bd2',on?'Obtenu le '+frs(bd[b[0]]):'À débloquer'));g.appendChild(c)});d.appendChild(g);
 const r=el('div','row'),c=el('button','btn','💬 Ossy'),x=el('button','btn pri','Fermer');c.onclick=()=>ossyChat();x.onclick=()=>d.close();r.append(c,x);d.appendChild(r);if(!d.open)d.showModal()}
 /* glossaire */
 const GLOS=[
@@ -135,7 +136,7 @@ const has=re=>re.test(q),ret=(l,a)=>({t:l,a:a||[]});
 if(has(/(c.?est quoi|ashno|achno|chno|define|definition|signifie|what is)|شنو|ما هو|معنى|يعني/)){const g=glosFind(q0);if(g.length)return ret(g.slice(0,2).map(x=>x[0].split(' ')[0]+' : '+x[1]),[['📖 Glossaire',glosDlg]])}
 if(has(/^(salut|salam|bonjour|hello|hi|cc|slt)|سلام|مرحب|اهلا/))return ret(['وعليكم السلام '+UNM+'! 👋 كيفاش نعاونك؟ سولني على الـ écarts، الضغط، المعدات ولا شنو خاصك اليوم.']);
 if(has(/merci|shukran|chokran|thanks|شكرا/))return ret(['العفو! أنا هنا ملي تحتاجني 🦅']);
-if(has(/badge|medal|وسام|شار|اوسمة/)){badgeCheck();const n=BADGES.filter(b=>(db.bd||{})[b[0]]).length;return ret(['عندك '+n+' من '+BADGES.length+' badges. الـ Tournée streak ديالك: '+tourStreak()+' يوم.'],[['🏅 شوف الـ badges',badgeDlg]])}
+if(has(/badge|medal|وسام|شار|اوسمة/)){badgeCheck();const n=badgeN();return ret(['عندك '+n+' من '+badgeVus().length+' badges. الـ Tournée streak ديالك: '+tourStreak()+' يوم.'],[['🏅 شوف الـ badges',badgeDlg]])}
 if(has(/priorit|faire|brief|resume|aujourd|today|اليوم|ندير|خاصني|شنو خاص/)){const P=ossyPrio();if(!P.length)return ret(['كلشي مزيان اليوم 👏 ما كاين حتى حاجة مستعجلة.']);return ret(['هادو هوما الأولويات اليوم:',...P.slice(0,5).map((p,i)=>(i+1)+'. '+p.tx)],P.slice(0,3).map(p=>[p.lb,()=>go(p.act)]))}
 if(has(/retard|late|متاخر|متأخر|فات|تاخر/)){const L=[...ope,...db.am.filter(x=>x.st!=='done')].filter(late).sort((a,b)=>a.ech.localeCompare(b.ech));if(!L.length)return ret(['ما كاين حتى action متأخرة 👍']);return ret(['كاين '+L.length+' action متأخرة:',...L.slice(0,4).map(x=>'• '+x.id+' · '+(x.z||'—')+' · الأجل '+frs(x.ech))],[['Plan d’action',()=>{S.pl.f='late';go('pl')}]])}
 if(has(/\bp1\b|urgent|grave|خطير/)){const L=ope.filter(x=>gr(x)===1);if(!L.length)return ret(['ما كاين حتى écart P1 مفتوح 👏']);return ret(['كاين '+L.length+' écart P1 مفتوح:',...L.slice(0,4).map(x=>'• '+x.id+' · '+(x.z||'—')+' · '+(x.desc||'').slice(0,50))],[['Écarts',()=>go('ec')]])}
@@ -153,8 +154,9 @@ if(/\d/.test(q)||has(/co2|abc|ria|pia|armoire|chariot|mousse|haute|extincteur/))
 const W=q.split(/[^a-z0-9]+/).filter(w=>w&&!['n','no','chercher','cherche','trouve','ou','est','le','la','de','du','extincteur'].includes(w));
 const E=matEntries().filter(en=>{const hay=nrm([en.t,en.n,en.z,en.e,en.o,en.id].join(' '));return W.every(w=>/^\d+$/.test(w)?(String(en.n)===String(+w)||String(en.n)===w||[en.e,en.t].some(s=>new RegExp('(^|[^0-9])0*'+(+w)+'([^0-9]|$)').test(nrm(s)))):hay.includes(w))});
 if(E.length){const L=E.slice(0,5).map(en=>'• '+en.t+' n° '+en.n+(en.z?' · '+en.z:'')+(en.e?' · '+en.e:''));return ret([E.length+' نتيجة:',...L,E.length>5?'...':''].filter(Boolean),[['🔎 Ouvrir Matériel',()=>{S.mat.q=W.join(' ');S.mat.n=0;go('mat')}]])}
-return ret(['ما لقيت والو بهاد البحث. جرب رقم ولا نوع بحال «co2 5 23».'])}
+{const le=isoFlou(q0);if(le)return le}return ret(['ما لقيت والو بهاد البحث. جرب رقم ولا نوع بحال «co2 5 23».'])}
 const g=glosFind(q0);if(g.length)return ret([g[0][0].split(' ')[0]+' : '+g[0][1]],[['📖 Glossaire',glosDlg]]);
+{const le=isoFlou(q0);if(le)return le}
 return ret(['ما فهمتش مزيان 🤔 جرب سؤال بحال: «شنو خاصني ندير اليوم؟»، «écarts ouverts»، «pression»، ولا «c’est quoi réépreuve ؟».'],[['📖 Glossaire',glosDlg]])}
 function ossyChat(q0){
 const d=$('#dlg');d.innerHTML='';d.className='';d.className='';

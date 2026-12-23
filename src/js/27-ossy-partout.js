@@ -18,4 +18,4 @@ if(!msg)msg=left?'✔ تسد! بقاو '+left+' مفتوحين. '+WINS[Math.floo
 ossyPop(left?'cheer':'cheer',msg);if(!left){try{confetti()}catch(_){}}}
 function ossyFloat(){
 let f=$('#ofl');if(!f){f=el('button');f.id='ofl';f.setAttribute('aria-label','Ossy');f.onclick=()=>ossyChat();document.body.appendChild(f)}
-const on=mcOn()&&view!=='dh'&&view!=='dsh'&&view!=='iso';f.hidden=!on;f.classList.toggle('solo',!!($('#add')&&$('#add').hidden));if(!on)return;const n=ossyPrio().length;f.innerHTML='<span class="of">'+ossySvg(n?'think':'cheer','fl'+Date.now()%1e5,false)+'</span>'+(n?'<i>'+Math.min(n,9)+(n>9?'+':'')+'</i>':'')}
+const on=mcOn()&&view!=='dh'&&view!=='dsh';f.hidden=!on;f.classList.toggle('solo',!!($('#add')&&$('#add').hidden));if(!on)return;const n=ossyPrio().length;f.innerHTML='<span class="of">'+ossySvg(n?'think':'cheer','fl'+Date.now()%1e5,false)+'</span>'+(n?'<i>'+Math.min(n,9)+(n>9?'+':'')+'</i>':'')}

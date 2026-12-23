@@ -1,5 +1,5 @@
-// Cours « Formation de formateurs » : leçons dans l'Académie, monde du jeu, et réponses d'Ossy.
-// Lancer : node tests/run.mjs formateurs
+// L'Académie est partie dans Alfred (v257) ; Ossy et l'assistant IA gardent toutes les leçons et répondent dans la langue de la question.
+// Lancer : node tests/run.mjs lecons
 const {chromium}=require('playwright');
 const assert=(c,m)=>{if(!c){console.log('FAIL',m);process.exitCode=1}else console.log('ok  ',m)};
 (async()=>{const br=await chromium.launch();const c=await br.newContext({serviceWorkers:'block'});
@@ -11,27 +11,42 @@ const assert=(c,m)=>{if(!c){console.log('FAIL',m);process.exitCode=1}else consol
  const r=await p.evaluate(async()=>{for(const d of document.querySelectorAll('dialog[open]'))d.close();UI.set('aclang','ar');
   const raf=()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)));
   const o={n:FFL.length,fr:FFL.every(e=>FR[e.id]&&FR[e.id].t&&FR[e.id].s.length===e.s.length),std:FFL.every(e=>e.std==='FF')};
-  S.iso={std:'FF'};goto_('iso');await raf();
-  o.shelves=document.querySelectorAll('#main .shelf').length;o.crown=(document.querySelector('#main .bcr b')||{}).textContent;
-  isoDlg(FFL[1]);await raf();const d=document.querySelector('#dlg');o.dir=d.dir;o.auto=d.querySelectorAll('[dir="auto"],.bdx').length;o.pg=(d.querySelector('.lpg')||{}).textContent;d.close();
+  const all=isoTous(),ans=q=>{const x=ossyAnswer(q);return {t:(x.t||[]).join(' '),a:(x.a||[]).map(z=>z[0])}};
+  o.all=all.length;o.uniq=new Set(all.map(e=>e.id)).size;o.sansFr=all.filter(e=>!FR[e.id]).map(e=>e.id);
+  o.muet=all.filter(e=>[e.t,FR[e.id].t].some(t=>{const x=isoExact(t);return !x||x.top!==e})).map(e=>e.id);
+  o.nav=[...document.querySelectorAll('nav button')].map(x=>x.dataset.v);
+  o.ar=ans('شنو هو PDCA؟');o.fr=ans('Quelle est la fréquence de vérification des extincteurs ?');o.art=ans('المادة 336');
+  o.ou=['فين مشات الأكاديمية؟','où est l’académie ?'].map(ans);
+  o.caces=['شنو ندير فالبطارية ديال الشاريو','comment charger la batterie du chariot','distance entre deux chariots'].map(q=>ans(q).t.slice(0,60));
+  o.hors=['asdf qwerty','شنو كاين فالتلفازة'].map(q=>ans(q).t.slice(0,40));
+  const op=window.open;let url='';window.open=u=>{url=u;return null};view='dh';goto_('iso');o.url=url;o.view=view;window.open=op;
+  const bd=db.bd,gm=db.gm,isor=db.isor;db.bd={iso:'2026-01-01'};db.gm={A:{s:[3,3,3,3,3,3,3,3],f:[]}};db.isor={pdca:1};badgeDlg();
+  o.bd=[...document.querySelectorAll('#dlg .bgc b')].map(x=>x.textContent);document.querySelector('#dlg').close();o.garde=JSON.stringify([db.gm.A.s.length,db.isor.pdca,db.bd.iso]);db.bd=bd;db.gm=gm;db.isor=isor;UI.set('aclang','ar');
   const pick=q=>{const x=isoPick(q);return x&&x.top?x.top.id:null};
   o.picks={'شنو هي الأندراغوجيا':pick('شنو هي الأندراغوجيا'),'questions ouvertes et fermées':pick('questions ouvertes et fermées'),'la reformulation':pick('la reformulation'),'كيفاش نبدا التكوين ice breaker':pick('كيفاش نبدا التكوين ice breaker'),'salle en U ou conférence':pick('salle en U ou conférence'),'التواصل غير اللفظي':pick('التواصل غير اللفظي'),'les 3 fonctions du formateur':pick('les 3 fonctions du formateur'),'incompétence consciente':pick('incompétence consciente')};
   o.others={'consignation loto':pick('consignation loto'),'مكونات نظام الكشف عن الحريق':pick('مكونات نظام الكشف عن الحريق'),'animer une causerie':pick('animer une causerie')};
   o.ia=iaLessons('andragogie motivation adulte').map(x=>x.t);
-  o.world=GMW.some(x=>x[0]==='FF');const st=gmBuild('FF');o.stages=st.length;o.q=st.flat().length;
   o.ans=(isoAnswer('الإنصات')||{t:[]}).t[0];
   return o});
  assert(r.n===16&&r.fr&&r.std,'16 lessons, each with a French version ('+r.n+')');
- assert(r.shelves===3,'Academy shows the course in 3 shelves ('+r.shelves+')');
- assert(r.dir==='rtl'&&r.auto===0,'Arabic lesson stays right to left');
- assert(/16/.test(r.pg||''),'lesson counter counts the 16 lessons ('+r.pg+')');
+ assert(r.all===341&&r.uniq===341&&!r.sansFr.length,'Ossy keeps the 341 lessons, in Arabic and French ('+r.all+')');
+ assert(!r.muet.length,'every lesson title, in both languages, opens its own lesson '+r.muet.slice(0,5));
+ assert(!r.nav.includes('iso')&&r.nav.length===4,'no Academy tab: '+r.nav);
+ assert(/PDCA/.test(r.ar.t)&&/[\u0600-\u06FF]{3}/.test(r.ar.t),'question in Arabic, answer in Arabic: '+r.ar.t.slice(0,70));
+ assert(/extincteur/i.test(r.fr.t)&&!/[\u0600-\u06FF]{3}/.test(r.fr.t),'question in French, answer in French: '+r.fr.t.slice(0,70));
+ assert(/336|لجن|CSH|CHS/i.test(r.art.t),'question by article number: '+r.art.t.slice(0,60));
+ assert(r.caces.every(x=>!/ما فهمتش|ما لقيت/.test(x)),'forklift questions answered: '+r.caces.join(' | '));
+ assert(r.hors.every(x=>/ما فهمتش/.test(x)),'a question outside the lessons is not forced: '+r.hors.join(' | '));
+ assert(r.ou.every(x=>/Alfred/.test(x.t)&&/Alfred/.test(x.a[0])),'Ossy says where the Academy went, with a button');
+ assert(r.url==='/alfred/'&&r.view==='dh','old Academy links open Alfred');
+ assert(r.bd.includes('Étudiant ISO')&&!r.bd.includes('Maître EPI'),'an earned Academy badge stays, the others are gone');
+ assert(r.garde==='[8,1,"2026-01-01"]','old Academy progress is not erased');
  const want={'شنو هي الأندراغوجيا':'ff_andra','questions ouvertes et fermées':'ff_quest','la reformulation':'ff_reform','كيفاش نبدا التكوين ice breaker':'ff_demar','salle en U ou conférence':'ff_prep','التواصل غير اللفظي':'ff_nonverb','les 3 fonctions du formateur':'ff_fonct','incompétence consciente':'ff_stades'};
  for(const q in want)assert(r.picks[q]===want[q],'Ossy: « '+q+' » → '+r.picks[q]);
  assert(r.others['consignation loto']&&!/^ff_/.test(r.others['consignation loto']),'Ossy: consignation still goes to Outils HSE ('+r.others['consignation loto']+')');
  assert(!/^ff_/.test(r.others['مكونات نظام الكشف عن الحريق']||''),'Ossy: « مكونات » (components) is not the trainer course ('+r.others['مكونات نظام الكشف عن الحريق']+')');
  assert(r.others['animer une causerie']==='ff_sst'||r.others['animer une causerie']==='ot_causerie'||/^ot_/.test(r.others['animer une causerie']||''),'Ossy: causerie answer ('+r.others['animer une causerie']+')');
  assert(r.ia.some(t=>/andragogie/i.test(t)),'AI assistant gets the andragogy lesson as context');
- assert(r.world&&r.stages>=6&&r.q===26,'game world with 26 questions ('+r.stages+' stages)');
  assert(/👂|🧑‍🏫/.test(r.ans||''),'Ossy answers about listening from the course');
  assert(errs.length===0,'no page errors'+(errs.length?': '+errs.join(' | '):''));
  await br.close()})().catch(e=>{console.log('ERR',e);process.exitCode=1});

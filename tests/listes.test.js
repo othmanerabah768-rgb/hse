@@ -21,7 +21,7 @@ const assert=(c,m)=>{if(!c){console.log('FAIL',m);process.exitCode=1}else consol
  assert(by('Responsable').s===0&&['Ali','Sara','Karim'].every(n=>by('Responsable').o.includes(n)),'Responsable : noms connus + noms déjà dans la colonne');
  assert(by('Type d’action').o.includes('Curative'),'valeur existante hors liste ajoutée (jamais refusée)');
  assert(!r.dv.some(d=>d.c==='Description'),'texte libre (Description) sans liste');
- assert(!r.pp.length,'Permis (lecture seule) : pas de liste');
+ assert(r.pp.length===1&&r.pp[0].c==='Statut','Permis (modifiable depuis le Sheet) : liste Statut seulement');
  const wb=(r.txt.match(/<workbook[\s\S]*?<\/workbook>/)||[''])[0];
  assert(/<sheet name="Listes" sheetId="\d+" state="hidden"/.test(wb),'Excel : feuille « Listes » masquée');
  const sh=r.txt.split('<?xml').find(x=>x.includes('E-1')&&x.includes('<worksheet'))||'';

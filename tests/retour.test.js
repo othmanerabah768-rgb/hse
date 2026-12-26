@@ -1,0 +1,27 @@
+// Bouton retour du téléphone : fenêtre, rubrique d'avant, Accueil, puis deux appuis pour quitter ; l'écran du PIN ne se ferme pas sans le code.
+const {chromium}=require('playwright');
+const assert=(c,m)=>{if(!c){console.log('FAIL',m);process.exitCode=1}else console.log('ok  ',m)};
+(async()=>{const br=await chromium.launch();
+ const ouvre=async init=>{const c=await br.newContext({serviceWorkers:'block',viewport:{width:390,height:844}});await c.route(/^https?:\/\/(?!localhost)/,r=>r.abort());
+  if(init)await c.addInitScript(init);const p=await c.newPage();p.errs=[];p.on('pageerror',e=>p.errs.push(e.message));await p.goto('http://localhost:8765/index.html');
+  await p.waitForFunction(()=>typeof render==='function'&&typeof rbBack==='function'&&document.querySelector('#main .empty')?.textContent!=='Chargement…',null,{timeout:15000});await p.waitForTimeout(500);return p};
+ const p=await ouvre(),d=f=>p.evaluate(f),retour=async()=>{await d(()=>history.back());await p.waitForTimeout(150)};
+ await d(()=>{for(const x of document.querySelectorAll('dialog[open]'))x.close();window.PEND=0;let en=0;addEventListener('popstate',()=>{en=1;setTimeout(()=>en=0)},true);const f=history.pushState;history.pushState=function(){if(en)PEND++;return f.apply(this,arguments)}});
+ await p.click('nav button[data-v="sst"]');assert(await d(()=>rbEt()===15),'réserve pleine après un toucher');
+ await d(()=>goto_('ec'));await d(()=>trForm('ec',null));assert(await d(()=>document.querySelector('#dlg').open),'formulaire ouvert');
+ await d(()=>info('essai'));assert(await d(()=>document.querySelectorAll('dialog[open]').length===2),'message par-dessus');
+ await retour();assert(await d(()=>document.querySelector('#dlg').open&&!document.querySelector('#cf').open),'retour : ferme seulement la fenêtre du dessus');
+ await retour();assert(await d(()=>!document.querySelector('dialog[open]')&&view==='ec'),'retour : ferme le formulaire');
+ await retour();assert(await d(()=>view==='sst'),'retour : rubrique d’avant');await retour();assert(await d(()=>view==='dh'),'retour : Accueil');
+ assert(await d(()=>!PEND&&rbEt()===11),'aucune étape ajoutée pendant un retour');
+ await retour();await p.waitForTimeout(200);assert(await d(()=>/encore/.test(document.querySelector('#toast').textContent)&&rbEt()===0),'Accueil : prévient, le retour suivant quitte');
+ await p.click('nav button[data-v="mh"]');await d(()=>goto_('ck'));await d(()=>{S.cz={i:0,key:today().slice(0,7)+'|0'};view='cz';render()});await d(()=>{view='ck';render()});await retour();assert(await d(()=>view==='mh'),'bouton « ← Checklists » puis retour : pas de boucle');
+ await d(()=>backupDlg('data'));await retour();assert(await d(()=>document.querySelector('#dlg').open&&!document.querySelector('#dlg .st-back')),'réglages : sous-page → menu');await retour();assert(await d(()=>!document.querySelector('#dlg').open),'réglages fermés');
+ assert(!p.errs.length,'aucune erreur '+p.errs);
+ const q=await ouvre(()=>localStorage.setItem('oss-lock',JSON.stringify({s:'AAAA',h:'AAAA',m:3})));
+ const lk=()=>q.evaluate(()=>!!document.querySelector('#lk[open]'));assert(await lk(),'PIN demandé');
+ for(let i=0;i<4;i++){await q.keyboard.press('Escape');await q.waitForTimeout(150)}assert(await lk(),'Échap ou retour répété : l’écran du PIN reste');
+ await q.evaluate(()=>document.querySelector('#lk').close());await q.waitForTimeout(150);assert(await lk(),'ancien Chrome : l’écran du PIN se rouvre');
+ await q.evaluate(()=>{history.pushState({rb:1},'');history.back()});await q.waitForTimeout(300);assert(await lk(),'retour avec historique : l’écran du PIN reste');
+ await q.evaluate(async()=>{const s=new Uint8Array(16),h=await lkHash('246810',s);localStorage.setItem('oss-lock',JSON.stringify({s:pvB64(s),h:pvB64(h),m:3}))});await q.fill('#lk input','246810');await q.waitForTimeout(1500);assert(!await lk(),'bon PIN : ouvert');
+ assert(!q.errs.length,'aucune erreur '+q.errs);await br.close()})().catch(e=>{console.log('ERR',e);process.exitCode=1});

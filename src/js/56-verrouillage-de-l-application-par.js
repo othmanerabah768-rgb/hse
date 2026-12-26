@@ -5,7 +5,7 @@ const lkSetCfg=c=>{try{if(c)localStorage.setItem(LKK,JSON.stringify(c));else loc
 async function lkHash(pin,salt){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(pin),'PBKDF2',false,['deriveBits']);return new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',salt,iterations:150000,hash:'SHA-256'},km,256))}
 async function lkCheck(pin){const c=lkCfg();if(!c)return true;const h=await lkHash(pin,pvUnB(c.s)),r=pvUnB(c.h);return h.length===r.length&&h.every((v,i)=>v===r[i])}
 const lkFail=()=>{try{return JSON.parse(localStorage.getItem(LKF)||'{}')}catch(_){return {}}};
-function lkDlg(){const o=el('dialog','lkov');o.addEventListener('cancel',e=>e.preventDefault());document.body.appendChild(o);o.showModal();return o}
+function lkDlg(){const o=el('dialog','lkov');o.setAttribute('closedby','none');o.addEventListener('cancel',e=>e.preventDefault());document.body.appendChild(o);o.showModal();return o}
 function lkPadUI(box,title,sub,onPin){
 box.innerHTML='';const w=el('div','lkw'),dots=el('div','lkd'),msg=el('div','lkm');w.append(el('h1',null,title),el('p','lkp',sub||''),dots,msg);
 for(let i=0;i<6;i++)dots.appendChild(el('i'));let v='',busy=false;
@@ -15,7 +15,7 @@ const pop=()=>{if(busy)return;v=v.slice(0,-1);draw()};
 const g=el('div','lkg');['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(k=>{if(!k){g.appendChild(el('span'));return}const b=el('button',null,k);b.type='button';b.onclick=()=>k==='⌫'?pop():push(k);g.appendChild(b)});w.appendChild(g);box.appendChild(w);
 const kd=e=>{if(!box.isConnected){document.removeEventListener('keydown',kd);return}if(/^[0-9]$/.test(e.key))push(e.key);else if(e.key==='Backspace')pop()};document.addEventListener('keydown',kd);
 return {wrap:w,msg}}
-function lkShow(){if(document.getElementById('lk')||!lkCfg())return;const o=lkDlg();o.id='lk';lkLogin(o)}
+function lkShow(){if(document.getElementById('lk')||!lkCfg())return;const o=lkDlg();o.id='lk';/* deux « retour » (ou Échap) de suite fermaient l’écran du PIN sans code : sans _ok, il se rouvre */o.addEventListener('close',()=>{if(!o._ok&&o.isConnected&&lkCfg())o.showModal()});lkLogin(o)}
 function lkLogin(o){
 o.classList.add('lks');let sp=document.getElementById('sp');
 if(!sp&&LK.sp){const t=document.createElement('div');t.innerHTML=LK.sp;sp=t.firstChild;delete sp.dataset.h}
@@ -30,7 +30,7 @@ inp.oninput=async()=>{inp.value=inp.value.replace(/\D/g,'').slice(0,6);msg.textC
 const f=lkFail();let err=null,ok=false;
 if(f.u&&Date.now()<f.u)err='Trop d’essais. Attendez '+Math.ceil((f.u-Date.now())/1000)+' s.';
 else{try{ok=await lkCheck(inp.value)}catch(_){}
-if(ok){try{localStorage.removeItem(LKF)}catch(_){}inp.blur();sp.classList.add('out');setTimeout(()=>{o.close();o.remove()},520);lkIdleReset();busy=false;return}
+if(ok){try{localStorage.removeItem(LKF)}catch(_){}inp.blur();sp.classList.add('out');setTimeout(()=>{o._ok=1;o.close();o.remove()},520);lkIdleReset();busy=false;return}
 const n=(f.n||0)+1;try{localStorage.setItem(LKF,JSON.stringify({n,u:n>=5?Date.now()+30000*(n-4):0}))}catch(_){}err='Code incorrect.'+(n>=5?' Attendez avant de réessayer.':'')}
 inp.value='';msg.textContent=err;inp.classList.remove('sh');void inp.offsetWidth;inp.classList.add('sh');vib([40,30,40]);busy=false};
 fg.onclick=lkForgot;setTimeout(()=>{try{inp.focus()}catch(_){}},250)}

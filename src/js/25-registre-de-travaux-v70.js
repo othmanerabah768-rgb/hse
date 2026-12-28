@@ -170,6 +170,7 @@ B('✏️ Modifier le permis (tous les champs)',()=>twPmForm(x,p));
 B('🔢 Numéro du permis'+(p.num?' : '+p.num:''),()=>askText('N° du permis','Numéro donné pour ce permis',n=>{p.num=n||'';save();render()}));
 if(p.st!=='done')B('⏱ Prolonger le permis',()=>twProlong(x,p));
 B(p.ph?'📷 Remplacer la copie signée':'📷 Ajouter la copie signée',()=>twPhotoPick(s=>{p.ph=s;save();render()}));
+B('✨ Remplir depuis une photo',()=>scnStart({x,p}));
 if(p.ph)B('🗑 Retirer la copie signée',()=>{p.ph='';save();render()});
 if(p.k==='hau'&&p.st!=='done')B('🪢 Nouvelle fiche harnais',()=>twFiche(x,p));
 if((p.k==='chi'||p.k==='net')){const b=twAspLink(x,p);b.style.cssText='width:100%;margin:5px 0;text-align:left;padding:13px';bd.appendChild(b)}

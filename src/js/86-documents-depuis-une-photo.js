@@ -14,18 +14,28 @@ function scnLoad(f){return new Promise((ok,ko)=>{const u=URL.createObjectURL(f),
 const scnFull=c=>[[0,0],[c.width,0],[c.width,c.height],[0,c.height]];
 const scnArea=q=>Math.abs(q.reduce((s,p,i)=>{const n=q[(i+1)%4];return s+p[0]*n[1]-n[0]*p[1]},0))/2;
 const scnConvex=q=>{let s=0;for(let i=0;i<4;i++){const a=q[i],b=q[(i+1)%4],c=q[(i+2)%4],z=Math.sign((b[0]-a[0])*(c[1]-b[1])-(b[1]-a[1])*(c[0]-b[0]));if(!z||s&&z!==s)return false;s=z}return true};
-/* la feuille = la plus grande tache claire ; ses 4 coins. null si on n'en est pas sûr (l'utilisateur place les coins) */
-function scnFind(src){const k=320/Math.max(src.width,src.height),c=scnCv(src.width*k,src.height*k),W=c.width,H=c.height,x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(src,0,0,W,H);
- const d=x.getImageData(0,0,W,H).data,N=W*H,g=new Uint8Array(N),b=new Uint8Array(N);for(let i=0;i<N;i++)g[i]=Math.min(d[i*4],d[i*4+1],d[i*4+2])*.5+(d[i*4]+d[i*4+1]+d[i*4+2])/6;
- for(let y=0;y<H;y++)for(let i=0;i<W;i++){let s=0,n=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const X=i+u,Y=y+v;if(X>=0&&Y>=0&&X<W&&Y<H){s+=g[Y*W+X];n++}}b[y*W+i]=s/n}
- const h=new Float64Array(256);b.forEach(v=>h[v]++);let sum=0;for(let i=0;i<256;i++)sum+=i*h[i];let wB=0,sB=0,best=0,T=128;for(let t=0;t<256;t++){wB+=h[t];if(!wB)continue;const wF=N-wB;if(!wF)break;sB+=t*h[t];const v=wB*wF*(sB/wB-(sum-sB)/wF)**2;if(v>best){best=v;T=t}}
- let R=null;for(const t of [T,T+15,T-15,T+30]){const m=new Uint8Array(N),st=new Int32Array(N);let big=null;
-  for(let s=0;s<N;s++){if(m[s]||b[s]<=t)continue;let n=0,sp=0;st[sp++]=s;m[s]=1;const e=[1e9,-1e9,-1e9,1e9],q=[0,0,0,0];
-   while(sp){const i=st[--sp],X=i%W,Y=i/W|0;n++;const a=X+Y,f=X-Y;if(a<e[0]){e[0]=a;q[0]=[X,Y]}if(f>e[1]){e[1]=f;q[1]=[X+1,Y]}if(a>e[2]){e[2]=a;q[2]=[X+1,Y+1]}if(f<e[3]){e[3]=f;q[3]=[X,Y+1]}
-    if(X&&!m[i-1]&&b[i-1]>t){m[i-1]=1;st[sp++]=i-1}if(X<W-1&&!m[i+1]&&b[i+1]>t){m[i+1]=1;st[sp++]=i+1}if(Y&&!m[i-W]&&b[i-W]>t){m[i-W]=1;st[sp++]=i-W}if(Y<H-1&&!m[i+W]&&b[i+W]>t){m[i+W]=1;st[sp++]=i+W}}
-   if(!big||n>big.n)big={n,q}}
-  if(!big)continue;const A=scnArea(big.q);if(A<N*.2||A>N*.97||!scnConvex(big.q))continue;const f=big.n/A;if(f<.72||f>1.12)continue;const sc=A*(1-Math.abs(1-f));if(!R||sc>R.sc)R={sc,q:big.q}}
- return R&&R.q.map(p=>[p[0]/k,p[1]/k])}
+/* bords de la feuille. On ne cherche pas « la tache claire » : une ombre, un classeur ou une autre feuille à côté la trompent.
+   On cherche 4 droites où le « papier » (clair et sans couleur) s'arrête d'un coup, à l'intérieur plus papier qu'à l'extérieur ;
+   un trait de tableau a du papier des deux côtés, il ne compte pas. Un bord de la photo peut remplacer un côté coupé.
+   null si on n'en est pas sûr : l'utilisateur place les coins. */
+function scnFind(src){const k=320/Math.max(src.width,src.height),c=scnCv(src.width*k,src.height*k),W=c.width,H=c.height,x=c.getContext('2d',{willReadFrequently:true}),h2=scnCv(src.width/2,src.height/2);h2.getContext('2d').drawImage(src,0,0,h2.width,h2.height);
+ x.imageSmoothingQuality='high';x.drawImage(h2,0,0,W,H);const d=x.getImageData(0,0,W,H).data,N=W*H;let P=new Float32Array(N);
+ for(let i=0;i<N;i++){const r=d[i*4],g=d[i*4+1],b=d[i*4+2];P[i]=(r+g+b)/3-(Math.max(r,g,b)-Math.min(r,g,b))}
+ const blur=A=>{const o=new Float32Array(N);for(let y=0;y<H;y++)for(let i=0;i<W;i++){let s=0,n=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const X=i+u,Y=y+v;if(X>=0&&Y>=0&&X<W&&Y<H){s+=A[Y*W+X];n++}}o[y*W+i]=s/n}return o};P=blur(blur(P));
+ /* droites : x = a·y + b (gauche, droite) ou y = a·x + b (haut, bas), pentes jusqu'à ±0,5 */
+ const at=(X,Y)=>P[Math.max(0,Math.min(H-1,Math.round(Y)))*W+Math.max(0,Math.min(W-1,Math.round(X)))],SL=41,sl=i=>(i-20)/40;
+ const side=(vert,sg)=>{const n=vert?W:H,m=vert?H:W,off=Math.ceil(m/4)+2,V=new Float32Array(SL*(n+2*off));
+  for(let q=2;q<m-2;q++)for(let p=3;p<n-3;p++){const e=vert?P[q*W+p+2]-P[q*W+p-2]:P[(p+2)*W+q]-P[(p-2)*W+q],g=e*sg;if(g<9)continue;const w=Math.min(g,30);for(let i=0;i<SL;i++)V[i*(n+2*off)+Math.round(p-sl(i)*(q-m/2))+off]+=w}
+  const L=[],st=n+2*off;for(let t=0;t<14;t++){let b=0,bi=-1;for(let i=0;i<V.length;i++)if(V[i]>b){b=V[i];bi=i}if(bi<0||b<m*2)break;const i=bi/st|0,o=bi%st;L.push({a:sl(i),b:o-off-sl(i)*m/2});for(let u=-3;u<=3;u++)for(let v=-4;v<=4;v++){const I=i+u,O=o+v;if(I>=0&&I<SL&&O>=0&&O<st)V[I*st+O]=0}}
+  L.push({a:0,b:sg>0?0:n-1,bord:1});return L};
+ const Lg=side(true,1),Ld=side(true,-1),Lh=side(false,1),Lb=side(false,-1),X=(v,h)=>{const y=(h.a*v.b+h.b)/(1-h.a*v.a);return [v.a*y+v.b,y]};
+ /* part du côté où l'intérieur est nettement plus « papier » que l'extérieur */
+ const sup=(p,q,l)=>{if(l.bord)return .62;const dx=q[0]-p[0],dy=q[1]-p[1],D=Math.hypot(dx,dy)||1,nx=-dy/D,ny=dx/D;let ok=0,n=0;for(let t=.04;t<.97;t+=.03){const a=p[0]+dx*t,b=p[1]+dy*t;if(a<0||b<0||a>=W||b>=H)continue;n++;const I=(at(a+nx*3,b+ny*3)+at(a+nx*6,b+ny*6))/2,O=Math.max(at(a-nx*3,b-ny*3),at(a-nx*6,b-ny*6),at(a-nx*9,b-ny*9));if(I-O>9)ok++}return n<10?0:ok/n};
+ let R=null;for(const g of Lg)for(const r of Ld){if(r.a*H/2+r.b-(g.a*H/2+g.b)<W*.3)continue;for(const h of Lh)for(const b of Lb){if(b.a*W/2+b.b-(h.a*W/2+h.b)<H*.3||(g.bord|0)+(r.bord|0)+(h.bord|0)+(b.bord|0)>2)continue;
+  const q=[X(g,h),X(r,h),X(r,b),X(g,b)];if(q.some(p=>p[0]<-W*.06||p[1]<-H*.06||p[0]>W*1.06||p[1]>H*1.06)||!scnConvex(q))continue;const A=scnArea(q)/N;if(A<.2)continue;
+  const S=[sup(q[0],q[1],h),sup(q[1],q[2],r),sup(q[2],q[3],b),sup(q[3],q[0],g)],mn=Math.min(...S);if(mn<.5)continue;const sc=(S[0]+S[1]+S[2]+S[3])/4+mn*.4+Math.sqrt(A)*.55;if(!R||sc>R.sc)R={sc,q,S,B:[h,r,b,g].filter(l=>l.bord).length}}}
+ /* bords réels (hors bords de la photo) trop faibles, ou feuille = photo entière : pas sûr */
+ if(!R||(R.S.reduce((n,v)=>n+v,0)-R.B*.62)/(4-R.B)<.75||scnArea(R.q)>N*.97)return null;const o=R.q.map(p=>[Math.max(0,Math.min(src.width,(p[0]+.5)/k)),Math.max(0,Math.min(src.height,(p[1]+.5)/k))]);o.doute=R.B>0;return o}
 /* 8 équations : coin de la page → coin sur la photo */
 function scnHom(w,h,q){const A=[],P=[[0,0],[w,0],[w,h],[0,h]];P.forEach(([x,y],i)=>{const [u,v]=q[i];A.push([x,y,1,0,0,0,-u*x,-u*y,u],[0,0,0,x,y,1,-v*x,-v*y,v])});
  for(let i=0;i<8;i++){let p=i;for(let r=i+1;r<8;r++)if(Math.abs(A[r][i])>Math.abs(A[p][i]))p=r;[A[i],A[p]]=[A[p],A[i]];const z=A[i][i]||1e-9;for(let j=i;j<9;j++)A[i][j]/=z;for(let r=0;r<8;r++)if(r!==i){const f=A[r][i];if(f)for(let j=i;j<9;j++)A[r][j]-=f*A[i][j]}}return A.map(r=>r[8])}
@@ -41,10 +51,10 @@ function scnClean(c){const W=c.width,H=c.height,x=c.getContext('2d',{willReadFre
  for(let gy=0;gy<gh;gy++)for(let gx=0;gx<gw;gx++){const V=[];for(let y=gy*Z;y<Math.min(H,gy*Z+Z);y+=4)for(let i=gx*Z;i<Math.min(W,gx*Z+Z);i+=4){const p=(y*W+i)*4;V.push([d[p]+d[p+1]+d[p+2],p])}V.sort((a,b)=>a[0]-b[0]);const T=V.slice(Math.floor(V.length*.75)),k=gy*gw+gx;let r=0,g=0,b=0;T.forEach(([,p])=>{r+=d[p];g+=d[p+1];b+=d[p+2]});G[k*3]=r/T.length;G[k*3+1]=g/T.length;G[k*3+2]=b/T.length;Lm[k]=(r+g+b)/T.length/3}
  /* fond du papier : une case à fond plein (encadré coloré ou très foncé) prend le papier voisin, une ombre garde sa valeur */
  const top=[...Lm.keys()].sort((a,b)=>Lm[b]-Lm[a]).slice(0,Math.ceil(Lm.length/4)),P=[0,1,2].map(j=>top.reduce((a,k)=>a+G[k*3+j]/Lm[k],0)/top.length);
- const plein=k=>Lm[k]<30||[0,1,2].some(j=>Math.abs(G[k*3+j]/Lm[k]-P[j])>.14),F=Lm.map((_,k)=>plein(k)?1:0),B0=G.slice(),B=G.slice();
+ const plein=k=>Lm[k]<30||[0,1,2].some(j=>Math.abs(G[k*3+j]/Lm[k]-P[j])>.24),F=Lm.map((_,k)=>plein(k)?1:0),B0=G.slice(),B=G.slice();
  for(let y=0;y<gh;y++)for(let i=0;i<gw;i++){const k=y*gw+i;let bk=-1,bl=0;for(let R=1;R<=8;R++){for(let v=-R;v<=R;v++)for(let u=-R;u<=R;u++){const X=i+u,Y=y+v,q=Y*gw+X;if(X>=0&&Y>=0&&X<gw&&Y<gh&&!F[q]&&Lm[q]>bl){bl=Lm[q];bk=q}}if(R===3&&!F[k]&&Lm[k]>=bl*.5)break;if(R>=3&&bk>=0)break}if((F[k]||Lm[k]<bl*.5)&&bk>=0)for(let j=0;j<3;j++)B0[k*3+j]=G[bk*3+j]}
  for(let y=0;y<gh;y++)for(let i=0;i<gw;i++)for(let j=0;j<3;j++){let s=0,m=0;for(let v=-1;v<2;v++)for(let u=-1;u<2;u++){const X=i+u,Y=y+v;if(X>=0&&Y>=0&&X<gw&&Y<gh){const w=u||v?1:4;s+=w*B0[(Y*gw+X)*3+j];m+=w}}B[(y*gw+i)*3+j]=s/m}
- const t=new Uint8ClampedArray(512);for(let i=0;i<512;i++){const v=(i/255-.12)/.76;t[i]=Math.max(0,Math.min(1,v))*255}
+ const t=new Uint8ClampedArray(512);for(let i=0;i<512;i++){const v=(i/255-.12)/.82;t[i]=Math.pow(Math.max(0,Math.min(1,v)),1.4)*255}
  const gx0=new Int32Array(W),gx1=new Int32Array(W),fx=new Float32Array(W);for(let i=0;i<W;i++){const g=Math.max(0,Math.min(gw-1,(i+.5)/Z-.5));gx0[i]=g|0;gx1[i]=Math.min(gw-1,gx0[i]+1);fx[i]=g-gx0[i]}
  for(let y=0,p=0;y<H;y++){const g=Math.max(0,Math.min(gh-1,(y+.5)/Z-.5)),a=(g|0)*gw,b=Math.min(gh-1,(g|0)+1)*gw,f=g-(g|0);for(let i=0;i<W;i++,p+=4){const l=gx0[i],r=gx1[i],e=fx[i];for(let j=0;j<3;j++){const v=(B[(a+l)*3+j]*(1-e)+B[(a+r)*3+j]*e)*(1-f)+(B[(b+l)*3+j]*(1-e)+B[(b+r)*3+j]*e)*f;d[p+j]=t[Math.min(511,d[p+j]*255/Math.max(40,v)|0)]}}}
  x.putImageData(I,0,0);return c}
@@ -56,13 +66,13 @@ const scnWait=()=>new Promise(r=>setTimeout(r,30));
 function scnStart(to){const st={to:to||{},pg:[]};scnPages(st)}
 function scnPick(st,cam){const f=el('input');f.type='file';f.accept='image/*';if(cam)f.setAttribute('capture','environment');else f.multiple=true;
  f.onchange=async()=>{const L=[...f.files].slice(0,SCN_MAX-st.pg.length);if(!L.length)return;scnBusy('⏳ '+bdx('كنقاد التصويرة…'));await scnWait();let bad=0;
-  for(const a of L){try{const src=await scnLoad(a),q=scnFind(src),p={src,q:q||scnFull(src),sure:!!q,net:true};scnMake(p);st.pg.push(p)}catch(_){bad++}await scnWait()}
+  for(const a of L){try{const src=await scnLoad(a),q=scnFind(src),p={src,q:q||scnFull(src),sure:!!q&&!q.doute,net:true};scnMake(p);st.pg.push(p)}catch(_){bad++}await scnWait()}
   scnPages(st);if(bad)info('Image illisible.')};f.click()}
 function scnBusy(t){const [d,bd]=twSheet('📷 Copie d’un document');bd.appendChild(el('div','scnw',t));if(!d.open)d.showModal();return d}
 function scnPages(st){const [d,bd]=twSheet('📷 Copie d’un document');
  if(!st.pg.length)bd.appendChild(el('div','meta',bdx('صور الورقة كاملة، من الفوق، والضو مزيان. التطبيق كيقادها وكيخليها بحال الأصلية.')));
  st.pg.forEach((p,i)=>{const c=el('div','scnp'),im=el('img');im.src=p.out;im.alt='Page '+(i+1);im.onclick=()=>scnZoom(p.out);c.appendChild(im);const s=el('div','scna');s.appendChild(el('b',null,'Page '+(i+1)));
-  if(!p.sure)s.appendChild(el('div','scnq',bdx('⚠️ ما لقيتش الحواشي بوحدي: ورك على ✂️ وحطهم.')));
+  if(!p.sure)s.appendChild(el('div','scnq',bdx('⚠️ راجع الحواشي: إلا ماشي هوما هادوك، ورك على ✂️ وقادهم.')));
   const B=(l,f)=>{const b=el('button','btn sm',l);b.type='button';b.onclick=f;s.appendChild(b)};
   B('✂️ Bords',()=>scnCrop(st,p));B('↻ Tourner',async()=>{const H=p.src.height;p.src=scnTurn(p.src);const q=p.q.map(([x,y])=>[H-y,x]);p.q=[q[3],q[0],q[1],q[2]];scnMake(p);scnPages(st)});
   B(p.net?'🖼 Couleurs d’origine':'✨ Papier blanc',()=>{p.net=!p.net;scnMake(p);scnPages(st)});B('🗑 Retirer',()=>{st.pg.splice(i,1);scnPages(st)});c.appendChild(s);bd.appendChild(c)});

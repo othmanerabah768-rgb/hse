@@ -1,5 +1,6 @@
 /* ===== v94 : Diagnostic, mises à jour, nouveautés ===== */
 const CHG=[
+[263,['📄 كل permis كيخرج PDF مكتوب بنفس الفورمة ديال الورقة: hauteur, feu, consignation, produits chimiques, nettoyage','🪢 fiche harnais حتى هي PDF','📷 الحواشي ديال الورقة كيتلقاو أحسن فالتصاور']],
 [262,['📷 صور permis ولا plan de prévention ولا أي وثيقة: كتبقى نسخة بحال الأصلية وكتخرج PDF','✨ Ossy كيقرا الورقة ويعمر الـpermis ولا الـplan، وانت كتراجع قبل ما تسجل']],
 [257,['🎓 الأكاديمية مشات لـ Alfred (الدروس، اللعبة، والتقدم ديالك)','🦅 Ossy باقي عاقل على الدروس كاملة: سولو على أي norme']],
 [227,['⚙️ Paramètres مرتبين: 4 مجموعات واضحين وبحث على أي réglage','🔒 Sécurité و 🦅 Ossy/IA عندهم بلاصتهم، واللون رجع مع Affichage','🏠 Accueil بلا تكرار: المهام ديالك قبل الرappels','🦺 QHSE و 🧯 MLCI مقسمين على مواضيع، والخانات صغار']],

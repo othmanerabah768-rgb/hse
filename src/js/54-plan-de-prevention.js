@@ -125,6 +125,7 @@ L.forEach(x=>{const c=el('div','item'),h=el('div');h.append(el('b',null,x.id+' '
 c.appendChild(el('div',null,(x.ent||COMP)+(x.lieu?' · '+x.lieu:'')));c.appendChild(el('div','meta',frs(x.date)+(x.nat?' · '+x.nat.slice(0,70):'')));
 const mx=Math.max(0,...(x.risks||[]).map(r=>+r.g||0));if((x.risks||[]).length)c.appendChild(el('div','meta','⚠️ '+x.risks.length+' risque(s)'+(mx?' · G max '+mx:'')));
 const rw=el('div','mini');rw.style.marginTop='8px';const pb=el('button','btn sm','📄 PDF');pb.onclick=e=>{e.stopPropagation();pdpOut(x)};rw.appendChild(pb);
+scnOfPdp(x).forEach(o=>{const b=el('button','btn sm','📷 Copie');b.onclick=e=>{e.stopPropagation();scnView(o)};rw.appendChild(b)});
 if(PDPNX[x.st]){const nb=el('button','btn sm pri','→ '+PDPST[PDPNX[x.st]][1]);nb.onclick=e=>{e.stopPropagation();x.st=PDPNX[x.st];save();render()};rw.appendChild(nb)}c.appendChild(rw);
 c.onclick=()=>{if(c._sw)return;pdpForm(x)};
 box.appendChild(swipeItem(c,{ra:'✏️ Modifier',la:'🗑 Supprimer',right:()=>{render();pdpForm(x)},left:()=>{const b=trashSnap(),i=pdpAll().indexOf(x);db.pdp=pdpAll().filter(q=>q!==x);trashDiff(b);save();render();undoBar('Supprimé',()=>{pdpAll().splice(Math.min(i,pdpAll().length),0,x);db.trash=(db.trash||[]).filter(q=>q.x!==x)})}}))})};

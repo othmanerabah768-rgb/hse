@@ -65,9 +65,10 @@ const scnWait=()=>new Promise(r=>setTimeout(r,30));
 /* to = {x,p} : permis déjà ouvert ; {pdp} : plan déjà ouvert ; {k:'pdp'} : type attendu */
 function scnStart(to){const st={to:to||{},pg:[]};scnPages(st)}
 function scnPick(st,cam){const f=el('input');f.type='file';f.accept='image/*';if(cam)f.setAttribute('capture','environment');else f.multiple=true;
- f.onchange=async()=>{const L=[...f.files].slice(0,SCN_MAX-st.pg.length);if(!L.length)return;scnBusy('⏳ '+bdx('كنقاد التصويرة…'));await scnWait();let bad=0;
+ f.onchange=()=>scnTake(st,f.files);f.click()}
+async function scnTake(st,F){const L=[...F].slice(0,SCN_MAX-st.pg.length);if(!L.length)return;scnBusy('⏳ '+bdx('كنقاد التصويرة…'));await scnWait();let bad=0;
   for(const a of L){try{const src=await scnLoad(a),q=scnFind(src),p={src,q:q||scnFull(src),sure:!!q&&!q.doute,net:true};scnMake(p);st.pg.push(p)}catch(_){bad++}await scnWait()}
-  scnPages(st);if(bad)info('Image illisible.')};f.click()}
+  scnPages(st);if(bad)info('Image illisible.')}
 function scnBusy(t){const [d,bd]=twSheet('📷 Copie d’un document');bd.appendChild(el('div','scnw',t));if(!d.open)d.showModal();return d}
 function scnPages(st){const [d,bd]=twSheet('📷 Copie d’un document');
  if(!st.pg.length)bd.appendChild(el('div','meta',bdx('صور الورقة كاملة، من الفوق، والضو مزيان. التطبيق كيقادها وكيخليها بحال الأصلية.')));

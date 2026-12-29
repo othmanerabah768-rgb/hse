@@ -91,7 +91,9 @@ if(!sv.value.trim()){info('Indiquez le service ou le sous-traitant.');return}
 const o=nw?{id:uid(),st:'open',pm:[],ph:[]}:x;
 Object.assign(o,{bon:b,date:dt.value||today(),heure:hr.value,svc:sv.value.trim(),dem:dm.value.trim(),fn:fn.value.trim(),z:z.value.trim(),desc:ds.value.trim()});if(mc)o.mch=mchCanon(mc.value);
 if(nw){Object.keys(TWT).filter(k=>ty.includes(k)).forEach(k=>o.pm.push(twNewPm(k,o)));twAll().unshift(o);logAdd('Travaux · '+twBn(o))}
-save();d.close();S.twId=o.id;goto_('twd')})}
+save();d.close();S.twId=o.id;goto_('twd');if(nw)twMade(o)})}
+/* travail tout juste créé : complété par le fichier 88 */
+function twMade(x){}
 function twNewPm(k,x){return {u:uid(),k,num:'',d:today(),h1:'',h2:'',svc2:x.svc,eq:[],chg:'',rep:'',g:{},go:{},x:{},ok:[],ph:'',st:'open',fn:[],pro:[]}}
 function twPmForm(x,p){
 const T=TWT[p.k]||TWT.aut,[d,bd]=twSheet(T.i+' '+T.n);

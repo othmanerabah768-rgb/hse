@@ -1119,3 +1119,7 @@ dialog.sheet .fb label.scnl{display:flex;align-items:center;gap:10px;font-size:1
 .scnf{display:flex;gap:10px;padding:7px 0;border-bottom:1px solid var(--line);font-size:14px}.scnf b{flex:1}.scnf span{flex:1.4;unicode-bidi:plaintext}
 .scni{display:flex;gap:12px;align-items:center;cursor:pointer}.scni img{width:54px;height:72px;object-fit:cover;object-position:top;border:1px solid var(--line);border-radius:6px;background:#fff;flex:none}.scni>div{min-width:0}
 dialog.scnz[open]{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;margin:0;padding:10px;border:0;border-radius:0;display:flex;flex-direction:column;gap:8px}.scnzb{flex:1;overflow:auto;min-height:0}.scnzb img{width:100%;max-width:none;background:#fff}
+/* v264 : remplir un permis avec l'IA */
+dialog.sheet .fb .vxb .ozpm{margin:8px 0 0}
+dialog.sheet .fb .vxf{border-color:var(--ok,#17715a);box-shadow:inset 3px 0 0 var(--ok,#17715a)}
+.vxw{margin-top:4px}
